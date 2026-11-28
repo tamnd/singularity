@@ -22,6 +22,7 @@ Each release has a section. The newest release is first.
 
 - The trust row Q4 records that the comparator of the base package runs in the sandbox, from tamnd/singularity-lean#322.
 - The trust row Q3 records the check of the export of SingularityBase by nanoda, from the job nanoda-base of tamnd/singularity-lean#318. The export has the theorems of resolutionorg/hironaka that the base uses.
+- The Lean record is the record of singularity-lean at commit a49dde5, the merge of tamnd/singularity-lean#320, with 6122 declarations. It has the statements of Sections 3.24 and 3.29 of Volume 9 of the handbook. records/trust.json names the new commit and the new count.
 - The Lean record is the record of singularity-lean 0.4.72, with 6008 declarations. records/trust.json names the new commit and the new count.
 - The handbook page of the site links edition 0.4.84 of the handbook.
 - The handbook page of the site links edition 0.4.81 of the handbook.
