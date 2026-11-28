@@ -20,6 +20,7 @@ Each release has a section. The newest release is first.
 
 ### Changed
 
+- SG0000000F (smooth implies regular) has a note on the Lean proof of the case of a hypersurface in affine space in tamnd/singularity-lean#335.
 - SG0000002Y has a note on the Lean proof of tamnd/singularity-lean#333, that a basic open subset of an affine domain has the same dimension.
 - SG0000002Y (the dimension of a variety) has a note on the Lean proof of the affine case in tamnd/singularity-lean#328.
 - SG0000004F (Volume 5, Lemma 1.4.2) has a Lean proof. tamnd/singularity-lean#323 proves the last claim, that the residue field is algebraic over $k'$ (Singularity.isAlgebraic_range_residueAdjoinHom). records/lean.json is pinned to singularity-lean 0d68e97, with 6124 declarations, and records/trust.json names the new commit and the new count.
