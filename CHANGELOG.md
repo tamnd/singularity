@@ -20,6 +20,7 @@ Each release has a section. The newest release is first.
 
 ### Changed
 
+- SG0000004F (Volume 5, Lemma 1.4.2) has a Lean proof. tamnd/singularity-lean#323 proves the last claim, that the residue field is algebraic over $k'$ (Singularity.isAlgebraic_range_residueAdjoinHom). records/lean.json is pinned to singularity-lean 0d68e97, with 6124 declarations, and records/trust.json names the new commit and the new count.
 - The trust row Q4 records that the comparator of the base package runs in the sandbox, from tamnd/singularity-lean#322.
 - The trust row Q3 records the check of the export of SingularityBase by nanoda, from the job nanoda-base of tamnd/singularity-lean#318. The export has the theorems of resolutionorg/hironaka that the base uses.
 - The Lean record is the record of singularity-lean at commit a49dde5, the merge of tamnd/singularity-lean#320, with 6122 declarations. It has the statements of Sections 3.24 and 3.29 of Volume 9 of the handbook. records/trust.json names the new commit and the new count.
