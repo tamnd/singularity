@@ -20,6 +20,7 @@ Each release has a section. The newest release is first.
 
 ### Changed
 
+- SG0000000G (the Jacobian criterion) has a Lean proof, Singularity.Algebra.regularLocus_hypersurface from tamnd/singularity-lean#335. The Lean proof holds over each field. records/lean.json is pinned to singularity-lean 942b8ba, with 6232 declarations, and records/trust.json names the new commit and the new count.
 - SG0000000F (smooth implies regular) has a note on the Lean proof of the case of a hypersurface in affine space in tamnd/singularity-lean#335.
 - SG0000002Y has a note on the Lean proof of tamnd/singularity-lean#333, that a basic open subset of an affine domain has the same dimension.
 - SG0000002Y (the dimension of a variety) has a note on the Lean proof of the affine case in tamnd/singularity-lean#328.
