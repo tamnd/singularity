@@ -4,7 +4,7 @@
   "record": "records/base-charzero.json"
  },
  "built": "2026-11-28",
- "commit": "a49dde543d58977c1b56591ba3e032fe82883b07",
+ "commit": "0d68e972cf541b9f9151520203ac9465c9158b28",
  "decls": {
   "Singularity.AffineLocalUniformizationInDim": {
    "axioms": [
@@ -39490,7 +39490,7 @@
    ],
    "file": "Singularity/Valuation/GroundFieldTrdeg.lean",
    "kind": "theorem",
-   "line": 43,
+   "line": 45,
    "type": "\u2200 {k : Type u_1} {K : Type u} [inst : Field k] [inst_1 : Field K] [inst_2 : Algebra k K] {\u03b9 : Type u} {y : \u03b9 \u2192 K},\n  AlgebraicIndependent k y \u2192\n    Cardinal.mk \u03b9 + Algebra.trdeg (\u21a5(IntermediateField.adjoin k (Set.range y))) K = Algebra.trdeg k K"
   },
   "Singularity.caseAForm": {
@@ -50706,6 +50706,17 @@
    "line": 142,
    "type": "\u2200 (A : Type u_1) (B : Type u_2) (K : Type u_3) (L : Type u_4) [inst : CommRing A] [IsDomain A] [inst_2 : CommRing B]\n  [inst_3 : Algebra A B] [inst_4 : Field K] [inst_5 : Field L] [inst_6 : Algebra A K] [IsFractionRing A K]\n  [inst_8 : Algebra B L] [inst_9 : Algebra K L] [inst_10 : Algebra A L] [IsScalarTower A K L] [IsScalarTower A B L],\n  Function.Injective \u21d1(algebraMap B L) \u2192 \u2200 [Algebra.IsAlgebraic K L], Algebra.IsAlgebraic A B"
   },
+  "Singularity.isAlgebraic_range_residueAdjoinHom": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/GroundFieldTrdeg.lean",
+   "kind": "theorem",
+   "line": 86,
+   "type": "\u2200 {k : Type u_1} {K : Type u} [inst : Field k] [inst_1 : Field K] [inst_2 : Algebra k K] {V : ValuationSubring K}\n  [inst_3 : Algebra k \u21a5V] [inst_4 : IsScalarTower k (\u21a5V) K] {\u03ba : Type u_2} {y : \u03ba \u2192 \u21a5V}\n  (hy : IsTranscendenceBasis k fun i => (IsLocalRing.residue \u21a5V) (y i)),\n  Algebra.IsAlgebraic (\u21a5(Singularity.residueAdjoinHom \u22ef).range) (IsLocalRing.ResidueField \u21a5V)"
+  },
   "Singularity.isClean_add": {
    "axioms": [
     "Classical.choice",
@@ -51733,7 +51744,7 @@
    ],
    "file": "Singularity/Valuation/GroundFieldTrdeg.lean",
    "kind": "theorem",
-   "line": 29,
+   "line": 31,
    "type": "\u2200 {k : Type u_1} {K : Type u} [inst : Field k] [inst_1 : Field K] [inst_2 : Algebra k K] {\u03b9 : Type u_2} {y : \u03b9 \u2192 K},\n  AlgebraicIndependent k y \u2192 IsTranscendenceBasis k (Singularity.adjoinRangeElem k y)"
   },
   "Singularity.isUnit_algebraMap_blowupUnit": {
@@ -62852,6 +62863,17 @@
    "line": 230,
    "type": "\u2200 {\u03c3 : Type u_1} {k : Type u_2} [inst : CommSemiring k] (p : \u2115) [ExpChar k p] (e : \u2115) (F : MvPolynomial \u03c3 k),\n  Singularity.residualOrder (p ^ e) F \u2264 Singularity.ord (Singularity.cleanPart (p ^ e) F)"
   },
+  "Singularity.residueAdjoinHom": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/GroundFieldTrdeg.lean",
+   "kind": "def",
+   "line": 71,
+   "type": "{k : Type u_1} \u2192\n  {K : Type u} \u2192\n    [inst : Field k] \u2192\n      [inst_1 : Field K] \u2192\n        [inst_2 : Algebra k K] \u2192\n          {V : ValuationSubring K} \u2192\n            [inst_3 : Algebra k \u21a5V] \u2192\n              [IsScalarTower k (\u21a5V) K] \u2192\n                {\u03ba : Type u_2} \u2192\n                  {y : \u03ba \u2192 \u21a5V} \u2192\n                    (AlgebraicIndependent k fun i => (IsLocalRing.residue \u21a5V) (y i)) \u2192\n                      \u21a5(IntermediateField.adjoin k (Set.range fun i => \u2191(y i))) \u2192\u2090[k] IsLocalRing.ResidueField \u21a5V"
+  },
   "Singularity.residueIntermediateField": {
    "axioms": [
     "Classical.choice",
@@ -65015,7 +65037,7 @@
    ],
    "file": "Singularity/Valuation/GroundFieldTrdeg.lean",
    "kind": "theorem",
-   "line": 57,
+   "line": 59,
    "type": "\u2200 {k : Type u_1} {K : Type u} [inst : Field k] [inst_1 : Field K] [inst_2 : Algebra k K] {V : ValuationSubring K}\n  [inst_3 : Algebra k \u21a5V] [IsScalarTower k (\u21a5V) K] {\u03b9 : Type u} {y : \u03b9 \u2192 \u21a5V},\n  (IsTranscendenceBasis k fun i => (IsLocalRing.residue \u21a5V) (y i)) \u2192\n    Algebra.trdeg (\u21a5(IntermediateField.adjoin k (Set.range fun i => \u2191(y i)))) K +\n        Algebra.trdeg k (IsLocalRing.ResidueField \u21a5V) =\n      Algebra.trdeg k K"
   },
   "Singularity.trdeg_eq_of_finiteDimensional": {
