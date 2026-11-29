@@ -4,6 +4,10 @@ Each release has a section. The newest release is first.
 
 ## Unreleased
 
+### Changed
+
+- Pin the Lean records at commit 677322d, the merge of tamnd/singularity-lean#419, with 7473 declarations. The new declarations prove that a quotient of a G-ring is a G-ring, that quotients and localizations of excellent rings are excellent, the quotient of $W(k)[[X]]$ in the theorem of Cohen, the generic formal fibre of the ring of Nagata, and the formal part of Theorem 5.2.5.
+
 ## 0.4.71 - 2026-11-30
 
 ### Changed
