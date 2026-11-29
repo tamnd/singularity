@@ -22,6 +22,7 @@ Each release has a section. The newest release is first.
 
 ### Changed
 
+- The records are pinned at 6df7941 with 6891 declarations. They add the Lean proofs of Volume 1, Example 1.8.19 (tamnd/singularity-lean#382) and Remark 6.4.8 (tamnd/singularity-lean#384).
 - SG0000007K has the Lean proof of tamnd/singularity-lean#379. The records are pinned at 99da7f9 with 6844 declarations.
 - SG0000000G (the Jacobian criterion) has a Lean proof, Singularity.Algebra.regularLocus_hypersurface from tamnd/singularity-lean#335. The Lean proof holds over each field. records/lean.json is pinned to singularity-lean 942b8ba, with 6232 declarations, and records/trust.json names the new commit and the new count.
 - SG0000000F (smooth implies regular) has a note on the Lean proof of the case of a hypersurface in affine space in tamnd/singularity-lean#335.

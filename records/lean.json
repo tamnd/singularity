@@ -4,7 +4,7 @@
   "record": "records/base-charzero.json"
  },
  "built": "2026-11-29",
- "commit": "99da7f95b465509d917e076030afdb8094237c9e",
+ "commit": "6df7941b9281f27784eda1d699a8ee6cfe07fe9e",
  "decls": {
   "Singularity.AffineLocalUniformizationInDim": {
    "axioms": [
@@ -3226,6 +3226,17 @@
    "line": 34,
    "type": "\u2200 {R : Type u_1} {M : Type u_2} [inst : Ring R] [inst_1 : AddCommGroup M] [inst_2 : Module R M]\n  {N N' : \u2115 \u2192 Submodule R M} (hN : Antitone N) (hN' : Antitone N') (hle : \u2200 (n : \u2115), N' n \u2264 N n)\n  {x : (n : \u2115) \u2192 M \u29f8 N' n},\n  x \u2208 Singularity.Algebra.chainLimit N' hN' \u2192\n    Singularity.Algebra.chainLimitMap hle x \u2208 Singularity.Algebra.chainLimit N hN"
   },
+  "Singularity.Algebra.charP_adicCompletion_maximalIdeal": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/FrobeniusRankCompletion.lean",
+   "kind": "theorem",
+   "line": 214,
+   "type": "\u2200 (R : Type u_1) [inst : CommRing R] [IsNoetherianRing R] [inst_2 : IsLocalRing R] (p : \u2115) [CharP R p],\n  CharP (AdicCompletion (IsLocalRing.maximalIdeal R) R) p"
+  },
   "Singularity.Algebra.charP_end_end": {
    "axioms": [
     "Quot.sound",
@@ -5503,6 +5514,50 @@
    "line": 212,
    "type": "\u2200 (p : \u2115) [hp : Fact (Nat.Prime p)] (L : Type u_4) [inst : Field L] [inst_1 : Algebra (ZMod p) L],\n  Algebra.FormallySmooth (ZMod p) L"
   },
+  "Singularity.Algebra.free_and_finrank_algebraMap_comp": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/FrobeniusRankCompletion.lean",
+   "kind": "theorem",
+   "line": 78,
+   "type": "\u2200 {A : Type u_1} {B : Type u_2} {C : Type u_3} [inst : CommRing A] [inst_1 : CommRing B] [inst_2 : CommRing C]\n  [Nontrivial A] [Nontrivial B] [inst_5 : Algebra B C] (f : A \u2192+* B),\n  Function.Bijective \u21d1f \u2192 \u2200 {n : \u2115}, Module.Free B C \u2227 Module.finrank B C = n \u2192 Module.Free A C \u2227 Module.finrank A C = n"
+  },
+  "Singularity.Algebra.free_and_finrank_comp": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/FrobeniusRankCompletion.lean",
+   "kind": "theorem",
+   "line": 57,
+   "type": "\u2200 {A : Type u_1} {B : Type u_2} {C : Type u_3} [inst : CommRing A] [inst_1 : CommRing B] [inst_2 : CommRing C]\n  [Nontrivial A] [Nontrivial B] (f : A \u2192+* B) (g : B \u2192+* C) {m n : \u2115},\n  Module.Free A B \u2227 Module.finrank A B = m \u2192\n    Module.Free B C \u2227 Module.finrank B C = n \u2192 Module.Free A C \u2227 Module.finrank A C = m * n"
+  },
+  "Singularity.Algebra.free_and_finrank_expand": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/FrobeniusRankCompletion.lean",
+   "kind": "theorem",
+   "line": 146,
+   "type": "\u2200 {\u03c3 : Type u_1} [inst : Fintype \u03c3] [DecidableEq \u03c3] {K : Type u_2} [inst_2 : CommRing K] [Nontrivial K] (q : \u2115)\n  (hq : q \u2260 0),\n  Module.Free (MvPowerSeries \u03c3 K) (MvPowerSeries \u03c3 K) \u2227\n    Module.finrank (MvPowerSeries \u03c3 K) (MvPowerSeries \u03c3 K) = q ^ Fintype.card \u03c3"
+  },
+  "Singularity.Algebra.free_and_finrank_expandToPowSubalgebra": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/FrobeniusRankCompletion.lean",
+   "kind": "theorem",
+   "line": 134,
+   "type": "\u2200 {\u03c3 : Type u_1} [inst : Fintype \u03c3] [DecidableEq \u03c3] {K : Type u_2} [inst_2 : CommRing K] [Nontrivial K] (q : \u2115)\n  (hq : q \u2260 0),\n  Module.Free (MvPowerSeries \u03c3 K) (MvPowerSeries \u03c3 K) \u2227\n    Module.finrank (MvPowerSeries \u03c3 K) (MvPowerSeries \u03c3 K) = q ^ Fintype.card \u03c3"
+  },
   "Singularity.Algebra.free_and_finrank_frobeniusPush": {
    "axioms": [
     "Classical.choice",
@@ -5513,6 +5568,83 @@
    "kind": "theorem",
    "line": 72,
    "type": "\u2200 (\u03c3 : Type u_1) (K : Type u_2) [inst : Field K] (p : \u2115) [inst_1 : CharP K p] [inst_2 : Fact (Nat.Prime p)]\n  [inst_3 : Fintype \u03c3] [DecidableEq \u03c3] [PerfectRing K p] (e : \u2115),\n  Module.Free (MvPowerSeries \u03c3 K) (Singularity.Algebra.FrobeniusPush \u03c3 K p e) \u2227\n    Module.finrank (MvPowerSeries \u03c3 K) (Singularity.Algebra.FrobeniusPush \u03c3 K p e) = (p ^ e) ^ Fintype.card \u03c3"
+  },
+  "Singularity.Algebra.free_and_finrank_frobenius_adicCompletion": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/FrobeniusRankCompletion.lean",
+   "kind": "theorem",
+   "line": 221,
+   "type": "\u2200 {R : Type u} [inst : CommRing R] [inst_1 : IsRegularLocalRing R] (p : \u2115) [inst_2 : Fact (Nat.Prime p)]\n  [inst_3 : CharP R p] [inst_4 : CharP (IsLocalRing.ResidueField R) p] {d r : \u2115},\n  ringKrullDim R = \u2191d \u2192\n    Module.finrank (IsLocalRing.ResidueField R) (IsLocalRing.ResidueField R) = p ^ r \u2192\n      Module.Free (AdicCompletion (IsLocalRing.maximalIdeal R) R) (AdicCompletion (IsLocalRing.maximalIdeal R) R) \u2227\n        Module.finrank (AdicCompletion (IsLocalRing.maximalIdeal R) R) (AdicCompletion (IsLocalRing.maximalIdeal R) R) =\n          p ^ (d + r)"
+  },
+  "Singularity.Algebra.free_and_finrank_frobenius_mvPowerSeries": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/FrobeniusRankCompletion.lean",
+   "kind": "theorem",
+   "line": 166,
+   "type": "\u2200 (\u03c3 : Type u_1) [inst : Fintype \u03c3] [DecidableEq \u03c3] {\u03ba : Type u_2} [inst_2 : Field \u03ba] (p : \u2115)\n  [inst_3 : Fact (Nat.Prime p)] [inst_4 : CharP \u03ba p] {r : \u2115},\n  Module.finrank \u03ba \u03ba = p ^ r \u2192\n    Module.Free (MvPowerSeries \u03c3 \u03ba) (MvPowerSeries \u03c3 \u03ba) \u2227\n      Module.finrank (MvPowerSeries \u03c3 \u03ba) (MvPowerSeries \u03c3 \u03ba) = p ^ (Fintype.card \u03c3 + r)"
+  },
+  "Singularity.Algebra.free_and_finrank_frobenius_mvPowerSeries_fin": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/FrobeniusRankCompletion.lean",
+   "kind": "theorem",
+   "line": 181,
+   "type": "\u2200 {\u03ba : Type u_2} [inst : Field \u03ba] (p : \u2115) [inst_1 : Fact (Nat.Prime p)] [inst_2 : CharP \u03ba p] (d : \u2115) {r : \u2115},\n  Module.finrank \u03ba \u03ba = p ^ r \u2192\n    Module.Free (MvPowerSeries (Fin d) \u03ba) (MvPowerSeries (Fin d) \u03ba) \u2227\n      Module.finrank (MvPowerSeries (Fin d) \u03ba) (MvPowerSeries (Fin d) \u03ba) = p ^ (d + r)"
+  },
+  "Singularity.Algebra.free_and_finrank_frobenius_of_isAdicComplete": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/FrobeniusRankCompletion.lean",
+   "kind": "theorem",
+   "line": 198,
+   "type": "\u2200 {R : Type u} [inst : CommRing R] [inst_1 : IsRegularLocalRing R] [IsAdicComplete (IsLocalRing.maximalIdeal R) R]\n  (p : \u2115) [inst_3 : Fact (Nat.Prime p)] [inst_4 : CharP R p] [inst_5 : CharP (IsLocalRing.ResidueField R) p] {d r : \u2115},\n  ringKrullDim R = \u2191d \u2192\n    Module.finrank (IsLocalRing.ResidueField R) (IsLocalRing.ResidueField R) = p ^ r \u2192\n      Module.Free R R \u2227 Module.finrank R R = p ^ (d + r)"
+  },
+  "Singularity.Algebra.free_and_finrank_frobenius_of_ringEquiv": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/FrobeniusRankCompletion.lean",
+   "kind": "theorem",
+   "line": 93,
+   "type": "\u2200 {A : Type u_1} {B : Type u_2} [inst : CommRing A] [inst_1 : CommRing B] [Nontrivial A] (p : \u2115) [inst_3 : ExpChar A p]\n  [inst_4 : ExpChar B p] (e : A \u2243+* B) {n : \u2115},\n  Module.Free A A \u2227 Module.finrank A A = n \u2192 Module.Free B B \u2227 Module.finrank B B = n"
+  },
+  "Singularity.Algebra.free_and_finrank_map": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/FrobeniusRankCompletion.lean",
+   "kind": "theorem",
+   "line": 118,
+   "type": "\u2200 {\u03c3 : Type u_1} {L : Type u_2} {K : Type u_3} [inst : CommRing L] [inst_1 : CommRing K] [Nontrivial L] (\u03c6 : L \u2192+* K)\n  {n : \u2115},\n  n \u2260 0 \u2192\n    Module.Free L K \u2227 Module.finrank L K = n \u2192\n      Module.Free (MvPowerSeries \u03c3 L) (MvPowerSeries \u03c3 K) \u2227 Module.finrank (MvPowerSeries \u03c3 L) (MvPowerSeries \u03c3 K) = n"
+  },
+  "Singularity.Algebra.free_and_finrank_of_bijective": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/FrobeniusRankCompletion.lean",
+   "kind": "theorem",
+   "line": 45,
+   "type": "\u2200 {A : Type u_1} {B : Type u_2} [inst : CommRing A] [inst_1 : CommRing B] [Nontrivial A] (f : A \u2192+* B),\n  Function.Bijective \u21d1f \u2192 Module.Free A B \u2227 Module.finrank A B = 1"
   },
   "Singularity.Algebra.free_finite_mvPowerSeries": {
    "axioms": [
@@ -7406,6 +7538,28 @@
    "line": 68,
    "type": "\u2200 {R : Type u} [inst : CommRing R] (p : Ideal R) [inst_1 : p.IsPrime],\n  IsLocalization (Algebra.algebraMapSubmonoid (R \u29f8 p) p.primeCompl) p.ResidueField"
   },
+  "Singularity.Algebra.isMaximal_example_1_8_19": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/Example1819.lean",
+   "kind": "theorem",
+   "line": 94,
+   "type": "\u2200 {K : Type u_1} [inst : Field K] {p : \u2115},\n  Nat.Prime p \u2192\n    \u2200 {t : K},\n      (\u2200 (b : K), b ^ p \u2260 t) \u2192 (Ideal.span {MvPolynomial.X 0 ^ p - MvPolynomial.C t, MvPolynomial.X 1}).IsMaximal"
+  },
+  "Singularity.Algebra.isMaximal_example_1_8_19_ratFunc": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/Example1819.lean",
+   "kind": "theorem",
+   "line": 111,
+   "type": "\u2200 (F : Type u_2) [inst : Field F] {p : \u2115},\n  Nat.Prime p \u2192 (Ideal.span {MvPolynomial.X 0 ^ p - MvPolynomial.C RatFunc.X, MvPolynomial.X 1}).IsMaximal"
+  },
   "Singularity.Algebra.isMaximal_idealOfVars": {
    "axioms": [
     "Classical.choice",
@@ -7417,6 +7571,17 @@
    "line": 97,
    "type": "\u2200 (\u03c3 : Type u_1) (k : Type u_2) [inst : Field k], (MvPolynomial.idealOfVars \u03c3 k).IsMaximal"
   },
+  "Singularity.Algebra.isMaximal_map_example_1_8_19_baseChange": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/Example1819.lean",
+   "kind": "theorem",
+   "line": 215,
+   "type": "\u2200 {K : Type u_1} [inst : Field K] (p : \u2115) [Fact (Nat.Prime p)] [CharP K p] {a t : K},\n  a ^ p = t \u2192\n    (Ideal.map (Ideal.Quotient.mk (Ideal.span {MvPolynomial.X 1 ^ 2 - MvPolynomial.X 0 ^ p + MvPolynomial.C t}))\n        (Ideal.span {MvPolynomial.X 0 - MvPolynomial.C a, MvPolynomial.X 1})).IsMaximal"
+  },
   "Singularity.Algebra.isMaximal_map_maximalIdeal_of_irreducible_map": {
    "axioms": [
     "Classical.choice",
@@ -7427,6 +7592,28 @@
    "kind": "theorem",
    "line": 134,
    "type": "\u2200 {R : Type u} [inst : CommRing R] {P : Polynomial R} [inst_1 : IsLocalRing R],\n  Irreducible (Polynomial.map (IsLocalRing.residue R) P) \u2192\n    (Ideal.map (algebraMap R (AdjoinRoot P)) (IsLocalRing.maximalIdeal R)).IsMaximal"
+  },
+  "Singularity.Algebra.isMaximal_span_X_sub_C_X": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/Example1819.lean",
+   "kind": "theorem",
+   "line": 117,
+   "type": "\u2200 {K : Type u_1} [inst : Field K] (a : K),\n  (Ideal.span {MvPolynomial.X 0 - MvPolynomial.C a, MvPolynomial.X 1}).IsMaximal"
+  },
+  "Singularity.Algebra.isMaximal_span_aeval_X_zero_X_one": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/Example1819.lean",
+   "kind": "theorem",
+   "line": 42,
+   "type": "\u2200 {K : Type u_1} [inst : Field K] {q : Polynomial K},\n  Irreducible q \u2192 (Ideal.span {(Polynomial.aeval (MvPolynomial.X 0)) q, MvPolynomial.X 1}).IsMaximal"
   },
   "Singularity.Algebra.isMulCommutative_grAlgebra": {
    "axioms": [
@@ -9315,6 +9502,17 @@
    "line": 39,
    "type": "\u2200 {A : Type u_1} [inst : CommRing A] {\u03c3 : Type u_2} [DecidableEq \u03c3] (s : Finset \u03c3) (f : MvPowerSeries \u03c3 A),\n  (\u2200 (m : \u03c3 \u2192\u2080 \u2115), (\u2200 i \u2208 s, m i = 0) \u2192 (MvPowerSeries.coeff m) f = 0) \u2192 f \u2208 Ideal.span (MvPowerSeries.X '' \u2191s)"
   },
+  "Singularity.Algebra.mem_span_example_1_8_19": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/Example1819.lean",
+   "kind": "theorem",
+   "line": 103,
+   "type": "\u2200 {K : Type u_1} [inst : Field K] (p : \u2115) (t : K),\n  MvPolynomial.X 1 ^ 2 - MvPolynomial.X 0 ^ p + MvPolynomial.C t \u2208\n    Ideal.span {MvPolynomial.X 0 ^ p - MvPolynomial.C t, MvPolynomial.X 1}"
+  },
   "Singularity.Algebra.mem_span_pair_iff_quadraticChartResidue": {
    "axioms": [
     "Classical.choice",
@@ -10634,6 +10832,28 @@
    "line": 357,
    "type": "\u2200 {R : Type u} [inst : CommRing R], ringKrullDim R = 1 \u2192 \u00acIsField R"
   },
+  "Singularity.Algebra.not_isRegularLocalRing_localization_example_1_8_19_baseChange": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/Example1819.lean",
+   "kind": "theorem",
+   "line": 224,
+   "type": "\u2200 {K : Type u_1} [inst : Field K] (p : \u2115) [Fact (Nat.Prime p)] [CharP K p] {a t : K},\n  a ^ p = t \u2192\n    \u2200 (n : Ideal (MvPolynomial (Fin 2) K \u29f8 Ideal.span {MvPolynomial.X 1 ^ 2 - MvPolynomial.X 0 ^ p + MvPolynomial.C t}))\n      [inst_3 : n.IsPrime],\n      n =\n          Ideal.map (Ideal.Quotient.mk (Ideal.span {MvPolynomial.X 1 ^ 2 - MvPolynomial.X 0 ^ p + MvPolynomial.C t}))\n            (Ideal.span {MvPolynomial.X 0 - MvPolynomial.C a, MvPolynomial.X 1}) \u2192\n        \u00acIsRegularLocalRing (Localization.AtPrime n)"
+  },
+  "Singularity.Algebra.not_isRegularLocalRing_localization_quotient_of_mem_sq": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/Example1819.lean",
+   "kind": "theorem",
+   "line": 151,
+   "type": "\u2200 {R : Type u_1} [inst : CommRing R] [IsDomain R] [IsRegularRing R] (q : Ideal R) [q.IsPrime] {F : R},\n  F \u2208 q ^ 2 \u2192\n    F \u2260 0 \u2192\n      \u2200 (n : Ideal (R \u29f8 Ideal.span {F})) [inst_4 : n.IsPrime],\n        n = Ideal.map (Ideal.Quotient.mk (Ideal.span {F})) q \u2192 \u00acIsRegularLocalRing (Localization.AtPrime n)"
+  },
   "Singularity.Algebra.not_isRegularLocalRing_of_mul_maximalIdeal_eq_zero": {
    "axioms": [
     "Classical.choice",
@@ -10644,6 +10864,39 @@
    "kind": "theorem",
    "line": 123,
    "type": "\u2200 {R : Type u} [inst : CommRing R] [inst_1 : IsLocalRing R] {x : R},\n  x \u2260 0 \u2192 (\u2200 y \u2208 IsLocalRing.maximalIdeal R, x * y = 0) \u2192 \u2200 [Nontrivial (R \u29f8 Ideal.span {x})], \u00acIsRegularLocalRing R"
+  },
+  "Singularity.Algebra.not_isRegularLocalRing_quotient_example_1_8_19_baseChange": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/Example1819.lean",
+   "kind": "theorem",
+   "line": 204,
+   "type": "\u2200 {K : Type u_1} [inst : Field K] (p : \u2115) [Fact (Nat.Prime p)] [CharP K p] {a t : K},\n  a ^ p = t \u2192\n    \u00acIsRegularLocalRing\n        (Localization.AtPrime (Ideal.span {MvPolynomial.X 0 - MvPolynomial.C a, MvPolynomial.X 1}) \u29f8\n          Ideal.span\n            {(algebraMap (MvPolynomial (Fin 2) K)\n                  (Localization.AtPrime (Ideal.span {MvPolynomial.X 0 - MvPolynomial.C a, MvPolynomial.X 1})))\n                (MvPolynomial.X 1 ^ 2 - MvPolynomial.X 0 ^ p + MvPolynomial.C t)})"
+  },
+  "Singularity.Algebra.not_isRegularLocalRing_quotient_localization_of_mem_sq": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/Example1819.lean",
+   "kind": "theorem",
+   "line": 132,
+   "type": "\u2200 {R : Type u_1} [inst : CommRing R] [IsDomain R] [IsRegularRing R] (q : Ideal R) [inst_3 : q.IsPrime] {F : R},\n  F \u2208 q ^ 2 \u2192\n    F \u2260 0 \u2192 \u00acIsRegularLocalRing (Localization.AtPrime q \u29f8 Ideal.span {(algebraMap R (Localization.AtPrime q)) F})"
+  },
+  "Singularity.Algebra.not_isRegularLocalRing_quotient_sq_sub_pow": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/Example1819.lean",
+   "kind": "theorem",
+   "line": 194,
+   "type": "\u2200 {K : Type u_1} [inst : Field K] (a : K) {p : \u2115},\n  2 \u2264 p \u2192\n    \u00acIsRegularLocalRing\n        (Localization.AtPrime (Ideal.span {MvPolynomial.X 0 - MvPolynomial.C a, MvPolynomial.X 1}) \u29f8\n          Ideal.span\n            {(algebraMap (MvPolynomial (Fin 2) K)\n                  (Localization.AtPrime (Ideal.span {MvPolynomial.X 0 - MvPolynomial.C a, MvPolynomial.X 1})))\n                (MvPolynomial.X 1 ^ 2 - (MvPolynomial.X 0 - MvPolynomial.C a) ^ p)})"
   },
   "Singularity.Algebra.not_le_maximalIdeal_sq_of_isRegularLocalRing_quotient": {
    "axioms": [
@@ -12489,6 +12742,39 @@
    "kind": "theorem",
    "line": 270,
    "type": "\u2200 {R : Type u} [inst : CommRing R] [inst_1 : IsRegularLocalRing R] {x : R} {y : Fin 1 \u2192 R},\n  ringKrullDim R = \u2191(1 + 1) \u2192\n    IsLocalRing.maximalIdeal R = Ideal.span (Set.range (Fin.cons x y)) \u2192\n      (Ideal.span {(algebraMap R \u21a5(Singularity.Algebra.blowupChart R x)) x}).IsPrime"
+  },
+  "Singularity.Algebra.sq_sub_pow_add_C_eq_of_pow_eq": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/Example1819.lean",
+   "kind": "theorem",
+   "line": 187,
+   "type": "\u2200 {K : Type u_1} [inst : Field K] (p : \u2115) [Fact (Nat.Prime p)] [CharP K p] {a t : K},\n  a ^ p = t \u2192\n    MvPolynomial.X 1 ^ 2 - MvPolynomial.X 0 ^ p + MvPolynomial.C t =\n      MvPolynomial.X 1 ^ 2 - (MvPolynomial.X 0 - MvPolynomial.C a) ^ p"
+  },
+  "Singularity.Algebra.sq_sub_pow_mem_span_sq": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/Example1819.lean",
+   "kind": "theorem",
+   "line": 173,
+   "type": "\u2200 {K : Type u_1} [inst : Field K] (a : K) {p : \u2115},\n  2 \u2264 p \u2192\n    MvPolynomial.X 1 ^ 2 - (MvPolynomial.X 0 - MvPolynomial.C a) ^ p \u2208\n      Ideal.span {MvPolynomial.X 0 - MvPolynomial.C a, MvPolynomial.X 1} ^ 2"
+  },
+  "Singularity.Algebra.sq_sub_pow_ne_zero": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/Example1819.lean",
+   "kind": "theorem",
+   "line": 180,
+   "type": "\u2200 {K : Type u_1} [inst : Field K] (a : K) {p : \u2115},\n  p \u2260 0 \u2192 MvPolynomial.X 1 ^ 2 - (MvPolynomial.X 0 - MvPolynomial.C a) ^ p \u2260 0"
   },
   "Singularity.Algebra.sub_C_mul_X_mem": {
    "axioms": [
@@ -16828,6 +17114,83 @@
    "kind": "theorem",
    "line": 113,
    "type": "\u2200 {X X' : AlgebraicGeometry.Scheme} {\u03c6 : X' \u27f6 X} {k : Type u} [inst : Field k] {f : X \u27f6 AlgebraicGeometry.Spec \u21a7k},\n  Singularity.IsAlteration \u03c6 \u2192\n    \u2200 {Z : Set \u21a5X},\n      Singularity.DeJongSolution k X' (CategoryTheory.CategoryStruct.comp \u03c6 f) (\u21d1\u03c6 \u207b\u00b9' Z) \u2192\n        Singularity.DeJongSolution k X f Z"
+  },
+  "Singularity.DenseSubfield": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/DenseSubfield.lean",
+   "kind": "def",
+   "line": 50,
+   "type": "{L : Type u_1} \u2192\n  {\u0393\u2080 : Type u_2} \u2192 [inst : Field L] \u2192 [inst_1 : LinearOrderedCommGroupWithZero \u0393\u2080] \u2192 Valuation L \u0393\u2080 \u2192 Subfield L \u2192 Prop"
+  },
+  "Singularity.DenseSubfield.comap_subtype": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/DenseSubfield.lean",
+   "kind": "theorem",
+   "line": 109,
+   "type": "\u2200 {L : Type u_1} {\u0393\u2080 : Type u_2} [inst : Field L] [inst_1 : LinearOrderedCommGroupWithZero \u0393\u2080] {v : Valuation L \u0393\u2080}\n  {E E' : Subfield L},\n  Singularity.DenseSubfield v E \u2192\n    E \u2264 E' \u2192 Singularity.DenseSubfield (Valuation.comap E'.subtype v) (Subfield.comap E'.subtype E)"
+  },
+  "Singularity.DenseSubfield.eq_top_of_valuation_eq_one": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/DenseSubfield.lean",
+   "kind": "theorem",
+   "line": 58,
+   "type": "\u2200 {L : Type u_1} {\u0393\u2080 : Type u_2} [inst : Field L] [inst_1 : LinearOrderedCommGroupWithZero \u0393\u2080] {v : Valuation L \u0393\u2080}\n  {E : Subfield L}, Singularity.DenseSubfield v E \u2192 (\u2200 c \u2208 E, c \u2260 0 \u2192 v c = 1) \u2192 E = \u22a4"
+  },
+  "Singularity.DenseSubfield.exists_valuation_sub_lt": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/DenseSubfield.lean",
+   "kind": "theorem",
+   "line": 77,
+   "type": "\u2200 {L : Type u_1} {\u0393\u2080 : Type u_2} [inst : Field L] [inst_1 : LinearOrderedCommGroupWithZero \u0393\u2080] {v : Valuation L \u0393\u2080}\n  {E : Subfield L}, Singularity.DenseSubfield v E \u2192 \u2200 {z : L}, z \u2260 0 \u2192 \u2203 c \u2208 E, v (z - c) < v z \u2227 v c = v z"
+  },
+  "Singularity.DenseSubfield.exists_valuation_sub_lt_one": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/DenseSubfield.lean",
+   "kind": "theorem",
+   "line": 94,
+   "type": "\u2200 {L : Type u_1} {\u0393\u2080 : Type u_2} [inst : Field L] [inst_1 : LinearOrderedCommGroupWithZero \u0393\u2080] {v : Valuation L \u0393\u2080}\n  {E : Subfield L}, Singularity.DenseSubfield v E \u2192 \u2200 {z : L}, v z = 1 \u2192 \u2203 c \u2208 E, v (z - c) < 1"
+  },
+  "Singularity.DenseSubfield.image_eq_range": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/DenseSubfield.lean",
+   "kind": "theorem",
+   "line": 85,
+   "type": "\u2200 {L : Type u_1} {\u0393\u2080 : Type u_2} [inst : Field L] [inst_1 : LinearOrderedCommGroupWithZero \u0393\u2080] {v : Valuation L \u0393\u2080}\n  {E : Subfield L}, Singularity.DenseSubfield v E \u2192 \u21d1v '' \u2191E = Set.range \u21d1v"
+  },
+  "Singularity.DenseSubfield.of_le": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/DenseSubfield.lean",
+   "kind": "theorem",
+   "line": 103,
+   "type": "\u2200 {L : Type u_1} {\u0393\u2080 : Type u_2} [inst : Field L] [inst_1 : LinearOrderedCommGroupWithZero \u0393\u2080] {v : Valuation L \u0393\u2080}\n  {E E' : Subfield L}, Singularity.DenseSubfield v E \u2192 E \u2264 E' \u2192 Singularity.DenseSubfield v E'"
   },
   "Singularity.DerivativeIdeals.charPExample": {
    "axioms": [
@@ -36732,6 +37095,111 @@
    "line": 268,
    "type": "\u2200 {R : Type u_1} [inst : CommRing R] (I : Ideal R) (c d : R) {f : Polynomial R} {n : \u2115},\n  f \u2208 (Ideal.span {Polynomial.X - Polynomial.C d} \u2294 Ideal.map Polynomial.C I) ^ n \u2192\n    (Polynomial.taylor c) f \u2208 (Ideal.span {Polynomial.X - Polynomial.C (d - c)} \u2294 Ideal.map Polynomial.C I) ^ n"
   },
+  "Singularity.PrimeToPDenominators": {
+   "axioms": [
+    "propext"
+   ],
+   "file": "Singularity/Valuation/PrimeToPLattice.lean",
+   "kind": "def",
+   "line": 62,
+   "type": "{M : Type u_1} \u2192 [inst : AddCommGroup M] \u2192 \u2115 \u2192 AddSubgroup M \u2192 AddSubgroup M \u2192 Prop"
+  },
+  "Singularity.PrimeToPDenominators.bijective_quotientPowNsmulMap": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/PrimeToPLattice.lean",
+   "kind": "theorem",
+   "line": 159,
+   "type": "\u2200 {M : Type u_1} [inst : AddCommGroup M] {p : \u2115} {L A : AddSubgroup M} (hLA : L \u2264 A),\n  Singularity.PrimeToPDenominators p L A \u2192 \u2200 (n : \u2115), Function.Bijective \u21d1(Singularity.quotientPowNsmulMap p n hLA)"
+  },
+  "Singularity.PrimeToPDenominators.eq_sup_map_pow_nsmul": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/PrimeToPLattice.lean",
+   "kind": "theorem",
+   "line": 80,
+   "type": "\u2200 {M : Type u_1} [inst : AddCommGroup M] {p : \u2115} {L A : AddSubgroup M},\n  L \u2264 A \u2192 Singularity.PrimeToPDenominators p L A \u2192 \u2200 (n : \u2115), A = L \u2294 AddSubgroup.map (nsmulAddMonoidHom (p ^ n)) A"
+  },
+  "Singularity.PrimeToPDenominators.exists_eq_add_pow_nsmul": {
+   "axioms": [
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/PrimeToPLattice.lean",
+   "kind": "theorem",
+   "line": 70,
+   "type": "\u2200 {M : Type u_1} [inst : AddCommGroup M] {p : \u2115} {L A : AddSubgroup M},\n  Singularity.PrimeToPDenominators p L A \u2192 \u2200 (n : \u2115) {a : M}, a \u2208 A \u2192 \u2203 b \u2208 L, \u2203 c \u2208 A, a = b + p ^ n \u2022 c"
+  },
+  "Singularity.PrimeToPDenominators.inf_map_nsmul": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/PrimeToPLattice.lean",
+   "kind": "theorem",
+   "line": 109,
+   "type": "\u2200 {M : Type u_1} [inst : AddCommGroup M] {p : \u2115} {L A : AddSubgroup M},\n  L \u2264 A \u2192\n    Singularity.PrimeToPDenominators p L A \u2192\n      L \u2293 AddSubgroup.map (nsmulAddMonoidHom p) A = AddSubgroup.map (nsmulAddMonoidHom p) L"
+  },
+  "Singularity.PrimeToPDenominators.inf_map_pow_nsmul": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/PrimeToPLattice.lean",
+   "kind": "theorem",
+   "line": 100,
+   "type": "\u2200 {M : Type u_1} [inst : AddCommGroup M] {p : \u2115} {L A : AddSubgroup M},\n  L \u2264 A \u2192\n    Singularity.PrimeToPDenominators p L A \u2192\n      \u2200 (n : \u2115), L \u2293 AddSubgroup.map (nsmulAddMonoidHom (p ^ n)) A = AddSubgroup.map (nsmulAddMonoidHom (p ^ n)) L"
+  },
+  "Singularity.PrimeToPDenominators.injective_quotientPowNsmulMap": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/PrimeToPLattice.lean",
+   "kind": "theorem",
+   "line": 146,
+   "type": "\u2200 {M : Type u_1} [inst : AddCommGroup M] {p : \u2115} {L A : AddSubgroup M} (hLA : L \u2264 A),\n  Singularity.PrimeToPDenominators p L A \u2192 \u2200 (n : \u2115), Function.Injective \u21d1(Singularity.quotientPowNsmulMap p n hLA)"
+  },
+  "Singularity.PrimeToPDenominators.mem_of_nsmul_mem": {
+   "axioms": [
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/PrimeToPLattice.lean",
+   "kind": "theorem",
+   "line": 95,
+   "type": "\u2200 {M : Type u_1} [inst : AddCommGroup M] {p : \u2115} {L A : AddSubgroup M},\n  Singularity.PrimeToPDenominators p L A \u2192 \u2200 {a : M}, a \u2208 A \u2192 p \u2022 a \u2208 L \u2192 a \u2208 L"
+  },
+  "Singularity.PrimeToPDenominators.mem_of_pow_nsmul_mem": {
+   "axioms": [
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/PrimeToPLattice.lean",
+   "kind": "theorem",
+   "line": 89,
+   "type": "\u2200 {M : Type u_1} [inst : AddCommGroup M] {p : \u2115} {L A : AddSubgroup M},\n  Singularity.PrimeToPDenominators p L A \u2192 \u2200 (n : \u2115) {a : M}, a \u2208 A \u2192 p ^ n \u2022 a \u2208 L \u2192 a \u2208 L"
+  },
+  "Singularity.PrimeToPDenominators.surjective_quotientPowNsmulMap": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/PrimeToPLattice.lean",
+   "kind": "theorem",
+   "line": 135,
+   "type": "\u2200 {M : Type u_1} [inst : AddCommGroup M] {p : \u2115} {L A : AddSubgroup M} (hLA : L \u2264 A),\n  Singularity.PrimeToPDenominators p L A \u2192 \u2200 (n : \u2115), Function.Surjective \u21d1(Singularity.quotientPowNsmulMap p n hLA)"
+  },
   "Singularity.ProblemW": {
    "axioms": [
     "Classical.choice",
@@ -50031,6 +50499,16 @@
    "line": 117,
    "type": "\u2200 {\u03b9 : Type u_1} [Fintype \u03b9] (s : (\u03b9 \u2192 \u211a) \u2192\u2097[\u211a] \u211d) (nstar : \u03b9 \u2192 \u211a) (X : Set (\u03b9 \u2192 \u2124)),\n  (\u2200 n \u2208 X, (s fun i => \u2191(n i)) < s nstar) \u2192\n    (\u2200 c < s nstar, {n | n \u2208 X \u2227 (s fun i => \u2191(n i)) \u2264 c}.Finite) \u2192\n      (\u2200 n \u2208 X,\n          \u2203 k n' r,\n            0 < r \u2227\n              (\u2200 (j : Fin k), n' j \u2208 X \u2227 (s fun i => \u2191(n' j i)) < s fun i => \u2191(n i)) \u2227\n                (fun i => \u2191(n i)) - nstar = r \u2022 \u2211 j, ((fun i => \u2191(n' j i)) - nstar)) \u2192\n        X = \u2205"
   },
+  "Singularity.eq_gcdA_zsmul_add_gcdB_zsmul": {
+   "axioms": [
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/PrimeToPLattice.lean",
+   "kind": "theorem",
+   "line": 46,
+   "type": "\u2200 {M : Type u_1} [inst : AddCommGroup M] {N m : \u2115}, N.Coprime m \u2192 \u2200 (x : M), x = N.gcdA m \u2022 N \u2022 x + N.gcdB m \u2022 m \u2022 x"
+  },
   "Singularity.eq_gradingProj_of_sum": {
    "axioms": [
     "Classical.choice",
@@ -62920,6 +63398,16 @@
    "line": 586,
    "type": "\u2200 {\u03c3 : Type u_1} [DecidableEq \u03c3] {S : Finset \u03c3} {n : \u2115} {a : \u03c3 \u2192\u2080 \u2115},\n  Finsupp.degree a = n \u2192 n \u2264 \u2211 i \u2208 S, a i \u2192 \u2200 i \u2208 a.support, i \u2208 S"
   },
+  "Singularity.mem_of_nsmul_mem_of_coprime": {
+   "axioms": [
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/PrimeToPLattice.lean",
+   "kind": "theorem",
+   "line": 56,
+   "type": "\u2200 {M : Type u_1} [inst : AddCommGroup M] (H : AddSubgroup M) {N m : \u2115},\n  N.Coprime m \u2192 \u2200 {x : M}, N \u2022 x \u2208 H \u2192 m \u2022 x \u2208 H \u2192 x \u2208 H"
+  },
   "Singularity.mem_originIdeal": {
    "axioms": [
     "Classical.choice",
@@ -68865,6 +69353,28 @@
    "kind": "theorem",
    "line": 47,
    "type": "\u2200 {R : Type u_1} [inst : CommRing R] (z x\u2081 y\u2081 : R),\n  z ^ 2 - (z * x\u2081) ^ 4 - (z * y\u2081) ^ 4 = z ^ 2 * (1 - z ^ 2 * (x\u2081 ^ 4 + y\u2081 ^ 4))"
+  },
+  "Singularity.quotientPowNsmulMap": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/PrimeToPLattice.lean",
+   "kind": "def",
+   "line": 116,
+   "type": "{M : Type u_1} \u2192\n  [inst : AddCommGroup M] \u2192\n    (p n : \u2115) \u2192\n      {L A : AddSubgroup M} \u2192 L \u2264 A \u2192 \u21a5L \u29f8 (nsmulAddMonoidHom (p ^ n)).range \u2192+ \u21a5A \u29f8 (nsmulAddMonoidHom (p ^ n)).range"
+  },
+  "Singularity.quotientPowNsmulMap_mk": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/PrimeToPLattice.lean",
+   "kind": "theorem",
+   "line": 124,
+   "type": "\u2200 {M : Type u_1} [inst : AddCommGroup M] (p n : \u2115) {L A : AddSubgroup M} (hLA : L \u2264 A) (b : \u21a5L),\n  (Singularity.quotientPowNsmulMap p n hLA) \u2191b = \u2191((AddSubgroup.inclusion hLA) b)"
   },
   "Singularity.quotientSpanPairMap": {
    "axioms": [
