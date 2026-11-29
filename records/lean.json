@@ -4,7 +4,7 @@
   "record": "records/base-charzero.json"
  },
  "built": "2026-11-29",
- "commit": "734652d2ce29c1796bc76beaa10859ef67c7c7c3",
+ "commit": "3d1539f2614187a6443caf54d8759cbf67b19594",
  "decls": {
   "Singularity.AffineLocalUniformizationInDim": {
    "axioms": [
@@ -725,6 +725,61 @@
    "line": 166,
    "type": "(A : Type u) \u2192 [CommRing A] \u2192 Prop"
   },
+  "Singularity.Algebra.IsGRing.isReduced_iff_isReduced_adicCompletion": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/GRingPermanence.lean",
+   "kind": "theorem",
+   "line": 377,
+   "type": "\u2200 {A : Type u} [inst : CommRing A] [IsNoetherianRing A] [inst_2 : IsLocalRing A],\n  Singularity.Algebra.IsGRing A \u2192 (IsReduced A \u2194 IsReduced (AdicCompletion (IsLocalRing.maximalIdeal A) A))"
+  },
+  "Singularity.Algebra.IsGRing.isRegularAlgebra_adicCompletion": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/GRingPermanence.lean",
+   "kind": "theorem",
+   "line": 295,
+   "type": "\u2200 {A : Type u} [inst : CommRing A] [inst_1 : IsLocalRing A],\n  Singularity.Algebra.IsGRing A \u2192 Singularity.Algebra.IsRegularAlgebra A (AdicCompletion (IsLocalRing.maximalIdeal A) A)"
+  },
+  "Singularity.Algebra.IsGRing.localization": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/GRingPermanence.lean",
+   "kind": "theorem",
+   "line": 283,
+   "type": "\u2200 {A : Type u} [inst : CommRing A],\n  Singularity.Algebra.IsGRing A \u2192 \u2200 (M : Submonoid A), Singularity.Algebra.IsGRing (Localization M)"
+  },
+  "Singularity.Algebra.IsGRing.of_isLocalization": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/GRingPermanence.lean",
+   "kind": "theorem",
+   "line": 290,
+   "type": "\u2200 {A : Type u} [inst : CommRing A],\n  Singularity.Algebra.IsGRing A \u2192\n    \u2200 (M : Submonoid A) (B : Type u) [inst_1 : CommRing B] [inst_2 : Algebra A B] [IsLocalization M B],\n      Singularity.Algebra.IsGRing B"
+  },
+  "Singularity.Algebra.IsGRing.of_ringEquiv": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/GRingPermanence.lean",
+   "kind": "theorem",
+   "line": 275,
+   "type": "\u2200 {A A' : Type u} [inst : CommRing A] [inst_1 : CommRing A'] (e : A \u2243+* A'),\n  Singularity.Algebra.IsGRing A \u2192 Singularity.Algebra.IsGRing A'"
+  },
   "Singularity.Algebra.IsGeometricallyRegular": {
    "axioms": [
     "Classical.choice",
@@ -757,6 +812,17 @@
    "kind": "theorem",
    "line": 112,
    "type": "\u2200 {k : Type u} {B : Type v} {C : Type w} [inst : Field k] [inst_1 : CommRing B] [inst_2 : CommRing C]\n  [inst_3 : Algebra k B] [inst_4 : Algebra k C] (e : B \u2243\u2090[k] C),\n  Singularity.Algebra.IsGeometricallyRegular k B \u2192 Singularity.Algebra.IsGeometricallyRegular k C"
+  },
+  "Singularity.Algebra.IsGeometricallyRegular.of_ringEquiv": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/GRingPermanence.lean",
+   "kind": "theorem",
+   "line": 216,
+   "type": "\u2200 {k k' : Type u} {B : Type v} {B' : Type w} [inst : Field k] [inst_1 : Field k'] [inst_2 : CommRing B]\n  [inst_3 : CommRing B'] [inst_4 : Algebra k B] [inst_5 : Algebra k' B'] (\u03c3 : k \u2243+* k') (\u03c4 : B \u2243+* B'),\n  (\u2200 (c : k), \u03c4 ((algebraMap k B) c) = (algebraMap k' B') (\u03c3 c)) \u2192\n    Singularity.Algebra.IsGeometricallyRegular k B \u2192 Singularity.Algebra.IsGeometricallyRegular k' B'"
   },
   "Singularity.Algebra.IsGradingProj": {
    "axioms": [
@@ -1021,6 +1087,28 @@
    "kind": "def",
    "line": 144,
    "type": "(A : Type u) \u2192 (B : Type v) \u2192 [inst : CommRing A] \u2192 [inst_1 : CommRing B] \u2192 [Algebra A B] \u2192 Prop"
+  },
+  "Singularity.Algebra.IsRegularAlgebra.isReduced": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/GRingPermanence.lean",
+   "kind": "theorem",
+   "line": 357,
+   "type": "\u2200 {A : Type u_1} {B : Type u_2} [inst : CommRing A] [inst_1 : CommRing B] [inst_2 : Algebra A B] [IsNoetherianRing A]\n  [IsReduced A], Singularity.Algebra.IsRegularAlgebra A B \u2192 IsReduced B"
+  },
+  "Singularity.Algebra.IsRegularAlgebra.of_ringEquiv": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/GRingPermanence.lean",
+   "kind": "theorem",
+   "line": 230,
+   "type": "\u2200 {A A' : Type u} {B : Type v} {B' : Type w} [inst : CommRing A] [inst_1 : CommRing A'] [inst_2 : CommRing B]\n  [inst_3 : CommRing B'] [inst_4 : Algebra A B] [inst_5 : Algebra A' B'] (e : A \u2243+* A') (f : B \u2243+* B'),\n  (\u2200 (a : A), f ((algebraMap A B) a) = (algebraMap A' B') (e a)) \u2192\n    Singularity.Algebra.IsRegularAlgebra A B \u2192 Singularity.Algebra.IsRegularAlgebra A' B'"
   },
   "Singularity.Algebra.IsUniversallyCatenary": {
    "axioms": [
@@ -2693,6 +2781,17 @@
    "line": 149,
    "type": "{R : Type u_1} \u2192\n  [inst : CommRing R] \u2192\n    (I : Ideal R) \u2192\n      I.FG \u2192 (n : \u2115) \u2192 (AdicCompletion I R \u29f8 Ideal.map (algebraMap R (AdicCompletion I R)) (I ^ n)) \u2243\u2090[R] R \u29f8 I ^ n"
   },
+  "Singularity.Algebra.adicCompletionRingEquiv": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/GRingPermanence.lean",
+   "kind": "def",
+   "line": 181,
+   "type": "{R : Type u_1} \u2192\n  {S : Type u_2} \u2192\n    [inst : CommRing R] \u2192\n      [inst_1 : CommRing S] \u2192\n        (e : R \u2243+* S) \u2192 (I : Ideal R) \u2192 (J : Ideal S) \u2192 Ideal.map (\u2191e) I = J \u2192 AdicCompletion I R \u2243+* AdicCompletion J S"
+  },
   "Singularity.Algebra.adicCompletionRingEquivOfQuotEquiv": {
    "axioms": [
     "Classical.choice",
@@ -2703,6 +2802,61 @@
    "kind": "def",
    "line": 51,
    "type": "{S : Type u_1} \u2192\n  {A : Type u_2} \u2192\n    [inst : CommRing S] \u2192\n      [inst_1 : CommRing A] \u2192\n        (I : Ideal S) \u2192\n          (J : Ideal A) \u2192\n            (e : (n : \u2115) \u2192 S \u29f8 I ^ n \u2243+* A \u29f8 J ^ n) \u2192\n              (\u2200 {m n : \u2115} (hle : m \u2264 n) (x : S \u29f8 I ^ n),\n                  (Ideal.Quotient.factorPow J hle) ((e n) x) = (e m) ((Ideal.Quotient.factorPow I hle) x)) \u2192\n                AdicCompletion I S \u2243+* AdicCompletion J A"
+  },
+  "Singularity.Algebra.adicCompletionRingEquiv_algebraMap": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/GRingPermanence.lean",
+   "kind": "theorem",
+   "line": 206,
+   "type": "\u2200 {R : Type u_1} {S : Type u_2} [inst : CommRing R] [inst_1 : CommRing S] (e : R \u2243+* S) (I : Ideal R) (J : Ideal S)\n  (h : Ideal.map (\u2191e) I = J) (r : R),\n  (Singularity.Algebra.adicCompletionRingEquiv e I J h) ((algebraMap R (AdicCompletion I R)) r) =\n    (algebraMap S (AdicCompletion J S)) (e r)"
+  },
+  "Singularity.Algebra.adicCompletionRingHom": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/GRingPermanence.lean",
+   "kind": "def",
+   "line": 144,
+   "type": "{R : Type u_1} \u2192\n  {S : Type u_2} \u2192\n    [inst : CommRing R] \u2192\n      [inst_1 : CommRing S] \u2192\n        (I : Ideal R) \u2192 (J : Ideal S) \u2192 (f : R \u2192+* S) \u2192 Ideal.map f I \u2264 J \u2192 AdicCompletion I R \u2192+* AdicCompletion J S"
+  },
+  "Singularity.Algebra.adicCompletionRingHom_algebraMap": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/GRingPermanence.lean",
+   "kind": "theorem",
+   "line": 162,
+   "type": "\u2200 {R : Type u_1} {S : Type u_2} [inst : CommRing R] [inst_1 : CommRing S] (I : Ideal R) (J : Ideal S) (f : R \u2192+* S)\n  (hf : Ideal.map f I \u2264 J) (r : R),\n  (Singularity.Algebra.adicCompletionRingHom I J f hf) ((algebraMap R (AdicCompletion I R)) r) =\n    (algebraMap S (AdicCompletion J S)) (f r)"
+  },
+  "Singularity.Algebra.adicCompletionRingHom_comp_apply": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/GRingPermanence.lean",
+   "kind": "theorem",
+   "line": 171,
+   "type": "\u2200 {R : Type u_1} {S : Type u_2} {T : Type u_3} [inst : CommRing R] [inst_1 : CommRing S] [inst_2 : CommRing T]\n  (I : Ideal R) (J : Ideal S) (K : Ideal T) (f : R \u2192+* S) (g : S \u2192+* T) (hf : Ideal.map f I \u2264 J)\n  (hg : Ideal.map g J \u2264 K) (hgf : Ideal.map (g.comp f) I \u2264 K) (x : AdicCompletion I R),\n  (Singularity.Algebra.adicCompletionRingHom J K g hg) ((Singularity.Algebra.adicCompletionRingHom I J f hf) x) =\n    (Singularity.Algebra.adicCompletionRingHom I K (g.comp f) hgf) x"
+  },
+  "Singularity.Algebra.adicCompletionRingHom_compat": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/GRingPermanence.lean",
+   "kind": "theorem",
+   "line": 122,
+   "type": "\u2200 {R : Type u_1} {S : Type u_2} [inst : CommRing R] [inst_1 : CommRing S] (I : Ideal R) (J : Ideal S) (f : R \u2192+* S)\n  (hf : Ideal.map f I \u2264 J) {m n : \u2115} (hle : m \u2264 n),\n  (Ideal.Quotient.factorPow J hle).comp ((Ideal.quotientMap (J ^ n) f \u22ef).comp (AdicCompletion.eval\u2090 I n).toRingHom) =\n    (Ideal.quotientMap (J ^ m) f \u22ef).comp (AdicCompletion.eval\u2090 I m).toRingHom"
   },
   "Singularity.Algebra.adicCompletionTensorProductAlgEquivOfIsDiscreteValuationRing": {
    "axioms": [
@@ -3110,6 +3264,83 @@
    "line": 369,
    "type": "(k : Type u_1) \u2192\n  [inst : Field k] \u2192 (m : \u2115) \u2192 2 \u2264 m \u2192 Singularity.Algebra.AmChartRing k m \u2243\u2090[k] \u21a5(Singularity.Algebra.amChart k m)"
   },
+  "Singularity.Algebra.amChartEquiv.congr_simp": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/AmChartType.lean",
+   "kind": "theorem",
+   "line": 0,
+   "type": "\u2200 (k : Type u_1) [inst : Field k] (m : \u2115) (hm : 2 \u2264 m),\n  Singularity.Algebra.amChartEquiv k m hm = Singularity.Algebra.amChartEquiv k m hm"
+  },
+  "Singularity.Algebra.amChartEquivAmRing": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/AmChartType.lean",
+   "kind": "def",
+   "line": 141,
+   "type": "(k : Type u_1) \u2192\n  [inst : Field k] \u2192 (m : \u2115) \u2192 2 \u2264 m \u2192 \u21a5(Singularity.Algebra.amChart k m) \u2243\u2090[k] Singularity.Algebra.AmRing k (m - 2)"
+  },
+  "Singularity.Algebra.amChartEquivAmRing.congr_simp": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/AmChartType.lean",
+   "kind": "theorem",
+   "line": 0,
+   "type": "\u2200 (k : Type u_1) [inst : Field k] (m : \u2115) (hm : 2 \u2264 m),\n  Singularity.Algebra.amChartEquivAmRing k m hm = Singularity.Algebra.amChartEquivAmRing k m hm"
+  },
+  "Singularity.Algebra.amChartEquivAmRing_amChartEquiv": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/AmChartType.lean",
+   "kind": "theorem",
+   "line": 145,
+   "type": "\u2200 (k : Type u_1) [inst : Field k] (m : \u2115) (hm : 2 \u2264 m) (q : Singularity.Algebra.AmChartRing k m),\n  (Singularity.Algebra.amChartEquivAmRing k m hm) ((Singularity.Algebra.amChartEquiv k m hm) q) =\n    (Singularity.Algebra.amChartRingEquivAmRing k m hm) q"
+  },
+  "Singularity.Algebra.amChartEquivAmRing_symm_x": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/AmChartType.lean",
+   "kind": "theorem",
+   "line": 150,
+   "type": "\u2200 (k : Type u_1) [inst : Field k] (m : \u2115) (hm : 2 \u2264 m),\n  \u2191((Singularity.Algebra.amChartEquivAmRing k m hm).symm\n        (Singularity.Algebra.amX k (m - 2) Singularity.Algebra.AmVar.x)) =\n    Singularity.Algebra.amDiv k m (Singularity.Algebra.amX k m Singularity.Algebra.AmVar.x)"
+  },
+  "Singularity.Algebra.amChartEquivAmRing_symm_y": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/AmChartType.lean",
+   "kind": "theorem",
+   "line": 156,
+   "type": "\u2200 (k : Type u_1) [inst : Field k] (m : \u2115) (hm : 2 \u2264 m),\n  \u2191((Singularity.Algebra.amChartEquivAmRing k m hm).symm\n        (Singularity.Algebra.amX k (m - 2) Singularity.Algebra.AmVar.y)) =\n    Singularity.Algebra.amDiv k m (Singularity.Algebra.amX k m Singularity.Algebra.AmVar.y)"
+  },
+  "Singularity.Algebra.amChartEquivAmRing_symm_z": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/AmChartType.lean",
+   "kind": "theorem",
+   "line": 162,
+   "type": "\u2200 (k : Type u_1) [inst : Field k] (m : \u2115) (hm : 2 \u2264 m),\n  \u2191((Singularity.Algebra.amChartEquivAmRing k m hm).symm\n        (Singularity.Algebra.amX k (m - 2) Singularity.Algebra.AmVar.z)) =\n    (algebraMap (Singularity.Algebra.AmRing k m) (Singularity.Algebra.AmLoc k m))\n      (Singularity.Algebra.amX k m Singularity.Algebra.AmVar.z)"
+  },
   "Singularity.Algebra.amChartEquiv_a": {
    "axioms": [
     "Classical.choice",
@@ -3374,6 +3605,139 @@
    "line": 516,
    "type": "\u2200 (k : Type u_1) [inst : Field k] (m : \u2115),\n  2 \u2264 m \u2192\n    MvPolynomial.X Singularity.Algebra.AmChartVar.a * MvPolynomial.X Singularity.Algebra.AmChartVar.b -\n        MvPolynomial.X Singularity.Algebra.AmChartVar.z ^ (m - 1) \u2260\n      0"
   },
+  "Singularity.Algebra.amChartRingEquivAmRing": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/AmChartType.lean",
+   "kind": "def",
+   "line": 77,
+   "type": "(k : Type u_1) \u2192\n  [inst : Field k] \u2192 (m : \u2115) \u2192 2 \u2264 m \u2192 Singularity.Algebra.AmChartRing k m \u2243\u2090[k] Singularity.Algebra.AmRing k (m - 2)"
+  },
+  "Singularity.Algebra.amChartRingEquivAmRing_X": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/AmChartType.lean",
+   "kind": "theorem",
+   "line": 82,
+   "type": "\u2200 (k : Type u_1) [inst : Field k] (m : \u2115) (hm : 2 \u2264 m) (i : Singularity.Algebra.AmChartVar),\n  (Singularity.Algebra.amChartRingEquivAmRing k m hm) (Singularity.Algebra.amChartX k m i) =\n    Singularity.Algebra.amX k (m - 2) (Singularity.Algebra.amChartVarEquiv i)"
+  },
+  "Singularity.Algebra.amChartRingEquivAmRing_a": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/AmChartType.lean",
+   "kind": "theorem",
+   "line": 94,
+   "type": "\u2200 (k : Type u_1) [inst : Field k] (m : \u2115) (hm : 2 \u2264 m),\n  (Singularity.Algebra.amChartRingEquivAmRing k m hm)\n      (Singularity.Algebra.amChartX k m Singularity.Algebra.AmChartVar.a) =\n    Singularity.Algebra.amX k (m - 2) Singularity.Algebra.AmVar.x"
+  },
+  "Singularity.Algebra.amChartRingEquivAmRing_b": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/AmChartType.lean",
+   "kind": "theorem",
+   "line": 100,
+   "type": "\u2200 (k : Type u_1) [inst : Field k] (m : \u2115) (hm : 2 \u2264 m),\n  (Singularity.Algebra.amChartRingEquivAmRing k m hm)\n      (Singularity.Algebra.amChartX k m Singularity.Algebra.AmChartVar.b) =\n    Singularity.Algebra.amX k (m - 2) Singularity.Algebra.AmVar.y"
+  },
+  "Singularity.Algebra.amChartRingEquivAmRing_symm_X": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/AmChartType.lean",
+   "kind": "theorem",
+   "line": 106,
+   "type": "\u2200 (k : Type u_1) [inst : Field k] (m : \u2115) (hm : 2 \u2264 m) (i : Singularity.Algebra.AmVar),\n  (Singularity.Algebra.amChartRingEquivAmRing k m hm).symm (Singularity.Algebra.amX k (m - 2) i) =\n    Singularity.Algebra.amChartX k m (Singularity.Algebra.amChartVarEquiv.symm i)"
+  },
+  "Singularity.Algebra.amChartRingEquivAmRing_symm_x": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/AmChartType.lean",
+   "kind": "theorem",
+   "line": 112,
+   "type": "\u2200 (k : Type u_1) [inst : Field k] (m : \u2115) (hm : 2 \u2264 m),\n  (Singularity.Algebra.amChartRingEquivAmRing k m hm).symm\n      (Singularity.Algebra.amX k (m - 2) Singularity.Algebra.AmVar.x) =\n    Singularity.Algebra.amChartX k m Singularity.Algebra.AmChartVar.a"
+  },
+  "Singularity.Algebra.amChartRingEquivAmRing_symm_y": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/AmChartType.lean",
+   "kind": "theorem",
+   "line": 118,
+   "type": "\u2200 (k : Type u_1) [inst : Field k] (m : \u2115) (hm : 2 \u2264 m),\n  (Singularity.Algebra.amChartRingEquivAmRing k m hm).symm\n      (Singularity.Algebra.amX k (m - 2) Singularity.Algebra.AmVar.y) =\n    Singularity.Algebra.amChartX k m Singularity.Algebra.AmChartVar.b"
+  },
+  "Singularity.Algebra.amChartRingEquivAmRing_symm_z": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/AmChartType.lean",
+   "kind": "theorem",
+   "line": 124,
+   "type": "\u2200 (k : Type u_1) [inst : Field k] (m : \u2115) (hm : 2 \u2264 m),\n  (Singularity.Algebra.amChartRingEquivAmRing k m hm).symm\n      (Singularity.Algebra.amX k (m - 2) Singularity.Algebra.AmVar.z) =\n    Singularity.Algebra.amChartX k m Singularity.Algebra.AmChartVar.z"
+  },
+  "Singularity.Algebra.amChartRingEquivAmRing_z": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/AmChartType.lean",
+   "kind": "theorem",
+   "line": 88,
+   "type": "\u2200 (k : Type u_1) [inst : Field k] (m : \u2115) (hm : 2 \u2264 m),\n  (Singularity.Algebra.amChartRingEquivAmRing k m hm)\n      (Singularity.Algebra.amChartX k m Singularity.Algebra.AmChartVar.z) =\n    Singularity.Algebra.amX k (m - 2) Singularity.Algebra.AmVar.z"
+  },
+  "Singularity.Algebra.amChartVarEquiv": {
+   "axioms": [],
+   "file": "Singularity/Algebra/AmChartType.lean",
+   "kind": "def",
+   "line": 39,
+   "type": "Singularity.Algebra.AmChartVar \u2243 Singularity.Algebra.AmVar"
+  },
+  "Singularity.Algebra.amChartVarEquiv_a": {
+   "axioms": [
+    "Quot.sound"
+   ],
+   "file": "Singularity/Algebra/AmChartType.lean",
+   "kind": "theorem",
+   "line": 56,
+   "type": "Singularity.Algebra.amChartVarEquiv Singularity.Algebra.AmChartVar.a = Singularity.Algebra.AmVar.x"
+  },
+  "Singularity.Algebra.amChartVarEquiv_b": {
+   "axioms": [
+    "Quot.sound"
+   ],
+   "file": "Singularity/Algebra/AmChartType.lean",
+   "kind": "theorem",
+   "line": 60,
+   "type": "Singularity.Algebra.amChartVarEquiv Singularity.Algebra.AmChartVar.b = Singularity.Algebra.AmVar.y"
+  },
+  "Singularity.Algebra.amChartVarEquiv_z": {
+   "axioms": [
+    "Quot.sound"
+   ],
+   "file": "Singularity/Algebra/AmChartType.lean",
+   "kind": "theorem",
+   "line": 52,
+   "type": "Singularity.Algebra.amChartVarEquiv Singularity.Algebra.AmChartVar.z = Singularity.Algebra.AmVar.z"
+  },
   "Singularity.Algebra.amChartX": {
    "axioms": [
     "Classical.choice",
@@ -3417,6 +3781,17 @@
    "kind": "def",
    "line": 123,
    "type": "(k : Type u_1) \u2192 [inst : Field k] \u2192 \u2115 \u2192 Ideal (MvPolynomial Singularity.Algebra.AmVar k)"
+  },
+  "Singularity.Algebra.amIdeal_eq_map_amChartIdeal": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/AmChartType.lean",
+   "kind": "theorem",
+   "line": 66,
+   "type": "\u2200 (k : Type u_1) [inst : Field k] (m : \u2115),\n  2 \u2264 m \u2192\n    Singularity.Algebra.amIdeal k (m - 2) =\n      Ideal.map (\u2191(MvPolynomial.renameEquiv k Singularity.Algebra.amChartVarEquiv))\n        (Singularity.Algebra.amChartIdeal k m)"
   },
   "Singularity.Algebra.amLocInv": {
    "axioms": [
@@ -4903,6 +5278,17 @@
    "line": 180,
    "type": "\u2200 {R : Type u_1} [inst : CommRing R] (I : Ideal R) {r : \u2115} (a : Fin r \u2192 R) (ha : \u2200 (i : Fin r), a i \u2208 I) (n : \u2115)\n  (s : AdicCompletion.AdicCauchySequence (MvPolynomial.idealOfVars (Fin r) R) (MvPolynomial (Fin r) R)),\n  (AdicCompletion.eval\u2090 I n)\n      ((Singularity.Algebra.adicCompletionPolyMap I a ha)\n        ((AdicCompletion.mk (MvPolynomial.idealOfVars (Fin r) R) (MvPolynomial (Fin r) R)) s)) =\n    (Ideal.Quotient.mk (I ^ n)) ((MvPolynomial.aeval a) (\u2191s n))"
   },
+  "Singularity.Algebra.eval\u2090_adicCompletionRingHom": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/GRingPermanence.lean",
+   "kind": "theorem",
+   "line": 153,
+   "type": "\u2200 {R : Type u_1} {S : Type u_2} [inst : CommRing R] [inst_1 : CommRing S] (I : Ideal R) (J : Ideal S) (f : R \u2192+* S)\n  (hf : Ideal.map f I \u2264 J) (n : \u2115) (x : AdicCompletion I R),\n  (AdicCompletion.eval\u2090 J n) ((Singularity.Algebra.adicCompletionRingHom I J f hf) x) =\n    (Ideal.quotientMap (J ^ n) f \u22ef) ((AdicCompletion.eval\u2090 I n) x)"
+  },
   "Singularity.Algebra.eventualValue": {
    "axioms": [
     "Classical.choice",
@@ -5815,6 +6201,17 @@
    "kind": "theorem",
    "line": 57,
    "type": "\u2200 {R : Type u} [inst : CommRing R] [IsNoetherianRing R] (I : Ideal R) (M : Type u) [inst_2 : AddCommGroup M]\n  [inst_3 : Module R M] [Module.Finite R M],\n  \u2203 e, \u2200 (a : AdicCompletion I R) (x : M), e (a \u2297\u209c[R] x) = a \u2022 (AdicCompletion.of I M) x"
+  },
+  "Singularity.Algebra.exists_tensorProduct_ringEquiv": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/GRingPermanence.lean",
+   "kind": "theorem",
+   "line": 59,
+   "type": "\u2200 {R : Type u_1} {R' : Type u_2} {M : Type u_3} {M' : Type u_4} {N : Type u_5} {N' : Type u_6} [inst : CommRing R]\n  [inst_1 : CommRing R'] [inst_2 : CommRing M] [inst_3 : CommRing M'] [inst_4 : CommRing N] [inst_5 : CommRing N']\n  [inst_6 : Algebra R M] [inst_7 : Algebra R N] [inst_8 : Algebra R' M'] [inst_9 : Algebra R' N'] (\u03c3 : R \u2243+* R')\n  (\u03c4 : M \u2243+* M') (\u03c1 : N \u2243+* N'),\n  (\u2200 (r : R), \u03c4 ((algebraMap R M) r) = (algebraMap R' M') (\u03c3 r)) \u2192\n    (\u2200 (r : R), \u03c1 ((algebraMap R N) r) = (algebraMap R' N') (\u03c3 r)) \u2192\n      \u2203 e, \u2200 (m : M) (n : N), e (m \u2297\u209c[R] n) = \u03c4 m \u2297\u209c[R'] \u03c1 n"
   },
   "Singularity.Algebra.expandMap": {
    "axioms": [
@@ -8041,6 +8438,17 @@
    "line": 380,
    "type": "\u2200 {R : Type u} [inst : CommRing R] [inst_1 : IsLocalRing R] [IsDomain R] {x : R},\n  x \u2260 0 \u2192 IsDomain \u21a5(Singularity.Algebra.blowupChart R x)"
   },
+  "Singularity.Algebra.isDomain_of_isDomain_adicCompletion": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/GRingPermanence.lean",
+   "kind": "theorem",
+   "line": 386,
+   "type": "\u2200 (A : Type u_1) [inst : CommRing A] [IsNoetherianRing A] [inst_2 : IsLocalRing A]\n  [IsDomain (AdicCompletion (IsLocalRing.maximalIdeal A) A)], IsDomain A"
+  },
   "Singularity.Algebra.isDomain_of_isRegularLocalRing": {
    "axioms": [
     "Classical.choice",
@@ -8382,6 +8790,17 @@
    "line": 122,
    "type": "\u2200 (k : Type u) [inst : Field k], Singularity.Algebra.IsGeometricallyRegular k k"
   },
+  "Singularity.Algebra.isIntegral_of_pow_eq_algebraMap": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/NagataProposition.lean",
+   "kind": "theorem",
+   "line": 64,
+   "type": "\u2200 {R : Type u_1} {A : Type u_2} [inst : CommRing R] [inst_1 : CommRing A] [inst_2 : Algebra R A] {n : \u2115},\n  0 < n \u2192 \u2200 {f : A} {c : R}, f ^ n = (algebraMap R A) c \u2192 IsIntegral R f"
+  },
   "Singularity.Algebra.isIntegral_pSubring": {
    "axioms": [
     "Classical.choice",
@@ -8403,6 +8822,28 @@
    "kind": "theorem",
    "line": 124,
    "type": "\u2200 {R : Type u_1} {K : Type u_2} {K' : Type u_3} [inst : CommRing R] [IsDomain R] [inst_2 : Field K]\n  [inst_3 : Algebra R K] [IsFractionRing R K] [inst_5 : Field K'] [inst_6 : Algebra K K'] [inst_7 : Algebra R K']\n  [IsScalarTower R K K'] {n : \u2115},\n  0 < n \u2192 (\u2200 (y : K'), \u2203 x, (algebraMap K K') x = y ^ n) \u2192 IsIntegrallyClosed \u21a5(integralClosure R K')"
+  },
+  "Singularity.Algebra.isIntegrallyClosed_of_faithfullyFlat": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/GRingPermanence.lean",
+   "kind": "theorem",
+   "line": 391,
+   "type": "\u2200 {A : Type u_1} {B : Type u_2} [inst : CommRing A] [inst_1 : CommRing B] [inst_2 : Algebra A B] [IsDomain A]\n  [IsDomain B] [Module.FaithfullyFlat A B] [IsIntegrallyClosed B],\n  Function.Injective \u21d1(algebraMap A B) \u2192 IsIntegrallyClosed A"
+  },
+  "Singularity.Algebra.isIntegrallyClosed_of_isIntegrallyClosed_adicCompletion": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/GRingPermanence.lean",
+   "kind": "theorem",
+   "line": 418,
+   "type": "\u2200 (A : Type u_1) [inst : CommRing A] [IsNoetherianRing A] [inst_2 : IsLocalRing A]\n  [IsDomain (AdicCompletion (IsLocalRing.maximalIdeal A) A)]\n  [IsIntegrallyClosed (AdicCompletion (IsLocalRing.maximalIdeal A) A)], IsDomain A \u2227 IsIntegrallyClosed A"
   },
   "Singularity.Algebra.isIntegrallyClosed_of_isLocalization_away": {
    "axioms": [
@@ -8899,6 +9340,17 @@
    "line": 294,
    "type": "\u2200 (K : Type u) [inst : Field K], Singularity.Algebra.IsQuasiExcellent K"
   },
+  "Singularity.Algebra.isReduced_adicCompletion_of_isRegularAlgebra": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/GRingPermanence.lean",
+   "kind": "theorem",
+   "line": 370,
+   "type": "\u2200 (A : Type u_1) [inst : CommRing A] [IsNoetherianRing A] [inst_2 : IsLocalRing A] [IsReduced A],\n  Singularity.Algebra.IsRegularAlgebra A (AdicCompletion (IsLocalRing.maximalIdeal A) A) \u2192\n    IsReduced (AdicCompletion (IsLocalRing.maximalIdeal A) A)"
+  },
   "Singularity.Algebra.isReduced_of_flat_frobenius": {
    "axioms": [
     "Classical.choice",
@@ -8909,6 +9361,39 @@
    "kind": "theorem",
    "line": 64,
    "type": "\u2200 (R : Type u_1) [inst : CommRing R] (p : \u2115) [inst_1 : Fact (Nat.Prime p)] [inst_2 : CharP R p],\n  (frobenius R p).Flat \u2192 IsReduced R"
+  },
+  "Singularity.Algebra.isReduced_of_flat_of_isReduced_fibre": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/GRingPermanence.lean",
+   "kind": "theorem",
+   "line": 312,
+   "type": "\u2200 {A : Type u_1} {B : Type u_2} [inst : CommRing A] [inst_1 : CommRing B] [inst_2 : Algebra A B] [IsNoetherianRing A]\n  [IsReduced A] [Module.Flat A B],\n  (\u2200 (p : Ideal A) [inst_6 : p.IsPrime], p \u2208 minimalPrimes A \u2192 IsReduced (TensorProduct A p.ResidueField B)) \u2192\n    IsReduced B"
+  },
+  "Singularity.Algebra.isReduced_of_isReduced_adicCompletion": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/GRingPermanence.lean",
+   "kind": "theorem",
+   "line": 365,
+   "type": "\u2200 (A : Type u_1) [inst : CommRing A] [IsNoetherianRing A] [inst_2 : IsLocalRing A]\n  [IsReduced (AdicCompletion (IsLocalRing.maximalIdeal A) A)], IsReduced A"
+  },
+  "Singularity.Algebra.isReduced_of_isRegularRing": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/GRingPermanence.lean",
+   "kind": "theorem",
+   "line": 305,
+   "type": "\u2200 (R : Type u_1) [inst : CommRing R] [IsRegularRing R], IsReduced R"
   },
   "Singularity.Algebra.isRegularAlgebra_adicCompletion": {
    "axioms": [
@@ -8942,6 +9427,17 @@
    "kind": "theorem",
    "line": 172,
    "type": "\u2200 (R : Type u) [inst : CommRing R] [inst_1 : IsDomain R] [inst_2 : IsDiscreteValuationRing R] [CharZero R],\n  Singularity.Algebra.IsRegularAlgebra R (AdicCompletion (IsLocalRing.maximalIdeal R) R)"
+  },
+  "Singularity.Algebra.isRegularAlgebra_adicCompletion_of_ringEquiv": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/GRingPermanence.lean",
+   "kind": "theorem",
+   "line": 265,
+   "type": "\u2200 {R R' : Type u} [inst : CommRing R] [inst_1 : CommRing R'] [inst_2 : IsLocalRing R] [inst_3 : IsLocalRing R']\n  (e : R \u2243+* R'),\n  Singularity.Algebra.IsRegularAlgebra R (AdicCompletion (IsLocalRing.maximalIdeal R) R) \u2192\n    Singularity.Algebra.IsRegularAlgebra R' (AdicCompletion (IsLocalRing.maximalIdeal R') R')"
   },
   "Singularity.Algebra.isRegularAlgebra_of_algEquiv": {
    "axioms": [
@@ -10062,6 +10558,28 @@
    "line": 313,
    "type": "\u2200 {R : Type u} [inst : CommRing R] [inst_1 : IsLocalRing R] (p : \u2115) (u : R),\n  Polynomial.map (IsLocalRing.residue R) (Polynomial.X ^ p - Polynomial.C u) =\n    Polynomial.X ^ p - Polynomial.C ((IsLocalRing.residue R) u)"
   },
+  "Singularity.Algebra.map_amChartOriginImage_amChartEquivAmRing": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/AmChartType.lean",
+   "kind": "theorem",
+   "line": 169,
+   "type": "\u2200 (k : Type u_1) [inst : Field k] (m : \u2115) (hm : 2 \u2264 m),\n  Ideal.map (Singularity.Algebra.amChartEquivAmRing k m hm) (Singularity.Algebra.amChartOriginImage k m hm) =\n    Ideal.span (Set.range (Singularity.Algebra.amX k (m - 2)))"
+  },
+  "Singularity.Algebra.map_amChartOrigin_amChartRingEquivAmRing": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/AmChartType.lean",
+   "kind": "theorem",
+   "line": 130,
+   "type": "\u2200 (k : Type u_1) [inst : Field k] (m : \u2115) (hm : 2 \u2264 m),\n  Ideal.map (Singularity.Algebra.amChartRingEquivAmRing k m hm) (Singularity.Algebra.amChartOrigin k m) =\n    Ideal.span (Set.range (Singularity.Algebra.amX k (m - 2)))"
+  },
   "Singularity.Algebra.map_finite_and_flat_of_finite": {
    "axioms": [
     "Classical.choice",
@@ -10609,6 +11127,17 @@
    "kind": "theorem",
    "line": 234,
    "type": "\u2200 {R : Type u} [inst : CommRing R] [IsRegularLocalRing R] {K : Type u_1} [inst_2 : Field K] [inst_3 : Algebra R K]\n  [IsFractionRing R K] {g : K} {n : \u2115}, n \u2260 0 \u2192 g ^ n \u2208 (algebraMap R K).range \u2192 g \u2208 (algebraMap R K).range"
+  },
+  "Singularity.Algebra.mem_range_algebraMap_of_tmul_one_eq_one_tmul": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/NagataProposition.lean",
+   "kind": "theorem",
+   "line": 43,
+   "type": "\u2200 {R : Type u_1} {A : Type u_2} {B : Type u_3} [inst : CommRing R] [inst_1 : CommRing A] [inst_2 : CommRing B]\n  [inst_3 : Algebra R A] [inst_4 : Algebra R B] [Module.FaithfullyFlat R B] {a : A} {b : B},\n  a \u2297\u209c[R] 1 = 1 \u2297\u209c[R] b \u2192 a \u2208 Set.range \u21d1(algebraMap R A)"
   },
   "Singularity.Algebra.mem_regularLocus": {
    "axioms": [
@@ -12016,6 +12545,28 @@
    "kind": "theorem",
    "line": 377,
    "type": "\u2200 {R : Type u_1} [inst : CommRing R] [IsNoetherianRing R] [inst_2 : IsLocalRing R] {I : Ideal R} {k : \u2115},\n  IsLocalRing.maximalIdeal R ^ k \u2264 I \u2192\n    I \u2264 IsLocalRing.maximalIdeal R \u2192\n      \u2200 (c : \u2124) {e : \u2115},\n        \u2191e < ringKrullDim R \u2192 \u00ac\u2200\u1da0 (n : \u2115) in Filter.atTop, \u2191(Singularity.Algebra.hilbertSamuel I R n).toNat \u2264 c * \u2191n ^ e"
+  },
+  "Singularity.Algebra.not_finite_integralClosure_adjoin_of_tmul_pow": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/NagataProposition.lean",
+   "kind": "theorem",
+   "line": 102,
+   "type": "\u2200 {R : Type u} {K : Type u_1} {K' : Type u} [inst : CommRing R] [inst_1 : IsDomain R]\n  [inst_2 : IsDiscreteValuationRing R] [inst_3 : Field K] [inst_4 : Algebra R K] [IsFractionRing R K]\n  [inst_6 : Field K'] [inst_7 : Algebra K K'] [inst_8 : Algebra R K'] [IsScalarTower R K K'] (p : \u2115)\n  [hp : Fact (Nat.Prime p)] [CharP R p],\n  (\u2200 (y : K'), \u2203 x, (algebraMap K K') x = y ^ p) \u2192\n    \u2200 {f : K'} {c : R},\n      f ^ p = (algebraMap R K') c \u2192\n        f \u2209 Set.range \u21d1(algebraMap K K') \u2192\n          \u2200 {g : AdicCompletion (IsLocalRing.maximalIdeal R) R},\n            g ^ p = (algebraMap R (AdicCompletion (IsLocalRing.maximalIdeal R) R)) c \u2192\n              \u00acModule.Finite \u21a5R[f] \u21a5(integralClosure (\u21a5R[f]) K')"
+  },
+  "Singularity.Algebra.not_finite_integralClosure_of_tmul_pow": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/NagataProposition.lean",
+   "kind": "theorem",
+   "line": 75,
+   "type": "\u2200 {R : Type u} {K : Type u_1} {K' : Type u} [inst : CommRing R] [inst_1 : IsDomain R]\n  [inst_2 : IsDiscreteValuationRing R] [inst_3 : Field K] [inst_4 : Algebra R K] [IsFractionRing R K]\n  [inst_6 : Field K'] [inst_7 : Algebra K K'] [inst_8 : Algebra R K'] [IsScalarTower R K K'] (p : \u2115)\n  [hp : Fact (Nat.Prime p)] [CharP R p],\n  (\u2200 (y : K'), \u2203 x, (algebraMap K K') x = y ^ p) \u2192\n    \u2200 {f : K'} {c : R},\n      f ^ p = (algebraMap R K') c \u2192\n        f \u2209 Set.range \u21d1(algebraMap K K') \u2192\n          \u2200 {g : AdicCompletion (IsLocalRing.maximalIdeal R) R},\n            g ^ p = (algebraMap R (AdicCompletion (IsLocalRing.maximalIdeal R) R)) c \u2192\n              \u00acModule.Finite R \u21a5(integralClosure R K')"
   },
   "Singularity.Algebra.not_finite_of_not_finite_of_finite": {
    "axioms": [
@@ -50908,6 +51459,17 @@
    "line": 331,
    "type": "\u2200 {\u03c3 : Type u_1} {k : Type u_2} [inst : CommRing k] [DecidableEq \u03c3] [Fintype \u03c3] (\u0394 : Finset \u03c3) (g : MvPolynomial \u03c3 k),\n  Singularity.derivationIdeal k (Singularity.tangentDerivations k (MvPolynomial.X '' \u2191\u0394)) g =\n    Singularity.logJacobian \u0394 g"
   },
+  "Singularity.derivation_apply_pow_char_eq_zero": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/DerivationDistance.lean",
+   "kind": "theorem",
+   "line": 109,
+   "type": "\u2200 {R : Type u_1} {A : Type u_2} [inst : CommRing R] [inst_1 : CommRing A] [inst_2 : Algebra R A] (p : \u2115) [CharP A p]\n  (D : Derivation R A A) (c : A), D (c ^ p) = 0"
+  },
   "Singularity.derivation_eq_sum_pderiv": {
    "axioms": [
     "Classical.choice",
@@ -58567,6 +59129,17 @@
    "line": 30,
    "type": "\u2200 {p n : \u2115}, Singularity.ResolutionInDim p n \u2192 Singularity.IntegralResolutionInDim p n"
   },
+  "Singularity.inv_le_valuation_sub_pow": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/DerivationDistance.lean",
+   "kind": "theorem",
+   "line": 131,
+   "type": "\u2200 {R : Type u_1} {N : Type u_2} {\u0393\u2080 : Type u_3} [inst : CommRing R] [inst_1 : Field N] [inst_2 : Algebra R N]\n  [inst_3 : LinearOrderedCommGroupWithZero \u0393\u2080] (v : Valuation N \u0393\u2080) (p : \u2115) [CharP N p] (D : Derivation R N N) {C : \u0393\u2080},\n  C \u2260 0 \u2192 (\u2200 (g : N), v (D g) \u2264 C * v g) \u2192 \u2200 {t : N}, D t = 1 \u2192 \u2200 (c : N), C\u207b\u00b9 \u2264 v (t - c ^ p)"
+  },
   "Singularity.inv_mem_centerSubring": {
    "axioms": [
     "Classical.choice",
@@ -58586,6 +59159,28 @@
    "kind": "theorem",
    "line": 118,
    "type": "\u2200 {M : Type u_2} [inst : CommGroup M] {G : Subgroup M} {h h' a b : M}, h \u2208 G \u2192 h' \u2208 G \u2192 h * a = h' * b \u2192 a\u207b\u00b9 * b \u2208 G"
+  },
+  "Singularity.inv_mul_valuation_apply_le_of_forall_mem": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/DerivationDistance.lean",
+   "kind": "theorem",
+   "line": 80,
+   "type": "\u2200 {N : Type u_1} {\u0393\u2080 : Type u_2} [inst : Field N] [inst_1 : LinearOrderedCommGroupWithZero \u0393\u2080] (v : Valuation N \u0393\u2080)\n  (D : N \u2192+ N) {C : \u0393\u2080},\n  C \u2260 0 \u2192\n    (\u2200 (g : N), v (D g) \u2264 C * v g) \u2192 \u2200 {L : Set N}, (\u2200 a \u2208 L, D a = 0) \u2192 \u2200 (h a : N), a \u2208 L \u2192 C\u207b\u00b9 * v (D h) \u2264 v (h - a)"
+  },
+  "Singularity.inv_mul_valuation_apply_le_valuation_sub": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/DerivationDistance.lean",
+   "kind": "theorem",
+   "line": 64,
+   "type": "\u2200 {N : Type u_1} {\u0393\u2080 : Type u_2} [inst : Field N] [inst_1 : LinearOrderedCommGroupWithZero \u0393\u2080] (v : Valuation N \u0393\u2080)\n  (D : N \u2192+ N) {C : \u0393\u2080}, C \u2260 0 \u2192 (\u2200 (g : N), v (D g) \u2264 C * v g) \u2192 \u2200 (h : N) {a : N}, D a = 0 \u2192 C\u207b\u00b9 * v (D h) \u2264 v (h - a)"
   },
   "Singularity.invariantSubring": {
    "axioms": [
@@ -67217,6 +67812,17 @@
    "line": 147,
    "type": "\u2200 {k : Type u_1} [inst : CommRing k] [IsDomain k] (F : MvPolynomial (Fin 3) k) {m : \u2115},\n  (\u2200 d < m, (MvPolynomial.homogeneousComponent d) F = 0) \u2192\n    (MvPolynomial.homogeneousComponent m) F \u2260 0 \u2192 \u00acMvPolynomial.X 0 \u2223 Singularity.originStrict F m"
   },
+  "Singularity.not_denseSubfield_of_bound": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/DerivationDistance.lean",
+   "kind": "theorem",
+   "line": 95,
+   "type": "\u2200 {N : Type u_1} {\u0393\u2080 : Type u_2} [inst : Field N] [inst_1 : LinearOrderedCommGroupWithZero \u0393\u2080] (v : Valuation N \u0393\u2080)\n  (D : N \u2192+ N) {c\u2080 : N},\n  c\u2080 \u2260 0 \u2192\n    (\u2200 (g : N), v (D g) \u2264 v c\u2080 * v g) \u2192\n      \u2200 {E : Subfield N}, (\u2200 a \u2208 E, D a = 0) \u2192 \u2200 {h : N}, D h \u2260 0 \u2192 \u00acSingularity.DenseSubfield v E"
+  },
   "Singularity.not_dvd_finrank_fixedField_sylow": {
    "axioms": [
     "Classical.choice",
@@ -67293,6 +67899,17 @@
    "kind": "theorem",
    "line": 153,
    "type": "\u2200 {E : Type u_1} {E' : Type u_2} [inst : Field E] [inst_1 : Field E'] [inst_2 : Algebra E E'] {p : \u2115} [ExpChar E' p]\n  {\u03b8 : E'}, \u03b8 \u2209 Set.range \u21d1(algebraMap E E') \u2192 \u2200 {f : E}, (algebraMap E E') f = \u03b8 ^ p \u2192 \u00ac\u2203 g, g ^ p = f"
+  },
+  "Singularity.not_forall_exists_valuation_sub_lt": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/DerivationDistance.lean",
+   "kind": "theorem",
+   "line": 86,
+   "type": "\u2200 {N : Type u_1} {\u0393\u2080 : Type u_2} [inst : Field N] [inst_1 : LinearOrderedCommGroupWithZero \u0393\u2080] (v : Valuation N \u0393\u2080)\n  (D : N \u2192+ N) {C : \u0393\u2080},\n  C \u2260 0 \u2192\n    (\u2200 (g : N), v (D g) \u2264 C * v g) \u2192\n      \u2200 {L : Set N}, (\u2200 a \u2208 L, D a = 0) \u2192 \u2200 {h : N}, D h \u2260 0 \u2192 \u00ac\u2200 (\u03b3 : \u0393\u2080), \u03b3 \u2260 0 \u2192 \u2203 a \u2208 L, v (h - a) < \u03b3"
   },
   "Singularity.not_formallySmooth_of_retraction": {
    "axioms": [
@@ -67667,6 +68284,17 @@
    "kind": "theorem",
    "line": 137,
    "type": "\u2200 {\u03c3 : Type u_1} {k : Type u_2} [inst : Field k] [inst_1 : Fintype \u03c3] {\u0394 : Finset \u03c3} {g : MvPolynomial \u03c3 k} {m : \u2115},\n  Singularity.logJacobianOrder \u0394 g = \u2191m \u2192\n    m \u2260 0 \u2192 Singularity.IsLogJacobianCaseA (\u0394, g) \u2192 1 \u2264 Singularity.logJacobianDirectrixCodim \u0394 g"
+  },
+  "Singularity.one_le_mul_valuation_sub_pow": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/DerivationDistance.lean",
+   "kind": "theorem",
+   "line": 124,
+   "type": "\u2200 {R : Type u_1} {N : Type u_2} {\u0393\u2080 : Type u_3} [inst : CommRing R] [inst_1 : Field N] [inst_2 : Algebra R N]\n  [inst_3 : LinearOrderedCommGroupWithZero \u0393\u2080] (v : Valuation N \u0393\u2080) (p : \u2115) [CharP N p] (D : Derivation R N N) {C : \u0393\u2080},\n  (\u2200 (g : N), v (D g) \u2264 C * v g) \u2192 \u2200 {t : N}, D t = 1 \u2192 \u2200 (c : N), 1 \u2264 C * v (t - c ^ p)"
   },
   "Singularity.one_le_natDegree_of_nonempty": {
    "axioms": [
@@ -73136,6 +73764,17 @@
    "line": 103,
    "type": "\u2200 {\u03b9 : Type u_1} [Fintype \u03b9] (s : (\u03b9 \u2192 \u211a) \u2192\u2097[\u211a] \u211d) (nstar : \u03b9 \u2192 \u211a) (X : Set (\u03b9 \u2192 \u2124)) (P : Finset (\u03b9 \u2192 \u2124))\n  (hne : P.Nonempty),\n  (\u2200 n \u2208 X, (s fun i => \u2191(n i)) < s nstar) \u2192\n    (\u2200 c < s nstar, {n | n \u2208 X \u2227 (s fun i => \u2191(n i)) \u2264 c}.Finite) \u2192\n      (\u2200 n \u2208 X,\n          n \u2209 P \u2192\n            \u2203 k n' r,\n              0 < r \u2227\n                (\u2200 (j : Fin k), n' j \u2208 X \u2227 (s fun i => \u2191(n' j i)) < s fun i => \u2191(n i)) \u2227\n                  (fun i => \u2191(n i)) - nstar = r \u2022 \u2211 j, ((fun i => \u2191(n' j i)) - nstar)) \u2192\n        \u2200 n \u2208 X, (s nstar - s fun i => \u2191(n i)) \u2264 P.sup' hne fun \u03b2 => s nstar - s fun i => \u2191(\u03b2 i)"
   },
+  "Singularity.sub_pow_char_of_eq_add": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/DerivationDistance.lean",
+   "kind": "theorem",
+   "line": 172,
+   "type": "\u2200 {N : Type u_1} [inst : Field N] (p : \u2115) [Fact (Nat.Prime p)] [CharP N p] {y g r : N},\n  y = g ^ p + r \u2192 \u2200 (c : N), y - c ^ p = (g - c) ^ p + r"
+  },
   "Singularity.sub_pow_eq_sub_of_artinSchreier": {
    "axioms": [
     "Classical.choice",
@@ -74905,6 +75544,17 @@
    "line": 222,
    "type": "\u2200 {K : Type u_1} {L : Type u_2} {\u0393\u2080 : Type u_3} [inst : Field K] [inst_1 : Field L] [inst_2 : Algebra K L]\n  [inst_3 : LinearOrderedCommGroupWithZero \u0393\u2080] (w : Valuation L \u0393\u2080) {\u03b8 : L} (g : Polynomial K),\n  1 \u2264 g.natDegree \u2192\n    \u2200 (h : K),\n      w ((Polynomial.aeval \u03b8) g) < w ((Polynomial.aeval \u03b8) ((Polynomial.hasseDeriv 1) g)) * w (\u03b8 - (algebraMap K L) h) \u2192\n        (\u2200 k \u2208 Finset.Icc 2 g.natDegree,\n            w ((Polynomial.aeval \u03b8) ((Polynomial.hasseDeriv k) g)) * w (\u03b8 - (algebraMap K L) h) ^ k <\n              w ((Polynomial.aeval \u03b8) ((Polynomial.hasseDeriv 1) g)) * w (\u03b8 - (algebraMap K L) h)) \u2192\n          w ((algebraMap K L) (Polynomial.eval h g)) =\n            w ((Polynomial.aeval \u03b8) ((Polynomial.hasseDeriv 1) g)) * w (\u03b8 - (algebraMap K L) h)"
   },
+  "Singularity.valuation_apply_le_mul_valuation_sub": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/DerivationDistance.lean",
+   "kind": "theorem",
+   "line": 57,
+   "type": "\u2200 {N : Type u_1} {\u0393\u2080 : Type u_2} [inst : Field N] [inst_1 : LinearOrderedCommGroupWithZero \u0393\u2080] (v : Valuation N \u0393\u2080)\n  (D : N \u2192+ N) {C : \u0393\u2080}, (\u2200 (g : N), v (D g) \u2264 C * v g) \u2192 \u2200 (h : N) {a : N}, D a = 0 \u2192 v (D h) \u2264 C * v (h - a)"
+  },
   "Singularity.valuation_apply_lt_one_iff": {
    "axioms": [
     "Classical.choice",
@@ -74981,6 +75631,17 @@
    "kind": "theorem",
    "line": 55,
    "type": "\u2200 {K : Type u_1} {L : Type u_2} [inst : Field K] [inst_1 : Field L] (W : ValuationSubring L) (f : K \u2192+* L) (x : K),\n  (W.comap f).valuation x < 1 \u2194 W.valuation (f x) < 1"
+  },
+  "Singularity.valuation_derivation_le_mul_valuation_sub_pow": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/DerivationDistance.lean",
+   "kind": "theorem",
+   "line": 117,
+   "type": "\u2200 {R : Type u_1} {N : Type u_2} {\u0393\u2080 : Type u_3} [inst : CommRing R] [inst_1 : Field N] [inst_2 : Algebra R N]\n  [inst_3 : LinearOrderedCommGroupWithZero \u0393\u2080] (v : Valuation N \u0393\u2080) (p : \u2115) [CharP N p] (D : Derivation R N N) {C : \u0393\u2080},\n  (\u2200 (g : N), v (D g) \u2264 C * v g) \u2192 \u2200 (t c : N), v (D t) \u2264 C * v (t - c ^ p)"
   },
   "Singularity.valuation_det_one_add_eq_one": {
    "axioms": [
@@ -75630,6 +76291,39 @@
    "line": 70,
    "type": "\u2200 {k : Type u_1} {L : Type u_2} [inst : Field k] [inst_1 : Field L] [inst_2 : Algebra k L] {\u0393 : Type u_3}\n  [inst_3 : LinearOrderedCommGroupWithZero \u0393] (w : Valuation L \u0393),\n  (\u2200 (c : k), c \u2260 0 \u2192 w ((algebraMap k L) c) = 1) \u2192\n    \u2200 {c : k}, \u00acIsSquare c \u2192 \u2200 {s : L}, s ^ 2 = (algebraMap k L) c \u2192 \u2200 (b : k), w (s - (algebraMap k L) b) = 1"
   },
+  "Singularity.valuation_sub_ne_zero_of_apply_ne_zero": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/DerivationDistance.lean",
+   "kind": "theorem",
+   "line": 71,
+   "type": "\u2200 {N : Type u_1} {\u0393\u2080 : Type u_2} [inst : Field N] [inst_1 : LinearOrderedCommGroupWithZero \u0393\u2080] (v : Valuation N \u0393\u2080)\n  (D : N \u2192+ N) {C : \u0393\u2080}, (\u2200 (g : N), v (D g) \u2264 C * v g) \u2192 \u2200 {h : N}, D h \u2260 0 \u2192 \u2200 {a : N}, D a = 0 \u2192 v (h - a) \u2260 0"
+  },
+  "Singularity.valuation_sub_pow_char_eq_max": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/DerivationDistance.lean",
+   "kind": "theorem",
+   "line": 177,
+   "type": "\u2200 {N : Type u_1} {\u0393\u2080 : Type u_2} [inst : Field N] [inst_1 : LinearOrderedCommGroupWithZero \u0393\u2080] (v : Valuation N \u0393\u2080)\n  (p : \u2115) [Fact (Nat.Prime p)] [CharP N p] {y g r : N},\n  y = g ^ p + r \u2192 \u2200 (c : N), v r \u2260 v (g - c) ^ p \u2192 v (y - c ^ p) = max (v (g - c) ^ p) (v r)"
+  },
+  "Singularity.valuation_sub_pow_eq_of_pow_eq_add": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/DerivationDistance.lean",
+   "kind": "theorem",
+   "line": 185,
+   "type": "\u2200 (p : \u2115) [Fact (Nat.Prime p)] {M : Type u_3} {\u0393\u2081 : Type u_4} [inst : Field M]\n  [inst_1 : LinearOrderedCommGroupWithZero \u0393\u2081] (w : Valuation M \u0393\u2081) [CharP M p] {\u03b7 g r : M},\n  \u03b7 ^ p = g ^ p + r \u2192 w (\u03b7 - g) ^ p = w r"
+  },
   "Singularity.valuation_sub_pow_ne_of_isLeast": {
    "axioms": [
     "Classical.choice",
@@ -75695,6 +76389,28 @@
    "kind": "theorem",
    "line": 54,
    "type": "\u2200 {R : Type u_1} {\u0393\u2080 : Type u_2} {\u03b9 : Type u_3} [inst : Ring R] [inst_1 : LinearOrderedCommGroupWithZero \u0393\u2080]\n  (v : Valuation R \u0393\u2080) {s : Finset \u03b9} (hs : s.Nonempty) {f : \u03b9 \u2192 R},\n  (\u2200 i \u2208 s, \u2200 j \u2208 s, v (f i) = v (f j) \u2192 v (f i) \u2260 0 \u2192 i = j) \u2192 v (\u2211 i \u2208 s, f i) = s.sup' hs fun i => v (f i)"
+  },
+  "Singularity.valuation_sum_mul_apply_le": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/DerivationDistance.lean",
+   "kind": "theorem",
+   "line": 144,
+   "type": "\u2200 {N : Type u_1} {\u0393\u2080 : Type u_2} [inst : Field N] [inst_1 : LinearOrderedCommGroupWithZero \u0393\u2080] (v : Valuation N \u0393\u2080)\n  {n : \u2115} (D : Fin n \u2192 N \u2192+ N) (C : Fin n \u2192 \u0393\u2080) (c : Fin n \u2192 N),\n  (\u2200 (i : Fin n) (g : N), v ((D i) g) \u2264 C i * v g) \u2192\n    \u2200 {B : \u0393\u2080}, (\u2200 (i : Fin n), v (c i) * C i \u2264 B) \u2192 \u2200 (g : N), v (\u2211 i, c i * (D i) g) \u2264 B * v g"
+  },
+  "Singularity.valuation_sum_mul_apply_le_mul_valuation_sub": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/DerivationDistance.lean",
+   "kind": "theorem",
+   "line": 155,
+   "type": "\u2200 {N : Type u_1} {\u0393\u2080 : Type u_2} [inst : Field N] [inst_1 : LinearOrderedCommGroupWithZero \u0393\u2080] (v : Valuation N \u0393\u2080)\n  {n : \u2115} (D : Fin n \u2192 N \u2192+ N) (C : Fin n \u2192 \u0393\u2080) (c : Fin n \u2192 N),\n  (\u2200 (i : Fin n) (g : N), v ((D i) g) \u2264 C i * v g) \u2192\n    \u2200 {B : \u0393\u2080},\n      (\u2200 (i : Fin n), v (c i) * C i \u2264 B) \u2192\n        \u2200 (h : N) {a : N}, \u2211 i, c i * (D i) a = 0 \u2192 v (\u2211 i, c i * (D i) h) \u2264 B * v (h - a)"
   },
   "Singularity.valuation_sum_mul_le": {
    "axioms": [
