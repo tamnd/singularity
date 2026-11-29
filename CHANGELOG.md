@@ -4,6 +4,8 @@ Each release has a section. The newest release is first.
 
 ## Unreleased
 
+## 0.4.69 - 2026-11-29
+
 ### Added
 
 - SG000000CY, the degree of the Hilbert-Samuel polynomial of an $\mathfrak{m}$-primary ideal of a Noetherian local ring $R$ is $\dim R$ [AM69, Theorem 11.14]. The node has the Lean proof of tamnd/singularity-lean#376. The records are pinned at 1202855 with 6684 declarations.
