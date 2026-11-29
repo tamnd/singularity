@@ -4,6 +4,8 @@ Each release has a section. The newest release is first.
 
 ## Unreleased
 
+## 0.4.71 - 2026-11-30
+
 ### Changed
 
 - Pin the Lean records at commit f5a7d79, the merge of tamnd/singularity-lean#406, with 7263 declarations. The new declarations prove that the ring of Nagata is not a G-ring and the uniqueness of the Cohen ring for a perfect field.
