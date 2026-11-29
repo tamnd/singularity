@@ -4,7 +4,7 @@
   "record": "records/base-charzero.json"
  },
  "built": "2026-11-29",
- "commit": "3d1539f2614187a6443caf54d8759cbf67b19594",
+ "commit": "f5a7d79a40c2c00d592674037d5bfb7484ccc55f",
  "decls": {
   "Singularity.AffineLocalUniformizationInDim": {
    "axioms": [
@@ -988,6 +988,17 @@
    "kind": "theorem",
    "line": 54,
    "type": "\u2200 {k : Type u_1} {K : Type u_2} [inst : Field k] [inst_1 : Field K] [inst_2 : Algebra k K] {p : \u2115},\n  2 \u2264 p \u2192\n    \u2200 {B B' : Finset K}, Singularity.Algebra.IsPBasis k p B \u2192 Singularity.Algebra.IsPBasis k p B' \u2192 B.card = B'.card"
+  },
+  "Singularity.Algebra.IsPBasis.image_of_isSeparable": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/PBasisSeparable.lean",
+   "kind": "theorem",
+   "line": 130,
+   "type": "\u2200 {p : \u2115} {k : Type u_1} {M : Type u_2} {L : Type u_3} [inst : Field k] [inst_1 : Field M] [inst_2 : Field L]\n  [inst_3 : Algebra k M] [inst_4 : Algebra k L] [inst_5 : Algebra M L] [IsScalarTower k M L] [hp : Fact (Nat.Prime p)]\n  [CharP L p] [Algebra.IsSeparable M L] [inst_9 : DecidableEq L] {B : Finset M},\n  Singularity.Algebra.IsPBasis k p B \u2192 Singularity.Algebra.IsPBasis k p (Finset.image (\u21d1(algebraMap M L)) B)"
   },
   "Singularity.Algebra.IsPIndependent": {
    "axioms": [
@@ -3143,6 +3154,17 @@
    "line": 250,
    "type": "\u2200 {k : Type u_1} [inst : Field k] {m : \u2115} (F : MvPolynomial (Fin m) k) (e : \u2115),\n  (algebraMap (MvPolynomial (Fin m) k) (Singularity.Algebra.AffineOriginRing k m)) F \u2208\n      IsLocalRing.maximalIdeal (Singularity.Algebra.AffineOriginRing k m) ^ e \u2194\n    \u2191e \u2264 Singularity.ord F"
   },
+  "Singularity.Algebra.algebraMap_mem_pSubring": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/PBasisSeparable.lean",
+   "kind": "theorem",
+   "line": 118,
+   "type": "\u2200 {p : \u2115} {k : Type u_1} {M : Type u_2} {L : Type u_3} [inst : Field k] [inst_1 : Field M] [inst_2 : Field L]\n  [inst_3 : Algebra k M] [inst_4 : Algebra k L] [inst_5 : Algebra M L] [IsScalarTower k M L] {x : M},\n  x \u2208 Singularity.Algebra.pSubring k p \u2192 (algebraMap M L) x \u2208 Singularity.Algebra.pSubring k p"
+  },
   "Singularity.Algebra.algebraMap_mem_pow_of_ord_eq": {
    "axioms": [
     "Classical.choice",
@@ -4024,6 +4046,17 @@
    "line": 120,
    "type": "\u2200 (R : Type u_1) [inst : CommRing R] [IsNoetherianRing R] [inst_2 : IsLocalRing R],\n  Function.Bijective \u21d1Algebra.TensorProduct.includeLeft"
   },
+  "Singularity.Algebra.bijective_ringHom_wittVector_of_isCohenRing": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/CohenUnique.lean",
+   "kind": "theorem",
+   "line": 101,
+   "type": "\u2200 (p : \u2115) [inst : Fact (Nat.Prime p)] {k : Type u} [inst_1 : Field k] [CharP k p] [PerfectRing k p] {C : Type v}\n  [inst_4 : CommRing C] [inst_5 : IsDomain C] [inst_6 : IsDiscreteValuationRing C],\n  IsLocalRing.maximalIdeal C = Ideal.span {\u2191p} \u2192\n    \u2200 (e : IsLocalRing.ResidueField C \u2243+* k) (\u03c6 : WittVector p k \u2192+* C),\n      (\u2200 (x : WittVector p k), e ((IsLocalRing.residue C) (\u03c6 x)) = x.coeff 0) \u2192 Function.Bijective \u21d1\u03c6"
+  },
   "Singularity.Algebra.blowupChart": {
    "axioms": [
     "Classical.choice",
@@ -4438,6 +4471,17 @@
    "kind": "theorem",
    "line": 399,
    "type": "\u2200 {R : Type u} [inst : CommRing R] [inst_1 : IsLocalRing R] {d : \u2115} (x : R) {y : Fin d \u2192 R}\n  (hy : \u2200 (i : Fin d), y i \u2208 IsLocalRing.maximalIdeal R) (F : MvPolynomial (Fin d) R),\n  \u2191((Singularity.Algebra.blowupChartAeval x hy) F) =\n    (MvPolynomial.aeval fun i => (algebraMap R (Localization.Away x)) (y i) * IsLocalization.Away.invSelf x) F"
+  },
+  "Singularity.Algebra.coe_nagataRingX": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/NagataRing.lean",
+   "kind": "theorem",
+   "line": 245,
+   "type": "\u2200 (k : Type u_1) [inst : Field k] (p : \u2115) [hp : Fact (Nat.Prime p)] [inst_1 : CharP k p],\n  \u2191(Singularity.Algebra.nagataRingX k p) = PowerSeries.X"
   },
   "Singularity.Algebra.coe_powSmul": {
    "axioms": [
@@ -5564,6 +5608,17 @@
    "line": 647,
    "type": "\u2200 {R : Type u} [inst : CommRing R] [inst_1 : IsRegularLocalRing R] {x : R},\n  x \u2208 IsLocalRing.maximalIdeal R \u2192\n    x \u2209 IsLocalRing.maximalIdeal R ^ 2 \u2192\n      \u2203 d y, ringKrullDim R = \u2191(d + 1) \u2227 IsLocalRing.maximalIdeal R = Ideal.span (Set.range (Fin.cons x y))"
   },
+  "Singularity.Algebra.exists_finset_isTranscendenceBasis_isSeparable": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/SeparatingBasis.lean",
+   "kind": "theorem",
+   "line": 52,
+   "type": "\u2200 (k : Type u_1) (K : Type u_2) [inst : Field k] [inst_1 : Field K] [inst_2 : Algebra k K] [PerfectField k]\n  [Algebra.EssFiniteType k K],\n  \u2203 s,\n    IsTranscendenceBasis k Subtype.val \u2227\n      Algebra.IsSeparable (\u21a5(IntermediateField.adjoin k \u2191s)) K \u2227 Algebra.trdeg k K = \u2191s.card"
+  },
   "Singularity.Algebra.exists_finset_mem_adjoin_union": {
    "axioms": [
     "Classical.choice",
@@ -5663,6 +5718,17 @@
    "line": 34,
    "type": "\u2200 {R : Type u_1} [inst : CommRing R] [inst_1 : IsLocalRing R],\n  (\u2203 K, IsField \u21a5K) \u2194 ringChar R = ringChar (IsLocalRing.ResidueField R)"
   },
+  "Singularity.Algebra.exists_isFractionRing_adjoin": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/PBasisSeparable.lean",
+   "kind": "theorem",
+   "line": 226,
+   "type": "\u2200 {k : Type u_1} {K : Type u_2} {\u03c3 : Type u_3} [inst : Field k] [inst_1 : Field K] [inst_2 : Algebra k K] {t : \u03c3 \u2192 K},\n  AlgebraicIndependent k t \u2192\n    \u2203 x,\n      \u2203 (_ : IsFractionRing (MvPolynomial \u03c3 k) \u21a5(IntermediateField.adjoin k (Set.range t))) (_ :\n        IsScalarTower k (MvPolynomial \u03c3 k) \u21a5(IntermediateField.adjoin k (Set.range t))),\n        \u2200 (i : \u03c3),\n          \u2191((algebraMap (MvPolynomial \u03c3 k) \u21a5(IntermediateField.adjoin k (Set.range t))) (MvPolynomial.X i)) = t i"
+  },
   "Singularity.Algebra.exists_isGradingProj": {
    "axioms": [
     "Classical.choice",
@@ -5729,6 +5795,28 @@
    "line": 304,
    "type": "\u2200 {k : Type u_1} {K : Type u_2} [inst : Field k] [inst_1 : Field K] [inst_2 : Algebra k K] {p : \u2115}\n  [inst_3 : Fact (Nat.Prime p)] [CharP K p] [FiniteDimensional (\u21a5(Singularity.Algebra.pSubring k p)) K],\n  \u2203 B, Singularity.Algebra.IsPBasis k p B"
   },
+  "Singularity.Algebra.exists_isPBasis_of_fg_top": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/SeparatingBasis.lean",
+   "kind": "theorem",
+   "line": 105,
+   "type": "\u2200 {p : \u2115} {k : Type u_1} {K : Type u_2} [inst : Field k] [inst_1 : Field K] [inst_2 : Algebra k K]\n  [inst_3 : Fact (Nat.Prime p)] [PerfectField k] [inst_5 : CharP K p],\n  \u22a4.FG \u2192\n    \u2203 B,\n      Singularity.Algebra.IsPBasis k p B \u2227\n        Algebra.trdeg k K = \u2191B.card \u2227 Module.finrank (\u21a5(frobenius K p).range) K = p ^ B.card"
+  },
+  "Singularity.Algebra.exists_isPBasis_of_perfectField": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/SeparatingBasis.lean",
+   "kind": "theorem",
+   "line": 83,
+   "type": "\u2200 {p : \u2115} {k : Type u_1} {K : Type u_2} [inst : Field k] [inst_1 : Field K] [inst_2 : Algebra k K]\n  [hp : Fact (Nat.Prime p)] [PerfectField k] [inst_4 : CharP K p] [Algebra.EssFiniteType k K],\n  \u2203 B,\n    IsTranscendenceBasis k Subtype.val \u2227\n      Algebra.IsSeparable (\u21a5(IntermediateField.adjoin k \u2191B)) K \u2227\n        Singularity.Algebra.IsPBasis k p B \u2227\n          Algebra.trdeg k K = \u2191B.card \u2227\n            Module.finrank (\u21a5(frobenius K p).range) K = p ^ B.card \u2227 Module.finrank K \u03a9[K\u2044k] = B.card"
+  },
   "Singularity.Algebra.exists_isRegular_ofList_eq_maximalIdeal": {
    "axioms": [
     "Classical.choice",
@@ -5750,6 +5838,17 @@
    "kind": "theorem",
    "line": 49,
    "type": "\u2200 (n : \u2115) (R : Type u) [inst : CommRing R] [inst_1 : IsRegularLocalRing R],\n  ringKrullDim R = \u2191n \u2192\n    \u2203 rs, rs.length = n \u2227 Ideal.ofList rs = IsLocalRing.maximalIdeal R \u2227 RingTheory.Sequence.IsRegular R rs"
+  },
+  "Singularity.Algebra.exists_isTranscendenceBasis_isSeparable": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/SeparatingBasis.lean",
+   "kind": "theorem",
+   "line": 62,
+   "type": "\u2200 (k : Type u_1) (K : Type u_2) [inst : Field k] [inst_1 : Field K] [inst_2 : Algebra k K] [PerfectField k]\n  [Algebra.EssFiniteType k K] {n : \u2115},\n  Algebra.trdeg k K = \u2191n \u2192\n    \u2203 t, IsTranscendenceBasis k t \u2227 Algebra.IsSeparable (\u21a5(IntermediateField.adjoin k (Set.range t))) K"
   },
   "Singularity.Algebra.exists_isWeaklyRegular_ofList_eq_of_ringKrullDim_eq": {
    "axioms": [
@@ -6069,6 +6168,28 @@
    "kind": "theorem",
    "line": 522,
    "type": "\u2200 {R : Type u_1} [inst : CommRing R] [IsNoetherianRing R] [inst_2 : IsLocalRing R] (M : Type u_2)\n  [inst_3 : AddCommGroup M] [inst_4 : Module R M] [Module.Finite R M],\n  \u2203 s,\n    (Ideal.span \u2191s).radical = IsLocalRing.maximalIdeal R \u2227\n      \u2191s.card = ringKrullDim R \u2227\n        Singularity.Algebra.IsEventuallyPolynomial\n          (fun n => \u2191(Singularity.Algebra.hilbertSamuel (Ideal.span \u2191s) M n).toNat) (s.card + 1)"
+  },
+  "Singularity.Algebra.exists_ringEquiv_of_isCohenRing": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/CohenUnique.lean",
+   "kind": "theorem",
+   "line": 125,
+   "type": "\u2200 (p : \u2115) [Fact (Nat.Prime p)] {k : Type u} [inst : Field k] [CharP k p] [PerfectRing k p] {C : Type v}\n  [inst_3 : CommRing C] [inst_4 : IsDomain C] [inst_5 : IsDiscreteValuationRing C]\n  [IsAdicComplete (IsLocalRing.maximalIdeal C) C] {C' : Type w} [inst_7 : CommRing C'] [inst_8 : IsDomain C']\n  [inst_9 : IsDiscreteValuationRing C'] [IsAdicComplete (IsLocalRing.maximalIdeal C') C'],\n  IsLocalRing.maximalIdeal C = Ideal.span {\u2191p} \u2192\n    IsLocalRing.maximalIdeal C' = Ideal.span {\u2191p} \u2192\n      \u2200 (e : IsLocalRing.ResidueField C \u2243+* k) (e' : IsLocalRing.ResidueField C' \u2243+* k),\n        \u2203 \u03c8, \u2200 (y : C), e' ((IsLocalRing.residue C') (\u03c8 y)) = e ((IsLocalRing.residue C) y)"
+  },
+  "Singularity.Algebra.exists_ringEquiv_wittVector_of_isCohenRing": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/CohenUnique.lean",
+   "kind": "theorem",
+   "line": 109,
+   "type": "\u2200 (p : \u2115) [inst : Fact (Nat.Prime p)] {k : Type u} [inst_1 : Field k] [CharP k p] [PerfectRing k p] {C : Type v}\n  [inst_4 : CommRing C] [inst_5 : IsDomain C] [inst_6 : IsDiscreteValuationRing C]\n  [IsAdicComplete (IsLocalRing.maximalIdeal C) C],\n  IsLocalRing.maximalIdeal C = Ideal.span {\u2191p} \u2192\n    \u2200 (e : IsLocalRing.ResidueField C \u2243+* k), \u2203 \u03c8, \u2200 (x : WittVector p k), e ((IsLocalRing.residue C) (\u03c8 x)) = x.coeff 0"
   },
   "Singularity.Algebra.exists_ringHom_residue_section_of_perfectRing": {
    "axioms": [
@@ -6521,6 +6642,28 @@
    "line": 253,
    "type": "\u2200 {k : Type u_1} {K : Type u_2} [inst : Field k] [inst_1 : Field K] [inst_2 : Algebra k K] {p : \u2115}\n  [inst_3 : Fact (Nat.Prime p)] [FiniteDimensional (\u21a5(Singularity.Algebra.pSubring k p)) K] (S : Finset K),\n  Module.finrank \u21a5(Singularity.Algebra.pSubring k p)\n      \u21a5(IntermediateField.adjoin \u21a5(Singularity.Algebra.pSubring k p) \u2191S) \u2264\n    Module.finrank (\u21a5(Singularity.Algebra.pSubring k p)) K"
   },
+  "Singularity.Algebra.finrank_frobenius_range_of_algebraicIndependent": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/PBasisSeparable.lean",
+   "kind": "theorem",
+   "line": 302,
+   "type": "\u2200 {p : \u2115} {k : Type u_1} {K : Type u_2} [inst : Field k] [inst_1 : Field K] [inst_2 : Algebra k K]\n  [hp : Fact (Nat.Prime p)] [CharP k p] [PerfectRing k p] [inst_5 : CharP K p] {\u03c3 : Type u_3} [inst_6 : Fintype \u03c3]\n  {t : \u03c3 \u2192 K},\n  AlgebraicIndependent k t \u2192\n    \u2200 [Algebra.IsSeparable (\u21a5(IntermediateField.adjoin k (Set.range t))) K],\n      Module.finrank (\u21a5(frobenius K p).range) K = p ^ Fintype.card \u03c3"
+  },
+  "Singularity.Algebra.finrank_frobenius_range_of_perfectField": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/SeparatingBasis.lean",
+   "kind": "theorem",
+   "line": 114,
+   "type": "\u2200 {p : \u2115} {k : Type u_1} {K : Type u_2} [inst : Field k] [inst_1 : Field K] [inst_2 : Algebra k K]\n  [inst_3 : Fact (Nat.Prime p)] [PerfectField k] [inst_5 : CharP K p] [Algebra.EssFiniteType k K] {n : \u2115},\n  Algebra.trdeg k K = \u2191n \u2192 Module.finrank (\u21a5(frobenius K p).range) K = p ^ n"
+  },
   "Singularity.Algebra.finrank_kaehler_eq_card": {
    "axioms": [
     "Classical.choice",
@@ -6531,6 +6674,17 @@
    "kind": "theorem",
    "line": 186,
    "type": "\u2200 {k : Type u_1} {K : Type u_2} [inst : Field k] [inst_1 : Field K] [inst_2 : Algebra k K] {p : \u2115} {B : Finset K}\n  [CharP K p] [NeZero p], Singularity.Algebra.IsPBasis k p B \u2192 Module.finrank K \u03a9[K\u2044k] = B.card"
+  },
+  "Singularity.Algebra.finrank_kaehler_eq_of_formallyEtale": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/PBasisSeparable.lean",
+   "kind": "theorem",
+   "line": 78,
+   "type": "\u2200 (k : Type u_1) (A : Type u_2) (L : Type u_3) [inst : CommRing k] [inst_1 : CommRing A] [Nontrivial A]\n  [inst_3 : Field L] [inst_4 : Algebra k A] [inst_5 : Algebra k L] [inst_6 : Algebra A L] [IsScalarTower k A L]\n  [Algebra.FormallyEtale A L] [Module.Free A \u03a9[A\u2044k]], Module.finrank L \u03a9[L\u2044k] = Module.finrank A \u03a9[A\u2044k]"
   },
   "Singularity.Algebra.finrank_kaehler_le_card": {
    "axioms": [
@@ -6543,6 +6697,28 @@
    "line": 95,
    "type": "\u2200 {k : Type u_1} {K : Type u_2} [inst : Field k] [inst_1 : Field K] [inst_2 : Algebra k K] {p : \u2115} [CharP K p]\n  {B : Finset K}, Singularity.Algebra.IsPBasis k p B \u2192 Module.finrank K \u03a9[K\u2044k] \u2264 B.card"
   },
+  "Singularity.Algebra.finrank_kaehler_of_algebraicIndependent": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/PBasisSeparable.lean",
+   "kind": "theorem",
+   "line": 270,
+   "type": "\u2200 {p : \u2115} {k : Type u_1} {K : Type u_2} {\u03c3 : Type u_3} [inst : Field k] [inst_1 : Field K] [inst_2 : Algebra k K]\n  [inst_3 : Fintype \u03c3] {t : \u03c3 \u2192 K} [hp : Fact (Nat.Prime p)] [CharP K p],\n  AlgebraicIndependent k t \u2192\n    \u2200 [Algebra.IsSeparable (\u21a5(IntermediateField.adjoin k (Set.range t))) K], Module.finrank K \u03a9[K\u2044k] = Fintype.card \u03c3"
+  },
+  "Singularity.Algebra.finrank_kaehler_of_perfectField": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/SeparatingBasis.lean",
+   "kind": "theorem",
+   "line": 122,
+   "type": "\u2200 {p : \u2115} {k : Type u_1} {K : Type u_2} [inst : Field k] [inst_1 : Field K] [inst_2 : Algebra k K] [Fact (Nat.Prime p)]\n  [PerfectField k] [CharP K p] [Algebra.EssFiniteType k K] {n : \u2115}, Algebra.trdeg k K = \u2191n \u2192 Module.finrank K \u03a9[K\u2044k] = n"
+  },
   "Singularity.Algebra.finrank_pSubring_eq": {
    "axioms": [
     "Classical.choice",
@@ -6553,6 +6729,17 @@
    "kind": "theorem",
    "line": 45,
    "type": "\u2200 {k : Type u_1} {K : Type u_2} [inst : Field k] [inst_1 : Field K] [inst_2 : Algebra k K] {p : \u2115} {B : Finset K},\n  Singularity.Algebra.IsPBasis k p B \u2192 Module.finrank (\u21a5(Singularity.Algebra.pSubring k p)) K = p ^ B.card"
+  },
+  "Singularity.Algebra.finrank_pSubring_of_algebraicIndependent": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/PBasisSeparable.lean",
+   "kind": "theorem",
+   "line": 261,
+   "type": "\u2200 {p : \u2115} {k : Type u_1} {K : Type u_2} {\u03c3 : Type u_3} [inst : Field k] [inst_1 : Field K] [inst_2 : Algebra k K]\n  [inst_3 : Fintype \u03c3] {t : \u03c3 \u2192 K} [hp : Fact (Nat.Prime p)] [CharP K p],\n  AlgebraicIndependent k t \u2192\n    \u2200 [Algebra.IsSeparable (\u21a5(IntermediateField.adjoin k (Set.range t))) K],\n      Module.finrank (\u21a5(Singularity.Algebra.pSubring k p)) K = p ^ Fintype.card \u03c3"
   },
   "Singularity.Algebra.finrank_pSubring_ratFunc": {
    "axioms": [
@@ -6586,6 +6773,17 @@
    "kind": "theorem",
    "line": 172,
    "type": "\u2200 (\u03c3 : Type u_1) (K : Type u_2) [inst : CommRing K] [inst_1 : Fintype \u03c3] [DecidableEq \u03c3] [Nontrivial K] {q : \u2115},\n  0 < q \u2192\n    Module.Free (\u21a5(Singularity.Algebra.powSubalgebraPoly \u03c3 K q)) (MvPolynomial \u03c3 K) \u2227\n      Module.finrank (\u21a5(Singularity.Algebra.powSubalgebraPoly \u03c3 K q)) (MvPolynomial \u03c3 K) = q ^ Fintype.card \u03c3"
+  },
+  "Singularity.Algebra.finrank_subring_congr": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/PBasisSeparable.lean",
+   "kind": "theorem",
+   "line": 298,
+   "type": "\u2200 {K : Type u_2} [inst : Field K] {S T : Subring K}, S = T \u2192 Module.finrank (\u21a5S) K = Module.finrank (\u21a5T) K"
   },
   "Singularity.Algebra.flat_adicCompletion": {
    "axioms": [
@@ -7999,6 +8197,17 @@
    "line": 47,
    "type": "\u2200 {A : \u2115 \u2192 Type u_1} {B : \u2115 \u2192 Type u_2} [inst : (n : \u2115) \u2192 AddCommGroup (A n)] [inst_1 : (n : \u2115) \u2192 AddCommGroup (B n)]\n  {tA : (n : \u2115) \u2192 A (n + 1) \u2192+ A n} {f : (n : \u2115) \u2192 A n \u2192+ B n},\n  (\u2200 (n : \u2115), Function.Injective \u21d1(f n)) \u2192 Set.InjOn (Singularity.Algebra.invLimMap f) (Singularity.Algebra.invLim tA)"
   },
+  "Singularity.Algebra.injective_algebraMap_X": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/PBasisSeparable.lean",
+   "kind": "theorem",
+   "line": 175,
+   "type": "\u2200 (k : Type u_1) (\u03c3 : Type u_2) (E : Type u_3) [inst : Field k] [inst_1 : Field E]\n  [inst_2 : Algebra (MvPolynomial \u03c3 k) E] [IsFractionRing (MvPolynomial \u03c3 k) E],\n  Function.Injective fun i => (algebraMap (MvPolynomial \u03c3 k) E) (MvPolynomial.X i)"
+  },
   "Singularity.Algebra.injective_frobenius_iff_isReduced": {
    "axioms": [
     "Classical.choice",
@@ -8031,6 +8240,17 @@
    "kind": "theorem",
    "line": 121,
    "type": "\u2200 {K : Type u_3} [inst : Field K] {S : Type u_4} [inst_1 : CommRing S] {n : \u2115},\n  ringKrullDim S = \u2191n \u2192 \u2200 (\u03c6 : MvPowerSeries (Fin n) K \u2192+* S), Function.Surjective \u21d1\u03c6 \u2192 Function.Injective \u21d1\u03c6"
+  },
+  "Singularity.Algebra.injective_ringHom_wittVector_of_natCast_ne_zero": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/CohenUnique.lean",
+   "kind": "theorem",
+   "line": 61,
+   "type": "\u2200 (p : \u2115) [inst : Fact (Nat.Prime p)] {k : Type u} [inst_1 : Field k] [CharP k p] [PerfectRing k p] {C : Type v}\n  [inst_4 : CommRing C] [IsDomain C], \u2191p \u2260 0 \u2192 \u2200 (\u03c6 : WittVector p k \u2192+* C), Function.Injective \u21d1\u03c6"
   },
   "Singularity.Algebra.instAddCommGroupFrobeniusPush": {
    "axioms": [
@@ -8798,7 +9018,7 @@
    ],
    "file": "Singularity/Algebra/NagataProposition.lean",
    "kind": "theorem",
-   "line": 64,
+   "line": 63,
    "type": "\u2200 {R : Type u_1} {A : Type u_2} [inst : CommRing R] [inst_1 : CommRing A] [inst_2 : Algebra R A] {n : \u2115},\n  0 < n \u2192 \u2200 {f : A} {c : R}, f ^ n = (algebraMap R A) c \u2192 IsIntegral R f"
   },
   "Singularity.Algebra.isIntegral_pSubring": {
@@ -9273,6 +9493,50 @@
    "kind": "theorem",
    "line": 340,
    "type": "\u2200 (k : Type u) [inst : Field k] [PerfectField k] (R : Type u) [inst_2 : CommRing R] [inst_3 : Algebra k R]\n  [Algebra.FiniteType k R], IsOpen (Singularity.Algebra.regularLocus R)"
+  },
+  "Singularity.Algebra.isPBasis_image_X": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/PBasisSeparable.lean",
+   "kind": "theorem",
+   "line": 179,
+   "type": "\u2200 {p : \u2115} (k : Type u_1) (\u03c3 : Type u_2) (E : Type u_3) [inst : Field k] [inst_1 : Fintype \u03c3] [inst_2 : Field E]\n  [inst_3 : Algebra (MvPolynomial \u03c3 k) E] [IsFractionRing (MvPolynomial \u03c3 k) E] [inst_5 : Algebra k E]\n  [IsScalarTower k (MvPolynomial \u03c3 k) E] [hp : Fact (Nat.Prime p)] [CharP E p] [inst_8 : DecidableEq E],\n  Singularity.Algebra.IsPBasis k p\n    (Finset.image (fun i => (algebraMap (MvPolynomial \u03c3 k) E) (MvPolynomial.X i)) Finset.univ)"
+  },
+  "Singularity.Algebra.isPBasis_of_adjoin_eq_top": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/PBasisSeparable.lean",
+   "kind": "theorem",
+   "line": 92,
+   "type": "\u2200 {p : \u2115} {k : Type u_1} {K : Type u_2} [inst : Field k] [inst_1 : Field K] [inst_2 : Algebra k K]\n  [hp : Fact (Nat.Prime p)] [CharP K p] {B : Finset K},\n  IntermediateField.adjoin \u21a5(Singularity.Algebra.pSubring k p) \u2191B = \u22a4 \u2192\n    Module.finrank K \u03a9[K\u2044k] = B.card \u2192 Singularity.Algebra.IsPBasis k p B"
+  },
+  "Singularity.Algebra.isPBasis_of_algebraicIndependent": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/PBasisSeparable.lean",
+   "kind": "theorem",
+   "line": 248,
+   "type": "\u2200 {p : \u2115} {k : Type u_1} {K : Type u_2} {\u03c3 : Type u_3} [inst : Field k] [inst_1 : Field K] [inst_2 : Algebra k K]\n  [inst_3 : Fintype \u03c3] {t : \u03c3 \u2192 K} [hp : Fact (Nat.Prime p)] [CharP K p] [inst_5 : DecidableEq K],\n  AlgebraicIndependent k t \u2192\n    \u2200 [Algebra.IsSeparable (\u21a5(IntermediateField.adjoin k (Set.range t))) K],\n      Singularity.Algebra.IsPBasis k p (Finset.image t Finset.univ)"
+  },
+  "Singularity.Algebra.isPBasis_of_isSeparable_fractionRing": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/PBasisSeparable.lean",
+   "kind": "theorem",
+   "line": 209,
+   "type": "\u2200 {p : \u2115} (k : Type u_1) (\u03c3 : Type u_2) (E : Type u_3) [inst : Field k] [inst_1 : Fintype \u03c3] [inst_2 : Field E]\n  [inst_3 : Algebra (MvPolynomial \u03c3 k) E] [IsFractionRing (MvPolynomial \u03c3 k) E] [inst_5 : Algebra k E]\n  [IsScalarTower k (MvPolynomial \u03c3 k) E] {K : Type u_4} [inst_7 : Field K] [inst_8 : Algebra E K] [inst_9 : Algebra k K]\n  [IsScalarTower k E K] [hp : Fact (Nat.Prime p)] [CharP K p] [Algebra.IsSeparable E K] [inst_13 : DecidableEq K],\n  Singularity.Algebra.IsPBasis k p\n    (Finset.image (fun i => (algebraMap E K) ((algebraMap (MvPolynomial \u03c3 k) E) (MvPolynomial.X i))) Finset.univ)"
   },
   "Singularity.Algebra.isPBasis_ratFunc_X": {
    "axioms": [
@@ -9955,6 +10219,17 @@
    "kind": "theorem",
    "line": 106,
    "type": "\u2200 {\u03c3 : Type u_1} {k : Type u_2} [inst : Field k] {i j l : \u03c3},\n  j \u2260 i \u2192\n    l \u2260 i \u2192\n      \u2200 {n : \u2115},\n        n \u2260 0 \u2192\n          IsRegular\n            ((Ideal.Quotient.mk (Ideal.span {MvPolynomial.X j * MvPolynomial.X l - MvPolynomial.X i ^ n}))\n              (MvPolynomial.X i))"
+  },
+  "Singularity.Algebra.isSeparable_adjoin_of_eq": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/SeparatingBasis.lean",
+   "kind": "theorem",
+   "line": 43,
+   "type": "\u2200 {k : Type u_1} {K : Type u_2} [inst : Field k] [inst_1 : Field K] [inst_2 : Algebra k K] {S T : Set K},\n  S = T \u2192\n    \u2200 [Algebra.IsSeparable (\u21a5(IntermediateField.adjoin k S)) K], Algebra.IsSeparable (\u21a5(IntermediateField.adjoin k T)) K"
   },
   "Singularity.Algebra.isSeparable_fractionRing_of_isFractionRing": {
    "axioms": [
@@ -10921,6 +11196,50 @@
    "line": 261,
    "type": "\u2200 {S : Type u} [inst : CommRing S] [inst_1 : IsRegularLocalRing S] {f : S},\n  f \u2208 IsLocalRing.maximalIdeal S \u2192\n    f \u2209 IsLocalRing.maximalIdeal S ^ 2 \u2192\n      \u2200 (N : \u2115) {g : S}, f * g \u2208 IsLocalRing.maximalIdeal S ^ (N + 1) \u2192 g \u2208 IsLocalRing.maximalIdeal S ^ N"
   },
+  "Singularity.Algebra.mem_nagataRingBase": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/NagataRing.lean",
+   "kind": "theorem",
+   "line": 115,
+   "type": "\u2200 (k : Type u_1) [inst : Field k] (p : \u2115) [hp : Fact (Nat.Prime p)] [inst_1 : CharP k p] {f : PowerSeries k},\n  f \u2208 Singularity.Algebra.nagataRingBase k p \u2194\n    \u2200 (n : \u2115), (PowerSeries.coeff n) f \u2208 Singularity.Algebra.nagataRingPowField k p"
+  },
+  "Singularity.Algebra.mem_nagataRingPowField": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/NagataRing.lean",
+   "kind": "theorem",
+   "line": 68,
+   "type": "\u2200 (k : Type u_1) [inst : Field k] (p : \u2115) [hp : Fact (Nat.Prime p)] [inst_1 : CharP k p] {a : k},\n  a \u2208 Singularity.Algebra.nagataRingPowField k p \u2194 \u2203 b, b ^ p = a"
+  },
+  "Singularity.Algebra.mem_nagataRingUnion": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/NagataRing.lean",
+   "kind": "theorem",
+   "line": 154,
+   "type": "\u2200 (k : Type u_1) [inst : Field k] (p : \u2115) [hp : Fact (Nat.Prime p)] [inst_1 : CharP k p] {f : PowerSeries k},\n  f \u2208 Singularity.Algebra.nagataRingUnion k p \u2194\n    \u2203 s,\n      s.Finite \u2227 \u2200 (n : \u2115), (PowerSeries.coeff n) f \u2208 Algebra.adjoin (\u21a5(Singularity.Algebra.nagataRingPowField k p)) s"
+  },
+  "Singularity.Algebra.mem_nagataRing_iff": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/NagataRing.lean",
+   "kind": "theorem",
+   "line": 202,
+   "type": "\u2200 (k : Type u_1) [inst : Field k] (p : \u2115) [hp : Fact (Nat.Prime p)] [inst_1 : CharP k p] {f : PowerSeries k},\n  f \u2208 Singularity.Algebra.nagataRing k p \u2194\n    \u2203 s,\n      s.Finite \u2227 \u2200 (n : \u2115), (PowerSeries.coeff n) f \u2208 Algebra.adjoin (\u21a5(Singularity.Algebra.nagataRingPowField k p)) s"
+  },
   "Singularity.Algebra.mem_of_eq_span": {
    "axioms": [
     "Quot.sound",
@@ -11136,7 +11455,7 @@
    ],
    "file": "Singularity/Algebra/NagataProposition.lean",
    "kind": "theorem",
-   "line": 43,
+   "line": 42,
    "type": "\u2200 {R : Type u_1} {A : Type u_2} {B : Type u_3} [inst : CommRing R] [inst_1 : CommRing A] [inst_2 : CommRing B]\n  [inst_3 : Algebra R A] [inst_4 : Algebra R B] [Module.FaithfullyFlat R B] {a : A} {b : B},\n  a \u2297\u209c[R] 1 = 1 \u2297\u209c[R] b \u2192 a \u2208 Set.range \u21d1(algebraMap R A)"
   },
   "Singularity.Algebra.mem_regularLocus": {
@@ -11369,6 +11688,732 @@
    "line": 461,
    "type": "{\u03c3 : Type u_1} \u2192\n  {L : Type u_2} \u2192\n    {K : Type u_3} \u2192\n      {\u03b9 : Type u_4} \u2192\n        [inst : CommRing L] \u2192\n          [inst_1 : CommRing K] \u2192\n            [inst_2 : Algebra L K] \u2192\n              [Fintype \u03b9] \u2192 Module.Basis \u03b9 L K \u2192 MvPowerSeries \u03c3 K \u2243\u2097[MvPowerSeries \u03c3 L] \u03b9 \u2192 MvPowerSeries \u03c3 L"
   },
+  "Singularity.Algebra.nagataRing": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/NagataRing.lean",
+   "kind": "def",
+   "line": 119,
+   "type": "(k : Type u_1) \u2192 [inst : Field k] \u2192 (p : \u2115) \u2192 [hp : Fact (Nat.Prime p)] \u2192 [CharP k p] \u2192 Subring (PowerSeries k)"
+  },
+  "Singularity.Algebra.nagataRingAdicCompletionEquiv": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/NagataRingFibre.lean",
+   "kind": "def",
+   "line": 181,
+   "type": "(k : Type u_1) \u2192\n  [inst : Field k] \u2192\n    (p : \u2115) \u2192\n      [hp : Fact (Nat.Prime p)] \u2192\n        [inst_1 : CharP k p] \u2192\n          AdicCompletion (IsLocalRing.maximalIdeal \u21a5(Singularity.Algebra.nagataRing k p))\n              \u21a5(Singularity.Algebra.nagataRing k p) \u2243+*\n            PowerSeries k"
+  },
+  "Singularity.Algebra.nagataRingAdicCompletionEquiv_algebraMap": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/NagataRingFibre.lean",
+   "kind": "theorem",
+   "line": 188,
+   "type": "\u2200 (k : Type u_1) [inst : Field k] (p : \u2115) [hp : Fact (Nat.Prime p)] [inst_1 : CharP k p]\n  (a : \u21a5(Singularity.Algebra.nagataRing k p)),\n  (Singularity.Algebra.nagataRingAdicCompletionEquiv k p)\n      ((algebraMap (\u21a5(Singularity.Algebra.nagataRing k p))\n          (AdicCompletion (IsLocalRing.maximalIdeal \u21a5(Singularity.Algebra.nagataRing k p))\n            \u21a5(Singularity.Algebra.nagataRing k p)))\n        a) =\n    \u2191a"
+  },
+  "Singularity.Algebra.nagataRingBase": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/NagataRing.lean",
+   "kind": "def",
+   "line": 81,
+   "type": "(k : Type u_1) \u2192 [inst : Field k] \u2192 (p : \u2115) \u2192 [hp : Fact (Nat.Prime p)] \u2192 [CharP k p] \u2192 Subring (PowerSeries k)"
+  },
+  "Singularity.Algebra.nagataRingBase_X_mem": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/NagataRing.lean",
+   "kind": "theorem",
+   "line": 208,
+   "type": "\u2200 (k : Type u_1) [inst : Field k] (p : \u2115) [hp : Fact (Nat.Prime p)] [inst_1 : CharP k p],\n  PowerSeries.X \u2208 Singularity.Algebra.nagataRingBase k p"
+  },
+  "Singularity.Algebra.nagataRingBase_le": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/NagataRing.lean",
+   "kind": "theorem",
+   "line": 158,
+   "type": "\u2200 (k : Type u_1) [inst : Field k] (p : \u2115) [hp : Fact (Nat.Prime p)] [inst_1 : CharP k p],\n  Singularity.Algebra.nagataRingBase k p \u2264 Singularity.Algebra.nagataRing k p"
+  },
+  "Singularity.Algebra.nagataRingBase_pow_mem": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/NagataRing.lean",
+   "kind": "theorem",
+   "line": 220,
+   "type": "\u2200 (k : Type u_1) [inst : Field k] (p : \u2115) [hp : Fact (Nat.Prime p)] [inst_1 : CharP k p] (f : PowerSeries k),\n  f ^ p \u2208 Singularity.Algebra.nagataRingBase k p"
+  },
+  "Singularity.Algebra.nagataRingCompletionToPowerSeries": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/NagataRingFibre.lean",
+   "kind": "def",
+   "line": 127,
+   "type": "(k : Type u_1) \u2192\n  [inst : Field k] \u2192\n    (p : \u2115) \u2192\n      [hp : Fact (Nat.Prime p)] \u2192\n        [inst_1 : CharP k p] \u2192\n          AdicCompletion (IsLocalRing.maximalIdeal \u21a5(Singularity.Algebra.nagataRing k p))\n              \u21a5(Singularity.Algebra.nagataRing k p) \u2192+*\n            PowerSeries k"
+  },
+  "Singularity.Algebra.nagataRingCompletionToPowerSeries_algebraMap": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/NagataRingFibre.lean",
+   "kind": "theorem",
+   "line": 144,
+   "type": "\u2200 (k : Type u_1) [inst : Field k] (p : \u2115) [hp : Fact (Nat.Prime p)] [inst_1 : CharP k p]\n  (a : \u21a5(Singularity.Algebra.nagataRing k p)),\n  (Singularity.Algebra.nagataRingCompletionToPowerSeries k p)\n      ((algebraMap (\u21a5(Singularity.Algebra.nagataRing k p))\n          (AdicCompletion (IsLocalRing.maximalIdeal \u21a5(Singularity.Algebra.nagataRing k p))\n            \u21a5(Singularity.Algebra.nagataRing k p)))\n        a) =\n    \u2191a"
+  },
+  "Singularity.Algebra.nagataRingCompletionToPowerSeries_injective": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/NagataRingFibre.lean",
+   "kind": "theorem",
+   "line": 152,
+   "type": "\u2200 (k : Type u_1) [inst : Field k] (p : \u2115) [hp : Fact (Nat.Prime p)] [inst_1 : CharP k p],\n  Function.Injective \u21d1(Singularity.Algebra.nagataRingCompletionToPowerSeries k p)"
+  },
+  "Singularity.Algebra.nagataRingCompletionToPowerSeries_mk": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/NagataRingFibre.lean",
+   "kind": "theorem",
+   "line": 134,
+   "type": "\u2200 (k : Type u_1) [inst : Field k] (p : \u2115) [hp : Fact (Nat.Prime p)] [inst_1 : CharP k p]\n  (y :\n    AdicCompletion (IsLocalRing.maximalIdeal \u21a5(Singularity.Algebra.nagataRing k p))\n      \u21a5(Singularity.Algebra.nagataRing k p))\n  (n : \u2115) (a : \u21a5(Singularity.Algebra.nagataRing k p)),\n  (AdicCompletion.eval\u2090 (IsLocalRing.maximalIdeal \u21a5(Singularity.Algebra.nagataRing k p)) n) y =\n      (Ideal.Quotient.mk (IsLocalRing.maximalIdeal \u21a5(Singularity.Algebra.nagataRing k p) ^ n)) a \u2192\n    (Ideal.Quotient.mk (Ideal.span {PowerSeries.X} ^ n))\n        ((Singularity.Algebra.nagataRingCompletionToPowerSeries k p) y) =\n      (Ideal.Quotient.mk (Ideal.span {PowerSeries.X} ^ n)) \u2191a"
+  },
+  "Singularity.Algebra.nagataRingCompletionToPowerSeries_mk\u2090": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/NagataRingFibre.lean",
+   "kind": "theorem",
+   "line": 163,
+   "type": "\u2200 (k : Type u_1) [inst : Field k] (p : \u2115) [hp : Fact (Nat.Prime p)] [inst_1 : CharP k p] (f : PowerSeries k),\n  (Singularity.Algebra.nagataRingCompletionToPowerSeries k p)\n      ((AdicCompletion.mk\u2090 (IsLocalRing.maximalIdeal \u21a5(Singularity.Algebra.nagataRing k p)))\n        (Singularity.Algebra.nagataRingTruncSeq k p f)) =\n    f"
+  },
+  "Singularity.Algebra.nagataRingCompletionToPowerSeries_surjective": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/NagataRingFibre.lean",
+   "kind": "theorem",
+   "line": 176,
+   "type": "\u2200 (k : Type u_1) [inst : Field k] (p : \u2115) [hp : Fact (Nat.Prime p)] [inst_1 : CharP k p],\n  Function.Surjective \u21d1(Singularity.Algebra.nagataRingCompletionToPowerSeries k p)"
+  },
+  "Singularity.Algebra.nagataRingExtField": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/NagataRing.lean",
+   "kind": "def",
+   "line": 448,
+   "type": "(k : Type u_1) \u2192\n  [inst : Field k] \u2192 (p : \u2115) \u2192 [hp : Fact (Nat.Prime p)] \u2192 [CharP k p] \u2192 PowerSeries k \u2192 Subfield (LaurentSeries k)"
+  },
+  "Singularity.Algebra.nagataRingExtFieldGen": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/NagataRing.lean",
+   "kind": "def",
+   "line": 457,
+   "type": "(k : Type u_1) \u2192\n  [inst : Field k] \u2192\n    (p : \u2115) \u2192\n      [hp : Fact (Nat.Prime p)] \u2192\n        [inst_1 : CharP k p] \u2192 (f : PowerSeries k) \u2192 \u21a5(Singularity.Algebra.nagataRingExtField k p f)"
+  },
+  "Singularity.Algebra.nagataRingExtFieldGen_not_mem": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/NagataRing.lean",
+   "kind": "theorem",
+   "line": 509,
+   "type": "\u2200 (k : Type u_1) [inst : Field k] (p : \u2115) [hp : Fact (Nat.Prime p)] [inst_1 : CharP k p] {f : PowerSeries k},\n  f \u2209 Singularity.Algebra.nagataRing k p \u2192\n    Singularity.Algebra.nagataRingExtFieldGen k p f \u2209\n      Set.range\n        \u21d1(algebraMap (FractionRing \u21a5(Singularity.Algebra.nagataRing k p))\n            \u21a5(Singularity.Algebra.nagataRingExtField k p f))"
+  },
+  "Singularity.Algebra.nagataRingExtFieldGen_pow": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/NagataRing.lean",
+   "kind": "theorem",
+   "line": 499,
+   "type": "\u2200 (k : Type u_1) [inst : Field k] (p : \u2115) [hp : Fact (Nat.Prime p)] [inst_1 : CharP k p] (f : PowerSeries k),\n  Singularity.Algebra.nagataRingExtFieldGen k p f ^ p =\n    (algebraMap \u21a5(Singularity.Algebra.nagataRing k p) \u21a5(Singularity.Algebra.nagataRingExtField k p f)) \u27e8f ^ p, \u22ef\u27e9"
+  },
+  "Singularity.Algebra.nagataRingExtField_algebra": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/NagataRing.lean",
+   "kind": "def",
+   "line": 465,
+   "type": "(k : Type u_1) \u2192\n  [inst : Field k] \u2192\n    (p : \u2115) \u2192\n      [hp : Fact (Nat.Prime p)] \u2192\n        [inst_1 : CharP k p] \u2192\n          (f : PowerSeries k) \u2192\n            Algebra \u21a5(Singularity.Algebra.nagataRing k p) \u21a5(Singularity.Algebra.nagataRingExtField k p f)"
+  },
+  "Singularity.Algebra.nagataRingExtField_algebraFraction": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/NagataRing.lean",
+   "kind": "def",
+   "line": 461,
+   "type": "(k : Type u_1) \u2192\n  [inst : Field k] \u2192\n    (p : \u2115) \u2192\n      [hp : Fact (Nat.Prime p)] \u2192\n        [inst_1 : CharP k p] \u2192\n          (f : PowerSeries k) \u2192\n            Algebra (FractionRing \u21a5(Singularity.Algebra.nagataRing k p)) \u21a5(Singularity.Algebra.nagataRingExtField k p f)"
+  },
+  "Singularity.Algebra.nagataRingExtField_isScalarTower": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/NagataRing.lean",
+   "kind": "theorem",
+   "line": 470,
+   "type": "\u2200 (k : Type u_1) [inst : Field k] (p : \u2115) [hp : Fact (Nat.Prime p)] [inst_1 : CharP k p] (f : PowerSeries k),\n  IsScalarTower (\u21a5(Singularity.Algebra.nagataRing k p)) (FractionRing \u21a5(Singularity.Algebra.nagataRing k p))\n    \u21a5(Singularity.Algebra.nagataRingExtField k p f)"
+  },
+  "Singularity.Algebra.nagataRingExtField_pow_mem": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/NagataRing.lean",
+   "kind": "theorem",
+   "line": 479,
+   "type": "\u2200 (k : Type u_1) [inst : Field k] (p : \u2115) [hp : Fact (Nat.Prime p)] [inst_1 : CharP k p] (f : PowerSeries k)\n  (y : \u21a5(Singularity.Algebra.nagataRingExtField k p f)),\n  \u2203 x,\n    (algebraMap (FractionRing \u21a5(Singularity.Algebra.nagataRing k p)) \u21a5(Singularity.Algebra.nagataRingExtField k p f))\n        x =\n      y ^ p"
+  },
+  "Singularity.Algebra.nagataRingFractionToLaurent": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/NagataRing.lean",
+   "kind": "def",
+   "line": 438,
+   "type": "(k : Type u_1) \u2192\n  [inst : Field k] \u2192\n    (p : \u2115) \u2192\n      [hp : Fact (Nat.Prime p)] \u2192\n        [inst_1 : CharP k p] \u2192 FractionRing \u21a5(Singularity.Algebra.nagataRing k p) \u2192+* LaurentSeries k"
+  },
+  "Singularity.Algebra.nagataRingFractionToLaurent_algebraMap": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/NagataRing.lean",
+   "kind": "theorem",
+   "line": 443,
+   "type": "\u2200 (k : Type u_1) [inst : Field k] (p : \u2115) [hp : Fact (Nat.Prime p)] [inst_1 : CharP k p]\n  (c : \u21a5(Singularity.Algebra.nagataRing k p)),\n  (Singularity.Algebra.nagataRingFractionToLaurent k p)\n      ((algebraMap (\u21a5(Singularity.Algebra.nagataRing k p)) (FractionRing \u21a5(Singularity.Algebra.nagataRing k p))) c) =\n    (HahnSeries.ofPowerSeries \u2124 k) \u2191c"
+  },
+  "Singularity.Algebra.nagataRingFractionToLaurent_mem": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/NagataRing.lean",
+   "kind": "theorem",
+   "line": 453,
+   "type": "\u2200 (k : Type u_1) [inst : Field k] (p : \u2115) [hp : Fact (Nat.Prime p)] [inst_1 : CharP k p] (f : PowerSeries k)\n  (x : FractionRing \u21a5(Singularity.Algebra.nagataRing k p)),\n  (Singularity.Algebra.nagataRingFractionToLaurent k p) x \u2208 Singularity.Algebra.nagataRingExtField k p f"
+  },
+  "Singularity.Algebra.nagataRingPowField": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/NagataRing.lean",
+   "kind": "def",
+   "line": 65,
+   "type": "(k : Type u_1) \u2192 [inst : Field k] \u2192 (p : \u2115) \u2192 [hp : Fact (Nat.Prime p)] \u2192 [CharP k p] \u2192 Subfield k"
+  },
+  "Singularity.Algebra.nagataRingPowField.congr_simp": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/NagataRing.lean",
+   "kind": "theorem",
+   "line": 0,
+   "type": "\u2200 (k : Type u_1) [inst : Field k] (p p_1 : \u2115) (e_p : p = p_1) [hp : Fact (Nat.Prime p)] [inst_1 : CharP k p],\n  Singularity.Algebra.nagataRingPowField k p = Singularity.Algebra.nagataRingPowField k p_1"
+  },
+  "Singularity.Algebra.nagataRingPowField_isIntegral": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/NagataRing.lean",
+   "kind": "theorem",
+   "line": 74,
+   "type": "\u2200 (k : Type u_1) [inst : Field k] (p : \u2115) [hp : Fact (Nat.Prime p)] [inst_1 : CharP k p] (a : k),\n  IsIntegral (\u21a5(Singularity.Algebra.nagataRingPowField k p)) a"
+  },
+  "Singularity.Algebra.nagataRingPowField_pow_mem": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/NagataRing.lean",
+   "kind": "theorem",
+   "line": 71,
+   "type": "\u2200 (k : Type u_1) [inst : Field k] (p : \u2115) [hp : Fact (Nat.Prime p)] [inst_1 : CharP k p] (a : k),\n  a ^ p \u2208 Singularity.Algebra.nagataRingPowField k p"
+  },
+  "Singularity.Algebra.nagataRingToLaurent": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/NagataRing.lean",
+   "kind": "def",
+   "line": 431,
+   "type": "(k : Type u_1) \u2192\n  [inst : Field k] \u2192\n    (p : \u2115) \u2192\n      [hp : Fact (Nat.Prime p)] \u2192 [inst_1 : CharP k p] \u2192 \u21a5(Singularity.Algebra.nagataRing k p) \u2192+* LaurentSeries k"
+  },
+  "Singularity.Algebra.nagataRingToLaurent_injective": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/NagataRing.lean",
+   "kind": "theorem",
+   "line": 435,
+   "type": "\u2200 (k : Type u_1) [inst : Field k] (p : \u2115) [hp : Fact (Nat.Prime p)] [inst_1 : CharP k p],\n  Function.Injective \u21d1(Singularity.Algebra.nagataRingToLaurent k p)"
+  },
+  "Singularity.Algebra.nagataRingTruncSeq": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/NagataRingFibre.lean",
+   "kind": "def",
+   "line": 111,
+   "type": "(k : Type u_1) \u2192\n  [inst : Field k] \u2192\n    (p : \u2115) \u2192\n      [hp : Fact (Nat.Prime p)] \u2192\n        [inst_1 : CharP k p] \u2192\n          PowerSeries k \u2192\n            AdicCompletion.AdicCauchySequence (IsLocalRing.maximalIdeal \u21a5(Singularity.Algebra.nagataRing k p))\n              \u21a5(Singularity.Algebra.nagataRing k p)"
+  },
+  "Singularity.Algebra.nagataRingUnion": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/NagataRing.lean",
+   "kind": "def",
+   "line": 123,
+   "type": "(k : Type u_1) \u2192 [inst : Field k] \u2192 (p : \u2115) \u2192 [hp : Fact (Nat.Prime p)] \u2192 [CharP k p] \u2192 Subring (PowerSeries k)"
+  },
+  "Singularity.Algebra.nagataRingUnion_le": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/NagataRing.lean",
+   "kind": "theorem",
+   "line": 176,
+   "type": "\u2200 (k : Type u_1) [inst : Field k] (p : \u2115) [hp : Fact (Nat.Prime p)] [inst_1 : CharP k p],\n  Singularity.Algebra.nagataRingUnion k p \u2264 Singularity.Algebra.nagataRing k p"
+  },
+  "Singularity.Algebra.nagataRingX": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/NagataRing.lean",
+   "kind": "def",
+   "line": 242,
+   "type": "(k : Type u_1) \u2192\n  [inst : Field k] \u2192 (p : \u2115) \u2192 [hp : Fact (Nat.Prime p)] \u2192 [inst_1 : CharP k p] \u2192 \u21a5(Singularity.Algebra.nagataRing k p)"
+  },
+  "Singularity.Algebra.nagataRingX_pow_dvd_iff": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/NagataRing.lean",
+   "kind": "theorem",
+   "line": 344,
+   "type": "\u2200 (k : Type u_1) [inst : Field k] (p : \u2115) [hp : Fact (Nat.Prime p)] [inst_1 : CharP k p]\n  {a : \u21a5(Singularity.Algebra.nagataRing k p)} {n : \u2115},\n  Singularity.Algebra.nagataRingX k p ^ n \u2223 a \u2194 PowerSeries.X ^ n \u2223 \u2191a"
+  },
+  "Singularity.Algebra.nagataRing_C_mem": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/NagataRing.lean",
+   "kind": "theorem",
+   "line": 161,
+   "type": "\u2200 (k : Type u_1) [inst : Field k] (p : \u2115) [hp : Fact (Nat.Prime p)] [inst_1 : CharP k p] (a : k),\n  PowerSeries.C a \u2208 Singularity.Algebra.nagataRing k p"
+  },
+  "Singularity.Algebra.nagataRing_X_mem": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/NagataRing.lean",
+   "kind": "theorem",
+   "line": 216,
+   "type": "\u2200 (k : Type u_1) [inst : Field k] (p : \u2115) [hp : Fact (Nat.Prime p)] [inst_1 : CharP k p],\n  PowerSeries.X \u2208 Singularity.Algebra.nagataRing k p"
+  },
+  "Singularity.Algebra.nagataRing_X_pow_dvd_sub_trunc": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/NagataRingFibre.lean",
+   "kind": "theorem",
+   "line": 103,
+   "type": "\u2200 (k : Type u_1) [inst : Field k] (f : PowerSeries k) (n : \u2115), PowerSeries.X ^ n \u2223 f - \u2191((PowerSeries.trunc n) f)"
+  },
+  "Singularity.Algebra.nagataRing_charP": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/NagataRing.lean",
+   "kind": "theorem",
+   "line": 249,
+   "type": "\u2200 (k : Type u_1) [inst : Field k] (p : \u2115) [hp : Fact (Nat.Prime p)] [inst_1 : CharP k p],\n  CharP (\u21a5(Singularity.Algebra.nagataRing k p)) p"
+  },
+  "Singularity.Algebra.nagataRing_coe_polynomial_mem": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/NagataRing.lean",
+   "kind": "theorem",
+   "line": 231,
+   "type": "\u2200 (k : Type u_1) [inst : Field k] (p : \u2115) [hp : Fact (Nat.Prime p)] [inst_1 : CharP k p] (q : Polynomial k),\n  \u2191q \u2208 Singularity.Algebra.nagataRing k p"
+  },
+  "Singularity.Algebra.nagataRing_eq_union": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/NagataRing.lean",
+   "kind": "theorem",
+   "line": 198,
+   "type": "\u2200 (k : Type u_1) [inst : Field k] (p : \u2115) [hp : Fact (Nat.Prime p)] [inst_1 : CharP k p],\n  Singularity.Algebra.nagataRing k p = Singularity.Algebra.nagataRingUnion k p"
+  },
+  "Singularity.Algebra.nagataRing_exists_adicCompletion_pow_eq": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/NagataRing.lean",
+   "kind": "theorem",
+   "line": 395,
+   "type": "\u2200 (k : Type u_1) [inst : Field k] (p : \u2115) [hp : Fact (Nat.Prime p)] [inst_1 : CharP k p] (f : PowerSeries k),\n  \u2203 g,\n    g ^ p =\n      (algebraMap (\u21a5(Singularity.Algebra.nagataRing k p))\n          (AdicCompletion (IsLocalRing.maximalIdeal \u21a5(Singularity.Algebra.nagataRing k p))\n            \u21a5(Singularity.Algebra.nagataRing k p)))\n        \u27e8f ^ p, \u22ef\u27e9"
+  },
+  "Singularity.Algebra.nagataRing_exists_eq_X_pow_mul": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/NagataRing.lean",
+   "kind": "theorem",
+   "line": 307,
+   "type": "\u2200 (k : Type u_1) [inst : Field k] (p : \u2115) [hp : Fact (Nat.Prime p)] [inst_1 : CharP k p] {a : PowerSeries k},\n  a \u2208 Singularity.Algebra.nagataRing k p \u2192 a \u2260 0 \u2192 \u2203 n u, PowerSeries.X ^ n * \u2191\u2191u = a"
+  },
+  "Singularity.Algebra.nagataRing_exists_not_finite_integralClosure": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/NagataRing.lean",
+   "kind": "theorem",
+   "line": 551,
+   "type": "\u2200 (k : Type u_1) [inst : Field k] (p : \u2115) [hp : Fact (Nat.Prime p)] [inst_1 : CharP k p],\n  \u00acModule.Finite (\u21a5(Singularity.Algebra.nagataRingPowField k p)) k \u2192\n    \u2203 f \u2209 Singularity.Algebra.nagataRing k p,\n      \u00acModule.Finite \u21a5(Singularity.Algebra.nagataRing k p)\n          \u21a5(integralClosure \u21a5(Singularity.Algebra.nagataRing k p) \u21a5(Singularity.Algebra.nagataRingExtField k p f))"
+  },
+  "Singularity.Algebra.nagataRing_exists_not_mem": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/NagataRing.lean",
+   "kind": "theorem",
+   "line": 371,
+   "type": "\u2200 (k : Type u_1) [inst : Field k] (p : \u2115) [hp : Fact (Nat.Prime p)] [inst_1 : CharP k p],\n  \u00acModule.Finite (\u21a5(Singularity.Algebra.nagataRingPowField k p)) k \u2192 \u2203 f, f \u2209 Singularity.Algebra.nagataRing k p"
+  },
+  "Singularity.Algebra.nagataRing_irreducible_X": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/NagataRing.lean",
+   "kind": "theorem",
+   "line": 318,
+   "type": "\u2200 (k : Type u_1) [inst : Field k] (p : \u2115) [hp : Fact (Nat.Prime p)] [inst_1 : CharP k p],\n  Irreducible (Singularity.Algebra.nagataRingX k p)"
+  },
+  "Singularity.Algebra.nagataRing_isDiscreteValuationRing": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/NagataRing.lean",
+   "kind": "theorem",
+   "line": 327,
+   "type": "\u2200 (k : Type u_1) [inst : Field k] (p : \u2115) [hp : Fact (Nat.Prime p)] [inst_1 : CharP k p],\n  IsDiscreteValuationRing \u21a5(Singularity.Algebra.nagataRing k p)"
+  },
+  "Singularity.Algebra.nagataRing_isUnit_iff": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/NagataRing.lean",
+   "kind": "theorem",
+   "line": 298,
+   "type": "\u2200 (k : Type u_1) [inst : Field k] (p : \u2115) [hp : Fact (Nat.Prime p)] [inst_1 : CharP k p]\n  (a : \u21a5(Singularity.Algebra.nagataRing k p)), IsUnit a \u2194 PowerSeries.constantCoeff \u2191a \u2260 0"
+  },
+  "Singularity.Algebra.nagataRing_isUnit_of_constantCoeff_ne_zero": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/NagataRing.lean",
+   "kind": "theorem",
+   "line": 266,
+   "type": "\u2200 (k : Type u_1) [inst : Field k] (p : \u2115) [hp : Fact (Nat.Prime p)] [inst_1 : CharP k p] {a : PowerSeries k}\n  (ha : a \u2208 Singularity.Algebra.nagataRing k p), PowerSeries.constantCoeff a \u2260 0 \u2192 IsUnit \u27e8a, ha\u27e9"
+  },
+  "Singularity.Algebra.nagataRing_laurent_charP": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/NagataRing.lean",
+   "kind": "theorem",
+   "line": 475,
+   "type": "\u2200 (k : Type u_1) [inst : Field k] (p : \u2115) [CharP k p], CharP (LaurentSeries k) p"
+  },
+  "Singularity.Algebra.nagataRing_le_union": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/NagataRing.lean",
+   "kind": "theorem",
+   "line": 164,
+   "type": "\u2200 (k : Type u_1) [inst : Field k] (p : \u2115) [hp : Fact (Nat.Prime p)] [inst_1 : CharP k p],\n  Singularity.Algebra.nagataRing k p \u2264 Singularity.Algebra.nagataRingUnion k p"
+  },
+  "Singularity.Algebra.nagataRing_map_maximalIdeal": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/NagataRingFibre.lean",
+   "kind": "theorem",
+   "line": 90,
+   "type": "\u2200 (k : Type u_1) [inst : Field k] (p : \u2115) [hp : Fact (Nat.Prime p)] [inst_1 : CharP k p],\n  Ideal.map (Singularity.Algebra.nagataRing k p).subtype\n      (IsLocalRing.maximalIdeal \u21a5(Singularity.Algebra.nagataRing k p)) =\n    Ideal.span {PowerSeries.X}"
+  },
+  "Singularity.Algebra.nagataRing_maximalIdeal": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/NagataRing.lean",
+   "kind": "theorem",
+   "line": 334,
+   "type": "\u2200 (k : Type u_1) [inst : Field k] (p : \u2115) [hp : Fact (Nat.Prime p)] [inst_1 : CharP k p],\n  IsLocalRing.maximalIdeal \u21a5(Singularity.Algebra.nagataRing k p) = Ideal.span {Singularity.Algebra.nagataRingX k p}"
+  },
+  "Singularity.Algebra.nagataRing_mem_maximalIdeal_pow": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/NagataRingFibre.lean",
+   "kind": "theorem",
+   "line": 96,
+   "type": "\u2200 (k : Type u_1) [inst : Field k] (p : \u2115) [hp : Fact (Nat.Prime p)] [inst_1 : CharP k p]\n  {a : \u21a5(Singularity.Algebra.nagataRing k p)} {n : \u2115},\n  PowerSeries.X ^ n \u2223 \u2191a \u2192 a \u2208 IsLocalRing.maximalIdeal \u21a5(Singularity.Algebra.nagataRing k p) ^ n"
+  },
+  "Singularity.Algebra.nagataRing_mem_of_X_pow_mul_mem": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/NagataRing.lean",
+   "kind": "theorem",
+   "line": 339,
+   "type": "\u2200 (k : Type u_1) [inst : Field k] (p : \u2115) [hp : Fact (Nat.Prime p)] [inst_1 : CharP k p] {f : PowerSeries k} {n : \u2115},\n  PowerSeries.X ^ n * f \u2208 Singularity.Algebra.nagataRing k p \u2192 f \u2208 Singularity.Algebra.nagataRing k p"
+  },
+  "Singularity.Algebra.nagataRing_mem_of_coeff": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/NagataRing.lean",
+   "kind": "theorem",
+   "line": 258,
+   "type": "\u2200 (k : Type u_1) [inst : Field k] (p : \u2115) [hp : Fact (Nat.Prime p)] [inst_1 : CharP k p] {a b : PowerSeries k},\n  a \u2208 Singularity.Algebra.nagataRing k p \u2192\n    \u2200 (m : \u2115),\n      (\u2200 (n : \u2115), (PowerSeries.coeff n) b = (PowerSeries.coeff (n + m)) a) \u2192 b \u2208 Singularity.Algebra.nagataRing k p"
+  },
+  "Singularity.Algebra.nagataRing_mem_of_mul_mem": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/NagataRing.lean",
+   "kind": "theorem",
+   "line": 356,
+   "type": "\u2200 (k : Type u_1) [inst : Field k] (p : \u2115) [hp : Fact (Nat.Prime p)] [inst_1 : CharP k p] {b f : PowerSeries k},\n  b \u2208 Singularity.Algebra.nagataRing k p \u2192\n    b \u2260 0 \u2192 b * f \u2208 Singularity.Algebra.nagataRing k p \u2192 f \u2208 Singularity.Algebra.nagataRing k p"
+  },
+  "Singularity.Algebra.nagataRing_not_finite_integralClosure": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/NagataRing.lean",
+   "kind": "theorem",
+   "line": 530,
+   "type": "\u2200 (k : Type u_1) [inst : Field k] (p : \u2115) [hp : Fact (Nat.Prime p)] [inst_1 : CharP k p] {f : PowerSeries k},\n  f \u2209 Singularity.Algebra.nagataRing k p \u2192\n    \u00acModule.Finite \u21a5(Singularity.Algebra.nagataRing k p)\n        \u21a5(integralClosure \u21a5(Singularity.Algebra.nagataRing k p) \u21a5(Singularity.Algebra.nagataRingExtField k p f))"
+  },
+  "Singularity.Algebra.nagataRing_not_finite_integralClosure_adjoin": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/NagataRing.lean",
+   "kind": "theorem",
+   "line": 540,
+   "type": "\u2200 (k : Type u_1) [inst : Field k] (p : \u2115) [hp : Fact (Nat.Prime p)] [inst_1 : CharP k p] {f : PowerSeries k},\n  f \u2209 Singularity.Algebra.nagataRing k p \u2192\n    \u00acModule.Finite \u21a5(\u21a5(Singularity.Algebra.nagataRing k p))[Singularity.Algebra.nagataRingExtFieldGen k p f]\n        \u21a5(integralClosure \u21a5(\u21a5(Singularity.Algebra.nagataRing k p))[Singularity.Algebra.nagataRingExtFieldGen k p f]\n            \u21a5(Singularity.Algebra.nagataRingExtField k p f))"
+  },
+  "Singularity.Algebra.nagataRing_not_isGRing": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/NagataRingFibre.lean",
+   "kind": "theorem",
+   "line": 250,
+   "type": "\u2200 (k : Type u_1) [inst : Field k] (p : \u2115) [hp : Fact (Nat.Prime p)] [inst_1 : CharP k p],\n  \u00acModule.Finite (\u21a5(Singularity.Algebra.nagataRingPowField k p)) k \u2192\n    \u00acSingularity.Algebra.IsGRing \u21a5(Singularity.Algebra.nagataRing k p)"
+  },
+  "Singularity.Algebra.nagataRing_not_isGeometricallyRegular": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/NagataRingFibre.lean",
+   "kind": "theorem",
+   "line": 219,
+   "type": "\u2200 (k : Type u_1) [inst : Field k] (p : \u2115) [hp : Fact (Nat.Prime p)] [inst_1 : CharP k p] {f : PowerSeries k},\n  f \u2209 Singularity.Algebra.nagataRing k p \u2192\n    \u00acSingularity.Algebra.IsGeometricallyRegular \u22a5.ResidueField\n        (TensorProduct \u21a5(Singularity.Algebra.nagataRing k p) \u22a5.ResidueField\n          (AdicCompletion (IsLocalRing.maximalIdeal \u21a5(Singularity.Algebra.nagataRing k p))\n            \u21a5(Singularity.Algebra.nagataRing k p)))"
+  },
+  "Singularity.Algebra.nagataRing_not_isQuasiExcellent": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/NagataRingFibre.lean",
+   "kind": "theorem",
+   "line": 255,
+   "type": "\u2200 (k : Type u_1) [inst : Field k] (p : \u2115) [hp : Fact (Nat.Prime p)] [inst_1 : CharP k p],\n  \u00acModule.Finite (\u21a5(Singularity.Algebra.nagataRingPowField k p)) k \u2192\n    \u00acSingularity.Algebra.IsQuasiExcellent \u21a5(Singularity.Algebra.nagataRing k p)"
+  },
+  "Singularity.Algebra.nagataRing_not_isRegularAlgebra": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/NagataRingFibre.lean",
+   "kind": "theorem",
+   "line": 243,
+   "type": "\u2200 (k : Type u_1) [inst : Field k] (p : \u2115) [hp : Fact (Nat.Prime p)] [inst_1 : CharP k p],\n  \u00acModule.Finite (\u21a5(Singularity.Algebra.nagataRingPowField k p)) k \u2192\n    \u00acSingularity.Algebra.IsRegularAlgebra (\u21a5(Singularity.Algebra.nagataRing k p))\n        (AdicCompletion (IsLocalRing.maximalIdeal \u21a5(Singularity.Algebra.nagataRing k p))\n          \u21a5(Singularity.Algebra.nagataRing k p))"
+  },
+  "Singularity.Algebra.nagataRing_not_isRegularAlgebra_of_not_mem": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/NagataRingFibre.lean",
+   "kind": "theorem",
+   "line": 236,
+   "type": "\u2200 (k : Type u_1) [inst : Field k] (p : \u2115) [hp : Fact (Nat.Prime p)] [inst_1 : CharP k p] {f : PowerSeries k},\n  f \u2209 Singularity.Algebra.nagataRing k p \u2192\n    \u00acSingularity.Algebra.IsRegularAlgebra (\u21a5(Singularity.Algebra.nagataRing k p))\n        (AdicCompletion (IsLocalRing.maximalIdeal \u21a5(Singularity.Algebra.nagataRing k p))\n          \u21a5(Singularity.Algebra.nagataRing k p))"
+  },
+  "Singularity.Algebra.nagataRing_pow_mem": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/NagataRing.lean",
+   "kind": "theorem",
+   "line": 227,
+   "type": "\u2200 (k : Type u_1) [inst : Field k] (p : \u2115) [hp : Fact (Nat.Prime p)] [inst_1 : CharP k p] (f : PowerSeries k),\n  f ^ p \u2208 Singularity.Algebra.nagataRing k p"
+  },
+  "Singularity.Algebra.nagataRing_pow_ne_of_not_mem": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/NagataRingFibre.lean",
+   "kind": "theorem",
+   "line": 195,
+   "type": "\u2200 (k : Type u_1) [inst : Field k] (p : \u2115) [hp : Fact (Nat.Prime p)] [inst_1 : CharP k p] {f : PowerSeries k},\n  f \u2209 Singularity.Algebra.nagataRing k p \u2192\n    \u2200 (y : \u22a5.ResidueField), y ^ p \u2260 (algebraMap \u21a5(Singularity.Algebra.nagataRing k p) \u22a5.ResidueField) \u27e8f ^ p, \u22ef\u27e9"
+  },
   "Singularity.Algebra.natCast_mem_maximalIdeal_of_charP": {
    "axioms": [
     "Classical.choice",
@@ -11390,6 +12435,16 @@
    "kind": "theorem",
    "line": 92,
    "type": "\u2200 (p : \u2115) {R : Type v} [inst : CommRing R] [inst_1 : IsLocalRing R] [CharP (IsLocalRing.ResidueField R) p],\n  \u2191p \u2208 IsLocalRing.maximalIdeal R"
+  },
+  "Singularity.Algebra.natCast_ne_zero_of_maximalIdeal_eq_span": {
+   "axioms": [
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/CohenUnique.lean",
+   "kind": "theorem",
+   "line": 54,
+   "type": "\u2200 (p : \u2115) {C : Type v} [inst : CommRing C] [inst_1 : IsDomain C] [inst_2 : IsDiscreteValuationRing C],\n  IsLocalRing.maximalIdeal C = Ideal.span {\u2191p} \u2192 \u2191p \u2260 0"
   },
   "Singularity.Algebra.natDegree_dehomogenizeResidue_le": {
    "axioms": [
@@ -12491,6 +13546,17 @@
    "line": 84,
    "type": "\u2200 {R : Type u} [inst : CommRing R] [inst_1 : IsRegularLocalRing R] [IsAdicComplete (IsLocalRing.maximalIdeal R) R]\n  (p : \u2115) [Fact (Nat.Prime p)] [CharP R p] [PerfectRing (IsLocalRing.ResidueField R) p],\n  Nonempty (MvPowerSeries (Fin (Submodule.spanFinrank (IsLocalRing.maximalIdeal R))) (IsLocalRing.ResidueField R) \u2243+* R)"
   },
+  "Singularity.Algebra.nonempty_ringEquiv_wittVector_of_isCohenRing": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/CohenUnique.lean",
+   "kind": "theorem",
+   "line": 118,
+   "type": "\u2200 (p : \u2115) [inst : Fact (Nat.Prime p)] {k : Type u} [inst_1 : Field k] [CharP k p] [PerfectRing k p] {C : Type v}\n  [inst_4 : CommRing C] [inst_5 : IsDomain C] [inst_6 : IsDiscreteValuationRing C]\n  [IsAdicComplete (IsLocalRing.maximalIdeal C) C],\n  IsLocalRing.maximalIdeal C = Ideal.span {\u2191p} \u2192\n    Nonempty (IsLocalRing.ResidueField C \u2243+* k) \u2192 Nonempty (WittVector p k \u2243+* C)"
+  },
   "Singularity.Algebra.nonneg_of_eventually_fwdDiff_iter_eq": {
    "axioms": [
     "Classical.choice",
@@ -12554,7 +13620,7 @@
    ],
    "file": "Singularity/Algebra/NagataProposition.lean",
    "kind": "theorem",
-   "line": 102,
+   "line": 101,
    "type": "\u2200 {R : Type u} {K : Type u_1} {K' : Type u} [inst : CommRing R] [inst_1 : IsDomain R]\n  [inst_2 : IsDiscreteValuationRing R] [inst_3 : Field K] [inst_4 : Algebra R K] [IsFractionRing R K]\n  [inst_6 : Field K'] [inst_7 : Algebra K K'] [inst_8 : Algebra R K'] [IsScalarTower R K K'] (p : \u2115)\n  [hp : Fact (Nat.Prime p)] [CharP R p],\n  (\u2200 (y : K'), \u2203 x, (algebraMap K K') x = y ^ p) \u2192\n    \u2200 {f : K'} {c : R},\n      f ^ p = (algebraMap R K') c \u2192\n        f \u2209 Set.range \u21d1(algebraMap K K') \u2192\n          \u2200 {g : AdicCompletion (IsLocalRing.maximalIdeal R) R},\n            g ^ p = (algebraMap R (AdicCompletion (IsLocalRing.maximalIdeal R) R)) c \u2192\n              \u00acModule.Finite \u21a5R[f] \u21a5(integralClosure (\u21a5R[f]) K')"
   },
   "Singularity.Algebra.not_finite_integralClosure_of_tmul_pow": {
@@ -12565,7 +13631,7 @@
    ],
    "file": "Singularity/Algebra/NagataProposition.lean",
    "kind": "theorem",
-   "line": 75,
+   "line": 74,
    "type": "\u2200 {R : Type u} {K : Type u_1} {K' : Type u} [inst : CommRing R] [inst_1 : IsDomain R]\n  [inst_2 : IsDiscreteValuationRing R] [inst_3 : Field K] [inst_4 : Algebra R K] [IsFractionRing R K]\n  [inst_6 : Field K'] [inst_7 : Algebra K K'] [inst_8 : Algebra R K'] [IsScalarTower R K K'] (p : \u2115)\n  [hp : Fact (Nat.Prime p)] [CharP R p],\n  (\u2200 (y : K'), \u2203 x, (algebraMap K K') x = y ^ p) \u2192\n    \u2200 {f : K'} {c : R},\n      f ^ p = (algebraMap R K') c \u2192\n        f \u2209 Set.range \u21d1(algebraMap K K') \u2192\n          \u2200 {g : AdicCompletion (IsLocalRing.maximalIdeal R) R},\n            g ^ p = (algebraMap R (AdicCompletion (IsLocalRing.maximalIdeal R) R)) c \u2192\n              \u00acModule.Finite R \u21a5(integralClosure R K')"
   },
   "Singularity.Algebra.not_finite_of_not_finite_of_finite": {
@@ -12600,6 +13666,17 @@
    "kind": "theorem",
    "line": 357,
    "type": "\u2200 {R : Type u} [inst : CommRing R], ringKrullDim R = 1 \u2192 \u00acIsField R"
+  },
+  "Singularity.Algebra.not_isGeometricallyRegular_of_pow_eq": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/NagataRingFibre.lean",
+   "kind": "theorem",
+   "line": 46,
+   "type": "\u2200 {K : Type u_1} {B : Type u_2} [inst : Field K] [inst_1 : CommRing B] [inst_2 : Algebra K B] [Nontrivial B] (p : \u2115)\n  [hp : Fact (Nat.Prime p)] [CharP K p] {c : K},\n  (\u2200 (y : K), y ^ p \u2260 c) \u2192 \u2200 {b : B}, b ^ p = (algebraMap K B) c \u2192 \u00acSingularity.Algebra.IsGeometricallyRegular K B"
   },
   "Singularity.Algebra.not_isRegularLocalRing_amChart": {
    "axioms": [
@@ -13227,6 +14304,28 @@
    "kind": "def",
    "line": 30,
    "type": "(k : Type u_1) \u2192 {K : Type u_2} \u2192 [inst : Field k] \u2192 [inst_1 : Field K] \u2192 [Algebra k K] \u2192 \u2115 \u2192 Subring K"
+  },
+  "Singularity.Algebra.pSubring_eq_frobenius_range": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/PBasisSeparable.lean",
+   "kind": "theorem",
+   "line": 286,
+   "type": "\u2200 {p : \u2115} {k : Type u_1} {K : Type u_2} [inst : Field k] [inst_1 : Field K] [inst_2 : Algebra k K]\n  [hp : Fact (Nat.Prime p)] [CharP k p] [PerfectRing k p] [inst_5 : CharP K p],\n  Singularity.Algebra.pSubring k p = (frobenius K p).range"
+  },
+  "Singularity.Algebra.pSubring_eq_top_of_isSeparable": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/PBasisSeparable.lean",
+   "kind": "theorem",
+   "line": 53,
+   "type": "\u2200 {p : \u2115} (M : Type u_1) (L : Type u_2) [inst : Field M] [inst_1 : Field L] [inst_2 : Algebra M L]\n  [hp : Fact (Nat.Prime p)] [CharP L p] [Algebra.IsSeparable M L], Singularity.Algebra.pSubring M p = \u22a4"
   },
   "Singularity.Algebra.padicIntToComplete": {
    "axioms": [
@@ -14741,6 +15840,17 @@
    "kind": "theorem",
    "line": 81,
    "type": "\u2200 {A : \u2115 \u2192 Type u_1} {B : \u2115 \u2192 Type u_2} {C : \u2115 \u2192 Type u_3} [inst : (n : \u2115) \u2192 AddCommGroup (A n)]\n  [inst_1 : (n : \u2115) \u2192 AddCommGroup (B n)] [inst_2 : (n : \u2115) \u2192 AddCommGroup (C n)] {tA : (n : \u2115) \u2192 A (n + 1) \u2192+ A n}\n  {tB : (n : \u2115) \u2192 B (n + 1) \u2192+ B n} {tC : (n : \u2115) \u2192 C (n + 1) \u2192+ C n} {f : (n : \u2115) \u2192 A n \u2192+ B n}\n  {g : (n : \u2115) \u2192 B n \u2192+ C n},\n  (\u2200 (n : \u2115) (a : A (n + 1)), (tB n) ((f (n + 1)) a) = (f n) ((tA n) a)) \u2192\n    (\u2200 (n : \u2115) (b : B (n + 1)), (tC n) ((g (n + 1)) b) = (g n) ((tB n) b)) \u2192\n      (\u2200 (n : \u2115) (b : B n), (g n) b = 0 \u2194 \u2203 a, (f n) a = b) \u2192\n        (\u2200 (n : \u2115), Function.Surjective \u21d1(g n)) \u2192\n          (\u2200 (n : \u2115), Function.Surjective \u21d1(tA n)) \u2192\n            Set.SurjOn (Singularity.Algebra.invLimMap g) (Singularity.Algebra.invLim tB) (Singularity.Algebra.invLim tC)"
+  },
+  "Singularity.Algebra.surjective_ringHom_wittVector_of_isCohenRing": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/CohenUnique.lean",
+   "kind": "theorem",
+   "line": 84,
+   "type": "\u2200 (p : \u2115) [inst : Fact (Nat.Prime p)] {k : Type u} [inst_1 : Field k] [CharP k p] [PerfectRing k p] {C : Type v}\n  [inst_4 : CommRing C] [inst_5 : IsDomain C] [inst_6 : IsDiscreteValuationRing C],\n  IsLocalRing.maximalIdeal C = Ideal.span {\u2191p} \u2192\n    \u2200 (e : IsLocalRing.ResidueField C \u2243+* k) (\u03c6 : WittVector p k \u2192+* C),\n      (\u2200 (x : WittVector p k), e ((IsLocalRing.residue C) (\u03c6 x)) = x.coeff 0) \u2192 Function.Surjective \u21d1\u03c6"
   },
   "Singularity.Algebra.teichmullerModP": {
    "axioms": [
@@ -45267,6 +46377,17 @@
    "line": 422,
    "type": "\u2200 {S : Type u_1} [inst : CommRing S] (p : \u2115) [Fact (Nat.Prime p)] [CharP S p] (a b : S),\n  (a ^ (p + 1) + b ^ (p + 1)) ^ p = (a ^ p) ^ (p + 1) + (b ^ p) ^ (p + 1)"
   },
+  "Singularity.add_pow_sub_self_eq": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/ArtinSchreierClass.lean",
+   "kind": "theorem",
+   "line": 80,
+   "type": "\u2200 {R : Type u_1} [inst : CommRing R] {p : \u2115} [Fact (Nat.Prime p)] [CharP R p] (a b : R),\n  (a + b) ^ p - (a + b) = a ^ p - a + (b ^ p - b)"
+  },
   "Singularity.add_trdeg_eq_dim_iff": {
    "axioms": [
     "Classical.choice",
@@ -55639,6 +56760,17 @@
    "kind": "theorem",
    "line": 66,
    "type": "\u2200 {\u0393\u2080 : Type u_1} [inst : LinearOrderedCommGroupWithZero \u0393\u2080] [MulArchimedean \u0393\u2080] {s t : \u0393\u2080},\n  s < t \u2192 \u2200 (a : \u0393\u2080) {b : \u0393\u2080}, b \u2260 0 \u2192 \u2203 n, s ^ n * a < t ^ n * b"
+  },
+  "Singularity.exists_pow_sub_self_eq_sub_of_pow_pow_eq": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/ArtinSchreierClass.lean",
+   "kind": "theorem",
+   "line": 74,
+   "type": "\u2200 {R : Type u_1} [inst : CommRing R] {p : \u2115} [Fact (Nat.Prime p)] [CharP R p] {b c : R} {n : \u2115},\n  c ^ p ^ n = b \u2192 \u2203 h, h ^ p - h = b - c"
   },
   "Singularity.exists_pow_valuation_eq_algebraMap": {
    "axioms": [
@@ -66912,6 +68044,16 @@
    "line": 127,
    "type": "\u2200 {\u03c3 : Type u_1} {k : Type u_2} [inst : Field k] [DecidableEq \u03c3] {i j : \u03c3},\n  i \u2260 j \u2192\n    \u2200 (a : \u2115) {b : \u2115},\n      1 \u2264 b \u2192\n        \u2200 {u : MvPolynomial \u03c3 k},\n          MvPolynomial.constantCoeff u \u2260 0 \u2192 u * MvPolynomial.X i ^ a \u2209 Ideal.span {MvPolynomial.X j ^ b}"
   },
+  "Singularity.mul_add_mul_pow_eq_mul_pow_sub_self": {
+   "axioms": [
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/ArtinSchreierClass.lean",
+   "kind": "theorem",
+   "line": 147,
+   "type": "\u2200 {R : Type u_1} [inst : CommRing R] {p : \u2115},\n  p \u2260 0 \u2192 \u2200 {B C \u03b5 t z : R}, t = \u03b5 * z \u2192 C = -(B * \u03b5 ^ (p - 1)) \u2192 C * t + B * t ^ p = B * \u03b5 ^ p * (z ^ p - z)"
+  },
   "Singularity.mul_derivIdeal_derivIdeal_le": {
    "axioms": [
     "Classical.choice",
@@ -70866,6 +72008,17 @@
    "line": 584,
    "type": "\u2200 {k : Type u_1} {R : Type u_2} [inst : CommRing k] [inst_1 : CommRing R] [inst_2 : Algebra k R] {p : \u2115}\n  [inst_3 : Fact (Nat.Prime p)] [inst_4 : CharP R p] (\u03b4 : Derivation k R R) {j : ZMod p} {g : R},\n  g \u2208 Singularity.weightSpace \u03b4 j \u2192\n    \u2200 (i : ZMod p) (n : \u2115), ((\u2191\u03b4 - (ZMod.castHom \u22ef (Module.End k R)) i) ^ n) g = ((j - i) ^ n).cast * g"
   },
+  "Singularity.pow_sub_self_eq_of_eq_add_mul": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/ArtinSchreierClass.lean",
+   "kind": "theorem",
+   "line": 155,
+   "type": "\u2200 {F : Type u_1} [inst : Field F] {p : \u2115} {A D \u03b8 z : F},\n  D \u2260 0 \u2192 \u03b8 ^ p - \u03b8 = A + D * (z ^ p - z) \u2192 z ^ p - z = -A / D - 1 / D * \u03b8 + 1 / D * \u03b8 ^ p"
+  },
   "Singularity.pow_varsIdeal_le_alongIdeal": {
    "axioms": [
     "Classical.choice",
@@ -74069,6 +75222,17 @@
    "line": 100,
    "type": "\u2200 {R : Type u_1} {S : Type u_2} [inst : CommRing R] [IsDedekindDomain R] [inst_2 : CommRing S] [IsDomain S]\n  [inst_4 : Algebra R S] [Module.Finite R S] [FaithfulSMul R S] (K : Type u_3) (L : Type u_4) [inst_7 : Field K]\n  [inst_8 : Field L] [inst_9 : Algebra R K] [IsFractionRing R K] [inst_11 : Algebra S L] [IsFractionRing S L]\n  [inst_13 : Algebra K L] [inst_14 : Algebra R L] [IsScalarTower R S L] [IsScalarTower R K L] (p : Ideal R) [p.IsPrime]\n  (T : Finset (Ideal S)),\n  (\u2200 q \u2208 T, q \u2208 p.primesOver S) \u2192 \u2211 q \u2208 T, q.ramificationIdx R * q.inertiaDeg R \u2264 Module.finrank K L"
   },
+  "Singularity.sum_range_pow_pow_sub_eq": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/ArtinSchreierClass.lean",
+   "kind": "theorem",
+   "line": 61,
+   "type": "\u2200 {R : Type u_1} [inst : Ring R] (p : \u2115) (c : R) (n : \u2115),\n  \u2211 i \u2208 Finset.range n, ((c ^ p ^ i) ^ p - c ^ p ^ i) = c ^ p ^ n - c"
+  },
   "Singularity.sum_sub_add_le_of_minimal": {
    "axioms": [
     "Classical.choice",
@@ -75445,6 +76609,17 @@
    "line": 196,
    "type": "\u2200 {k : Type u_1} [inst : Field k] [inst_1 : DecidableEq (RatFunc k)] (V : ValuationSubring (RatFunc k)),\n  (\u2200 (c : k), (algebraMap k (RatFunc k)) c \u2208 V) \u2192\n    V = \u22a4 \u2228\n      (\u2203 P, V = (IsDedekindDomain.HeightOneSpectrum.valuation (RatFunc k) P).valuationSubring) \u2228\n        V = (RatFunc.inftyValuation k).valuationSubring"
   },
+  "Singularity.valuation_add_pow_sub_self_eq_max": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/ArtinSchreierClass.lean",
+   "kind": "theorem",
+   "line": 93,
+   "type": "\u2200 {K : Type u_1} {\u0393\u2080 : Type u_2} [inst : Ring K] [inst_1 : LinearOrderedCommGroupWithZero \u0393\u2080] (v : Valuation K \u0393\u2080)\n  {p : \u2115},\n  2 \u2264 p \u2192 \u2200 {\u03c1 : K}, 1 < v \u03c1 \u2192 (\u2200 (c : K), v \u03c1 \u2260 v c ^ p) \u2192 \u2200 (d : K), v (\u03c1 + (d ^ p - d)) = max (v \u03c1) (v (d ^ p - d))"
+  },
   "Singularity.valuation_adjoin_unique": {
    "axioms": [
     "Classical.choice",
@@ -75709,6 +76884,17 @@
    "line": 145,
    "type": "\u2200 {K : Type u_1} {E : Type u_3} [inst : Field K] [inst_1 : Field E] [inst_2 : Algebra K E] {\u0393 : Type u_4}\n  [inst_3 : LinearOrderedCommGroupWithZero \u0393] [IsAlgClosed E] [Algebra.IsAlgebraic K E] (w : Valuation E \u0393),\n  (\u2200 (\u03c6 : E \u2192\u2090[K] E) (x : E), w x \u2264 1 \u2192 w (\u03c6 x) \u2264 1) \u2192\n    \u2200 {z z' : E}, (Polynomial.aeval z') (minpoly K z) = 0 \u2192 w z' = w z"
   },
+  "Singularity.valuation_eq_of_sub_eq_pow_sub_self": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/ArtinSchreierClass.lean",
+   "kind": "theorem",
+   "line": 105,
+   "type": "\u2200 {K : Type u_1} {\u0393\u2080 : Type u_2} [inst : Ring K] [inst_1 : LinearOrderedCommGroupWithZero \u0393\u2080] (v : Valuation K \u0393\u2080)\n  {p : \u2115},\n  2 \u2264 p \u2192\n    \u2200 {\u03c1\u2081 \u03c1\u2082 d : K},\n      \u03c1\u2081 - \u03c1\u2082 = d ^ p - d \u2192\n        1 < v \u03c1\u2081 \u2192 1 < v \u03c1\u2082 \u2192 (\u2200 (c : K), v \u03c1\u2081 \u2260 v c ^ p) \u2192 (\u2200 (c : K), v \u03c1\u2082 \u2260 v c ^ p) \u2192 v \u03c1\u2081 = v \u03c1\u2082"
+  },
   "Singularity.valuation_eq_one_iff_mem": {
    "axioms": [
     "Classical.choice",
@@ -75917,6 +77103,17 @@
    "kind": "theorem",
    "line": 69,
    "type": "\u2200 {k : Type u_1} [inst : Field k] {\u0393 : Type u_2} [inst_1 : LinearOrderedCommGroupWithZero \u0393]\n  (v : Valuation (RatFunc k) \u0393),\n  (\u2200 (f : Polynomial k), v ((algebraMap (Polynomial k) (RatFunc k)) f) \u2264 1) \u2192\n    \u2200 (x : RatFunc k), v x \u2264 1 \u2194 \u00acv ((algebraMap (Polynomial k) (RatFunc k)) x.denom) < 1"
+  },
+  "Singularity.valuation_le_valuation_add_pow_sub_self": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/ArtinSchreierClass.lean",
+   "kind": "theorem",
+   "line": 99,
+   "type": "\u2200 {K : Type u_1} {\u0393\u2080 : Type u_2} [inst : Ring K] [inst_1 : LinearOrderedCommGroupWithZero \u0393\u2080] (v : Valuation K \u0393\u2080)\n  {p : \u2115}, 2 \u2264 p \u2192 \u2200 {\u03c1 : K}, 1 < v \u03c1 \u2192 (\u2200 (c : K), v \u03c1 \u2260 v c ^ p) \u2192 \u2200 (d : K), v \u03c1 \u2264 v (\u03c1 + (d ^ p - d))"
   },
   "Singularity.valuation_le_valuation_sub_pow_sub_self": {
    "axioms": [
@@ -76236,6 +77433,17 @@
    "line": 61,
    "type": "\u2200 {L : Type u_2} [inst : Field L] {\u03b9 : Type u_3} (W : ValuationSubring L) (s : Finset \u03b9) (f : \u03b9 \u2192 L),\n  (\u2200 i \u2208 s, W.valuation (f i - 1) < 1) \u2192 W.valuation (\u220f i \u2208 s, f i - 1) < 1"
   },
+  "Singularity.valuation_sub_algebraMap_ne_of_eq_add": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/ArtinSchreierClass.lean",
+   "kind": "theorem",
+   "line": 134,
+   "type": "\u2200 {K : Type u_1} {L : Type u_2} {\u0393\u2080 : Type u_3} [inst : CommRing K] [inst_1 : CommRing L] [inst_2 : Algebra K L]\n  [inst_3 : LinearOrderedCommGroupWithZero \u0393\u2080] {p : \u2115} [Fact (Nat.Prime p)] [CharP L p] {v : Valuation K \u0393\u2080}\n  {w : Valuation L \u0393\u2080},\n  (\u2200 (x : K), w ((algebraMap K L) x) = v x) \u2192\n    \u2200 {\u03b8 : L} {g \u03c1 c : K},\n      \u03b8 ^ p - \u03b8 = (algebraMap K L) g \u2192\n        g = \u03c1 + (c ^ p - c) \u2192 1 < v \u03c1 \u2192 (\u2200 (x : K), v \u03c1 \u2260 v x ^ p) \u2192 \u2200 (x : K), w (\u03b8 - (algebraMap K L) c) \u2260 v x"
+  },
   "Singularity.valuation_sub_algebraMap_ne_of_isLeast": {
    "axioms": [
     "Classical.choice",
@@ -76268,6 +77476,17 @@
    "kind": "theorem",
    "line": 98,
    "type": "\u2200 {K : Type u_1} {\u0393\u2080 : Type u_2} [inst : Field K] [inst_1 : LinearOrderedCommGroupWithZero \u0393\u2080] (v : Valuation K \u0393\u2080)\n  {p : \u2115} [Fact (Nat.Prime p)] [CharP K p] {L : Type u_3} [inst_4 : Field L] [inst_5 : Algebra K L]\n  (w : Valuation L \u0393\u2080),\n  (\u2200 (x : K), w ((algebraMap K L) x) = v x) \u2192\n    \u2200 {f : K} {\u03b8 : L}, \u03b8 ^ p = (algebraMap K L) f \u2192 \u2200 (h : K), w (\u03b8 - (algebraMap K L) h) ^ p = v (f - h ^ p)"
+  },
+  "Singularity.valuation_sub_algebraMap_pow_eq_of_eq_add": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/ArtinSchreierClass.lean",
+   "kind": "theorem",
+   "line": 125,
+   "type": "\u2200 {K : Type u_1} {L : Type u_2} {\u0393\u2080 : Type u_3} [inst : CommRing K] [inst_1 : CommRing L] [inst_2 : Algebra K L]\n  [inst_3 : LinearOrderedCommGroupWithZero \u0393\u2080] {p : \u2115} [Fact (Nat.Prime p)] [CharP L p] {v : Valuation K \u0393\u2080}\n  {w : Valuation L \u0393\u2080},\n  (\u2200 (x : K), w ((algebraMap K L) x) = v x) \u2192\n    \u2200 {\u03b8 : L} {g \u03c1 c : K},\n      \u03b8 ^ p - \u03b8 = (algebraMap K L) g \u2192 g = \u03c1 + (c ^ p - c) \u2192 1 < v \u03c1 \u2192 w (\u03b8 - (algebraMap K L) c) ^ p = v \u03c1"
   },
   "Singularity.valuation_sub_algebraMap_pow_ne_of_isLeast": {
    "axioms": [
