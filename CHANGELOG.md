@@ -4,6 +4,8 @@ Each release has a section. The newest release is first.
 
 ## Unreleased
 
+## 0.4.73 - 2026-11-30
+
 ### Changed
 
 - Pin the Lean record at commit 05c27a7 of singularity-lean, the merge of tamnd/singularity-lean#422 (release 0.4.89). The record has 7525 declarations. It adds the Dedekind G-ring results and the theorems on maximal regular sequences and depth.
