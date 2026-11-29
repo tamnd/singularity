@@ -4,7 +4,7 @@
   "record": "records/base-charzero.json"
  },
  "built": "2026-11-29",
- "commit": "45a4f44d4a0606e85c1f4c1fc27c107fa7e8300c",
+ "commit": "4a47d84476c00daffaa72d8364ad92dac715d5a0",
  "decls": {
   "Singularity.AffineLocalUniformizationInDim": {
    "axioms": [
@@ -5250,6 +5250,39 @@
    "line": 41,
    "type": "\u2200 (R : Type u_1) [inst : CommRing R] (p : \u2115) [inst_1 : Fact (Nat.Prime p)] [inst_2 : CharP R p],\n  (frobenius R p).Flat \u2194 \u2200 (P : Ideal R) [inst_3 : P.IsPrime], (frobenius (Localization.AtPrime P) p).Flat"
   },
+  "Singularity.Algebra.flat_frobenius_of_isRegularLocalRing": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/KunzRegular.lean",
+   "kind": "theorem",
+   "line": 64,
+   "type": "\u2200 {R : Type u} [inst : CommRing R] [IsRegularLocalRing R] (p : \u2115) [inst_2 : Fact (Nat.Prime p)] [inst_3 : CharP R p],\n  (frobenius R p).Flat"
+  },
+  "Singularity.Algebra.flat_frobenius_of_isRegularRing": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/KunzRegularRing.lean",
+   "kind": "theorem",
+   "line": 28,
+   "type": "\u2200 {R : Type u} [inst : CommRing R] [IsRegularRing R] (p : \u2115) [inst_2 : Fact (Nat.Prime p)] [inst_3 : CharP R p],\n  (frobenius R p).Flat"
+  },
+  "Singularity.Algebra.flat_frobenius_of_ringEquiv": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/KunzRegular.lean",
+   "kind": "theorem",
+   "line": 50,
+   "type": "\u2200 {A : Type u_1} {B : Type u_2} [inst : CommRing A] [inst_1 : CommRing B] (p : \u2115) [inst_2 : ExpChar A p]\n  [inst_3 : ExpChar B p] (e : A \u2243+* B), (frobenius A p).Flat \u2192 (frobenius B p).Flat"
+  },
   "Singularity.Algebra.flat_mvPowerSeries_of_field": {
    "axioms": [
     "Classical.choice",
@@ -5271,6 +5304,17 @@
    "kind": "theorem",
    "line": 100,
    "type": "\u2200 (\u03c3 : Type u_1) {L : Type u_5} {K : Type u_6} [inst : Field L] [inst_1 : Field K] [inst_2 : Algebra L K]\n  [FiniteDimensional L K], Module.Flat (MvPowerSeries \u03c3 L) (MvPowerSeries \u03c3 K)"
+  },
+  "Singularity.Algebra.flat_of_comp_of_faithfullyFlat": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/KunzRegular.lean",
+   "kind": "theorem",
+   "line": 40,
+   "type": "\u2200 {A : Type u_1} {B : Type u_2} {C : Type u_3} [inst : CommRing A] [inst_1 : CommRing B] [inst_2 : CommRing C]\n  [inst_3 : Algebra B C] [Module.FaithfullyFlat B C] (f : A \u2192+* B), ((algebraMap B C).comp f).Flat \u2192 f.Flat"
   },
   "Singularity.Algebra.flat_of_faithfullyFlat_of_flat": {
    "axioms": [
@@ -21474,6 +21518,28 @@
    "line": 222,
    "type": "\u2115 \u2192 \u2115 \u2192 (k : Type v) \u2192 [Field k] \u2192 Prop"
   },
+  "Singularity.FoliatedLogMonomializationAlong": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/OpenCaseDimFour.lean",
+   "kind": "def",
+   "line": 85,
+   "type": "\u2115 \u2192 (k : Type v) \u2192 [inst : Field k] \u2192 {E : Type u} \u2192 [inst_1 : Field E] \u2192 [Algebra k E] \u2192 ValuationSubring E \u2192 Prop"
+  },
+  "Singularity.FoliatedLogMonomializationOutsideOpenCase": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/OpenCaseDimFour.lean",
+   "kind": "def",
+   "line": 272,
+   "type": "\u2115 \u2192 \u2115 \u2192 (k : Type v) \u2192 [Field k] \u2192 Prop"
+  },
   "Singularity.FundamentalTheoremFour": {
    "axioms": [
     "Classical.choice",
@@ -22612,6 +22678,39 @@
    "line": 89,
    "type": "\u2200 {p : \u2115},\n  2 \u2264 p \u2192\n    \u2200 {R : Type u_1} [inst : CommRing R] [inst_1 : IsLocalRing R] (E : Type u_2) [inst_2 : Field E]\n      [inst_3 : Algebra R E] {f : R}, Singularity.IsMonomialModPow p f \u2192 Singularity.IsFoliatedMonomial p E f"
   },
+  "Singularity.IsMonomialModPow.isMonomialModPowUpTo": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/OpenCaseDimFour.lean",
+   "kind": "theorem",
+   "line": 146,
+   "type": "\u2200 {E : Type u} [inst : Field E] {p : \u2115} {R : Subring E} [inst_1 : IsRegularLocalRing \u21a5R] {f : \u21a5R},\n  Singularity.IsMonomialModPow p f \u2192\n    \u2200 (V : ValuationSubring E) (\u03b3 : V.ValueGroup\u02e3), Singularity.IsMonomialModPowUpTo p V \u03b3 f"
+  },
+  "Singularity.IsMonomialModPowUpTo": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/OpenCaseDimFour.lean",
+   "kind": "def",
+   "line": 122,
+   "type": "{E : Type u} \u2192\n  [inst : Field E] \u2192 \u2115 \u2192 (V : ValuationSubring E) \u2192 {R : Subring E} \u2192 [IsLocalRing \u21a5R] \u2192 V.ValueGroup\u02e3 \u2192 \u21a5R \u2192 Prop"
+  },
+  "Singularity.IsMonomialModPowUpTo.mono": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/OpenCaseDimFour.lean",
+   "kind": "theorem",
+   "line": 160,
+   "type": "\u2200 {E : Type u} [inst : Field E] {p : \u2115} {V : ValuationSubring E} {R : Subring E} [inst_1 : IsLocalRing \u21a5R] {f : \u21a5R}\n  {\u03b3 \u03b3' : V.ValueGroup\u02e3},\n  \u2191\u03b3 \u2264 \u2191\u03b3' \u2192 Singularity.IsMonomialModPowUpTo p V \u03b3 f \u2192 Singularity.IsMonomialModPowUpTo p V \u03b3' f"
+  },
   "Singularity.IsMonomialType": {
    "axioms": [
     "Classical.choice",
@@ -22997,6 +23096,72 @@
    "line": 70,
    "type": "{R : Type u_1} \u2192 [inst : CommRing R] \u2192 Ideal R \u2192 Ideal R \u2192 Prop"
   },
+  "Singularity.IsOneDependentValuation": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/OpenCaseDimFour.lean",
+   "kind": "def",
+   "line": 198,
+   "type": "\u2115 \u2192\n  (k : Type v) \u2192 [inst : Field k] \u2192 {E : Type u} \u2192 [inst_1 : Field E] \u2192 (V : ValuationSubring E) \u2192 [Algebra k \u21a5V] \u2192 Prop"
+  },
+  "Singularity.IsOneDependentValuation.isOpenCaseValuation": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/OpenCaseDimFour.lean",
+   "kind": "theorem",
+   "line": 216,
+   "type": "\u2200 {n : \u2115} {k : Type v} [inst : Field k] {E : Type u} [inst_1 : Field E] {V : ValuationSubring E}\n  [inst_2 : Algebra k \u21a5V],\n  Singularity.IsOneDependentValuation n k V \u2192 ringKrullDim \u21a5V = 1 \u2192 Singularity.IsOpenCaseValuation n k V"
+  },
+  "Singularity.IsOneDependentValuation.not_isAbhyankarValuation": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/OpenCaseDimFour.lean",
+   "kind": "theorem",
+   "line": 235,
+   "type": "\u2200 {n : \u2115} {k E : Type u} [inst : Field k] [inst_1 : Field E] [inst_2 : Algebra k E] {V : ValuationSubring E}\n  [inst_3 : Algebra k \u21a5V],\n  Algebra.trdeg k E = \u2191n \u2192 Singularity.IsOneDependentValuation n k V \u2192 \u00acSingularity.IsAbhyankarValuation k V"
+  },
+  "Singularity.IsOneDependentValuation.rank_lt": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/OpenCaseDimFour.lean",
+   "kind": "theorem",
+   "line": 204,
+   "type": "\u2200 {n : \u2115} {k : Type v} [inst : Field k] {E : Type u} [inst_1 : Field E] {V : ValuationSubring E}\n  [inst_2 : Algebra k \u21a5V],\n  Singularity.IsOneDependentValuation n k V \u2192 Module.rank \u211a (TensorProduct \u2124 \u211a (Additive V.ValueGroup\u02e3)) < \u2191n"
+  },
+  "Singularity.IsOpenCaseValuation": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/OpenCaseDimFour.lean",
+   "kind": "def",
+   "line": 193,
+   "type": "\u2115 \u2192\n  (k : Type v) \u2192 [inst : Field k] \u2192 {E : Type u} \u2192 [inst_1 : Field E] \u2192 (V : ValuationSubring E) \u2192 [Algebra k \u21a5V] \u2192 Prop"
+  },
+  "Singularity.IsOpenCaseValuation.not_isAbhyankarValuation": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/OpenCaseDimFour.lean",
+   "kind": "theorem",
+   "line": 228,
+   "type": "\u2200 {n : \u2115} {k E : Type u} [inst : Field k] [inst_1 : Field E] [inst_2 : Algebra k E] {V : ValuationSubring E}\n  [inst_3 : Algebra k \u21a5V],\n  Algebra.trdeg k E = \u2191n \u2192 Singularity.IsOpenCaseValuation n k V \u2192 \u00acSingularity.IsAbhyankarValuation k V"
+  },
   "Singularity.IsPOneTransition": {
    "axioms": [
     "Classical.choice",
@@ -23205,6 +23370,17 @@
    "kind": "theorem",
    "line": 145,
    "type": "\u2200 {R : Type u_1} [inst : CommRing R] [inst_1 : IsLocalRing R] [IsNoetherianRing R] {\u03b9 : Type u_2} [inst_3 : Fintype \u03b9]\n  [inst_4 : DecidableEq \u03b9] [inst_5 : DecidableEq R] {x : \u03b9 \u2192 R},\n  Singularity.IsRegularSystemOfParameters (Finset.image x Finset.univ) \u2192\n    Function.Injective x \u2192\n      \u2200 (i : \u03b9) {v : R},\n        IsUnit v \u2192 Singularity.IsRegularSystemOfParameters (Finset.image (Singularity.changeParam x i v) Finset.univ)"
+  },
+  "Singularity.IsRegularSystemOfParameters.ne_zero_of_mem": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/OpenCaseDimFour.lean",
+   "kind": "theorem",
+   "line": 132,
+   "type": "\u2200 {R : Type u_1} [inst : CommRing R] [inst_1 : IsLocalRing R] [IsNoetherianRing R] {s : Finset R},\n  Singularity.IsRegularSystemOfParameters s \u2192 \u2200 {x : R}, x \u2208 s \u2192 x \u2260 0"
   },
   "Singularity.IsRegularSystemOfParameters.of_span_eq_of_card_le": {
    "axioms": [
@@ -27462,6 +27638,28 @@
    "kind": "def",
    "line": 158,
    "type": "(p : \u2115) \u2192 \u2115 \u2192 (k : Type v) \u2192 [inst : Field k] \u2192 [CharP k p] \u2192 Prop"
+  },
+  "Singularity.LocalUniformizationOfPerfectFour": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/OpenCaseDimFour.lean",
+   "kind": "def",
+   "line": 286,
+   "type": "Prop"
+  },
+  "Singularity.LocalUniformizationPerfectInDim": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/OpenCaseDimFour.lean",
+   "kind": "def",
+   "line": 280,
+   "type": "\u2115 \u2192 \u2115 \u2192 Prop"
   },
   "Singularity.LocalUniformizationTrdegTwo": {
    "axioms": [
@@ -35563,6 +35761,17 @@
    "line": 268,
    "type": "\u2200 {R : Type u_1} [inst : CommRing R] (I : Ideal R) (c d : R) {f : Polynomial R} {n : \u2115},\n  f \u2208 (Ideal.span {Polynomial.X - Polynomial.C d} \u2294 Ideal.map Polynomial.C I) ^ n \u2192\n    (Polynomial.taylor c) f \u2208 (Ideal.span {Polynomial.X - Polynomial.C (d - c)} \u2294 Ideal.map Polynomial.C I) ^ n"
   },
+  "Singularity.ProblemW": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/OpenCaseDimFour.lean",
+   "kind": "def",
+   "line": 248,
+   "type": "\u2115 \u2192 \u2115 \u2192 (k : Type v) \u2192 [Field k] \u2192 Prop"
+  },
   "Singularity.PurelyInseparableEquation.le_ord_X_pow_add_iff": {
    "axioms": [
     "Classical.choice",
@@ -37885,6 +38094,28 @@
    "line": 180,
    "type": "\u2200 {p : \u2115} [inst : Fact (Nat.Prime p)],\n  3 \u2264 p \u2192 Singularity.RhoStep p 1 (Singularity.Translations.exPoint p) (Singularity.Translations.exPoint p)"
   },
+  "Singularity.TruncatedLogMonomializationAlong": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/OpenCaseDimFour.lean",
+   "kind": "def",
+   "line": 169,
+   "type": "{E : Type u} \u2192 [inst : Field E] \u2192 \u2115 \u2192 (k : Type v) \u2192 [inst_1 : Field k] \u2192 [Algebra k E] \u2192 ValuationSubring E \u2192 Prop"
+  },
+  "Singularity.TruncatedLogMonomializationOneDependent": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/OpenCaseDimFour.lean",
+   "kind": "def",
+   "line": 264,
+   "type": "\u2115 \u2192 \u2115 \u2192 (k : Type v) \u2192 [Field k] \u2192 Prop"
+  },
   "Singularity.Valuation.exists_hasExtension": {
    "axioms": [
     "Classical.choice",
@@ -37960,6 +38191,50 @@
    "file": "Singularity/Valuation/WeakLogMonomialization.lean",
    "kind": "def",
    "line": 65,
+   "type": "\u2115 \u2192 \u2115 \u2192 (k : Type v) \u2192 [Field k] \u2192 Prop"
+  },
+  "Singularity.WeakLogMonomializationAlong": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/OpenCaseDimFour.lean",
+   "kind": "def",
+   "line": 93,
+   "type": "\u2115 \u2192 (k : Type v) \u2192 [inst : Field k] \u2192 {E : Type u} \u2192 [inst_1 : Field E] \u2192 [Algebra k E] \u2192 ValuationSubring E \u2192 Prop"
+  },
+  "Singularity.WeakLogMonomializationAlong.foliatedLogMonomializationAlong": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/OpenCaseDimFour.lean",
+   "kind": "theorem",
+   "line": 102,
+   "type": "\u2200 {k : Type v} [inst : Field k] {E : Type u} [inst_1 : Field E] [inst_2 : Algebra k E] {V : ValuationSubring E} {p : \u2115},\n  2 \u2264 p \u2192 Singularity.WeakLogMonomializationAlong p k V \u2192 Singularity.FoliatedLogMonomializationAlong p k V"
+  },
+  "Singularity.WeakLogMonomializationAlong.truncatedLogMonomializationAlong": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/OpenCaseDimFour.lean",
+   "kind": "theorem",
+   "line": 179,
+   "type": "\u2200 {E : Type u} [inst : Field E] {p : \u2115} {k : Type v} [inst_1 : Field k] [inst_2 : Algebra k E] {V : ValuationSubring E},\n  Singularity.WeakLogMonomializationAlong p k V \u2192 Singularity.TruncatedLogMonomializationAlong p k V"
+  },
+  "Singularity.WeakLogMonomializationOneDependent": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/OpenCaseDimFour.lean",
+   "kind": "def",
+   "line": 256,
    "type": "\u2115 \u2192 \u2115 \u2192 (k : Type v) \u2192 [Field k] \u2192 Prop"
   },
   "Singularity.WeakPrincipalizationFour": {
@@ -48604,6 +48879,17 @@
    "line": 343,
    "type": "\u2200 {\u03c3 : Type u_1} {k : Type u_2} [inst : Field k] {\u0394 : Finset \u03c3} {g : MvPolynomial \u03c3 k},\n  g \u2260 0 \u2192 \u2200 {i : \u03c3}, i \u2208 \u0394 \u2192 \u2203 a \u2208 (Singularity.residualFactor \u0394 g).support, a i = 0"
   },
+  "Singularity.exists_mem_valuation_sum_eq_of_ne": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/PthRootRamified.lean",
+   "kind": "theorem",
+   "line": 55,
+   "type": "\u2200 {R : Type u_1} {\u0393\u2080 : Type u_2} [inst : Ring R] [inst_1 : LinearOrderedCommGroupWithZero \u0393\u2080] (u : Valuation R \u0393\u2080)\n  {\u03b9 : Type u_3} {s : Finset \u03b9},\n  s.Nonempty \u2192\n    \u2200 (g : \u03b9 \u2192 R),\n      (\u2200 i \u2208 s, \u2200 j \u2208 s, i \u2260 j \u2192 u (g i) \u2260 0 \u2192 u (g i) \u2260 u (g j)) \u2192\n        \u2203 j \u2208 s, u (\u2211 i \u2208 s, g i) = u (g j) \u2227 \u2200 i \u2208 s, u (g i) \u2264 u (g j)"
+  },
   "Singularity.exists_minimal_subset_sum_ge": {
    "axioms": [
     "Classical.choice",
@@ -49109,6 +49395,17 @@
    "line": 754,
    "type": "\u2200 {k : Type u_1} {R : Type u_2} {\u03b9 : Type u_3} [inst : CommRing k] [inst_1 : CommRing R] [inst_2 : Algebra k R] {p : \u2115}\n  [inst_3 : Fact (Nat.Prime p)] [CharP R p] (\u03b4 : \u03b9 \u2192 Derivation k R R) [inst_5 : Fintype \u03b9] [inst_6 : DecidableEq \u03b9],\n  (\u2200 (l j : \u03b9) (g : R), (\u03b4 l) ((\u03b4 j) g) = (\u03b4 j) ((\u03b4 l) g)) \u2192\n    (\u2200 (l : \u03b9), \u2191(\u03b4 l) ^ p = \u2191(\u03b4 l)) \u2192\n      \u2200 (g : R), \u2203 c, (\u2200 (\u03c7 : \u03b9 \u2192 ZMod p), c \u03c7 \u2208 Singularity.commonWeightSpace \u03b4 \u03c7) \u2227 g = \u2211 \u03c7, c \u03c7"
   },
+  "Singularity.exists_sum_sub_algebraMap_pow_eq_of_mem_adjoin": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/PthRootRamified.lean",
+   "kind": "theorem",
+   "line": 185,
+   "type": "\u2200 {K : Type u_1} {L : Type u_2} [inst : Field K] [inst_1 : Field L] [inst_2 : Algebra K L] {p : \u2115} [Fact (Nat.Prime p)]\n  {f : K} {\u03b8 : L},\n  \u03b8 ^ p = (algebraMap K L) f \u2192\n    \u2200 (h : K) {y : L}, y \u2208 K[\u03b8] \u2192 \u2203 a, \u2211 i \u2208 Finset.range p, (algebraMap K L) (a i) * (\u03b8 - (algebraMap K L) h) ^ i = y"
+  },
   "Singularity.exists_taylor": {
    "axioms": [
     "Classical.choice",
@@ -49329,6 +49626,17 @@
    "line": 133,
    "type": "\u2200 {k : Type u_1} {K : Type u_2} [inst : Field k] [inst_1 : Field K] [inst_2 : Algebra k K] {\u03b9 : Type u_3} {\u03ba : Type u_4}\n  [inst_3 : Fintype \u03b9] {V : ValuationSubring K} {x : \u03b9 \u2192 K} {y : \u03ba \u2192 K},\n  (\u2200 (i : \u03b9), x i \u2260 0) \u2192\n    (\u2200 (a : \u03b9 \u2192 \u2124), V.valuation (Singularity.laurentMonomial x a) = 1 \u2192 a = 0) \u2192\n      (\u2200 c \u2208 IntermediateField.adjoin k (Set.range fun j => Singularity.adjoinRangeElem k (Sum.elim x y) (Sum.inr j)),\n          c \u2208 V.comap (algebraMap (\u21a5(IntermediateField.adjoin k (Set.range (Sum.elim x y)))) K)) \u2192\n        \u2200 {c : \u21a5(IntermediateField.adjoin k (Set.range (Sum.elim x y)))},\n          c \u2260 0 \u2192 \u2203 a, V.valuation \u2191c = V.valuation (Singularity.laurentMonomial x a)"
   },
+  "Singularity.exists_valuation_eq_mul_pow_of_mem_adjoin": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/PthRootRamified.lean",
+   "kind": "theorem",
+   "line": 201,
+   "type": "\u2200 {K : Type u_1} {L : Type u_2} {\u0393\u2080 : Type u_3} [inst : Field K] [inst_1 : Field L] [inst_2 : Algebra K L]\n  [inst_3 : LinearOrderedCommGroupWithZero \u0393\u2080] (v : Valuation K \u0393\u2080) (w : Valuation L \u0393\u2080) {p : \u2115} [Fact (Nat.Prime p)]\n  [CharP K p],\n  (\u2200 (u : K), v u \u2264 1 \u2192 \u2203 r, v r \u2264 1 \u2227 v (u - r ^ p) < 1) \u2192\n    (\u2200 (x : K), w ((algebraMap K L) x) = v x) \u2192\n      \u2200 {f h : K} {\u03b8 : L},\n        \u03b8 ^ p = (algebraMap K L) f \u2192\n          (\u2200 (h' : K), v (f - h ^ p) \u2264 v (f - h' ^ p)) \u2192\n            f \u2260 h ^ p \u2192 \u2200 {y : L}, y \u2208 K[\u03b8] \u2192 y \u2260 0 \u2192 \u2203 i < p, \u2203 a, a \u2260 0 \u2227 w y = v a * w (\u03b8 - (algebraMap K L) h) ^ i"
+  },
   "Singularity.exists_valuation_eq_of_mem_adjoin": {
    "axioms": [
     "Classical.choice",
@@ -49339,6 +49647,17 @@
    "kind": "theorem",
    "line": 117,
    "type": "\u2200 {K : Type u_1} {L : Type u_2} [inst : Field K] [inst_1 : Field L] [inst_2 : Algebra K L] {\u0393\u2080 : Type u_3}\n  {\u0393\u2081 : Type u_4} [inst_3 : LinearOrderedCommGroupWithZero \u0393\u2080] [inst_4 : LinearOrderedCommGroupWithZero \u0393\u2081]\n  (vK : Valuation K \u0393\u2080) (vL : Valuation L \u0393\u2081) [inst_5 : vK.HasExtension vL] {\u03b9 : Type u_5} {\u03ba : Type u_6} (x : \u03b9 \u2192 L\u02e3),\n  (LinearIndependent \u2124 fun i =>\n      Additive.ofMul\n        ((QuotientGroup.mk' (\u2191(Valuation.comap (algebraMap K L) vL)).valueGroup) ((Units.map \u2191vL) (x i)))) \u2192\n    \u2200 (y : \u03ba \u2192 \u21a5vL.valuationSubring),\n      (AlgebraicIndependent (IsLocalRing.ResidueField \u21a5vK.valuationSubring) fun j =>\n          (IsLocalRing.residue \u21a5vL.valuationSubring) (y j)) \u2192\n        \u2200 {z : L},\n          z \u2208 IntermediateField.adjoin K (Set.range (Sum.elim (fun i => \u2191(x i)) fun j => \u2191(y j))) \u2192\n            z \u2260 0 \u2192\n              \u2203 c a b,\n                vL z * vL (b.prod fun i n => \u2191(x i) ^ n) = vL ((algebraMap K L) \u2191c) * vL (a.prod fun i n => \u2191(x i) ^ n)"
+  },
+  "Singularity.exists_valuation_eq_pow_valuation_sub_algebraMap": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/PthRootRamified.lean",
+   "kind": "theorem",
+   "line": 86,
+   "type": "\u2200 {K : Type u_1} {L : Type u_2} {\u0393\u2080 : Type u_3} [inst : Field K] [inst_1 : Field L] [inst_2 : Algebra K L]\n  [inst_3 : LinearOrderedCommGroupWithZero \u0393\u2080] (v : Valuation K \u0393\u2080) (w : Valuation L \u0393\u2080) {p : \u2115} [Fact (Nat.Prime p)]\n  [CharP K p],\n  (\u2200 (x : K), w ((algebraMap K L) x) = v x) \u2192\n    \u2200 {f h : K} {\u03b8 : L}, \u03b8 ^ p = (algebraMap K L) f \u2192 f \u2260 h ^ p \u2192 \u2203 a, a \u2260 0 \u2227 w (\u03b8 - (algebraMap K L) h) ^ p = v a"
   },
   "Singularity.exists_valuation_eval_eq": {
    "axioms": [
@@ -49372,6 +49691,17 @@
    "kind": "theorem",
    "line": 116,
    "type": "\u2200 {K : Type u_1} {\u0393\u2080 : Type u_2} [inst : Field K] [inst_1 : LinearOrderedCommGroupWithZero \u0393\u2080] (v : Valuation K \u0393\u2080)\n  {p : \u2115} [Fact (Nat.Prime p)] [CharP K p] {L : Type u_3} [inst_4 : Field L] [inst_5 : Algebra K L]\n  (w : Valuation L \u0393\u2080),\n  (\u2200 (x : K), w ((algebraMap K L) x) = v x) \u2192\n    \u2200 {f : K} {\u03b8 : L},\n      \u03b8 ^ p = (algebraMap K L) f \u2192\n        (\u00ac\u2203 h, \u2200 (h' : K), v (f - h ^ p) \u2264 v (f - h' ^ p)) \u2192\n          \u2200 (h : K), \u2203 h', w (\u03b8 - (algebraMap K L) h') < w (\u03b8 - (algebraMap K L) h)"
+  },
+  "Singularity.exists_valuation_sub_lt_one_of_isLeast": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/PthRootRamified.lean",
+   "kind": "theorem",
+   "line": 215,
+   "type": "\u2200 {K : Type u_1} {L : Type u_2} {\u0393\u2080 : Type u_3} [inst : Field K] [inst_1 : Field L] [inst_2 : Algebra K L]\n  [inst_3 : LinearOrderedCommGroupWithZero \u0393\u2080] (v : Valuation K \u0393\u2080) (w : Valuation L \u0393\u2080) {p : \u2115} [Fact (Nat.Prime p)]\n  [CharP K p],\n  (\u2200 (u : K), v u \u2264 1 \u2192 \u2203 r, v r \u2264 1 \u2227 v (u - r ^ p) < 1) \u2192\n    (\u2200 (x : K), w ((algebraMap K L) x) = v x) \u2192\n      \u2200 {f h : K} {\u03b8 : L},\n        \u03b8 ^ p = (algebraMap K L) f \u2192\n          (\u2200 (h' : K), v (f - h ^ p) \u2264 v (f - h' ^ p)) \u2192\n            f \u2260 h ^ p \u2192 \u2200 {y : L}, y \u2208 K[\u03b8] \u2192 w y \u2264 1 \u2192 \u2203 r, v r \u2264 1 \u2227 w (y - (algebraMap K L) r) < 1"
   },
   "Singularity.exists_valuation_sub_lt_one_of_not_exists": {
    "axioms": [
@@ -49416,6 +49746,17 @@
    "kind": "theorem",
    "line": 73,
    "type": "\u2200 {K : Type u_1} {L : Type u_2} [inst : Field K] [inst_1 : Field L] [inst_2 : Algebra K L] (V : ValuationSubring L)\n  {\u03b9 : Type u_3} {\u03ba : Type u_4} [inst_3 : Fintype \u03b9] [inst_4 : Fintype \u03ba] [Nonempty \u03b9] [Nonempty \u03ba] {x : \u03b9 \u2192 L}\n  {y : \u03ba \u2192 L},\n  (\u2200 (i i' : \u03b9),\n      i \u2260 i' \u2192\n        \u2200 (a a' : K),\n          a \u2260 0 \u2192 a' \u2260 0 \u2192 V.valuation ((algebraMap K L) a * x i) \u2260 V.valuation ((algebraMap K L) a' * x i')) \u2192\n    (\u2200 (j : \u03ba), V.valuation (y j) \u2264 1) \u2192\n      (\u2200 (d : \u03ba \u2192 K),\n          (\u2200 (j : \u03ba), V.valuation ((algebraMap K L) (d j)) \u2264 1) \u2192\n            V.valuation (\u2211 j, (algebraMap K L) (d j) * y j) < 1 \u2192 \u2200 (j : \u03ba), V.valuation ((algebraMap K L) (d j)) < 1) \u2192\n        \u2200 (c : \u03b9 \u00d7 \u03ba \u2192 K),\n          \u2203 p,\n            V.valuation (\u2211 q, (algebraMap K L) (c q) * (x q.1 * y q.2)) = V.valuation ((algebraMap K L) (c p) * x p.1) \u2227\n              \u2200 (q : \u03b9 \u00d7 \u03ba), V.valuation ((algebraMap K L) (c q) * x q.1) \u2264 V.valuation ((algebraMap K L) (c p) * x p.1)"
+  },
+  "Singularity.exists_valuation_sum_eq_max_of_isLeast": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/PthRootRamified.lean",
+   "kind": "theorem",
+   "line": 159,
+   "type": "\u2200 {K : Type u_1} {L : Type u_2} {\u0393\u2080 : Type u_3} [inst : Field K] [inst_1 : Field L] [inst_2 : Algebra K L]\n  [inst_3 : LinearOrderedCommGroupWithZero \u0393\u2080] (v : Valuation K \u0393\u2080) (w : Valuation L \u0393\u2080) {p : \u2115} [Fact (Nat.Prime p)]\n  [CharP K p],\n  (\u2200 (u : K), v u \u2264 1 \u2192 \u2203 r, v r \u2264 1 \u2227 v (u - r ^ p) < 1) \u2192\n    (\u2200 (x : K), w ((algebraMap K L) x) = v x) \u2192\n      \u2200 {f h : K} {\u03b8 : L},\n        \u03b8 ^ p = (algebraMap K L) f \u2192\n          (\u2200 (h' : K), v (f - h ^ p) \u2264 v (f - h' ^ p)) \u2192\n            f \u2260 h ^ p \u2192\n              \u2200 (a : \u2115 \u2192 K),\n                \u2203 i < p,\n                  w (\u2211 j \u2208 Finset.range p, (algebraMap K L) (a j) * (\u03b8 - (algebraMap K L) h) ^ j) =\n                      v (a i) * w (\u03b8 - (algebraMap K L) h) ^ i \u2227\n                    \u2200 j < p, v (a j) * w (\u03b8 - (algebraMap K L) h) ^ j \u2264 v (a i) * w (\u03b8 - (algebraMap K L) h) ^ i"
   },
   "Singularity.exists_valuation_sum_mul_eq": {
    "axioms": [
@@ -50219,6 +50560,39 @@
    "kind": "theorem",
    "line": 335,
    "type": "\u2200 {O : Type u_1} {B : Type u_2} [inst : CommRing O] [IsDedekindDomain O] [inst_2 : CommRing B] [IsDomain B]\n  [inst_4 : Algebra O B], Function.Injective \u21d1(algebraMap O B) \u2192 Module.Flat O B"
+  },
+  "Singularity.foliatedLogMonomializationAlong_of_weakLogMonomializationOneDependent": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/OpenCaseDimFour.lean",
+   "kind": "theorem",
+   "line": 326,
+   "type": "\u2200 {p n : \u2115} {k : Type v} [inst : Field k],\n  2 \u2264 p \u2192\n    Singularity.WeakLogMonomializationOneDependent p n k \u2192\n      \u2200 {E : Type u} [inst_1 : Field E] [inst_2 : Algebra k E],\n        Algebra.trdeg k E = \u2191n \u2192\n          \u2200 (V : ValuationSubring E) [inst_3 : Algebra k \u21a5V] [IsScalarTower k (\u21a5V) E],\n            Singularity.IsOneDependentValuation n k V \u2192 Singularity.FoliatedLogMonomializationAlong p k V"
+  },
+  "Singularity.foliatedLogMonomialization_iff_along": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/OpenCaseDimFour.lean",
+   "kind": "theorem",
+   "line": 109,
+   "type": "\u2200 (p : \u2115) (k : Type v) [inst : Field k] (n : \u2115),\n  Singularity.FoliatedLogMonomialization p n k \u2194\n    \u2200 (E : Type u) [inst_1 : Field E] [inst_2 : Algebra k E],\n      Algebra.trdeg k E = \u2191n \u2192 \u2200 (V : ValuationSubring E), Singularity.FoliatedLogMonomializationAlong p k V"
+  },
+  "Singularity.foliatedLogMonomialization_of_problemW": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/OpenCaseDimFour.lean",
+   "kind": "theorem",
+   "line": 298,
+   "type": "\u2200 {p n : \u2115} {k : Type v} [inst : Field k],\n  Singularity.ProblemW p n k \u2192\n    Singularity.FoliatedLogMonomializationOutsideOpenCase p n k \u2192 Singularity.FoliatedLogMonomialization p n k"
   },
   "Singularity.foliatedLogMonomialization_of_weakLogMonomialization": {
    "axioms": [
@@ -55349,6 +55723,17 @@
    "kind": "def",
    "line": 63,
    "type": "{\u03c3 : Type u_1} \u2192\n  {k : Type u_2} \u2192\n    [inst : Field k] \u2192 [DecidableEq k] \u2192 \u2115 \u2192 (\u03c3 \u2192 k) \u2192 Finset \u03c3 \u00d7 MvPolynomial \u03c3 k \u2192 Finset \u03c3 \u00d7 MvPolynomial \u03c3 k"
+  },
+  "Singularity.localUniformizationFour_of_problemW": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/OpenCaseDimFour.lean",
+   "kind": "theorem",
+   "line": 337,
+   "type": "(\u2200 (p : \u2115), Nat.Prime p \u2192 \u2200 (k : Type u) [inst : Field k] [CharP k p] [PerfectField k], Singularity.ProblemW p 4 k) \u2192\n  (\u2200 (p : \u2115),\n      Nat.Prime p \u2192\n        \u2200 (k : Type u) [inst : Field k] [CharP k p] [PerfectField k],\n          Singularity.FoliatedLogMonomializationOutsideOpenCase p 4 k) \u2192\n    Singularity.localUniformization_inseparable \u2192\n      (\u2200 (p : \u2115),\n          Nat.Prime p \u2192\n            \u2200 (k : Type u) [inst : Field k] [CharP k p] [PerfectField k], Singularity.MonomialInseparableStep p 4 k) \u2192\n        Singularity.LocalUniformizationOfPerfectFour \u2192 Singularity.LocalUniformizationFour"
   },
   "Singularity.localUniformizationInDim_one": {
    "axioms": [
@@ -63691,6 +64076,17 @@
    "line": 584,
    "type": "\u2200 {\u03c3 : Type u_1} {R : Type u_2} [inst : CommRing R] [inst_1 : DecidableEq \u03c3] [IsDomain R] {S : Finset \u03c3} {c : \u03c3},\n  c \u2208 S \u2192\n    \u2200 (n : \u2115),\n      Singularity.IsChartSeqOfOrder n [(S, c)] (Singularity.chartCenterIdeal S ^ n) \u2227\n        Singularity.chartSeqTransform n [(S, c)] (Singularity.chartCenterIdeal S ^ n) = \u22a4 \u2227\n          Ideal.map (Singularity.chartSeqMap [(S, c)]) (Singularity.chartCenterIdeal S ^ n) =\n            Ideal.span {(MvPolynomial.monomial fun\u2080 | c => n) 1}"
   },
+  "Singularity.problemW_of_foliatedLogMonomialization": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/OpenCaseDimFour.lean",
+   "kind": "theorem",
+   "line": 310,
+   "type": "\u2200 {p n : \u2115} {k : Type v} [inst : Field k], Singularity.FoliatedLogMonomialization p n k \u2192 Singularity.ProblemW p n k"
+  },
   "Singularity.prod_changeParam_pow": {
    "axioms": [
     "Classical.choice",
@@ -64960,6 +65356,17 @@
    "line": 81,
    "type": "\u2200 {k : Type u} [inst : Field k] [PerfectField k] (X : AlgebraicGeometry.Scheme) (f : X \u27f6 AlgebraicGeometry.Spec \u21a7k)\n  [AlgebraicGeometry.LocallyOfFiniteType f], IsOpen (Singularity.regularLocus X)"
   },
+  "Singularity.relIndex_valueGroup_eq_of_isLeast": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/PthRootRamified.lean",
+   "kind": "theorem",
+   "line": 251,
+   "type": "\u2200 {K : Type u_1} {L : Type u_2} {\u0393\u2080 : Type u_3} [inst : Field K] [inst_1 : Field L] [inst_2 : Algebra K L]\n  [inst_3 : LinearOrderedCommGroupWithZero \u0393\u2080] (v : Valuation K \u0393\u2080) (w : Valuation L \u0393\u2080) {p : \u2115} [Fact (Nat.Prime p)]\n  [CharP K p],\n  (\u2200 (u : K), v u \u2264 1 \u2192 \u2203 r, v r \u2264 1 \u2227 v (u - r ^ p) < 1) \u2192\n    (\u2200 (x : K), w ((algebraMap K L) x) = v x) \u2192\n      \u2200 {f h : K} {\u03b8 : L},\n        \u03b8 ^ p = (algebraMap K L) f \u2192\n          (\u2200 (h' : K), v (f - h ^ p) \u2264 v (f - h' ^ p)) \u2192\n            f \u2260 h ^ p \u2192 (\u2191v).valueGroup.relIndex (\u2191(Valuation.comap (algebraMap (\u21a5K[\u03b8]) L) w)).valueGroup = p"
+  },
   "Singularity.relfinrank_sup_adjoin_eq": {
    "axioms": [
     "Classical.choice",
@@ -65410,6 +65817,17 @@
    "kind": "theorem",
    "line": 164,
    "type": "\u2200 {k : Type u_1} {K : Type u_2} [inst : Field k] [inst_1 : Field K] [inst_2 : Algebra k K] {V : ValuationSubring K}\n  [inst_3 : Algebra k \u21a5V] [IsScalarTower k (\u21a5V) K] {\u03b9 : Type u_3} {\u03ba : Type u_4} [inst_5 : Fintype \u03b9] {x : \u03b9 \u2192 K}\n  {y : \u03ba \u2192 \u21a5V},\n  (\u2200 (i : \u03b9), x i \u2260 0) \u2192\n    (\u2200 (a : \u03b9 \u2192 \u2124), V.valuation (Singularity.laurentMonomial x a) = 1 \u2192 a = 0) \u2192\n      (AlgebraicIndependent k fun j => (IsLocalRing.residue \u21a5V) (y j)) \u2192\n        \u2200 (c : \u21a5(IntermediateField.adjoin k (Set.range (Sum.elim x fun j => \u2191(y j))))) (hc : \u2191c \u2208 V),\n          (IsLocalRing.residue \u21a5V) \u27e8\u2191c, hc\u27e9 \u2208\n            IntermediateField.adjoin k (Set.range fun j => (IsLocalRing.residue \u21a5V) (y j))"
+  },
+  "Singularity.resolutionDimFourCharP_of_problemW": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/OpenCaseDimFour.lean",
+   "kind": "theorem",
+   "line": 355,
+   "type": "(\u2200 (p : \u2115), Nat.Prime p \u2192 \u2200 (k : Type u) [inst : Field k] [CharP k p] [PerfectField k], Singularity.ProblemW p 4 k) \u2192\n  (\u2200 (p : \u2115),\n      Nat.Prime p \u2192\n        \u2200 (k : Type u) [inst : Field k] [CharP k p] [PerfectField k],\n          Singularity.FoliatedLogMonomializationOutsideOpenCase p 4 k) \u2192\n    Singularity.localUniformization_inseparable \u2192\n      (\u2200 (p : \u2115),\n          Nat.Prime p \u2192\n            \u2200 (k : Type u) [inst : Field k] [CharP k p] [PerfectField k], Singularity.MonomialInseparableStep p 4 k) \u2192\n        Singularity.LocalUniformizationOfPerfectFour \u2192\n          Singularity.LocalUniformizationTrdegTwo \u2192\n            Singularity.localUniformization_three \u2192\n              Singularity.resolution_of_localUniformization_four \u2192 Singularity.ResolutionDimFourCharP"
   },
   "Singularity.resolutionInDim_dim_zero": {
    "axioms": [
@@ -67885,6 +68303,17 @@
    "line": 384,
    "type": "\u2200 {k \u03ba K L : Type u} [inst : Field k] [inst_1 : Field \u03ba] [inst_2 : Field K] [inst_3 : Field L] [inst_4 : Algebra k \u03ba]\n  [inst_5 : Algebra \u03ba L] [inst_6 : Algebra k L] [IsScalarTower k \u03ba L] [inst_8 : Algebra k K] (d r : \u2115),\n  Algebra.trdeg k \u03ba < Cardinal.aleph0 \u2192\n    Algebra.trdeg \u03ba L < Cardinal.aleph0 \u2192\n      d + Cardinal.toNat (Algebra.trdeg k \u03ba) = Cardinal.toNat (Algebra.trdeg k K) \u2192\n        \u2191(Cardinal.toNat (Algebra.trdeg k K)) - \u2191r - \u2191(Cardinal.toNat (Algebra.trdeg k L)) =\n          \u2191d - \u2191r - \u2191(Cardinal.toNat (Algebra.trdeg \u03ba L))"
   },
+  "Singularity.truncatedLogMonomializationOneDependent_of_weakLogMonomializationOneDependent": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/OpenCaseDimFour.lean",
+   "kind": "theorem",
+   "line": 320,
+   "type": "\u2200 {p n : \u2115} {k : Type v} [inst : Field k],\n  Singularity.WeakLogMonomializationOneDependent p n k \u2192 Singularity.TruncatedLogMonomializationOneDependent p n k"
+  },
   "Singularity.tschirnhausen_not_isSolvableVertex": {
    "axioms": [
     "Classical.choice",
@@ -68468,6 +68897,17 @@
    "line": 128,
    "type": "\u2200 {K : Type u_1} {E : Type u_3} [inst : Field K] [inst_1 : Field E] [inst_2 : Algebra K E] {\u0393 : Type u_4}\n  [inst_3 : LinearOrderedCommGroupWithZero \u0393] (w : Valuation E \u0393) (\u03c6 : E \u2192\u2090[K] E),\n  (\u2200 (x : E), w x \u2264 1 \u2192 w (\u03c6 x) \u2264 1) \u2192 \u2200 {a b : E}, w a \u2264 w b \u2192 w (\u03c6 a) \u2264 w (\u03c6 b)"
   },
+  "Singularity.valuation_mul_pow_ne_of_isLeast": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/PthRootRamified.lean",
+   "kind": "theorem",
+   "line": 125,
+   "type": "\u2200 {K : Type u_1} {L : Type u_2} {\u0393\u2080 : Type u_3} [inst : Field K] [inst_1 : Field L] [inst_2 : Algebra K L]\n  [inst_3 : LinearOrderedCommGroupWithZero \u0393\u2080] (v : Valuation K \u0393\u2080) (w : Valuation L \u0393\u2080) {p : \u2115} [Fact (Nat.Prime p)]\n  [CharP K p],\n  (\u2200 (u : K), v u \u2264 1 \u2192 \u2203 r, v r \u2264 1 \u2227 v (u - r ^ p) < 1) \u2192\n    (\u2200 (x : K), w ((algebraMap K L) x) = v x) \u2192\n      \u2200 {f h : K} {\u03b8 : L},\n        \u03b8 ^ p = (algebraMap K L) f \u2192\n          (\u2200 (h' : K), v (f - h ^ p) \u2264 v (f - h' ^ p)) \u2192\n            f \u2260 h ^ p \u2192\n              \u2200 {i j : \u2115},\n                i < p \u2192\n                  j < p \u2192\n                    i \u2260 j \u2192\n                      \u2200 {a b : K},\n                        a \u2260 0 \u2228 b \u2260 0 \u2192 v a * w (\u03b8 - (algebraMap K L) h) ^ i \u2260 v b * w (\u03b8 - (algebraMap K L) h) ^ j"
+  },
   "Singularity.valuation_natCast_eq_one": {
    "axioms": [
     "Classical.choice",
@@ -68589,6 +69029,17 @@
    "line": 105,
    "type": "\u2200 {K : Type u_1} {\u0393\u2080 : Type u_2} [inst : Field K] [inst_1 : LinearOrderedCommGroupWithZero \u0393\u2080] (v : Valuation K \u0393\u2080)\n  {p : \u2115} [Fact (Nat.Prime p)] [CharP K p] {L : Type u_3} [inst_4 : Field L] [inst_5 : Algebra K L]\n  (w : Valuation L \u0393\u2080),\n  (\u2200 (u : K), v u \u2264 1 \u2192 \u2203 r, v r \u2264 1 \u2227 v (u - r ^ p) < 1) \u2192\n    (\u2200 (x : K), w ((algebraMap K L) x) = v x) \u2192\n      \u2200 {f h : K} {\u03b8 : L},\n        \u03b8 ^ p = (algebraMap K L) f \u2192\n          (\u2200 (h' : K), v (f - h ^ p) \u2264 v (f - h' ^ p)) \u2192 f \u2260 h ^ p \u2192 \u2200 (x : K), w (\u03b8 - (algebraMap K L) h) \u2260 v x"
   },
+  "Singularity.valuation_sub_algebraMap_ne_zero_of_ne": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/PthRootRamified.lean",
+   "kind": "theorem",
+   "line": 77,
+   "type": "\u2200 {K : Type u_1} {L : Type u_2} {\u0393\u2080 : Type u_3} [inst : Field K] [inst_1 : Field L] [inst_2 : Algebra K L]\n  [inst_3 : LinearOrderedCommGroupWithZero \u0393\u2080] (v : Valuation K \u0393\u2080) (w : Valuation L \u0393\u2080) {p : \u2115} [Fact (Nat.Prime p)]\n  [CharP K p],\n  (\u2200 (x : K), w ((algebraMap K L) x) = v x) \u2192\n    \u2200 {f h : K} {\u03b8 : L}, \u03b8 ^ p = (algebraMap K L) f \u2192 f \u2260 h ^ p \u2192 w (\u03b8 - (algebraMap K L) h) \u2260 0"
+  },
   "Singularity.valuation_sub_algebraMap_pow": {
    "axioms": [
     "Classical.choice",
@@ -68599,6 +69050,17 @@
    "kind": "theorem",
    "line": 98,
    "type": "\u2200 {K : Type u_1} {\u0393\u2080 : Type u_2} [inst : Field K] [inst_1 : LinearOrderedCommGroupWithZero \u0393\u2080] (v : Valuation K \u0393\u2080)\n  {p : \u2115} [Fact (Nat.Prime p)] [CharP K p] {L : Type u_3} [inst_4 : Field L] [inst_5 : Algebra K L]\n  (w : Valuation L \u0393\u2080),\n  (\u2200 (x : K), w ((algebraMap K L) x) = v x) \u2192\n    \u2200 {f : K} {\u03b8 : L}, \u03b8 ^ p = (algebraMap K L) f \u2192 \u2200 (h : K), w (\u03b8 - (algebraMap K L) h) ^ p = v (f - h ^ p)"
+  },
+  "Singularity.valuation_sub_algebraMap_pow_ne_of_isLeast": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/PthRootRamified.lean",
+   "kind": "theorem",
+   "line": 93,
+   "type": "\u2200 {K : Type u_1} {L : Type u_2} {\u0393\u2080 : Type u_3} [inst : Field K] [inst_1 : Field L] [inst_2 : Algebra K L]\n  [inst_3 : LinearOrderedCommGroupWithZero \u0393\u2080] (v : Valuation K \u0393\u2080) (w : Valuation L \u0393\u2080) {p : \u2115} [Fact (Nat.Prime p)]\n  [CharP K p],\n  (\u2200 (u : K), v u \u2264 1 \u2192 \u2203 r, v r \u2264 1 \u2227 v (u - r ^ p) < 1) \u2192\n    (\u2200 (x : K), w ((algebraMap K L) x) = v x) \u2192\n      \u2200 {f h : K} {\u03b8 : L},\n        \u03b8 ^ p = (algebraMap K L) f \u2192\n          (\u2200 (h' : K), v (f - h ^ p) \u2264 v (f - h' ^ p)) \u2192\n            f \u2260 h ^ p \u2192 \u2200 {i : \u2115}, 0 < i \u2192 i < p \u2192 \u2200 (a : K), w (\u03b8 - (algebraMap K L) h) ^ i \u2260 v a"
   },
   "Singularity.valuation_sub_eq_one_of_sq_eq": {
    "axioms": [
@@ -68710,6 +69172,17 @@
    "line": 107,
    "type": "\u2200 {K : Type u_1} {L : Type uL} [inst : Field K] [inst_1 : Field L] [inst_2 : Algebra K L] {\u0393\u2080 : Type u_2} {\u0393\u2081 : Type u\u0393}\n  [inst_3 : LinearOrderedCommGroupWithZero \u0393\u2080] [inst_4 : LinearOrderedCommGroupWithZero \u0393\u2081] (vK : Valuation K \u0393\u2080)\n  (vL : Valuation L \u0393\u2081) [inst_5 : vK.HasExtension vL],\n  \u22a4.FG \u2192\n    Cardinal.lift.{u\u0393, uL} (Algebra.trdeg K L) \u2264\n        Cardinal.lift.{uL, u\u0393}\n            (Module.rank \u2124\n              (Additive\n                \u21a5(Subgroup.map (QuotientGroup.mk' (\u2191(Valuation.comap (algebraMap K L) vL)).valueGroup)\n                    (\u2191vL).valueGroup))) +\n          Cardinal.lift.{u\u0393, uL}\n            (Algebra.trdeg (IsLocalRing.ResidueField \u21a5vK.valuationSubring)\n              (IsLocalRing.ResidueField \u21a5vL.valuationSubring)) \u2192\n      (\u2203 S, (\u2191vL).valueGroup = (\u2191(Valuation.comap (algebraMap K L) vL)).valueGroup \u2294 Subgroup.closure \u2191S) \u2227 \u22a4.FG"
   },
+  "Singularity.valueGroup_le_valueGroup_comap": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/PthRootRamified.lean",
+   "kind": "theorem",
+   "line": 239,
+   "type": "\u2200 {K : Type u_1} {L : Type u_2} {\u0393\u2080 : Type u_3} [inst : Field K] [inst_1 : Field L] [inst_2 : Algebra K L]\n  [inst_3 : LinearOrderedCommGroupWithZero \u0393\u2080] (v : Valuation K \u0393\u2080) (w : Valuation L \u0393\u2080),\n  (\u2200 (x : K), w ((algebraMap K L) x) = v x) \u2192\n    \u2200 (S : Subalgebra K L), (\u2191v).valueGroup \u2264 (\u2191(Valuation.comap (algebraMap (\u21a5S) L) w)).valueGroup"
+  },
   "Singularity.varExponent": {
    "axioms": [
     "Classical.choice",
@@ -68819,6 +69292,17 @@
    "kind": "def",
    "line": 162,
    "type": "Prop"
+  },
+  "Singularity.weakLogMonomializationOneDependent_of_weakLogMonomialization": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/OpenCaseDimFour.lean",
+   "kind": "theorem",
+   "line": 315,
+   "type": "\u2200 {p n : \u2115} {k : Type v} [inst : Field k],\n  Singularity.WeakLogMonomialization p n k \u2192 Singularity.WeakLogMonomializationOneDependent p n k"
   },
   "Singularity.weakPrincipalization_of_embeddedResolution": {
    "axioms": [
