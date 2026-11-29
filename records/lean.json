@@ -4,7 +4,7 @@
   "record": "records/base-charzero.json"
  },
  "built": "2026-11-29",
- "commit": "4a47d84476c00daffaa72d8364ad92dac715d5a0",
+ "commit": "1202855d36e3412e818dd877a48058f5f0ba0982",
  "decls": {
   "Singularity.AffineLocalUniformizationInDim": {
    "axioms": [
@@ -346,6 +346,17 @@
    "line": 225,
    "type": "\u2200 {f : \u2115 \u2192 \u2124} {d : \u2115},\n  Singularity.Algebra.IsEventuallyPolynomial f d \u2192\n    \u2200 (k : \u2115), Singularity.Algebra.IsEventuallyPolynomial (fun n => f (n + k)) d"
   },
+  "Singularity.Algebra.IsEventuallyPolynomial.comp_mul": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/HilbertSamuelDegree.lean",
+   "kind": "theorem",
+   "line": 96,
+   "type": "\u2200 {f : \u2115 \u2192 \u2124} {d : \u2115},\n  Singularity.Algebra.IsEventuallyPolynomial f d \u2192\n    \u2200 {k : \u2115}, 1 \u2264 k \u2192 Singularity.Algebra.IsEventuallyPolynomial (fun n => f (k * n)) d"
+  },
   "Singularity.Algebra.IsEventuallyPolynomial.congr": {
    "axioms": [
     "Classical.choice",
@@ -401,6 +412,28 @@
    "line": 207,
    "type": "\u2200 {f : \u2115 \u2192 \u2124} {d : \u2115},\n  Singularity.Algebra.IsEventuallyPolynomial f d \u2192 Singularity.Algebra.IsEventuallyPolynomial (-f) d"
   },
+  "Singularity.Algebra.IsEventuallyPolynomial.of_comp_add": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/HilbertSamuelDegree.lean",
+   "kind": "theorem",
+   "line": 74,
+   "type": "\u2200 {f : \u2115 \u2192 \u2124} {d : \u2115} (k : \u2115),\n  Singularity.Algebra.IsEventuallyPolynomial (fun n => f (n + k)) d \u2192 Singularity.Algebra.IsEventuallyPolynomial f d"
+  },
+  "Singularity.Algebra.IsEventuallyPolynomial.of_le": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/HilbertSamuelDegree.lean",
+   "kind": "theorem",
+   "line": 41,
+   "type": "\u2200 {f g : \u2115 \u2192 \u2124} {d e : \u2115},\n  Singularity.Algebra.IsEventuallyPolynomial f e \u2192\n    Singularity.Algebra.IsEventuallyPolynomial g d \u2192\n      (\u2200\u1da0 (n : \u2115) in Filter.atTop, 0 \u2264 f n) \u2192\n        (\u2200\u1da0 (n : \u2115) in Filter.atTop, f n \u2264 g n) \u2192 Singularity.Algebra.IsEventuallyPolynomial f d"
+  },
   "Singularity.Algebra.IsEventuallyPolynomial.smul": {
    "axioms": [
     "Classical.choice",
@@ -422,6 +455,17 @@
    "kind": "theorem",
    "line": 212,
    "type": "\u2200 {f g : \u2115 \u2192 \u2124} {d : \u2115},\n  Singularity.Algebra.IsEventuallyPolynomial f d \u2192\n    Singularity.Algebra.IsEventuallyPolynomial g d \u2192 Singularity.Algebra.IsEventuallyPolynomial (f - g) d"
+  },
+  "Singularity.Algebra.IsEventuallyPolynomial.sub_comp_add": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/HilbertSamuelDegree.lean",
+   "kind": "theorem",
+   "line": 84,
+   "type": "\u2200 {g : \u2115 \u2192 \u2124} {d : \u2115},\n  Singularity.Algebra.IsEventuallyPolynomial g (d + 1) \u2192\n    \u2200 (c : \u2115), Singularity.Algebra.IsEventuallyPolynomial (fun n => g (n + c) - g n) d"
   },
   "Singularity.Algebra.IsEventuallyPolynomial.sum_range": {
    "axioms": [
@@ -4348,6 +4392,17 @@
    "line": 750,
    "type": "\u2200 {R : Type u} [inst : CommRing R] {I : Ideal R} {M : Type v} [inst_1 : AddCommGroup M] [inst_2 : Module R M] {r : \u2115}\n  {x : Fin r \u2192 R} [IsNoetherianRing R] [Module.Finite R M],\n  I = Ideal.span (Set.range x) \u2192\n    Module.length R (M \u29f8 I \u2022 \u22a4) \u2260 \u22a4 \u2192\n      \u2203 P,\n        P.natDegree \u2264 r \u2227\n          \u2200\u1da0 (n : \u2115) in Filter.atTop, \u2191(Singularity.Algebra.hilbertSamuel I M n).toNat = Polynomial.eval (\u2191n) P"
   },
+  "Singularity.Algebra.exists_hilbertSamuel_polynomial_natDegree_eq_ringKrullDim": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/HilbertSamuelDegree.lean",
+   "kind": "theorem",
+   "line": 421,
+   "type": "\u2200 {R : Type u_1} [inst : CommRing R] [IsNoetherianRing R] [inst_2 : IsLocalRing R] {I : Ideal R} {k : \u2115},\n  IsLocalRing.maximalIdeal R ^ k \u2264 I \u2192\n    I \u2264 IsLocalRing.maximalIdeal R \u2192\n      \u2203 P,\n        \u2191P.natDegree = ringKrullDim R \u2227\n          \u2200\u1da0 (n : \u2115) in Filter.atTop, \u2191(Singularity.Algebra.hilbertSamuel I R n).toNat = Polynomial.eval (\u2191n) P"
+  },
   "Singularity.Algebra.exists_homogeneous_sub_mem_pow_succ": {
    "axioms": [
     "Classical.choice",
@@ -4380,6 +4435,17 @@
    "kind": "theorem",
    "line": 54,
    "type": "\u2200 {A : \u2115 \u2192 Type u_1} {B : \u2115 \u2192 Type u_2} {C : \u2115 \u2192 Type u_3} [inst : (n : \u2115) \u2192 AddCommGroup (A n)]\n  [inst_1 : (n : \u2115) \u2192 AddCommGroup (B n)] [inst_2 : (n : \u2115) \u2192 AddCommGroup (C n)] {tA : (n : \u2115) \u2192 A (n + 1) \u2192+ A n}\n  {tB : (n : \u2115) \u2192 B (n + 1) \u2192+ B n} {f : (n : \u2115) \u2192 A n \u2192+ B n} {g : (n : \u2115) \u2192 B n \u2192+ C n},\n  (\u2200 (n : \u2115) (a : A (n + 1)), (tB n) ((f (n + 1)) a) = (f n) ((tA n) a)) \u2192\n    (\u2200 (n : \u2115), Function.Injective \u21d1(f n)) \u2192\n      (\u2200 (n : \u2115) (b : B n), (g n) b = 0 \u2194 \u2203 a, (f n) a = b) \u2192\n        \u2200 {x : (n : \u2115) \u2192 B n},\n          x \u2208 Singularity.Algebra.invLim tB \u2192\n            (\u2200 (n : \u2115), (g n) (x n) = 0) \u2192 \u2203 y \u2208 Singularity.Algebra.invLim tA, Singularity.Algebra.invLimMap f y = x"
+  },
+  "Singularity.Algebra.exists_isEventuallyPolynomial_hilbertSamuel": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/HilbertSamuelDegree.lean",
+   "kind": "theorem",
+   "line": 149,
+   "type": "\u2200 {R : Type u_1} [inst : CommRing R] [IsNoetherianRing R] (M : Type u_2) [inst_2 : AddCommGroup M] [inst_3 : Module R M]\n  [Module.Finite R M] (m : Ideal R) [m.IsMaximal] {I : Ideal R} {k : \u2115},\n  m ^ k \u2264 I \u2192\n    \u2203 e, Singularity.Algebra.IsEventuallyPolynomial (fun n => \u2191(Singularity.Algebra.hilbertSamuel I M n).toNat) e"
   },
   "Singularity.Algebra.exists_isField_subring_iff_ringChar_eq": {
    "axioms": [
@@ -4457,6 +4523,17 @@
    "kind": "theorem",
    "line": 49,
    "type": "\u2200 (n : \u2115) (R : Type u) [inst : CommRing R] [inst_1 : IsRegularLocalRing R],\n  ringKrullDim R = \u2191n \u2192\n    \u2203 rs, rs.length = n \u2227 Ideal.ofList rs = IsLocalRing.maximalIdeal R \u2227 RingTheory.Sequence.IsRegular R rs"
+  },
+  "Singularity.Algebra.exists_length_quotient_add_le": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/HilbertSamuelDegree.lean",
+   "kind": "theorem",
+   "line": 235,
+   "type": "\u2200 {R : Type u_1} [inst : CommRing R] [IsNoetherianRing R] (m p : Ideal R) [p.IsPrime] {x : R},\n  x \u2209 p \u2192\n    \u2203 c,\n      \u2200 (n : \u2115),\n        Module.length R (R \u29f8 p \u2294 Ideal.span {x} \u2294 m ^ (n + c)) + Module.length R (R \u29f8 p \u2294 m ^ n) \u2264\n          Module.length R (R \u29f8 p \u2294 m ^ (n + c))"
   },
   "Singularity.Algebra.exists_lift_of_forall_pow": {
    "axioms": [
@@ -4721,6 +4798,17 @@
    "kind": "theorem",
    "line": 55,
    "type": "\u2200 {\u03c3 : Type u_1} {K : Type u_2} [inst : Field K] (p : \u2115) [CharP K p] [Fact (Nat.Prime p)] [PerfectRing K p] (e : \u2115)\n  {g : MvPowerSeries \u03c3 K}, g \u2208 Singularity.Algebra.powSubalgebra \u03c3 K (p ^ e) \u2192 \u2203 f, f ^ p ^ e = g"
+  },
+  "Singularity.Algebra.exists_pow_inf_le_pow_mul": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/HilbertSamuelDegree.lean",
+   "kind": "theorem",
+   "line": 200,
+   "type": "\u2200 {R : Type u_1} [inst : CommRing R] [IsNoetherianRing R] (m N : Ideal R), \u2203 c, \u2200 n \u2265 c, m ^ n \u2293 N \u2264 m ^ (n - c) * N"
   },
   "Singularity.Algebra.exists_primary_isEventuallyPolynomial_hilbertSamuel": {
    "axioms": [
@@ -6158,6 +6246,17 @@
    "line": 417,
    "type": "\u2200 {k : Type u_1} [inst : Field k] {F : MvPolynomial (Fin 2) k} {d : \u2115},\n  1 \u2264 d \u2192\n    Singularity.ord F = \u2191d \u2192\n      \u2200 {N : \u2115},\n        d \u2264 N + 1 \u2192\n          Singularity.Algebra.hilbertSamuel (Singularity.Algebra.hypersurfaceGermIdeal F)\n              (Singularity.Algebra.HypersurfaceGerm F) N =\n            \u2191(d * N - d.choose 2)"
   },
+  "Singularity.Algebra.hilbertSamuel_quotient_eq": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/HilbertSamuelDegree.lean",
+   "kind": "theorem",
+   "line": 129,
+   "type": "\u2200 {R : Type u_1} [inst : CommRing R] (I J : Ideal R) (n : \u2115),\n  Singularity.Algebra.hilbertSamuel I (R \u29f8 J) n = Module.length R (R \u29f8 J \u2294 I ^ n)"
+  },
   "Singularity.Algebra.hilbertSamuel_quotient_span_singleton_eq_length": {
    "axioms": [
     "Classical.choice",
@@ -6169,6 +6268,17 @@
    "line": 101,
    "type": "\u2200 {S : Type u} [inst : CommRing S] [inst_1 : IsLocalRing S] (f : S) [inst_2 : IsLocalRing (S \u29f8 Ideal.span {f})] (N : \u2115),\n  Singularity.Algebra.hilbertSamuel (IsLocalRing.maximalIdeal (S \u29f8 Ideal.span {f})) (S \u29f8 Ideal.span {f}) N =\n    Module.length S (S \u29f8 Ideal.span {f} \u2294 IsLocalRing.maximalIdeal S ^ N)"
   },
+  "Singularity.Algebra.hilbertSamuel_quotient_toNat_anti": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/HilbertSamuelDegree.lean",
+   "kind": "theorem",
+   "line": 273,
+   "type": "\u2200 {R : Type u_1} [inst : CommRing R] [IsNoetherianRing R] [inst_2 : IsLocalRing R] {J J' : Ideal R},\n  J \u2264 J' \u2192\n    \u2200 (n : \u2115),\n      \u2191(Singularity.Algebra.hilbertSamuel (IsLocalRing.maximalIdeal R) (R \u29f8 J') n).toNat \u2264\n        \u2191(Singularity.Algebra.hilbertSamuel (IsLocalRing.maximalIdeal R) (R \u29f8 J) n).toNat"
+  },
   "Singularity.Algebra.hilbertSamuel_self_eq": {
    "axioms": [
     "Classical.choice",
@@ -6179,6 +6289,17 @@
    "kind": "theorem",
    "line": 240,
    "type": "\u2200 {R : Type u} [inst : CommRing R] (I : Ideal R) (n : \u2115),\n  Singularity.Algebra.hilbertSamuel I R n = Module.length R (R \u29f8 I ^ n)"
+  },
+  "Singularity.Algebra.hilbertSamuel_self_eq_length": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/HilbertSamuelDegree.lean",
+   "kind": "theorem",
+   "line": 138,
+   "type": "\u2200 {R : Type u_1} [inst : CommRing R] (I : Ideal R) (n : \u2115),\n  Singularity.Algebra.hilbertSamuel I R n = Module.length R (R \u29f8 I ^ n)"
   },
   "Singularity.Algebra.hilbertSamuel_self_one": {
    "axioms": [
@@ -6867,6 +6988,39 @@
    "line": 719,
    "type": "\u2200 {R : Type u} [inst : CommRing R] {I : Ideal R} {M : Type v} [inst_1 : AddCommGroup M] [inst_2 : Module R M] {r : \u2115}\n  {x : Fin r \u2192 R} [IsNoetherianRing R] [Module.Finite R M],\n  I = Ideal.span (Set.range x) \u2192\n    Module.length R (M \u29f8 I \u2022 \u22a4) \u2260 \u22a4 \u2192\n      Singularity.Algebra.IsEventuallyPolynomial (fun n => \u2191(Singularity.Algebra.hilbertSamuel I M n).toNat) (r + 1)"
   },
+  "Singularity.Algebra.isEventuallyPolynomial_hilbertSamuel_iff_maximal": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/HilbertSamuelDegree.lean",
+   "kind": "theorem",
+   "line": 166,
+   "type": "\u2200 {R : Type u_1} [inst : CommRing R] [IsNoetherianRing R] (M : Type u_2) [inst_2 : AddCommGroup M] [inst_3 : Module R M]\n  [Module.Finite R M] (m : Ideal R) [m.IsMaximal] {I : Ideal R} {k : \u2115},\n  m ^ k \u2264 I \u2192\n    I \u2264 m \u2192\n      \u2200 (d : \u2115),\n        Singularity.Algebra.IsEventuallyPolynomial (fun n => \u2191(Singularity.Algebra.hilbertSamuel I M n).toNat) d \u2194\n          Singularity.Algebra.IsEventuallyPolynomial (fun n => \u2191(Singularity.Algebra.hilbertSamuel m M n).toNat) d"
+  },
+  "Singularity.Algebra.isEventuallyPolynomial_hilbertSamuel_iff_of_pow_le": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/HilbertSamuelDegree.lean",
+   "kind": "theorem",
+   "line": 186,
+   "type": "\u2200 {R : Type u_1} [inst : CommRing R] [IsNoetherianRing R] (M : Type u_2) [inst_2 : AddCommGroup M] [inst_3 : Module R M]\n  [Module.Finite R M] (m : Ideal R) [m.IsMaximal] {I J : Ideal R} {k l : \u2115},\n  m ^ k \u2264 I \u2192\n    I \u2264 m \u2192\n      m ^ l \u2264 J \u2192\n        J \u2264 m \u2192\n          \u2200 (d : \u2115),\n            Singularity.Algebra.IsEventuallyPolynomial (fun n => \u2191(Singularity.Algebra.hilbertSamuel I M n).toNat) d \u2194\n              Singularity.Algebra.IsEventuallyPolynomial (fun n => \u2191(Singularity.Algebra.hilbertSamuel J M n).toNat) d"
+  },
+  "Singularity.Algebra.isEventuallyPolynomial_hilbertSamuel_iff_ringKrullDim_le": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/HilbertSamuelDegree.lean",
+   "kind": "theorem",
+   "line": 390,
+   "type": "\u2200 {R : Type u_1} [inst : CommRing R] [IsNoetherianRing R] [inst_2 : IsLocalRing R] {I : Ideal R} {k : \u2115},\n  IsLocalRing.maximalIdeal R ^ k \u2264 I \u2192\n    I \u2264 IsLocalRing.maximalIdeal R \u2192\n      \u2200 (d : \u2115),\n        Singularity.Algebra.IsEventuallyPolynomial (fun n => \u2191(Singularity.Algebra.hilbertSamuel I R n).toNat) (d + 1) \u2194\n          ringKrullDim R \u2264 \u2191d"
+  },
   "Singularity.Algebra.isEventuallyPolynomial_hilbertSamuel_of_span": {
    "axioms": [
     "Classical.choice",
@@ -6910,6 +7064,17 @@
    "kind": "theorem",
    "line": 441,
    "type": "\u2200 {R : Type u} [inst : CommRing R] {S : Type w} [inst_1 : CommRing S] [inst_2 : Algebra R S] {N : Type v}\n  [inst_3 : AddCommGroup N] [inst_4 : Module S N] [inst_5 : Module R N] [IsScalarTower R S N] [IsNoetherian S N] {r : \u2115}\n  (x : Fin r \u2192 S),\n  Algebra.adjoin R (Set.range x) = \u22a4 \u2192\n    \u2200 (\ud835\udca9 : \u2115 \u2192 Submodule R N),\n      iSupIndep \ud835\udca9 \u2192\n        \u2a06 n, \ud835\udca9 n = \u22a4 \u2192\n          (\u2200 (i : Fin r) (n : \u2115), \u2200 y \u2208 \ud835\udca9 n, x i \u2022 y \u2208 \ud835\udca9 (n + 1)) \u2192\n            (\u2200 (n : \u2115), Module.length R \u21a5(\ud835\udca9 n) \u2260 \u22a4) \u2192\n              Singularity.Algebra.IsEventuallyPolynomial (fun n => \u2191(Module.length R \u21a5(\ud835\udca9 n)).toNat) r"
+  },
+  "Singularity.Algebra.isEventuallyPolynomial_mul_pow": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/HilbertSamuelDegree.lean",
+   "kind": "theorem",
+   "line": 116,
+   "type": "\u2200 (c : \u2124) (e : \u2115), Singularity.Algebra.IsEventuallyPolynomial (fun n => c * \u2191n ^ e) (e + 1)"
   },
   "Singularity.Algebra.isEventuallyPolynomial_of_eventually_zero": {
    "axioms": [
@@ -7593,6 +7758,28 @@
    "line": 103,
    "type": "\u2200 {A B : Type u} [inst : CommRing A] [inst_1 : CommRing B] [inst_2 : Algebra A B] [IsLocalRing A] [IsNoetherianRing A]\n  [IsRegularLocalRing B] [Module.Flat A B] [IsLocalHom (algebraMap A B)], IsRegularLocalRing A"
   },
+  "Singularity.Algebra.isRegularLocalRing_of_gluing": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/GluingRegular.lean",
+   "kind": "theorem",
+   "line": 148,
+   "type": "\u2200 {R : Type u_1} {S : Type u_2} [inst : CommRing R] [inst_1 : CommRing S] [inst_2 : IsLocalRing S] [IsNoetherianRing S]\n  (p : Ideal R) [IsRegularLocalRing (R \u29f8 p)] (\u03c6 : R \u2192+* S) {J : Ideal S},\n  J \u2264 IsLocalRing.maximalIdeal S \u2192\n    \u2200 {r : \u2115},\n      Submodule.spanFinrank J \u2264 r \u2192\n        Ideal.map \u03c6 p \u2264 J \u2192\n          Function.Surjective \u21d1((Ideal.Quotient.mk J).comp \u03c6) \u2192\n            ringKrullDim (R \u29f8 p) + \u2191r \u2264 ringKrullDim S \u2192\n              Ideal.comap \u03c6 J = p \u2227 IsRegularLocalRing S \u2227 ringKrullDim S = ringKrullDim (R \u29f8 p) + \u2191r"
+  },
+  "Singularity.Algebra.isRegularLocalRing_of_gluing_span": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/GluingRegular.lean",
+   "kind": "theorem",
+   "line": 191,
+   "type": "\u2200 {R : Type u_1} {S : Type u_2} [inst : CommRing R] [inst_1 : CommRing S] [inst_2 : IsLocalRing S] [IsNoetherianRing S]\n  (p : Ideal R) [IsRegularLocalRing (R \u29f8 p)] (\u03c6 : R \u2192+* S) {r : \u2115} (y : Fin r \u2192 S),\n  (\u2200 (i : Fin r), y i \u2208 IsLocalRing.maximalIdeal S) \u2192\n    Ideal.map \u03c6 p \u2264 Ideal.span (Set.range y) \u2192\n      Function.Surjective \u21d1((Ideal.Quotient.mk (Ideal.span (Set.range y))).comp \u03c6) \u2192\n        ringKrullDim (R \u29f8 p) + \u2191r \u2264 ringKrullDim S \u2192\n          Ideal.comap \u03c6 (Ideal.span (Set.range y)) = p \u2227\n            IsRegularLocalRing S \u2227 ringKrullDim S = ringKrullDim (R \u29f8 p) + \u2191r"
+  },
   "Singularity.Algebra.isRegularLocalRing_of_hasProjectiveDimensionLT": {
    "axioms": [
     "Classical.choice",
@@ -7603,6 +7790,17 @@
    "kind": "theorem",
    "line": 426,
    "type": "\u2200 (R : Type u) [inst : CommRing R] [inst_1 : IsLocalRing R] [IsNoetherianRing R] (n : \u2115),\n  CategoryTheory.HasProjectiveDimensionLT (\u21a7(IsLocalRing.ResidueField R)) n \u2192 IsRegularLocalRing R"
+  },
+  "Singularity.Algebra.isRegularLocalRing_of_quotient": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/GluingRegular.lean",
+   "kind": "theorem",
+   "line": 94,
+   "type": "\u2200 {S : Type u_1} [inst : CommRing S] [IsLocalRing S] [IsNoetherianRing S] {J : Ideal S} [IsRegularLocalRing (S \u29f8 J)]\n  {r : \u2115},\n  Submodule.spanFinrank J \u2264 r \u2192\n    ringKrullDim (S \u29f8 J) + \u2191r \u2264 ringKrullDim S \u2192 IsRegularLocalRing S \u2227 ringKrullDim S = ringKrullDim (S \u29f8 J) + \u2191r"
   },
   "Singularity.Algebra.isRegularLocalRing_of_spanFinrank_le": {
    "axioms": [
@@ -8228,6 +8426,17 @@
    "line": 170,
    "type": "\u2200 {R : Type u} [inst : CommRing R] {I : Ideal R} {f : R} {n : \u2115}, f \u2208 I ^ n \u2192 \u2191n \u2264 Singularity.Algebra.order I f"
   },
+  "Singularity.Algebra.length_add_one_le_of_isEventuallyPolynomial": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/HilbertSamuelDegree.lean",
+   "kind": "theorem",
+   "line": 283,
+   "type": "\u2200 {R : Type u_1} [inst : CommRing R] [IsNoetherianRing R] [inst_2 : IsLocalRing R] (d : \u2115) (J : Ideal R)\n  (q : LTSeries (PrimeSpectrum R)),\n  J \u2264 (RelSeries.head q).asIdeal \u2192\n    Singularity.Algebra.IsEventuallyPolynomial\n        (fun n => \u2191(Singularity.Algebra.hilbertSamuel (IsLocalRing.maximalIdeal R) (R \u29f8 J) n).toNat) d \u2192\n      q.length + 1 \u2264 d"
+  },
   "Singularity.Algebra.length_cokerGrading_ne_top": {
    "axioms": [
     "Classical.choice",
@@ -8359,6 +8568,17 @@
    "kind": "theorem",
    "line": 285,
    "type": "\u2200 {R : Type u} [inst : CommRing R] (a : R) (J : Ideal R),\n  Module.length R (R \u29f8 Ideal.span {a} \u2294 J) =\n    Module.length (R \u29f8 Ideal.span {a}) ((R \u29f8 Ideal.span {a}) \u29f8 Ideal.map (Ideal.Quotient.mk (Ideal.span {a})) J)"
+  },
+  "Singularity.Algebra.length_quotient_sup_pow_ne_top": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/HilbertSamuelDegree.lean",
+   "kind": "theorem",
+   "line": 143,
+   "type": "\u2200 {R : Type u_1} [inst : CommRing R] [IsNoetherianRing R] (m : Ideal R) [m.IsMaximal] (J : Ideal R) (n : \u2115),\n  Module.length R (R \u29f8 J \u2294 m ^ n) \u2260 \u22a4"
   },
   "Singularity.Algebra.length_succ_eq_add_cokerGrading": {
    "axioms": [
@@ -9040,6 +9260,17 @@
    "line": 167,
    "type": "\u2200 {R : Type u} [inst : CommRing R] [inst_1 : IsRegularLocalRing R] {x : R} {y : Fin 1 \u2192 R}\n  (hd : ringKrullDim R = \u2191(1 + 1)) (hg : IsLocalRing.maximalIdeal R = Ideal.span (Set.range (Fin.cons x y)))\n  (h b : \u21a5(Singularity.Algebra.blowupChart R x)),\n  b \u2208 Ideal.span {(algebraMap R \u21a5(Singularity.Algebra.blowupChart R x)) x, h} \u2194\n    (Singularity.Algebra.quadraticChartResidue hd hg) b \u2208\n      Ideal.span {(Singularity.Algebra.quadraticChartResidue hd hg) h}"
   },
+  "Singularity.Algebra.mem_sup_pow_of_mul_mem": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/HilbertSamuelDegree.lean",
+   "kind": "theorem",
+   "line": 210,
+   "type": "\u2200 {R : Type u_1} [inst : CommRing R] (m p : Ideal R) [p.IsPrime] {x : R},\n  x \u2209 p \u2192\n    \u2200 {c : \u2115},\n      (\u2200 n \u2265 c, m ^ n \u2293 (p \u2294 Ideal.span {x}) \u2264 m ^ (n - c) * (p \u2294 Ideal.span {x})) \u2192\n        \u2200 (n : \u2115) {r : R}, x * r \u2208 p \u2294 m ^ (n + c) \u2192 r \u2208 p \u2294 m ^ n"
+  },
   "Singularity.Algebra.mk_mem_map_iff": {
    "axioms": [
     "Classical.choice",
@@ -9170,6 +9401,17 @@
    "kind": "theorem",
    "line": 380,
    "type": "\u2200 {R : Type u} [inst : CommRing R] [inst_1 : IsRegularLocalRing R] {a : \u2115} {P : MvPolynomial (Fin (1 + 1)) R},\n  P.IsHomogeneous a \u2192 (Singularity.Algebra.dehomogenizeResidue P).natDegree \u2264 a"
+  },
+  "Singularity.Algebra.natDegree_eq_ringKrullDim_of_hilbertSamuel": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/HilbertSamuelDegree.lean",
+   "kind": "theorem",
+   "line": 406,
+   "type": "\u2200 {R : Type u_1} [inst : CommRing R] [IsNoetherianRing R] [inst_2 : IsLocalRing R] {I : Ideal R} {k : \u2115},\n  IsLocalRing.maximalIdeal R ^ k \u2264 I \u2192\n    I \u2264 IsLocalRing.maximalIdeal R \u2192\n      \u2200 {P : Polynomial \u211a},\n        (\u2200\u1da0 (n : \u2115) in Filter.atTop, \u2191(Singularity.Algebra.hilbertSamuel I R n).toNat = Polynomial.eval (\u2191n) P) \u2192\n          \u2191P.natDegree = ringKrullDim R"
   },
   "Singularity.Algebra.natDegree_ne_zero_of_irreducible_map": {
    "axioms": [
@@ -10292,6 +10534,17 @@
    "kind": "theorem",
    "line": 45,
    "type": "\u2200 {R : Type u_1} [inst : CommRing R] [inst_1 : IsLocalRing R] [IsNoetherianRing R] {r : \u2115} (t : Fin r \u2192 R),\n  Ideal.span (Set.range t) = IsLocalRing.maximalIdeal R \u2192\n    Submodule.spanFinrank (IsLocalRing.maximalIdeal R) = r \u2192 \u2200 (i : Fin r), t i \u2209 IsLocalRing.maximalIdeal R ^ 2"
+  },
+  "Singularity.Algebra.not_eventually_hilbertSamuel_le_of_lt_ringKrullDim": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/HilbertSamuelDegree.lean",
+   "kind": "theorem",
+   "line": 377,
+   "type": "\u2200 {R : Type u_1} [inst : CommRing R] [IsNoetherianRing R] [inst_2 : IsLocalRing R] {I : Ideal R} {k : \u2115},\n  IsLocalRing.maximalIdeal R ^ k \u2264 I \u2192\n    I \u2264 IsLocalRing.maximalIdeal R \u2192\n      \u2200 (c : \u2124) {e : \u2115},\n        \u2191e < ringKrullDim R \u2192 \u00ac\u2200\u1da0 (n : \u2115) in Filter.atTop, \u2191(Singularity.Algebra.hilbertSamuel I R n).toNat \u2264 c * \u2191n ^ e"
   },
   "Singularity.Algebra.not_finite_of_not_finite_of_finite": {
    "axioms": [
@@ -11622,6 +11875,39 @@
    "line": 108,
    "type": "\u2200 {R : Type u_1} [inst : CommRing R] [IsNoetherianRing R] [inst_2 : IsLocalRing R] {s : Finset R},\n  (Ideal.span \u2191s).radical = IsLocalRing.maximalIdeal R \u2192 ringKrullDim R \u2264 \u2191s.card"
   },
+  "Singularity.Algebra.ringKrullDim_le_of_hilbertSamuel_le": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/HilbertSamuelDegree.lean",
+   "kind": "theorem",
+   "line": 367,
+   "type": "\u2200 {R : Type u_1} [inst : CommRing R] [IsNoetherianRing R] [inst_2 : IsLocalRing R] {I : Ideal R} {k : \u2115},\n  IsLocalRing.maximalIdeal R ^ k \u2264 I \u2192\n    I \u2264 IsLocalRing.maximalIdeal R \u2192\n      \u2200 {c : \u2124} {e : \u2115},\n        (\u2200\u1da0 (n : \u2115) in Filter.atTop, \u2191(Singularity.Algebra.hilbertSamuel I R n).toNat \u2264 c * \u2191n ^ e) \u2192\n          ringKrullDim R \u2264 \u2191e"
+  },
+  "Singularity.Algebra.ringKrullDim_le_of_isEventuallyPolynomial_hilbertSamuel": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/HilbertSamuelDegree.lean",
+   "kind": "theorem",
+   "line": 359,
+   "type": "\u2200 {R : Type u_1} [inst : CommRing R] [IsNoetherianRing R] [inst_2 : IsLocalRing R] {I : Ideal R} {k : \u2115},\n  IsLocalRing.maximalIdeal R ^ k \u2264 I \u2192\n    I \u2264 IsLocalRing.maximalIdeal R \u2192\n      \u2200 {d : \u2115},\n        Singularity.Algebra.IsEventuallyPolynomial (fun n => \u2191(Singularity.Algebra.hilbertSamuel I R n).toNat) (d + 1) \u2192\n          ringKrullDim R \u2264 \u2191d"
+  },
+  "Singularity.Algebra.ringKrullDim_le_of_isEventuallyPolynomial_hilbertSamuel_maximalIdeal": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/HilbertSamuelDegree.lean",
+   "kind": "theorem",
+   "line": 346,
+   "type": "\u2200 {R : Type u_1} [inst : CommRing R] [IsNoetherianRing R] [inst_2 : IsLocalRing R] {d : \u2115},\n  Singularity.Algebra.IsEventuallyPolynomial\n      (fun n => \u2191(Singularity.Algebra.hilbertSamuel (IsLocalRing.maximalIdeal R) R n).toNat) (d + 1) \u2192\n    ringKrullDim R \u2264 \u2191d"
+  },
   "Singularity.Algebra.ringKrullDim_mvPowerSeries_le": {
    "axioms": [
     "Classical.choice",
@@ -11654,6 +11940,28 @@
    "kind": "theorem",
    "line": 274,
    "type": "\u2200 {R : Type u} [inst : CommRing R] [inst_1 : IsRegularLocalRing R] {x : R} {y : Fin 1 \u2192 R}\n  (hd : ringKrullDim R = \u2191(1 + 1)) (hg : IsLocalRing.maximalIdeal R = Ideal.span (Set.range (Fin.cons x y)))\n  (h : \u21a5(Singularity.Algebra.blowupChart R x)) (\ud835\udd2b : Ideal \u21a5(Singularity.Algebra.blowupChart R x)) [inst_2 : \ud835\udd2b.IsPrime],\n  \ud835\udd2b = Ideal.span {(algebraMap R \u21a5(Singularity.Algebra.blowupChart R x)) x, h} \u2192\n    (Singularity.Algebra.quadraticChartResidue hd hg) h \u2260 0 \u2192 ringKrullDim (Localization.AtPrime \ud835\udd2b) = 2"
+  },
+  "Singularity.Algebra.ringKrullDim_quotient_add_one_le_of_ne_bot": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/GluingRegular.lean",
+   "kind": "theorem",
+   "line": 116,
+   "type": "\u2200 {D : Type u_1} [inst : CommRing D] [IsDomain D] {I : Ideal D}, I \u2260 \u22a5 \u2192 ringKrullDim (D \u29f8 I) + 1 \u2264 ringKrullDim D"
+  },
+  "Singularity.Algebra.ringKrullDim_quotient_lt_of_ne_bot": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/GluingRegular.lean",
+   "kind": "theorem",
+   "line": 123,
+   "type": "\u2200 {D : Type u_1} [inst : CommRing D] [IsDomain D] [FiniteRingKrullDim D] {I : Ideal D},\n  I \u2260 \u22a5 \u2192 ringKrullDim (D \u29f8 I) < ringKrullDim D"
   },
   "Singularity.Algebra.ringKrullDim_quotient_span_singleton_of_isRegularLocalRing": {
    "axioms": [
@@ -11994,6 +12302,17 @@
    "kind": "theorem",
    "line": 152,
    "type": "\u2200 {R : Type u} [inst : CommRing R] [inst_1 : IsLocalRing R] [IsNoetherianRing R] {x : R},\n  x \u2208 IsLocalRing.maximalIdeal R \u2192\n    \u2200 [inst_3 : IsLocalRing (R \u29f8 Ideal.span {x})],\n      Submodule.spanFinrank (IsLocalRing.maximalIdeal R) \u2264\n        Submodule.spanFinrank (IsLocalRing.maximalIdeal (R \u29f8 Ideal.span {x})) + 1"
+  },
+  "Singularity.Algebra.spanFinrank_maximalIdeal_le_spanFinrank_maximalIdeal_quotient_add_spanFinrank": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/GluingRegular.lean",
+   "kind": "theorem",
+   "line": 43,
+   "type": "\u2200 {S : Type u_1} [inst : CommRing S] [inst_1 : IsLocalRing S] [IsNoetherianRing S] (J : Ideal S)\n  [inst_3 : IsLocalRing (S \u29f8 J)],\n  Submodule.spanFinrank (IsLocalRing.maximalIdeal S) \u2264\n    Submodule.spanFinrank (IsLocalRing.maximalIdeal (S \u29f8 J)) + Submodule.spanFinrank J"
   },
   "Singularity.Algebra.spanFinrank_maximalIdeal_le_spanFinrank_maximalIdeal_quotient_of_mem_sq": {
    "axioms": [
@@ -27227,6 +27546,154 @@
    "line": 213,
    "type": "\u2200 {\u0393 : Type u_1} [inst : AddCommGroup \u0393] {H : Submodule \u2124 \u0393} {f : \u0393 \u2192\u2097[\u2124] \u21a5H} (hf : \u2200 (x : \u21a5H), f \u2191x = x)\n  (x : \u21a5H \u00d7 \u21a5f.ker), (Singularity.LatticeLemma.splitEquiv hf).symm x = \u2191x.1 + \u2191x.2"
   },
+  "Singularity.LeastIndex.IsAxisPow": {
+   "axioms": [
+    "propext"
+   ],
+   "file": "Singularity/Valuation/TwoLimitsLeastIndex.lean",
+   "kind": "def",
+   "line": 54,
+   "type": "\u2115 \u2192 \u2115 \u00d7 \u2115 \u2192 Prop"
+  },
+  "Singularity.LeastIndex.choose_tsub": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/TwoLimitsLeastIndex.lean",
+   "kind": "theorem",
+   "line": 183,
+   "type": "\u2200 {\u03c3 : Type u_1} {k i : \u03c3 \u2192\u2080 \u2115},\n  i \u2264 k \u2192 Singularity.Algebra.MvHasse.choose k (k - i) = Singularity.Algebra.MvHasse.choose k i"
+  },
+  "Singularity.LeastIndex.dvd_choose_single_pow": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/TwoLimitsLeastIndex.lean",
+   "kind": "theorem",
+   "line": 139,
+   "type": "\u2200 (p : \u2115) [hp : Fact (Nat.Prime p)] {\u03c3 : Type u_1} {j : \u03c3} {a : \u2115} {i : \u03c3 \u2192\u2080 \u2115},\n  i \u2260 0 \u2192\n    (i \u2264 fun\u2080 | j => p ^ a) \u2192 (i \u2260 fun\u2080 | j => p ^ a) \u2192 p \u2223 Singularity.Algebra.MvHasse.choose (fun\u2080 | j => p ^ a) i"
+  },
+  "Singularity.LeastIndex.dvd_pairChoose": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/TwoLimitsLeastIndex.lean",
+   "kind": "theorem",
+   "line": 79,
+   "type": "\u2200 (p : \u2115) [hp : Fact (Nat.Prime p)] {k i : \u2115 \u00d7 \u2115},\n  Singularity.LeastIndex.IsAxisPow p k \u2192 i \u2260 0 \u2192 i \u2264 k \u2192 i \u2260 k \u2192 p \u2223 Singularity.LeastIndex.pairChoose k i"
+  },
+  "Singularity.LeastIndex.eq_single_pow_iff": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/TwoLimitsLeastIndex.lean",
+   "kind": "theorem",
+   "line": 150,
+   "type": "\u2200 (p : \u2115) [hp : Fact (Nat.Prime p)] {\u03c3 : Type u_1} {k : \u03c3 \u2192\u2080 \u2115},\n  k \u2260 0 \u2192 ((\u2203 j a, k = fun\u2080 | j => p ^ a) \u2194 \u00ac\u2203 i, i \u2260 0 \u2227 i \u2264 k \u2227 i \u2260 k \u2227 \u00acp \u2223 Singularity.Algebra.MvHasse.choose k i)"
+  },
+  "Singularity.LeastIndex.eq_single_pow_of_min": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/TwoLimitsLeastIndex.lean",
+   "kind": "theorem",
+   "line": 160,
+   "type": "\u2200 (p : \u2115) [hp : Fact (Nat.Prime p)] {\u03c3 : Type u_1} {M : Type u_2} [inst : Preorder M] (V : (\u03c3 \u2192\u2080 \u2115) \u2192 M)\n  {S : Set (\u03c3 \u2192\u2080 \u2115)},\n  0 \u2209 S \u2192\n    (\u2200 k \u2208 S, \u2200 (i : \u03c3 \u2192\u2080 \u2115), i \u2260 0 \u2192 i \u2264 k \u2192 i \u2260 k \u2192 \u00acp \u2223 Singularity.Algebra.MvHasse.choose k i \u2192 i \u2208 S \u2227 V i < V k) \u2192\n      \u2200 {k : \u03c3 \u2192\u2080 \u2115}, k \u2208 S \u2192 (\u2200 j \u2208 S, V k \u2264 V j) \u2192 \u2203 j a, k = fun\u2080 | j => p ^ a"
+  },
+  "Singularity.LeastIndex.exists_isAxisPow_min": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/TwoLimitsLeastIndex.lean",
+   "kind": "theorem",
+   "line": 112,
+   "type": "\u2200 (p : \u2115) [hp : Fact (Nat.Prime p)] {M : Type u_1} [inst : LinearOrder M] (V : \u2115 \u00d7 \u2115 \u2192 M) {S : Set (\u2115 \u00d7 \u2115)},\n  S.Finite \u2192\n    S.Nonempty \u2192\n      0 \u2209 S \u2192\n        (\u2200 k \u2208 S,\n            \u2200 (i : \u2115 \u00d7 \u2115), i \u2260 0 \u2192 i \u2264 k \u2192 i \u2260 k \u2192 \u00acp \u2223 Singularity.LeastIndex.pairChoose k i \u2192 i \u2208 S \u2227 V i < V k) \u2192\n          \u2203 k \u2208 S, Singularity.LeastIndex.IsAxisPow p k \u2227 \u2200 j \u2208 S, V k \u2264 V j"
+  },
+  "Singularity.LeastIndex.exists_not_dvd_choose": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/TwoLimitsLeastIndex.lean",
+   "kind": "theorem",
+   "line": 124,
+   "type": "\u2200 (p : \u2115) [hp : Fact (Nat.Prime p)] {\u03c3 : Type u_1} {k : \u03c3 \u2192\u2080 \u2115},\n  k \u2260 0 \u2192 (\u00ac\u2203 j a, k = fun\u2080 | j => p ^ a) \u2192 \u2203 i, i \u2260 0 \u2227 i \u2264 k \u2227 i \u2260 k \u2227 \u00acp \u2223 Singularity.Algebra.MvHasse.choose k i"
+  },
+  "Singularity.LeastIndex.exists_not_dvd_pairChoose": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/TwoLimitsLeastIndex.lean",
+   "kind": "theorem",
+   "line": 60,
+   "type": "\u2200 (p : \u2115) [hp : Fact (Nat.Prime p)] {k : \u2115 \u00d7 \u2115},\n  k \u2260 0 \u2192\n    \u00acSingularity.LeastIndex.IsAxisPow p k \u2192 \u2203 i, i \u2260 0 \u2227 i \u2264 k \u2227 i \u2260 k \u2227 \u00acp \u2223 Singularity.LeastIndex.pairChoose k i"
+  },
+  "Singularity.LeastIndex.exists_single_pow_min": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/TwoLimitsLeastIndex.lean",
+   "kind": "theorem",
+   "line": 171,
+   "type": "\u2200 (p : \u2115) [hp : Fact (Nat.Prime p)] {\u03c3 : Type u_1} {M : Type u_2} [inst : LinearOrder M] (V : (\u03c3 \u2192\u2080 \u2115) \u2192 M)\n  {S : Set (\u03c3 \u2192\u2080 \u2115)},\n  S.Finite \u2192\n    S.Nonempty \u2192\n      0 \u2209 S \u2192\n        (\u2200 k \u2208 S,\n            \u2200 (i : \u03c3 \u2192\u2080 \u2115), i \u2260 0 \u2192 i \u2264 k \u2192 i \u2260 k \u2192 \u00acp \u2223 Singularity.Algebra.MvHasse.choose k i \u2192 i \u2208 S \u2227 V i < V k) \u2192\n          \u2203 k \u2208 S, (\u2203 j a, k = fun\u2080 | j => p ^ a) \u2227 \u2200 l \u2208 S, V k \u2264 V l"
+  },
+  "Singularity.LeastIndex.hasseDeriv_ne_zero_of_not_dvd": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/TwoLimitsLeastIndex.lean",
+   "kind": "theorem",
+   "line": 190,
+   "type": "\u2200 (p : \u2115) [hp : Fact (Nat.Prime p)] {\u03c3 : Type u_1} {R : Type u_2} [inst : CommSemiring R] [CharP R p]\n  {f : MvPolynomial \u03c3 R} {k i : \u03c3 \u2192\u2080 \u2115},\n  i \u2264 k \u2192\n    \u00acp \u2223 Singularity.Algebra.MvHasse.choose k i \u2192\n      (Singularity.Algebra.MvHasse.hasseDeriv k) f \u2260 0 \u2192 (Singularity.Algebra.MvHasse.hasseDeriv i) f \u2260 0"
+  },
+  "Singularity.LeastIndex.isAxisPow_iff": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/TwoLimitsLeastIndex.lean",
+   "kind": "theorem",
+   "line": 95,
+   "type": "\u2200 (p : \u2115) [hp : Fact (Nat.Prime p)] {k : \u2115 \u00d7 \u2115},\n  k \u2260 0 \u2192\n    (Singularity.LeastIndex.IsAxisPow p k \u2194 \u00ac\u2203 i, i \u2260 0 \u2227 i \u2264 k \u2227 i \u2260 k \u2227 \u00acp \u2223 Singularity.LeastIndex.pairChoose k i)"
+  },
+  "Singularity.LeastIndex.isAxisPow_of_min": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/TwoLimitsLeastIndex.lean",
+   "kind": "theorem",
+   "line": 102,
+   "type": "\u2200 (p : \u2115) [hp : Fact (Nat.Prime p)] {M : Type u_1} [inst : Preorder M] (V : \u2115 \u00d7 \u2115 \u2192 M) {S : Set (\u2115 \u00d7 \u2115)},\n  0 \u2209 S \u2192\n    (\u2200 k \u2208 S, \u2200 (i : \u2115 \u00d7 \u2115), i \u2260 0 \u2192 i \u2264 k \u2192 i \u2260 k \u2192 \u00acp \u2223 Singularity.LeastIndex.pairChoose k i \u2192 i \u2208 S \u2227 V i < V k) \u2192\n      \u2200 {k : \u2115 \u00d7 \u2115}, k \u2208 S \u2192 (\u2200 j \u2208 S, V k \u2264 V j) \u2192 Singularity.LeastIndex.IsAxisPow p k"
+  },
+  "Singularity.LeastIndex.pairChoose": {
+   "axioms": [],
+   "file": "Singularity/Valuation/TwoLimitsLeastIndex.lean",
+   "kind": "def",
+   "line": 50,
+   "type": "\u2115 \u00d7 \u2115 \u2192 \u2115 \u00d7 \u2115 \u2192 \u2115"
+  },
   "Singularity.LexZn": {
    "axioms": [],
    "file": "Singularity/Valuation/LexConvexSubgroup.lean",
@@ -27672,6 +28139,17 @@
    "line": 27,
    "type": "Prop"
   },
+  "Singularity.LocalUniformizationZeroDimensionalInDim": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/ResidueTranscendenceReduction.lean",
+   "kind": "def",
+   "line": 50,
+   "type": "\u2115 \u2192 \u2115 \u2192 Prop"
+  },
   "Singularity.MacLaneBelow": {
    "axioms": [
     "Classical.choice",
@@ -28012,6 +28490,422 @@
    "kind": "def",
    "line": 314,
    "type": "{K : Type u_2} \u2192 [inst : CommSemiring K] \u2192 {\u03c4 : Type u_3} \u2192 MvPolynomial \u03c4 K \u2192 Prop"
+  },
+  "Singularity.OneRise.chartShift": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/OneRise.lean",
+   "kind": "def",
+   "line": 79,
+   "type": "{k : Type u_1} \u2192\n  [inst : Field k] \u2192 {\u03c3 : Type u_2} \u2192 [DecidableEq \u03c3] \u2192 Finset \u03c3 \u2192 \u03c3 \u2192 (\u03c3 \u2192 k) \u2192 MvPolynomial \u03c3 k \u2192\u2090[k] MvPolynomial \u03c3 k"
+  },
+  "Singularity.OneRise.chartShift_C": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/OneRise.lean",
+   "kind": "theorem",
+   "line": 91,
+   "type": "\u2200 {k : Type u_1} [inst : Field k] {\u03c3 : Type u_2} [inst_1 : DecidableEq \u03c3] (K : Finset \u03c3) (j : \u03c3) (lam : \u03c3 \u2192 k) (c : k),\n  (Singularity.OneRise.chartShift K j lam) (MvPolynomial.C c) = MvPolynomial.C c"
+  },
+  "Singularity.OneRise.chartShift_X": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/OneRise.lean",
+   "kind": "theorem",
+   "line": 87,
+   "type": "\u2200 {k : Type u_1} [inst : Field k] {\u03c3 : Type u_2} [inst_1 : DecidableEq \u03c3] (K : Finset \u03c3) (j : \u03c3) (lam : \u03c3 \u2192 k) (i : \u03c3),\n  (Singularity.OneRise.chartShift K j lam) (MvPolynomial.X i) =\n    if i \u2208 K then MvPolynomial.X i + MvPolynomial.C (lam i) * MvPolynomial.X j else MvPolynomial.X i"
+  },
+  "Singularity.OneRise.chartShift_injective": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/OneRise.lean",
+   "kind": "theorem",
+   "line": 107,
+   "type": "\u2200 {k : Type u_1} [inst : Field k] {\u03c3 : Type u_2} [inst_1 : DecidableEq \u03c3] {K : Finset \u03c3} {j : \u03c3},\n  j \u2209 K \u2192 \u2200 (lam : \u03c3 \u2192 k), Function.Injective \u21d1(Singularity.OneRise.chartShift K j lam)"
+  },
+  "Singularity.OneRise.chartShift_neg_comp": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/OneRise.lean",
+   "kind": "theorem",
+   "line": 95,
+   "type": "\u2200 {k : Type u_1} [inst : Field k] {\u03c3 : Type u_2} [inst_1 : DecidableEq \u03c3] {K : Finset \u03c3} {j : \u03c3},\n  j \u2209 K \u2192\n    \u2200 (lam : \u03c3 \u2192 k),\n      (Singularity.OneRise.chartShift K j (-lam)).comp (Singularity.OneRise.chartShift K j lam) =\n        AlgHom.id k (MvPolynomial \u03c3 k)"
+  },
+  "Singularity.OneRise.coeff_coeff_gradeK": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/OneRise.lean",
+   "kind": "theorem",
+   "line": 163,
+   "type": "\u2200 {k : Type u_1} [inst : Field k] {\u03c3 : Type u_2} [inst_1 : DecidableEq \u03c3] (K : Finset \u03c3) (g : MvPolynomial \u03c3 k) (d : \u2115)\n  (\u03b2 : \u03c3 \u2192\u2080 \u2115),\n  (((Singularity.OneRise.gradeK K) g).coeff d).coeff \u03b2 = if Singularity.OneRise.degK K \u03b2 = d then g.coeff \u03b2 else 0"
+  },
+  "Singularity.OneRise.degK": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/OneRise.lean",
+   "kind": "def",
+   "line": 126,
+   "type": "{\u03c3 : Type u_2} \u2192 [DecidableEq \u03c3] \u2192 Finset \u03c3 \u2192 (\u03c3 \u2192\u2080 \u2115) \u2192 \u2115"
+  },
+  "Singularity.OneRise.degK.congr_simp": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/OneRise.lean",
+   "kind": "theorem",
+   "line": 0,
+   "type": "\u2200 {\u03c3 : Type u_2} {inst : DecidableEq \u03c3} [inst_1 : DecidableEq \u03c3] (K K_1 : Finset \u03c3),\n  K = K_1 \u2192 \u2200 (\u03b1 \u03b1_1 : \u03c3 \u2192\u2080 \u2115), \u03b1 = \u03b1_1 \u2192 Singularity.OneRise.degK K \u03b1 = Singularity.OneRise.degK K_1 \u03b1_1"
+  },
+  "Singularity.OneRise.exampleF": {
+   "axioms": [
+    "propext"
+   ],
+   "file": "Singularity/Invariant/OneRise.lean",
+   "kind": "def",
+   "line": 452,
+   "type": "{R : Type u_1} \u2192 [CommRing R] \u2192 R \u2192 R \u2192 R \u2192 R"
+  },
+  "Singularity.OneRise.exampleF_chart": {
+   "axioms": [
+    "propext"
+   ],
+   "file": "Singularity/Invariant/OneRise.lean",
+   "kind": "theorem",
+   "line": 500,
+   "type": "\u2200 {R : Type u_1} [inst : CommRing R] [CharP R 3] (x\u2080 y\u2081 y\u2082 : R),\n  Singularity.OneRise.exampleF x\u2080 (x\u2080 * (1 + y\u2081)) (x\u2080 * (1 + y\u2082)) = x\u2080 ^ 6 * (2 + Singularity.OneRise.exampleT y\u2081 y\u2082)"
+  },
+  "Singularity.OneRise.exampleF_eq": {
+   "axioms": [
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/OneRise.lean",
+   "kind": "theorem",
+   "line": 485,
+   "type": "\u2200 {R : Type u_1} [inst : CommRing R] [CharP R 3] (x\u2080 x\u2081 x\u2082 : R),\n  Singularity.OneRise.exampleF x\u2080 x\u2081 x\u2082 = x\u2080 * x\u2082 ^ 2 * (x\u2081 - x\u2080) ^ 2 * (x\u2082 - x\u2081) - (x\u2080 * x\u2082) ^ 3"
+  },
+  "Singularity.OneRise.exampleF_eq_sum": {
+   "axioms": [
+    "propext"
+   ],
+   "file": "Singularity/Invariant/OneRise.lean",
+   "kind": "theorem",
+   "line": 468,
+   "type": "\u2200 {R : Type u_1} [inst : CommRing R] (x\u2080 x\u2081 x\u2082 : R),\n  Singularity.OneRise.exampleF x\u2080 x\u2081 x\u2082 =\n    x\u2080 * x\u2081 ^ 2 * x\u2082 ^ 3 + 2 * x\u2080 * x\u2081 ^ 3 * x\u2082 ^ 2 + x\u2080 ^ 2 * x\u2081 * x\u2082 ^ 3 + 2 * x\u2080 ^ 2 * x\u2081 ^ 2 * x\u2082 ^ 2 +\n      2 * x\u2080 ^ 3 * x\u2081 * x\u2082 ^ 2"
+  },
+  "Singularity.OneRise.exampleF_exponents_not_cube": {
+   "axioms": [
+    "propext"
+   ],
+   "file": "Singularity/Invariant/OneRise.lean",
+   "kind": "theorem",
+   "line": 475,
+   "type": "\u2200 \u03b1 \u2208 [(1, 2, 3), (1, 3, 2), (2, 1, 3), (2, 2, 2), (3, 1, 2)],\n  \u03b1.1 + \u03b1.2.1 + \u03b1.2.2 = 6 \u2227 \u00ac(3 \u2223 \u03b1.1 \u2227 3 \u2223 \u03b1.2.1 \u2227 3 \u2223 \u03b1.2.2)"
+  },
+  "Singularity.OneRise.exampleGerm": {
+   "axioms": [
+    "propext"
+   ],
+   "file": "Singularity/Invariant/OneRise.lean",
+   "kind": "def",
+   "line": 457,
+   "type": "{R : Type u_1} \u2192 [CommRing R] \u2192 R \u2192 R \u2192 R \u2192 R \u2192 R"
+  },
+  "Singularity.OneRise.exampleGerm_chart": {
+   "axioms": [
+    "propext"
+   ],
+   "file": "Singularity/Invariant/OneRise.lean",
+   "kind": "theorem",
+   "line": 509,
+   "type": "\u2200 {R : Type u_1} [inst : CommRing R] [CharP R 3] (x\u2080 y\u2081 y\u2082 z' : R),\n  Singularity.OneRise.exampleGerm x\u2080 (x\u2080 * (1 + y\u2081)) (x\u2080 * (1 + y\u2082)) (x\u2080 * z') =\n    x\u2080 ^ 6 *\n      ((z' ^ 3 + x\u2080 ^ 3 * (2 + Singularity.OneRise.exampleT y\u2081 y\u2082)) ^ 2 + 2 * x\u2080 ^ 54 * ((1 + y\u2081) ^ 14 * (1 + y\u2082) ^ 39))"
+  },
+  "Singularity.OneRise.exampleGerm_chart_lift": {
+   "axioms": [
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/OneRise.lean",
+   "kind": "theorem",
+   "line": 540,
+   "type": "\u2200 {R : Type u_1} [inst : CommRing R] [CharP R 3] (x\u2080 y\u2081 y\u2082 Z : R),\n  Singularity.OneRise.exampleGerm x\u2080 (x\u2080 * (1 + y\u2081)) (x\u2080 * (1 + y\u2082)) (x\u2080 * Z + x\u2080 ^ 2) =\n    x\u2080 ^ 6 * ((Z ^ 3 + x\u2080 ^ 3 * Singularity.OneRise.exampleT y\u2081 y\u2082) ^ 2 + 2 * x\u2080 ^ 54 * ((1 + y\u2081) ^ 14 * (1 + y\u2082) ^ 39))"
+  },
+  "Singularity.OneRise.exampleGerm_chart_lift_divisorial": {
+   "axioms": [
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/OneRise.lean",
+   "kind": "theorem",
+   "line": 550,
+   "type": "\u2200 {R : Type u_1} [inst : CommRing R] [CharP R 3] (x\u2080 y\u2081 y\u2082 Z\u2081 : R),\n  Singularity.OneRise.exampleGerm x\u2080 (x\u2080 * (1 + y\u2081)) (x\u2080 * (1 + y\u2082)) (x\u2080 * (x\u2080 * Z\u2081) + x\u2080 ^ 2) =\n    x\u2080 ^ 12 * ((Z\u2081 ^ 3 + Singularity.OneRise.exampleT y\u2081 y\u2082) ^ 2 + 2 * x\u2080 ^ 48 * ((1 + y\u2081) ^ 14 * (1 + y\u2082) ^ 39))"
+  },
+  "Singularity.OneRise.exampleT": {
+   "axioms": [
+    "propext"
+   ],
+   "file": "Singularity/Invariant/OneRise.lean",
+   "kind": "def",
+   "line": 462,
+   "type": "{R : Type u_1} \u2192 [CommRing R] \u2192 R \u2192 R \u2192 R"
+  },
+  "Singularity.OneRise.exampleT_eq": {
+   "axioms": [
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/OneRise.lean",
+   "kind": "theorem",
+   "line": 493,
+   "type": "\u2200 {R : Type u_1} [inst : CommRing R] [CharP R 3] (y\u2081 y\u2082 : R),\n  Singularity.OneRise.exampleT y\u2081 y\u2082 = y\u2081 ^ 2 * (y\u2082 - y\u2081) * (1 + y\u2082) ^ 2 - y\u2082 ^ 3"
+  },
+  "Singularity.OneRise.example_b\u2083": {
+   "axioms": [
+    "propext"
+   ],
+   "file": "Singularity/Invariant/OneRise.lean",
+   "kind": "theorem",
+   "line": 520,
+   "type": "\u2200 {R : Type u_1} [inst : CommRing R] [CharP R 3] (x\u2080 t : R), 2 * x\u2080 ^ 3 * (2 + t) = x\u2080 ^ 3 + 2 * x\u2080 ^ 3 * t"
+  },
+  "Singularity.OneRise.example_translate": {
+   "axioms": [
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/OneRise.lean",
+   "kind": "theorem",
+   "line": 532,
+   "type": "\u2200 {R : Type u_1} [inst : CommRing R] [CharP R 3] (z' x\u2080 t : R),\n  (z' ^ 3 + x\u2080 ^ 3 * (2 + t)) ^ 2 = ((z' - x\u2080) ^ 3 + x\u2080 ^ 3 * t) ^ 2"
+  },
+  "Singularity.OneRise.example_vertex_solvable": {
+   "axioms": [
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/OneRise.lean",
+   "kind": "theorem",
+   "line": 525,
+   "type": "\u2200 {R : Type u_1} [inst : CommRing R] [CharP R 3] (x\u2080 z' : R), z' ^ 6 + x\u2080 ^ 3 * z' ^ 3 + x\u2080 ^ 6 = (z' - x\u2080) ^ 6"
+  },
+  "Singularity.OneRise.example_window": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/OneRise.lean",
+   "kind": "theorem",
+   "line": 561,
+   "type": "have \u03b4 := 2;\nhave \u03b4' := 2;\nhave \u03b8 := 1;\nhave \u03bc\u2080 := 1 / 3;\nhave M := 1 / 3 + 1 / 3 + 2 / 3;\n2 * \u03b4 - 1 - M < \u03b4' \u2227 \u03b4' \u2264 2 * \u03b4 - 1 - \u03b8 \u2227 \u03bc\u2080 \u2264 \u03b8 \u2227 \u03b8 \u2264 \u21911 \u2227 \u21911 < M \u2227 \u03b4' = 2 * \u03b4 - 1 - \u21911"
+  },
+  "Singularity.OneRise.exists_int_iff_of_rise": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/OneRise.lean",
+   "kind": "theorem",
+   "line": 391,
+   "type": "\u2200 {\u03b4 \u03b4' M \u03b8 S\u2080 \u03c9 \u03c9' : \u211d} {d : \u2124},\n  \u03b4 = \u2191d \u2192\n    \u03c9 = \u03b4 - M - S\u2080 \u2192\n      \u03c9' \u2264 \u03b4' - (\u03b4 - 1) - S\u2080 \u2192\n        \u03b4' \u2264 2 * \u03b4 - 1 - \u03b8 \u2192 \u03c9 < \u03c9' \u2192 ((\u2203 e, \u03b4' = \u2191e) \u2194 \u2203 n, \u03b8 \u2264 \u2191n \u2227 \u2191n < M \u2227 \u03b4' = 2 * \u03b4 - 1 - \u2191n)"
+  },
+  "Singularity.OneRise.exists_isHomogeneous_mem_support_chartShift": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/OneRise.lean",
+   "kind": "theorem",
+   "line": 347,
+   "type": "\u2200 {k : Type u_1} [inst : Field k] {\u03c3 : Type u_2} [inst_1 : DecidableEq \u03c3] {K : Finset \u03c3} {j : \u03c3},\n  j \u2209 K \u2192\n    \u2200 {lam : \u03c3 \u2192 k},\n      (\u2200 i \u2208 K, lam i \u2260 0) \u2192\n        \u2200 {P : MvPolynomial \u03c3 k},\n          P \u2260 0 \u2192\n            \u2200 {D : \u2115},\n              P.IsHomogeneous D \u2192\n                \u2200 (i : \u2115) (\u03bc : \u03c3 \u2192 \u211d),\n                  (\u2200 \u03b1 \u2208 P.support, \u2191i * \u03bc j \u2264 \u2191(\u03b1 j) \u2227 \u2200 l \u2208 K, \u2191i * \u03bc l \u2264 \u2191(\u03b1 l)) \u2192\n                    \u2203 \u03b1 \u2208 ((Singularity.OneRise.chartShift K j lam) P).support,\n                      Finsupp.degree \u03b1 = D \u2227 \u2191i * (\u03bc j + \u2211 l \u2208 K, \u03bc l) \u2264 \u2191(\u03b1 j)"
+  },
+  "Singularity.OneRise.exists_mem_support_chartShift": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/OneRise.lean",
+   "kind": "theorem",
+   "line": 310,
+   "type": "\u2200 {k : Type u_1} [inst : Field k] {\u03c3 : Type u_2} [inst_1 : DecidableEq \u03c3] {K : Finset \u03c3} {j : \u03c3},\n  j \u2209 K \u2192\n    \u2200 {lam : \u03c3 \u2192 k},\n      (\u2200 i \u2208 K, lam i \u2260 0) \u2192\n        \u2200 (m : \u03c3 \u2192 \u2115) {P : MvPolynomial \u03c3 k},\n          P \u2260 0 \u2192\n            (\u2200 \u03b1 \u2208 P.support, m j \u2264 \u03b1 j \u2227 \u2200 i \u2208 K, m i \u2264 \u03b1 i) \u2192\n              \u2203 \u03b1 \u2208 ((Singularity.OneRise.chartShift K j lam) P).support, m j + \u2211 i \u2208 K, m i \u2264 \u03b1 j"
+  },
+  "Singularity.OneRise.exists_mem_support_chartShift_of_eq": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/OneRise.lean",
+   "kind": "theorem",
+   "line": 279,
+   "type": "\u2200 {k : Type u_1} [inst : Field k] {\u03c3 : Type u_2} [inst_1 : DecidableEq \u03c3] {K : Finset \u03c3} {j : \u03c3},\n  j \u2209 K \u2192\n    \u2200 {lam : \u03c3 \u2192 k},\n      (\u2200 i \u2208 K, lam i \u2260 0) \u2192\n        \u2200 {Q : MvPolynomial \u03c3 k},\n          Q \u2260 0 \u2192\n            \u2200 (a : \u2115) (b : \u03c3 \u2192 \u2115),\n              \u2203\n                \u03b1 \u2208\n                  ((Singularity.OneRise.chartShift K j lam)\n                      ((MvPolynomial.X j ^ a * \u220f i \u2208 K, MvPolynomial.X i ^ b i) * Q)).support,\n                a + \u2211 i \u2208 K, b i \u2264 \u03b1 j"
+  },
+  "Singularity.OneRise.gradeK": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/OneRise.lean",
+   "kind": "def",
+   "line": 130,
+   "type": "{k : Type u_1} \u2192\n  [inst : Field k] \u2192 {\u03c3 : Type u_2} \u2192 [DecidableEq \u03c3] \u2192 Finset \u03c3 \u2192 MvPolynomial \u03c3 k \u2192\u2090[k] Polynomial (MvPolynomial \u03c3 k)"
+  },
+  "Singularity.OneRise.gradeK_C": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/OneRise.lean",
+   "kind": "theorem",
+   "line": 142,
+   "type": "\u2200 {k : Type u_1} [inst : Field k] {\u03c3 : Type u_2} [inst_1 : DecidableEq \u03c3] (K : Finset \u03c3) (c : k),\n  (Singularity.OneRise.gradeK K) (MvPolynomial.C c) = Polynomial.C (MvPolynomial.C c)"
+  },
+  "Singularity.OneRise.gradeK_X": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/OneRise.lean",
+   "kind": "theorem",
+   "line": 137,
+   "type": "\u2200 {k : Type u_1} [inst : Field k] {\u03c3 : Type u_2} [inst_1 : DecidableEq \u03c3] (K : Finset \u03c3) (i : \u03c3),\n  (Singularity.OneRise.gradeK K) (MvPolynomial.X i) =\n    if i \u2208 K then Polynomial.X * Polynomial.C (MvPolynomial.X i) else Polynomial.C (MvPolynomial.X i)"
+  },
+  "Singularity.OneRise.gradeK_injective": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/OneRise.lean",
+   "kind": "theorem",
+   "line": 186,
+   "type": "\u2200 {k : Type u_1} [inst : Field k] {\u03c3 : Type u_2} [inst_1 : DecidableEq \u03c3] (K : Finset \u03c3),\n  Function.Injective \u21d1(Singularity.OneRise.gradeK K)"
+  },
+  "Singularity.OneRise.gradeK_monomial": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/OneRise.lean",
+   "kind": "theorem",
+   "line": 154,
+   "type": "\u2200 {k : Type u_1} [inst : Field k] {\u03c3 : Type u_2} [inst_1 : DecidableEq \u03c3] (K : Finset \u03c3) (\u03b1 : \u03c3 \u2192\u2080 \u2115) (c : k),\n  (Singularity.OneRise.gradeK K) ((MvPolynomial.monomial \u03b1) c) =\n    (Polynomial.monomial (Singularity.OneRise.degK K \u03b1)) ((MvPolynomial.monomial \u03b1) c)"
+  },
+  "Singularity.OneRise.isHomogeneous_chartShift": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/OneRise.lean",
+   "kind": "theorem",
+   "line": 114,
+   "type": "\u2200 {k : Type u_1} [inst : Field k] {\u03c3 : Type u_2} [inst_1 : DecidableEq \u03c3] {K : Finset \u03c3} {j : \u03c3} (lam : \u03c3 \u2192 k)\n  {P : MvPolynomial \u03c3 k} {D : \u2115}, P.IsHomogeneous D \u2192 ((Singularity.OneRise.chartShift K j lam) P).IsHomogeneous D"
+  },
+  "Singularity.OneRise.isInt_of_rise_cases": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/OneRise.lean",
+   "kind": "theorem",
+   "line": 415,
+   "type": "\u2200 {\u03b4 \u03b4' M \u03b8 \u03bcj S\u2080 \u03c9 \u03c9' : \u211d} {d e : \u2124},\n  \u03b4 = \u2191d \u2192\n    \u03b4' = \u2191e \u2192\n      \u03c9 = \u03b4 - M - S\u2080 \u2192\n        \u03c9' \u2264 \u03b4' - (\u03b4 - 1) - S\u2080 \u2192\n          \u03b4' \u2264 2 * \u03b4 - 1 - \u03b8 \u2192\n            \u03c9 < \u03c9' \u2192\n              \u03bcj \u2264 \u03b8 \u2192 0 \u2264 \u03bcj \u2192 (\u2203 n, 1 \u2264 n \u2227 \u2191n < M \u2227 \u03b4' = 2 * \u03b4 - 1 - \u2191n \u2227 1 < M) \u2228 \u03bcj = 0 \u2227 \u03b8 = 0 \u2227 \u03b4' = 2 * \u03b4 - 1"
+  },
+  "Singularity.OneRise.le_two_mul_sub_two_of_rise": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/OneRise.lean",
+   "kind": "theorem",
+   "line": 432,
+   "type": "\u2200 {\u03b4 \u03b4' M \u03b8 S\u2080 \u03c9 \u03c9' : \u211d} {d e : \u2124},\n  \u03b4 = \u2191d \u2192\n    \u03b4' = \u2191e \u2192\n      \u03c9 = \u03b4 - M - S\u2080 \u2192\n        \u03c9' \u2264 \u03b4' - (\u03b4 - 1) - S\u2080 \u2192\n          \u03b4' \u2264 2 * \u03b4 - 1 - \u03b8 \u2192 \u03c9 < \u03c9' \u2192 0 < \u03b8 \u2192 (\u2203 n, 1 \u2264 n \u2227 \u2191n < M \u2227 \u03b4' = 2 * \u03b4 - 1 - \u2191n) \u2227 \u03b4' \u2264 2 * \u03b4 - 2 \u2227 1 < M"
+  },
+  "Singularity.OneRise.mem_support_of_mem_support_coeff_gradeK": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/OneRise.lean",
+   "kind": "theorem",
+   "line": 178,
+   "type": "\u2200 {k : Type u_1} [inst : Field k] {\u03c3 : Type u_2} [inst_1 : DecidableEq \u03c3] {K : Finset \u03c3} {g : MvPolynomial \u03c3 k} {d : \u2115}\n  {\u03b2 : \u03c3 \u2192\u2080 \u2115}, \u03b2 \u2208 (((Singularity.OneRise.gradeK K) g).coeff d).support \u2192 \u03b2 \u2208 g.support"
+  },
+  "Singularity.OneRise.not_isInt_of_rise": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/OneRise.lean",
+   "kind": "theorem",
+   "line": 403,
+   "type": "\u2200 {\u03b4 \u03b4' M \u03b8 \u03bcj S\u2080 \u03c9 \u03c9' : \u211d} {d : \u2124},\n  \u03b4 = \u2191d \u2192\n    \u03c9 = \u03b4 - M - S\u2080 \u2192 \u03c9' \u2264 \u03b4' - (\u03b4 - 1) - S\u2080 \u2192 \u03b4' \u2264 2 * \u03b4 - 1 - \u03b8 \u2192 \u03c9 < \u03c9' \u2192 \u03bcj \u2264 \u03b8 \u2192 0 < \u03bcj \u2192 M \u2264 1 \u2192 \u2200 (e : \u2124), \u03b4' \u2260 \u2191e"
+  },
+  "Singularity.OneRise.sub_one_lt_of_rise": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/OneRise.lean",
+   "kind": "theorem",
+   "line": 386,
+   "type": "\u2200 {\u03b4 \u03b4' M S\u2080 \u03c9 \u03c9' : \u211d}, \u03c9 = \u03b4 - M - S\u2080 \u2192 \u03c9' \u2264 \u03b4' - (\u03b4 - 1) - S\u2080 \u2192 \u03c9 < \u03c9' \u2192 M < \u03b4 \u2192 \u03b4 - 1 < \u03b4'"
+  },
+  "Singularity.OneRise.three_eq_zero": {
+   "axioms": [
+    "propext"
+   ],
+   "file": "Singularity/Invariant/OneRise.lean",
+   "kind": "theorem",
+   "line": 482,
+   "type": "\u2200 {R : Type u_1} [inst : CommRing R] [CharP R 3], 3 = 0"
+  },
+  "Singularity.OneRise.window_of_rise": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/OneRise.lean",
+   "kind": "theorem",
+   "line": 378,
+   "type": "\u2200 {\u03b4 \u03b4' M \u03b8 S\u2080 \u03c9 \u03c9' : \u211d},\n  \u03c9 = \u03b4 - M - S\u2080 \u2192 \u03c9' \u2264 \u03b4' - (\u03b4 - 1) - S\u2080 \u2192 \u03b4' \u2264 2 * \u03b4 - 1 - \u03b8 \u2192 \u03c9 < \u03c9' \u2192 2 * \u03b4 - 1 - M < \u03b4' \u2227 \u03b4' \u2264 2 * \u03b4 - 1 - \u03b8"
   },
   "Singularity.OriginLocalRing": {
    "axioms": [
@@ -36830,6 +37724,1073 @@
    "line": 33,
    "type": "{X : AlgebraicGeometry.Scheme} \u2192\n  [inst : AlgebraicGeometry.IsIntegral X] \u2192\n    {k : Type u} \u2192\n      [inst_1 : Field k] \u2192\n        (f : X \u27f6 AlgebraicGeometry.Spec \u21a7k) \u2192\n          (V : ValuationSubring \u2191X.functionField) \u2192\n            (\u2200 (a : k), (Singularity.Scheme.structureMap f) a \u2208 V) \u2192 AlgebraicGeometry.ValuativeCommSq f"
   },
+  "Singularity.SlopeData.Data": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/SlopeData.lean",
+   "kind": "inductive",
+   "line": 253,
+   "type": "Type u_4 \u2192 Type u_4"
+  },
+  "Singularity.SlopeData.Data.E": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/SlopeData.lean",
+   "kind": "def",
+   "line": 261,
+   "type": "{\u03c3 : Type u_4} \u2192 Singularity.SlopeData.Data \u03c3 \u2192 Finset \u03c3"
+  },
+  "Singularity.SlopeData.Data.ctorIdx": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/SlopeData.lean",
+   "kind": "def",
+   "line": 0,
+   "type": "{\u03c3 : Type u_4} \u2192 Singularity.SlopeData.Data \u03c3 \u2192 \u2115"
+  },
+  "Singularity.SlopeData.Data.divStep": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/SlopeData.lean",
+   "kind": "def",
+   "line": 267,
+   "type": "{\u03c3 : Type u_1} \u2192 [DecidableEq \u03c3] \u2192 Singularity.SlopeData.Data \u03c3 \u2192 \u03c3 \u2192 Singularity.SlopeData.Data \u03c3"
+  },
+  "Singularity.SlopeData.Data.divStep_\u03b4": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/SlopeData.lean",
+   "kind": "theorem",
+   "line": 310,
+   "type": "\u2200 {\u03c3 : Type u_1} [inst : DecidableEq \u03c3] (D : Singularity.SlopeData.Data \u03c3) (k : \u03c3), (D.divStep k).\u03b4 = D.\u03b4 - 1"
+  },
+  "Singularity.SlopeData.Data.divStep_\u03bc_of_ne": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/SlopeData.lean",
+   "kind": "theorem",
+   "line": 316,
+   "type": "\u2200 {\u03c3 : Type u_1} [inst : DecidableEq \u03c3] (D : Singularity.SlopeData.Data \u03c3) {k l : \u03c3}, l \u2260 k \u2192 (D.divStep k).\u03bc l = D.\u03bc l"
+  },
+  "Singularity.SlopeData.Data.divStep_\u03bc_self": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/SlopeData.lean",
+   "kind": "theorem",
+   "line": 313,
+   "type": "\u2200 {\u03c3 : Type u_1} [inst : DecidableEq \u03c3] (D : Singularity.SlopeData.Data \u03c3) (k : \u03c3), (D.divStep k).\u03bc k = D.\u03bc k - 1"
+  },
+  "Singularity.SlopeData.Data.mk.inj": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/SlopeData.lean",
+   "kind": "theorem",
+   "line": 0,
+   "type": "\u2200 {\u03c3 : Type u_4} {\u03b4 : \u211d} {\u03bc : \u03c3 \u2192 \u211d} {E : Finset \u03c3} {\u03b4_1 : \u211d} {\u03bc_1 : \u03c3 \u2192 \u211d} {E_1 : Finset \u03c3},\n  { \u03b4 := \u03b4, \u03bc := \u03bc, E := E } = { \u03b4 := \u03b4_1, \u03bc := \u03bc_1, E := E_1 } \u2192 \u03b4 = \u03b4_1 \u2227 \u03bc = \u03bc_1 \u2227 E = E_1"
+  },
+  "Singularity.SlopeData.Data.mk.injEq": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/SlopeData.lean",
+   "kind": "theorem",
+   "line": 0,
+   "type": "\u2200 {\u03c3 : Type u_4} (\u03b4 : \u211d) (\u03bc : \u03c3 \u2192 \u211d) (E : Finset \u03c3) (\u03b4_1 : \u211d) (\u03bc_1 : \u03c3 \u2192 \u211d) (E_1 : Finset \u03c3),\n  ({ \u03b4 := \u03b4, \u03bc := \u03bc, E := E } = { \u03b4 := \u03b4_1, \u03bc := \u03bc_1, E := E_1 }) = (\u03b4 = \u03b4_1 \u2227 \u03bc = \u03bc_1 \u2227 E = E_1)"
+  },
+  "Singularity.SlopeData.Data.mk.sizeOf_spec": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/SlopeData.lean",
+   "kind": "theorem",
+   "line": 0,
+   "type": "\u2200 {\u03c3 : Type u_4} [inst : SizeOf \u03c3] (\u03b4 : \u211d) (\u03bc : \u03c3 \u2192 \u211d) (E : Finset \u03c3),\n  sizeOf { \u03b4 := \u03b4, \u03bc := \u03bc, E := E } = 1 + sizeOf \u03b4 + sizeOf E"
+  },
+  "Singularity.SlopeData.Data.noConfusionType": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/SlopeData.lean",
+   "kind": "def",
+   "line": 0,
+   "type": "Sort u \u2192 {\u03c3 : Type u_4} \u2192 Singularity.SlopeData.Data \u03c3 \u2192 {\u03c3' : Type u_4} \u2192 Singularity.SlopeData.Data \u03c3' \u2192 Sort u"
+  },
+  "Singularity.SlopeData.Data.\u03b4": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/SlopeData.lean",
+   "kind": "def",
+   "line": 257,
+   "type": "{\u03c3 : Type u_4} \u2192 Singularity.SlopeData.Data \u03c3 \u2192 \u211d"
+  },
+  "Singularity.SlopeData.Data.\u03bc": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/SlopeData.lean",
+   "kind": "def",
+   "line": 259,
+   "type": "{\u03c3 : Type u_4} \u2192 Singularity.SlopeData.Data \u03c3 \u2192 \u03c3 \u2192 \u211d"
+  },
+  "Singularity.SlopeData.Data.\u03c9": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/SlopeData.lean",
+   "kind": "def",
+   "line": 263,
+   "type": "{\u03c3 : Type u_1} \u2192 Singularity.SlopeData.Data \u03c3 \u2192 \u211d"
+  },
+  "Singularity.SlopeData.Data.\u03c9_divStep": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/SlopeData.lean",
+   "kind": "theorem",
+   "line": 280,
+   "type": "\u2200 {\u03c3 : Type u_1} [inst : DecidableEq \u03c3] (D : Singularity.SlopeData.Data \u03c3) (k : \u03c3),\n  (D.divStep k).\u03c9 = if k \u2208 D.E then D.\u03c9 else D.\u03c9 - D.\u03bc k"
+  },
+  "Singularity.SlopeData.Data.\u03c9_divStep_le": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/SlopeData.lean",
+   "kind": "theorem",
+   "line": 302,
+   "type": "\u2200 {\u03c3 : Type u_1} [inst : DecidableEq \u03c3] (D : Singularity.SlopeData.Data \u03c3) {k : \u03c3}, 0 \u2264 D.\u03bc k \u2192 (D.divStep k).\u03c9 \u2264 D.\u03c9"
+  },
+  "Singularity.SlopeData.Data.\u03c9_divStep_of_mem": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/SlopeData.lean",
+   "kind": "theorem",
+   "line": 297,
+   "type": "\u2200 {\u03c3 : Type u_1} [inst : DecidableEq \u03c3] (D : Singularity.SlopeData.Data \u03c3) {k : \u03c3}, k \u2208 D.E \u2192 (D.divStep k).\u03c9 = D.\u03c9"
+  },
+  "Singularity.SlopeData.Data.\u03c9_divStep_of_notMem": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/SlopeData.lean",
+   "kind": "theorem",
+   "line": 292,
+   "type": "\u2200 {\u03c3 : Type u_1} [inst : DecidableEq \u03c3] (D : Singularity.SlopeData.Data \u03c3) {k : \u03c3},\n  k \u2209 D.E \u2192 (D.divStep k).\u03c9 = D.\u03c9 - D.\u03bc k"
+  },
+  "Singularity.SlopeData.IsBranch": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/SlopeData.lean",
+   "kind": "inductive",
+   "line": 869,
+   "type": "{\u03c3 : Type u_1} \u2192 [DecidableEq \u03c3] \u2192 (\u2115 \u2192 Singularity.SlopeData.Data \u03c3) \u2192 \u2115 \u2192 Prop"
+  },
+  "Singularity.SlopeData.IsBranch.divisorial": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/SlopeData.lean",
+   "kind": "theorem",
+   "line": 889,
+   "type": "\u2200 {\u03c3 : Type u_1} [inst : DecidableEq \u03c3] {\u03be : \u2115 \u2192 Singularity.SlopeData.Data \u03c3} {N : \u2115},\n  Singularity.SlopeData.IsBranch \u03be N \u2192 \u2200 n < N, (\u2203 l, 1 \u2264 (\u03be n).\u03bc l) \u2192 \u2203 l, 1 \u2264 (\u03be n).\u03bc l \u2227 \u03be (n + 1) = (\u03be n).divStep l"
+  },
+  "Singularity.SlopeData.IsBranch.main": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/SlopeData.lean",
+   "kind": "theorem",
+   "line": 891,
+   "type": "\u2200 {\u03c3 : Type u_1} [inst : DecidableEq \u03c3] {\u03be : \u2115 \u2192 Singularity.SlopeData.Data \u03c3} {N : \u2115},\n  Singularity.SlopeData.IsBranch \u03be N \u2192\n    \u2200 n < N, (\u2200 (l : \u03c3), (\u03be n).\u03bc l < 1) \u2192 0 < (\u03be n).\u03c9 \u2192 (\u03be (n + 1)).\u03b4 \u2264 2 * (\u03be n).\u03b4 - 1"
+  },
+  "Singularity.SlopeData.IsBranch.not_isRise_of_floor": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/SlopeData.lean",
+   "kind": "theorem",
+   "line": 978,
+   "type": "\u2200 {\u03c3 : Type u_1} [inst : DecidableEq \u03c3] {\u03be : \u2115 \u2192 Singularity.SlopeData.Data \u03c3} {N : \u2115},\n  Singularity.SlopeData.IsBranch \u03be N \u2192\n    \u2200 {k : \u03c3}, (\u03be 0).\u03b4 - \u2191\u230a(\u03be 0).\u03bc k\u230b \u2264 1 \u2192 \u2200 n < N, \u00acSingularity.SlopeData.IsRise \u03be n"
+  },
+  "Singularity.SlopeData.IsBranch.not_isRise_of_le": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/SlopeData.lean",
+   "kind": "theorem",
+   "line": 1033,
+   "type": "\u2200 {\u03c3 : Type u_1} [inst : DecidableEq \u03c3] {\u03be : \u2115 \u2192 Singularity.SlopeData.Data \u03c3} {N : \u2115},\n  Singularity.SlopeData.IsBranch \u03be N \u2192\n    \u2200 {\u03b4 : \u211d} {d : \u2124}, \u03b4 = \u2191d \u2192 \u2200 {j : \u03c3}, \u03b4 - 1 \u2264 (\u03be 0).\u03bc j \u2192 (\u03be 0).\u03b4 \u2264 \u03b4 \u2192 \u2200 n < N, \u00acSingularity.SlopeData.IsRise \u03be n"
+  },
+  "Singularity.SlopeData.IsBranch.not_isRise_of_two": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/SlopeData.lean",
+   "kind": "theorem",
+   "line": 1045,
+   "type": "\u2200 {\u03c3 : Type u_1} [inst : DecidableEq \u03c3] {\u03be : \u2115 \u2192 Singularity.SlopeData.Data \u03c3} {N : \u2115},\n  Singularity.SlopeData.IsBranch \u03be N \u2192\n    \u2200 {\u03b4 M \u03b8 S\u2080 \u03c9 : \u211d},\n      \u03b4 = 2 \u2192\n        \u2200 {e : \u2124},\n          (\u03be 0).\u03b4 = \u2191e \u2192\n            \u2200 {j : \u03c3},\n              \u03b4 - 1 \u2264 (\u03be 0).\u03bc j \u2192\n                \u03c9 = \u03b4 - M - S\u2080 \u2192\n                  (\u03be 0).\u03c9 \u2264 (\u03be 0).\u03b4 - (\u03b4 - 1) - S\u2080 \u2192\n                    (\u03be 0).\u03b4 \u2264 2 * \u03b4 - 1 - \u03b8 \u2192 \u03c9 < (\u03be 0).\u03c9 \u2192 0 < \u03b8 \u2192 \u2200 n < N, \u00acSingularity.SlopeData.IsRise \u03be n"
+  },
+  "Singularity.SlopeData.IsBranch.not_isRise_of_\u03b4_eq_one": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/SlopeData.lean",
+   "kind": "theorem",
+   "line": 952,
+   "type": "\u2200 {\u03c3 : Type u_1} [inst : DecidableEq \u03c3] {\u03be : \u2115 \u2192 Singularity.SlopeData.Data \u03c3} {N : \u2115},\n  Singularity.SlopeData.IsBranch \u03be N \u2192 (\u03be 0).\u03b4 = 1 \u2192 \u2200 n < N, \u00acSingularity.SlopeData.IsRise \u03be n"
+  },
+  "Singularity.SlopeData.IsBranch.one_le_\u03b4": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/SlopeData.lean",
+   "kind": "theorem",
+   "line": 887,
+   "type": "\u2200 {\u03c3 : Type u_1} [inst : DecidableEq \u03c3] {\u03be : \u2115 \u2192 Singularity.SlopeData.Data \u03c3} {N : \u2115},\n  Singularity.SlopeData.IsBranch \u03be N \u2192 \u2200 n \u2264 N, 1 \u2264 (\u03be n).\u03b4"
+  },
+  "Singularity.SlopeData.IsBranch.shape_of_two_rises": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/SlopeData.lean",
+   "kind": "theorem",
+   "line": 1057,
+   "type": "\u2200 {\u03c3 : Type u_1} [inst : DecidableEq \u03c3] {\u03be : \u2115 \u2192 Singularity.SlopeData.Data \u03c3} {N : \u2115},\n  Singularity.SlopeData.IsBranch \u03be N \u2192\n    \u2200 {n\u2080 n\u2081 : \u2115},\n      n\u2080 < n\u2081 \u2192\n        n\u2081 < N \u2192\n          Singularity.SlopeData.IsRise \u03be n\u2080 \u2192\n            Singularity.SlopeData.IsRise \u03be n\u2081 \u2192\n              \u2200 {d : \u2124},\n                (\u03be n\u2080).\u03b4 = \u2191d \u2192\n                  \u2200 {M \u03b8 S\u2080 : \u211d},\n                    (\u03be n\u2080).\u03c9 = (\u03be n\u2080).\u03b4 - M - S\u2080 \u2192\n                      (\u03be (n\u2080 + 1)).\u03c9 \u2264 (\u03be (n\u2080 + 1)).\u03b4 - ((\u03be n\u2080).\u03b4 - 1) - S\u2080 \u2192\n                        (\u03be (n\u2080 + 1)).\u03b4 \u2264 2 * (\u03be n\u2080).\u03b4 - 1 - \u03b8 \u2192\n                          0 < \u03b8 \u2192\n                            \u2200 {j : \u03c3},\n                              (\u03be n\u2080).\u03b4 - 1 \u2264 (\u03be (n\u2080 + 1)).\u03bc j \u2192\n                                2 \u2264 d \u2227\n                                  (\u03be n\u2080).\u03b4 < (\u03be (n\u2080 + 1)).\u03b4 \u2227\n                                    (\u03be (n\u2080 + 1)).\u03b4 < 2 * (\u03be n\u2080).\u03b4 - 1 \u2227\n                                      \u2200 (e : \u2124), (\u03be (n\u2080 + 1)).\u03b4 = \u2191e \u2192 3 \u2264 d \u2227 (\u03be (n\u2080 + 1)).\u03b4 \u2264 2 * (\u03be n\u2080).\u03b4 - 2"
+  },
+  "Singularity.SlopeData.IsBranch.shape_of_two_rises_two": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/SlopeData.lean",
+   "kind": "theorem",
+   "line": 1097,
+   "type": "\u2200 {\u03c3 : Type u_1} [inst : DecidableEq \u03c3] {\u03be : \u2115 \u2192 Singularity.SlopeData.Data \u03c3} {N : \u2115},\n  Singularity.SlopeData.IsBranch \u03be N \u2192\n    \u2200 {n\u2080 n\u2081 : \u2115},\n      n\u2080 < n\u2081 \u2192\n        n\u2081 < N \u2192\n          Singularity.SlopeData.IsRise \u03be n\u2080 \u2192\n            Singularity.SlopeData.IsRise \u03be n\u2081 \u2192\n              (\u03be n\u2080).\u03b4 = 2 \u2192\n                \u2200 {M \u03b8 S\u2080 : \u211d},\n                  (\u03be n\u2080).\u03c9 = (\u03be n\u2080).\u03b4 - M - S\u2080 \u2192\n                    (\u03be (n\u2080 + 1)).\u03c9 \u2264 (\u03be (n\u2080 + 1)).\u03b4 - ((\u03be n\u2080).\u03b4 - 1) - S\u2080 \u2192\n                      (\u03be (n\u2080 + 1)).\u03b4 \u2264 2 * (\u03be n\u2080).\u03b4 - 1 - \u03b8 \u2192\n                        0 < \u03b8 \u2192\n                          \u2200 {j : \u03c3},\n                            (\u03be n\u2080).\u03b4 - 1 \u2264 (\u03be (n\u2080 + 1)).\u03bc j \u2192\n                              j \u2208 (\u03be (n\u2080 + 1)).E \u2192\n                                (\u2200 (e : \u2124), (\u03be (n\u2080 + 1)).\u03b4 \u2260 \u2191e) \u2227\n                                  2 < (\u03be (n\u2080 + 1)).\u03b4 \u2227\n                                    (\u03be (n\u2080 + 1)).\u03b4 < 3 \u2227\n                                      \u03be (n\u2080 + 2) = (\u03be (n\u2080 + 1)).divStep j \u2227\n                                        (\u2200 (l : \u03c3), (\u03be (n\u2080 + 2)).\u03bc l < 1) \u2227\n                                          (\u03be (n\u2080 + 2)).\u03b4 = (\u03be (n\u2080 + 1)).\u03b4 - 1 \u2227\n                                            (\u03be (n\u2080 + 2)).\u03c9 = (\u03be (n\u2080 + 1)).\u03c9 \u2227 (\u03be (n\u2080 + 2)).E = (\u03be (n\u2080 + 1)).E"
+  },
+  "Singularity.SlopeData.IsBranch.shift": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/SlopeData.lean",
+   "kind": "theorem",
+   "line": 901,
+   "type": "\u2200 {\u03c3 : Type u_1} [inst : DecidableEq \u03c3] {\u03be : \u2115 \u2192 Singularity.SlopeData.Data \u03c3} {N : \u2115},\n  Singularity.SlopeData.IsBranch \u03be N \u2192 \u2200 {m : \u2115}, m \u2264 N \u2192 Singularity.SlopeData.IsBranch (fun n => \u03be (m + n)) (N - m)"
+  },
+  "Singularity.SlopeData.IsBranch.trap": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/SlopeData.lean",
+   "kind": "theorem",
+   "line": 893,
+   "type": "\u2200 {\u03c3 : Type u_1} [inst : DecidableEq \u03c3] {\u03be : \u2115 \u2192 Singularity.SlopeData.Data \u03c3} {N : \u2115},\n  Singularity.SlopeData.IsBranch \u03be N \u2192 \u2200 n < N, (\u03be n).\u03b4 = 1 \u2192 0 < (\u03be n).\u03c9 \u2192 (\u03be (n + 1)).\u03c9 \u2264 (\u03be n).\u03c9"
+  },
+  "Singularity.SlopeData.IsBranch.\u03b4_eq_one": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/SlopeData.lean",
+   "kind": "theorem",
+   "line": 932,
+   "type": "\u2200 {\u03c3 : Type u_1} [inst : DecidableEq \u03c3] {\u03be : \u2115 \u2192 Singularity.SlopeData.Data \u03c3} {N : \u2115},\n  Singularity.SlopeData.IsBranch \u03be N \u2192 (\u03be 0).\u03b4 = 1 \u2192 \u2200 n \u2264 N, (\u2200 m < n, 0 < (\u03be m).\u03c9) \u2192 (\u03be n).\u03b4 = 1"
+  },
+  "Singularity.SlopeData.IsBranch.\u03b4_succ_eq_one": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/SlopeData.lean",
+   "kind": "theorem",
+   "line": 918,
+   "type": "\u2200 {\u03c3 : Type u_1} [inst : DecidableEq \u03c3] {\u03be : \u2115 \u2192 Singularity.SlopeData.Data \u03c3} {N : \u2115},\n  Singularity.SlopeData.IsBranch \u03be N \u2192 \u2200 {n : \u2115}, n < N \u2192 (\u03be n).\u03b4 = 1 \u2192 0 < (\u03be n).\u03c9 \u2192 (\u03be (n + 1)).\u03b4 = 1"
+  },
+  "Singularity.SlopeData.IsBranch.\u03c9_eq_zero": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/SlopeData.lean",
+   "kind": "theorem",
+   "line": 944,
+   "type": "\u2200 {\u03c3 : Type u_1} [inst : DecidableEq \u03c3] {\u03be : \u2115 \u2192 Singularity.SlopeData.Data \u03c3} {N : \u2115},\n  Singularity.SlopeData.IsBranch \u03be N \u2192 \u2200 {m : \u2115}, (\u03be m).\u03c9 = 0 \u2192 \u2200 (n : \u2115), m \u2264 n \u2192 n \u2264 N \u2192 (\u03be n).\u03c9 = 0"
+  },
+  "Singularity.SlopeData.IsBranch.\u03c9_nonneg": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/SlopeData.lean",
+   "kind": "theorem",
+   "line": 888,
+   "type": "\u2200 {\u03c3 : Type u_1} [inst : DecidableEq \u03c3] {\u03be : \u2115 \u2192 Singularity.SlopeData.Data \u03c3} {N : \u2115},\n  Singularity.SlopeData.IsBranch \u03be N \u2192 \u2200 n \u2264 N, 0 \u2264 (\u03be n).\u03c9"
+  },
+  "Singularity.SlopeData.IsBranch.\u03c9_zero": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/SlopeData.lean",
+   "kind": "theorem",
+   "line": 892,
+   "type": "\u2200 {\u03c3 : Type u_1} [inst : DecidableEq \u03c3] {\u03be : \u2115 \u2192 Singularity.SlopeData.Data \u03c3} {N : \u2115},\n  Singularity.SlopeData.IsBranch \u03be N \u2192 \u2200 n < N, (\u03be n).\u03c9 = 0 \u2192 (\u03be (n + 1)).\u03c9 = 0"
+  },
+  "Singularity.SlopeData.IsPrepared": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/SlopeData.lean",
+   "kind": "def",
+   "line": 208,
+   "type": "{\u03c3 : Type u_1} \u2192 {\u0393 : Type u_2} \u2192 (\u0393 \u2192 Finset (Singularity.SlopeData.Pt \u03c3)) \u2192 Set (\u03c3 \u2192 \u211d) \u2192 \u0393 \u2192 Prop"
+  },
+  "Singularity.SlopeData.IsRise": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/SlopeData.lean",
+   "kind": "def",
+   "line": 895,
+   "type": "{\u03c3 : Type u_1} \u2192 (\u2115 \u2192 Singularity.SlopeData.Data \u03c3) \u2192 \u2115 \u2192 Prop"
+  },
+  "Singularity.SlopeData.OrderGe": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/SlopeData.lean",
+   "kind": "def",
+   "line": 424,
+   "type": "{\u03c3 : Type u_1} \u2192 {F : Type u_2} \u2192 [inst : Field F] \u2192 Polynomial (MvPolynomial \u03c3 F) \u2192 \u2115 \u2192 Prop"
+  },
+  "Singularity.SlopeData.Pt": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/SlopeData.lean",
+   "kind": "def",
+   "line": 64,
+   "type": "Type u_2 \u2192 Type (max 0 u_2)"
+  },
+  "Singularity.SlopeData.aeval_monomial_eq_self": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/SlopeData.lean",
+   "kind": "theorem",
+   "line": 504,
+   "type": "\u2200 {F : Type u_1} [inst : Field F] {\u03c3 : Type u_2} {g : \u03c3 \u2192 MvPolynomial \u03c3 F} {\u03b1 : \u03c3 \u2192\u2080 \u2115} (c : F),\n  (\u2200 l \u2208 \u03b1.support, g l = MvPolynomial.X l) \u2192\n    (MvPolynomial.aeval g) ((MvPolynomial.monomial \u03b1) c) = (MvPolynomial.monomial \u03b1) c"
+  },
+  "Singularity.SlopeData.aeval_mul_of_isHomogeneous": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/SlopeData.lean",
+   "kind": "theorem",
+   "line": 703,
+   "type": "\u2200 {F : Type u_1} [inst : Field F] {\u03c3 : Type u_2} {P : MvPolynomial \u03c3 F} {n : \u2115},\n  P.IsHomogeneous n \u2192\n    \u2200 (t : MvPolynomial \u03c3 F) (g : \u03c3 \u2192 MvPolynomial \u03c3 F),\n      (MvPolynomial.aeval fun l => t * g l) P = t ^ n * (MvPolynomial.aeval g) P"
+  },
+  "Singularity.SlopeData.affineChart": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/SlopeData.lean",
+   "kind": "def",
+   "line": 481,
+   "type": "{F : Type u_1} \u2192\n  [inst : Field F] \u2192 {\u03c3 : Type u_2} \u2192 [DecidableEq \u03c3] \u2192 \u03c3 \u2192 (\u03c3 \u2192 F) \u2192 MvPolynomial \u03c3 F \u2192\u2090[F] MvPolynomial \u03c3 F"
+  },
+  "Singularity.SlopeData.coeff_dehom": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/SlopeData.lean",
+   "kind": "theorem",
+   "line": 525,
+   "type": "\u2200 {F : Type u_1} [inst : Field F] {\u03c3 : Type u_2} [inst_1 : DecidableEq \u03c3] (j : \u03c3) (P : MvPolynomial \u03c3 F) (\u03b2 : \u03c3 \u2192\u2080 \u2115),\n  ((Singularity.SlopeData.dehom j) P).coeff \u03b2 = \u2211 \u03b1 \u2208 P.support, if Finsupp.erase j \u03b1 = \u03b2 then P.coeff \u03b1 else 0"
+  },
+  "Singularity.SlopeData.coeff_dehom_of_isHomogeneous": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/SlopeData.lean",
+   "kind": "theorem",
+   "line": 532,
+   "type": "\u2200 {F : Type u_1} [inst : Field F] {\u03c3 : Type u_2} [inst_1 : DecidableEq \u03c3] {j : \u03c3} {P : MvPolynomial \u03c3 F} {d : \u2115},\n  P.IsHomogeneous d \u2192\n    \u2200 {\u03b1 : \u03c3 \u2192\u2080 \u2115}, \u03b1 \u2208 P.support \u2192 ((Singularity.SlopeData.dehom j) P).coeff (Finsupp.erase j \u03b1) = P.coeff \u03b1"
+  },
+  "Singularity.SlopeData.coeff_restrict": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/SlopeData.lean",
+   "kind": "theorem",
+   "line": 654,
+   "type": "\u2200 {F : Type u_1} [inst : Field F] {\u03c3 : Type u_2} [inst_1 : DecidableEq \u03c3] (k : \u03c3) (P : MvPolynomial \u03c3 F) (\u03b2 : \u03c3 \u2192\u2080 \u2115),\n  ((Singularity.SlopeData.restrict k) P).coeff \u03b2 = if \u03b2 k = 0 then P.coeff \u03b2 else 0"
+  },
+  "Singularity.SlopeData.coeff_strictPoly": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/SlopeData.lean",
+   "kind": "theorem",
+   "line": 428,
+   "type": "\u2200 {\u03c3 : Type u_1} {F : Type u_2} [inst : Field F] (d : \u2115) (b : \u2115 \u2192 MvPolynomial \u03c3 F) (n : \u2115),\n  (Singularity.SlopeData.strictPoly d b).coeff n = if n = d then 1 else if n < d then b (d - n) else 0"
+  },
+  "Singularity.SlopeData.cone": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/SlopeData.lean",
+   "kind": "theorem",
+   "line": 587,
+   "type": "\u2200 {F : Type u_1} [inst : Field F] {\u03c3 : Type u_2} [inst_1 : DecidableEq \u03c3] {\u03a6 : MvPolynomial \u03c3 F} {d : \u2115},\n  \u03a6.IsHomogeneous d \u2192\n    \u2200 {j : \u03c3} {a : \u03c3 \u2192 F},\n      (\u2200 \u03b2 \u2208 ((Singularity.SlopeData.affineChart j a) \u03a6).support, d \u2264 Finsupp.degree \u03b2) \u2192\n        ((Singularity.SlopeData.affineChart j a) \u03a6).IsHomogeneous d \u2227\n          \u03a6 = (Singularity.SlopeData.coneSubst j a) ((Singularity.SlopeData.affineChart j a) \u03a6)"
+  },
+  "Singularity.SlopeData.coneSubst": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/SlopeData.lean",
+   "kind": "def",
+   "line": 486,
+   "type": "{F : Type u_1} \u2192 [inst : Field F] \u2192 {\u03c3 : Type u_2} \u2192 \u03c3 \u2192 (\u03c3 \u2192 F) \u2192 MvPolynomial \u03c3 F \u2192\u2090[F] MvPolynomial \u03c3 F"
+  },
+  "Singularity.SlopeData.dataOf": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/SlopeData.lean",
+   "kind": "def",
+   "line": 272,
+   "type": "{\u03c3 : Type u_1} \u2192\n  [DecidableEq \u03c3] \u2192 {\u0393 : Type u_2} \u2192 (\u0393 \u2192 Finset (Singularity.SlopeData.Pt \u03c3)) \u2192 Finset \u03c3 \u2192 Singularity.SlopeData.Data \u03c3"
+  },
+  "Singularity.SlopeData.dataOf_divisorial": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/SlopeData.lean",
+   "kind": "theorem",
+   "line": 319,
+   "type": "\u2200 {\u03c3 : Type u_1} [inst : DecidableEq \u03c3] {\u0393 : Type u_2} {\u0393' : Type u_3} {supp : \u0393 \u2192 Finset (Singularity.SlopeData.Pt \u03c3)}\n  {supp' : \u0393' \u2192 Finset (Singularity.SlopeData.Pt \u03c3)} (\u03b9 : \u0393' \u2192 \u0393) (k : \u03c3),\n  (\u2200 (c' : \u0393'), supp (\u03b9 c') = Finset.image (Singularity.SlopeData.divLift k) (supp' c')) \u2192\n    (\u2200 (c' : \u0393'), (supp' c').Nonempty) \u2192\n      (\u2200 (c' : \u0393'), \u2200 u \u2208 supp' c', u.1 \u2260 0) \u2192\n        \u2200 {z : \u0393} {z' : \u0393'},\n          \u03b9 z' = z \u2192\n            Singularity.SlopeData.IsPrepared supp (insert 1 (Set.range fun l => Pi.single l 1)) z \u2192\n              \u2200 (E : Finset \u03c3),\n                Singularity.SlopeData.IsPrepared supp' (insert 1 (Set.range fun l => Pi.single l 1)) z' \u2227\n                  Singularity.SlopeData.dataOf supp' (insert k E) = (Singularity.SlopeData.dataOf supp E).divStep k"
+  },
+  "Singularity.SlopeData.degree_eq_add_erase": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/SlopeData.lean",
+   "kind": "theorem",
+   "line": 521,
+   "type": "\u2200 {\u03c3 : Type u_2} (j : \u03c3) (\u03b1 : \u03c3 \u2192\u2080 \u2115), Finsupp.degree \u03b1 = \u03b1 j + Finsupp.degree (Finsupp.erase j \u03b1)"
+  },
+  "Singularity.SlopeData.degree_le_of_mem_support_dehom": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/SlopeData.lean",
+   "kind": "theorem",
+   "line": 569,
+   "type": "\u2200 {F : Type u_1} [inst : Field F] {\u03c3 : Type u_2} [inst_1 : DecidableEq \u03c3] {j : \u03c3} {P : MvPolynomial \u03c3 F} {d : \u2115},\n  P.IsHomogeneous d \u2192 \u2200 {\u03b2 : \u03c3 \u2192\u2080 \u2115}, \u03b2 \u2208 ((Singularity.SlopeData.dehom j) P).support \u2192 Finsupp.degree \u03b2 \u2264 d"
+  },
+  "Singularity.SlopeData.dehom": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/SlopeData.lean",
+   "kind": "def",
+   "line": 490,
+   "type": "{F : Type u_1} \u2192 [inst : Field F] \u2192 {\u03c3 : Type u_2} \u2192 [DecidableEq \u03c3] \u2192 \u03c3 \u2192 MvPolynomial \u03c3 F \u2192\u2090[F] MvPolynomial \u03c3 F"
+  },
+  "Singularity.SlopeData.dehom_monomial": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/SlopeData.lean",
+   "kind": "theorem",
+   "line": 510,
+   "type": "\u2200 {F : Type u_1} [inst : Field F] {\u03c3 : Type u_2} [inst_1 : DecidableEq \u03c3] (j : \u03c3) (\u03b1 : \u03c3 \u2192\u2080 \u2115) (c : F),\n  (Singularity.SlopeData.dehom j) ((MvPolynomial.monomial \u03b1) c) = (MvPolynomial.monomial (Finsupp.erase j \u03b1)) c"
+  },
+  "Singularity.SlopeData.delta": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/SlopeData.lean",
+   "kind": "def",
+   "line": 202,
+   "type": "{\u03c3 : Type u_1} \u2192 {\u0393 : Type u_2} \u2192 (\u0393 \u2192 Finset (Singularity.SlopeData.Pt \u03c3)) \u2192 (\u03c3 \u2192 \u211d) \u2192 \u211d"
+  },
+  "Singularity.SlopeData.delta_eq_of_isPrepared": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/SlopeData.lean",
+   "kind": "theorem",
+   "line": 213,
+   "type": "\u2200 {\u03c3 : Type u_1} {\u0393 : Type u_2} {supp : \u0393 \u2192 Finset (Singularity.SlopeData.Pt \u03c3)} {W : Set (\u03c3 \u2192 \u211d)} {z : \u0393},\n  Singularity.SlopeData.IsPrepared supp W z \u2192\n    \u2200 {w : \u03c3 \u2192 \u211d}, w \u2208 W \u2192 Singularity.SlopeData.delta supp w = Singularity.SlopeData.phi (supp z) w"
+  },
+  "Singularity.SlopeData.divDown": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/SlopeData.lean",
+   "kind": "def",
+   "line": 154,
+   "type": "{\u03c3 : Type u_1} \u2192 \u03c3 \u2192 Singularity.SlopeData.Pt \u03c3 \u2192 Singularity.SlopeData.Pt \u03c3"
+  },
+  "Singularity.SlopeData.divLift": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/SlopeData.lean",
+   "kind": "def",
+   "line": 148,
+   "type": "{\u03c3 : Type u_1} \u2192 \u03c3 \u2192 Singularity.SlopeData.Pt \u03c3 \u2192 Singularity.SlopeData.Pt \u03c3"
+  },
+  "Singularity.SlopeData.dvd_pointChart": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/SlopeData.lean",
+   "kind": "theorem",
+   "line": 732,
+   "type": "\u2200 {F : Type u_1} [inst : Field F] {\u03c3 : Type u_2} [inst_1 : DecidableEq \u03c3] {R : MvPolynomial \u03c3 F} {d : \u2115},\n  (\u2200 \u03b2 \u2208 R.support, d < Finsupp.degree \u03b2) \u2192\n    \u2200 (j : \u03c3) (a : \u03c3 \u2192 F), MvPolynomial.X j ^ (d + 1) \u2223 (Singularity.SlopeData.pointChart j a) R"
+  },
+  "Singularity.SlopeData.eq_of_dehom_eq": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/SlopeData.lean",
+   "kind": "theorem",
+   "line": 556,
+   "type": "\u2200 {F : Type u_1} [inst : Field F] {\u03c3 : Type u_2} [inst_1 : DecidableEq \u03c3] {j : \u03c3} {P Q : MvPolynomial \u03c3 F} {d : \u2115},\n  P.IsHomogeneous d \u2192 Q.IsHomogeneous d \u2192 (Singularity.SlopeData.dehom j) P = (Singularity.SlopeData.dehom j) Q \u2192 P = Q"
+  },
+  "Singularity.SlopeData.eq_pow_of_cone": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/SlopeData.lean",
+   "kind": "theorem",
+   "line": 771,
+   "type": "\u2200 {F : Type u_1} [inst : Field F] {\u03c3 : Type u_2} [inst_1 : DecidableEq \u03c3] {\u03a6 : MvPolynomial \u03c3 F} {d : \u2115},\n  \u03a6.IsHomogeneous d \u2192\n    \u2200 {j k z : \u03c3},\n      j \u2260 k \u2192\n        j \u2260 z \u2192\n          k \u2260 z \u2192\n            \u2200 {a : \u03c3 \u2192 F},\n              a k \u2260 0 \u2192\n                (\u2200 \u03b2 \u2208 ((Singularity.SlopeData.affineChart j a) \u03a6).support, d \u2264 Finsupp.degree \u03b2) \u2192\n                  (Singularity.SlopeData.restrict k) \u03a6 = MvPolynomial.X z ^ d \u2192\n                    \u03a6 = (MvPolynomial.X z - MvPolynomial.C (a z / a k) * MvPolynomial.X k) ^ d"
+  },
+  "Singularity.SlopeData.exists_slope_eq_phi": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/SlopeData.lean",
+   "kind": "theorem",
+   "line": 120,
+   "type": "\u2200 {\u03c3 : Type u_1} {S : Finset (Singularity.SlopeData.Pt \u03c3)},\n  S.Nonempty \u2192 \u2200 (w : \u03c3 \u2192 \u211d), \u2203 u \u2208 S, Singularity.SlopeData.slope w u = Singularity.SlopeData.phi S w"
+  },
+  "Singularity.SlopeData.iff_one_le_delta": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/SlopeData.lean",
+   "kind": "theorem",
+   "line": 387,
+   "type": "\u2200 {\u03c3 : Type u_1} {\u0393 : Type u_2} [Nonempty \u0393] (supp : \u0393 \u2192 Finset (Singularity.SlopeData.Pt \u03c3)) {N : \u2115},\n  (\u2200 (c : \u0393), (supp c).Nonempty) \u2192\n    (\u2200 (c : \u0393), \u2200 u \u2208 supp c, 0 < u.1 \u2227 u.1 \u2264 N) \u2192\n      BddAbove (Set.range fun c => Singularity.SlopeData.phi (supp c) 1) \u2192\n        \u2200 {M : Prop},\n          (\u2200 (c : \u0393), M \u2194 \u2200 u \u2208 supp c, u.1 \u2264 Finsupp.degree u.2) \u2192 (M \u2194 1 \u2264 Singularity.SlopeData.delta supp 1)"
+  },
+  "Singularity.SlopeData.image_divDown_divLift": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/SlopeData.lean",
+   "kind": "theorem",
+   "line": 171,
+   "type": "\u2200 {\u03c3 : Type u_1} [inst : DecidableEq \u03c3] {S : Finset (Singularity.SlopeData.Pt \u03c3)},\n  (\u2200 u \u2208 S, 0 < u.1) \u2192\n    \u2200 {k : \u03c3},\n      1 \u2264 Singularity.SlopeData.phi S (Pi.single k 1) \u2192\n        Finset.image (Singularity.SlopeData.divLift k) (Finset.image (Singularity.SlopeData.divDown k) S) = S"
+  },
+  "Singularity.SlopeData.isHomogeneous_aeval_linear": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/SlopeData.lean",
+   "kind": "theorem",
+   "line": 581,
+   "type": "\u2200 {F : Type u_1} [inst : Field F] {\u03c3 : Type u_2} {P : MvPolynomial \u03c3 F} {d : \u2115},\n  P.IsHomogeneous d \u2192\n    \u2200 {g : \u03c3 \u2192 MvPolynomial \u03c3 F}, (\u2200 (l : \u03c3), (g l).IsHomogeneous 1) \u2192 ((MvPolynomial.aeval g) P).IsHomogeneous d"
+  },
+  "Singularity.SlopeData.isPrepared_divisorial": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/SlopeData.lean",
+   "kind": "theorem",
+   "line": 230,
+   "type": "\u2200 {\u03c3 : Type u_1} [inst : DecidableEq \u03c3] {\u0393 : Type u_2} {\u0393' : Type u_3} {supp : \u0393 \u2192 Finset (Singularity.SlopeData.Pt \u03c3)}\n  {supp' : \u0393' \u2192 Finset (Singularity.SlopeData.Pt \u03c3)} {W : Set (\u03c3 \u2192 \u211d)} (\u03b9 : \u0393' \u2192 \u0393) (k : \u03c3),\n  (\u2200 (c' : \u0393'), supp (\u03b9 c') = Finset.image (Singularity.SlopeData.divLift k) (supp' c')) \u2192\n    (\u2200 (c' : \u0393'), (supp' c').Nonempty) \u2192\n      (\u2200 (c' : \u0393'), \u2200 u \u2208 supp' c', u.1 \u2260 0) \u2192\n        \u2200 {z : \u0393} {z' : \u0393'},\n          \u03b9 z' = z \u2192\n            Singularity.SlopeData.IsPrepared supp W z \u2192\n              Singularity.SlopeData.IsPrepared supp' W z' \u2227\n                \u2200 w \u2208 W, Singularity.SlopeData.delta supp' w = Singularity.SlopeData.delta supp w - w k"
+  },
+  "Singularity.SlopeData.le_phi_iff": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/SlopeData.lean",
+   "kind": "theorem",
+   "line": 115,
+   "type": "\u2200 {\u03c3 : Type u_1} {S : Finset (Singularity.SlopeData.Pt \u03c3)},\n  S.Nonempty \u2192 \u2200 (w : \u03c3 \u2192 \u211d) (c : \u211d), c \u2264 Singularity.SlopeData.phi S w \u2194 \u2200 u \u2208 S, c \u2264 Singularity.SlopeData.slope w u"
+  },
+  "Singularity.SlopeData.not_isPrepared_of_mem": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/SlopeData.lean",
+   "kind": "theorem",
+   "line": 846,
+   "type": "\u2200 {\u03c3 : Type u_1} {\u0393 : Type u_2} {supp : \u0393 \u2192 Finset (Singularity.SlopeData.Pt \u03c3)} {z z\u2081 : \u0393} {p : \u2115},\n  p \u2260 0 \u2192\n    \u2200 {k : \u03c3},\n      (p, fun\u2080 | k => p) \u2208 supp z \u2192\n        2 \u2264 Singularity.SlopeData.phi (supp z\u2081) 1 \u2192 \u00acSingularity.SlopeData.IsPrepared supp {1} z"
+  },
+  "Singularity.SlopeData.not_isRise_of_divStep": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/SlopeData.lean",
+   "kind": "theorem",
+   "line": 911,
+   "type": "\u2200 {\u03c3 : Type u_1} [inst : DecidableEq \u03c3] {\u03be : \u2115 \u2192 Singularity.SlopeData.Data \u03c3} {n : \u2115} {l : \u03c3},\n  1 \u2264 (\u03be n).\u03bc l \u2192 \u03be (n + 1) = (\u03be n).divStep l \u2192 \u00acSingularity.SlopeData.IsRise \u03be n"
+  },
+  "Singularity.SlopeData.not_orderGe_of_point_step": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/SlopeData.lean",
+   "kind": "theorem",
+   "line": 812,
+   "type": "\u2200 {F : Type u_1} [inst : Field F] {\u03c3 : Type u_2} [inst_1 : DecidableEq \u03c3] {\u03a6 R f' : MvPolynomial \u03c3 F} {d : \u2115},\n  \u03a6.IsHomogeneous d \u2192\n    (\u2200 \u03b2 \u2208 R.support, d < Finsupp.degree \u03b2) \u2192\n      \u2200 {j k z : \u03c3},\n        j \u2260 k \u2192\n          j \u2260 z \u2192\n            k \u2260 z \u2192\n              \u2200 {a : \u03c3 \u2192 F},\n                a k \u2260 0 \u2192\n                  (Singularity.SlopeData.restrict k) \u03a6 = MvPolynomial.X z ^ d \u2192\n                    (\u2200 (L : MvPolynomial \u03c3 F),\n                        L.IsHomogeneous 1 \u2192 (L.coeff fun\u2080 | z => 1) = 0 \u2192 \u03a6 \u2260 (MvPolynomial.X z + L) ^ d) \u2192\n                      (Singularity.SlopeData.pointChart j a) (\u03a6 + R) = MvPolynomial.X j ^ d * f' \u2192\n                        \u00ac\u2200 \u03b2 \u2208 f'.support, d \u2264 Finsupp.degree \u03b2"
+  },
+  "Singularity.SlopeData.omega": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/SlopeData.lean",
+   "kind": "def",
+   "line": 218,
+   "type": "{\u03c3 : Type u_1} \u2192 {\u0393 : Type u_2} \u2192 [DecidableEq \u03c3] \u2192 (\u0393 \u2192 Finset (Singularity.SlopeData.Pt \u03c3)) \u2192 Finset \u03c3 \u2192 \u211d"
+  },
+  "Singularity.SlopeData.omega_dataOf": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/SlopeData.lean",
+   "kind": "theorem",
+   "line": 276,
+   "type": "\u2200 {\u03c3 : Type u_1} [inst : DecidableEq \u03c3] {\u0393 : Type u_2} (supp : \u0393 \u2192 Finset (Singularity.SlopeData.Pt \u03c3)) (E : Finset \u03c3),\n  (Singularity.SlopeData.dataOf supp E).\u03c9 = Singularity.SlopeData.omega supp E"
+  },
+  "Singularity.SlopeData.one_le_phi_one_iff": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/SlopeData.lean",
+   "kind": "theorem",
+   "line": 351,
+   "type": "\u2200 {\u03c3 : Type u_1} {S : Finset (Singularity.SlopeData.Pt \u03c3)},\n  S.Nonempty \u2192 (\u2200 u \u2208 S, 0 < u.1) \u2192 (1 \u2264 Singularity.SlopeData.phi S 1 \u2194 \u2200 u \u2208 S, u.1 \u2264 Finsupp.degree u.2)"
+  },
+  "Singularity.SlopeData.orderGe_affineChart": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/SlopeData.lean",
+   "kind": "theorem",
+   "line": 742,
+   "type": "\u2200 {F : Type u_1} [inst : Field F] {\u03c3 : Type u_2} [inst_1 : DecidableEq \u03c3] {\u03a6 R f' : MvPolynomial \u03c3 F} {d : \u2115},\n  \u03a6.IsHomogeneous d \u2192\n    (\u2200 \u03b2 \u2208 R.support, d < Finsupp.degree \u03b2) \u2192\n      \u2200 {j : \u03c3} {a : \u03c3 \u2192 F},\n        (Singularity.SlopeData.pointChart j a) (\u03a6 + R) = MvPolynomial.X j ^ d * f' \u2192\n          (\u2200 \u03b2 \u2208 f'.support, d \u2264 Finsupp.degree \u03b2) \u2192\n            \u2200 \u03b2 \u2208 ((Singularity.SlopeData.affineChart j a) \u03a6).support, d \u2264 Finsupp.degree \u03b2"
+  },
+  "Singularity.SlopeData.orderGe_strictPoly_iff": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/SlopeData.lean",
+   "kind": "theorem",
+   "line": 451,
+   "type": "\u2200 {\u03c3 : Type u_1} {F : Type u_2} [inst : Field F] (d : \u2115) (b : \u2115 \u2192 MvPolynomial \u03c3 F),\n  Singularity.SlopeData.OrderGe (Singularity.SlopeData.strictPoly d b) d \u2194\n    \u2200 i \u2208 Finset.Icc 1 d, \u2200 \u03b2 \u2208 (b i).support, i \u2264 Finsupp.degree \u03b2"
+  },
+  "Singularity.SlopeData.phi": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/SlopeData.lean",
+   "kind": "def",
+   "line": 104,
+   "type": "{\u03c3 : Type u_1} \u2192 Finset (Singularity.SlopeData.Pt \u03c3) \u2192 (\u03c3 \u2192 \u211d) \u2192 \u211d"
+  },
+  "Singularity.SlopeData.phi_image_divLift": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/SlopeData.lean",
+   "kind": "theorem",
+   "line": 165,
+   "type": "\u2200 {\u03c3 : Type u_1} [inst : DecidableEq \u03c3] {S : Finset (Singularity.SlopeData.Pt \u03c3)},\n  S.Nonempty \u2192\n    (\u2200 u \u2208 S, u.1 \u2260 0) \u2192\n      \u2200 (w : \u03c3 \u2192 \u211d) (k : \u03c3),\n        Singularity.SlopeData.phi (Finset.image (Singularity.SlopeData.divLift k) S) w =\n          Singularity.SlopeData.phi S w + w k"
+  },
+  "Singularity.SlopeData.phi_image_of_slope": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/SlopeData.lean",
+   "kind": "theorem",
+   "line": 126,
+   "type": "\u2200 {\u03c3 : Type u_1} [inst : DecidableEq \u03c3] {S : Finset (Singularity.SlopeData.Pt \u03c3)},\n  S.Nonempty \u2192\n    \u2200 {g : Singularity.SlopeData.Pt \u03c3 \u2192 Singularity.SlopeData.Pt \u03c3} {w : \u03c3 \u2192 \u211d} {t : \u211d},\n      (\u2200 u \u2208 S, Singularity.SlopeData.slope w (g u) = Singularity.SlopeData.slope w u + t) \u2192\n        Singularity.SlopeData.phi (Finset.image g S) w = Singularity.SlopeData.phi S w + t"
+  },
+  "Singularity.SlopeData.phi_le": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/SlopeData.lean",
+   "kind": "theorem",
+   "line": 110,
+   "type": "\u2200 {\u03c3 : Type u_1} {S : Finset (Singularity.SlopeData.Pt \u03c3)} {u : Singularity.SlopeData.Pt \u03c3},\n  u \u2208 S \u2192 \u2200 (w : \u03c3 \u2192 \u211d), Singularity.SlopeData.phi S w \u2264 Singularity.SlopeData.slope w u"
+  },
+  "Singularity.SlopeData.phi_one_le_of_lt_one": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/SlopeData.lean",
+   "kind": "theorem",
+   "line": 361,
+   "type": "\u2200 {\u03c3 : Type u_1} {S : Finset (Singularity.SlopeData.Pt \u03c3)},\n  S.Nonempty \u2192\n    \u2200 {N : \u2115},\n      (\u2200 u \u2208 S, 0 < u.1 \u2227 u.1 \u2264 N) \u2192 Singularity.SlopeData.phi S 1 < 1 \u2192 Singularity.SlopeData.phi S 1 \u2264 1 - 1 / \u2191N"
+  },
+  "Singularity.SlopeData.pointChart": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/SlopeData.lean",
+   "kind": "def",
+   "line": 696,
+   "type": "{F : Type u_1} \u2192\n  [inst : Field F] \u2192 {\u03c3 : Type u_2} \u2192 [DecidableEq \u03c3] \u2192 \u03c3 \u2192 (\u03c3 \u2192 F) \u2192 MvPolynomial \u03c3 F \u2192\u2090[F] MvPolynomial \u03c3 F"
+  },
+  "Singularity.SlopeData.pointChart_eq": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/SlopeData.lean",
+   "kind": "theorem",
+   "line": 719,
+   "type": "\u2200 {F : Type u_1} [inst : Field F] {\u03c3 : Type u_2} [inst_1 : DecidableEq \u03c3] (j : \u03c3) (a : \u03c3 \u2192 F),\n  Singularity.SlopeData.pointChart j a =\n    MvPolynomial.aeval fun l => MvPolynomial.X j * if l = j then 1 else MvPolynomial.C (a l) + MvPolynomial.X l"
+  },
+  "Singularity.SlopeData.pointChart_of_isHomogeneous": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/SlopeData.lean",
+   "kind": "theorem",
+   "line": 726,
+   "type": "\u2200 {F : Type u_1} [inst : Field F] {\u03c3 : Type u_2} [inst_1 : DecidableEq \u03c3] {P : MvPolynomial \u03c3 F} {n : \u2115},\n  P.IsHomogeneous n \u2192\n    \u2200 (j : \u03c3) (a : \u03c3 \u2192 F),\n      (Singularity.SlopeData.pointChart j a) P = MvPolynomial.X j ^ n * (Singularity.SlopeData.affineChart j a) P"
+  },
+  "Singularity.SlopeData.restrict": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/SlopeData.lean",
+   "kind": "def",
+   "line": 494,
+   "type": "{F : Type u_1} \u2192 [inst : Field F] \u2192 {\u03c3 : Type u_2} \u2192 [DecidableEq \u03c3] \u2192 \u03c3 \u2192 MvPolynomial \u03c3 F \u2192\u2090[F] MvPolynomial \u03c3 F"
+  },
+  "Singularity.SlopeData.restrict_eq_X_pow": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/SlopeData.lean",
+   "kind": "theorem",
+   "line": 679,
+   "type": "\u2200 {F : Type u_1} [inst : Field F] {\u03c3 : Type u_2} [inst_1 : DecidableEq \u03c3] {k z : \u03c3},\n  k \u2260 z \u2192\n    \u2200 {\u03a6 : MvPolynomial \u03c3 F} {d : \u2115},\n      (\u2200 \u03b1 \u2208 \u03a6.support, (\u03b1 \u2260 fun\u2080 | z => d) \u2192 \u03b1 k \u2260 0) \u2192\n        (\u03a6.coeff fun\u2080 | z => d) = 1 \u2192 (Singularity.SlopeData.restrict k) \u03a6 = MvPolynomial.X z ^ d"
+  },
+  "Singularity.SlopeData.restrict_monomial": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/SlopeData.lean",
+   "kind": "theorem",
+   "line": 641,
+   "type": "\u2200 {F : Type u_1} [inst : Field F] {\u03c3 : Type u_2} [inst_1 : DecidableEq \u03c3] (k : \u03c3) (\u03b1 : \u03c3 \u2192\u2080 \u2115) (c : F),\n  (Singularity.SlopeData.restrict k) ((MvPolynomial.monomial \u03b1) c) = if \u03b1 k = 0 then (MvPolynomial.monomial \u03b1) c else 0"
+  },
+  "Singularity.SlopeData.restrict_orderGe": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/SlopeData.lean",
+   "kind": "theorem",
+   "line": 670,
+   "type": "\u2200 {F : Type u_1} [inst : Field F] {\u03c3 : Type u_2} [inst_1 : DecidableEq \u03c3] {k : \u03c3} {P : MvPolynomial \u03c3 F} {d : \u2115},\n  (\u2200 \u03b2 \u2208 P.support, d \u2264 Finsupp.degree \u03b2) \u2192 \u2200 \u03b2 \u2208 ((Singularity.SlopeData.restrict k) P).support, d \u2264 Finsupp.degree \u03b2"
+  },
+  "Singularity.SlopeData.slope": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/SlopeData.lean",
+   "kind": "def",
+   "line": 100,
+   "type": "{\u03c3 : Type u_1} \u2192 (\u03c3 \u2192 \u211d) \u2192 Singularity.SlopeData.Pt \u03c3 \u2192 \u211d"
+  },
+  "Singularity.SlopeData.slope_divLift": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/SlopeData.lean",
+   "kind": "theorem",
+   "line": 159,
+   "type": "\u2200 {\u03c3 : Type u_1} (w : \u03c3 \u2192 \u211d) (k : \u03c3) {u : Singularity.SlopeData.Pt \u03c3},\n  u.1 \u2260 0 \u2192 Singularity.SlopeData.slope w (Singularity.SlopeData.divLift k u) = Singularity.SlopeData.slope w u + w k"
+  },
+  "Singularity.SlopeData.strictPoly": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/SlopeData.lean",
+   "kind": "def",
+   "line": 418,
+   "type": "{\u03c3 : Type u_1} \u2192 {F : Type u_2} \u2192 [inst : Field F] \u2192 \u2115 \u2192 (\u2115 \u2192 MvPolynomial \u03c3 F) \u2192 Polynomial (MvPolynomial \u03c3 F)"
+  },
+  "Singularity.SlopeData.sub_pow_two_mul": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/SlopeData.lean",
+   "kind": "theorem",
+   "line": 839,
+   "type": "\u2200 {R : Type u_1} [inst : CommRing R] (p : \u2115) [Fact (Nat.Prime p)] [CharP R p] (a b : R),\n  (a - b) ^ (2 * p) = a ^ (2 * p) - 2 * a ^ p * b ^ p + b ^ (2 * p)"
+  },
+  "Singularity.SlopeData.weight_one_apply": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/SlopeData.lean",
+   "kind": "theorem",
+   "line": 499,
+   "type": "\u2200 {\u03c3 : Type u_2} (\u03b2 : \u03c3 \u2192\u2080 \u2115), (Finsupp.weight 1) \u03b2 = Finsupp.degree \u03b2"
+  },
+  "Singularity.SlopeData.wt": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/SlopeData.lean",
+   "kind": "def",
+   "line": 68,
+   "type": "{\u03c3 : Type u_1} \u2192 (\u03c3 \u2192 \u211d) \u2192 (\u03c3 \u2192\u2080 \u2115) \u2192 \u211d"
+  },
+  "Singularity.SlopeData.wt_add": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/SlopeData.lean",
+   "kind": "theorem",
+   "line": 72,
+   "type": "\u2200 {\u03c3 : Type u_1} (w : \u03c3 \u2192 \u211d) (\u03b1 \u03b2 : \u03c3 \u2192\u2080 \u2115),\n  Singularity.SlopeData.wt w (\u03b1 + \u03b2) = Singularity.SlopeData.wt w \u03b1 + Singularity.SlopeData.wt w \u03b2"
+  },
+  "Singularity.SlopeData.wt_one": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/SlopeData.lean",
+   "kind": "theorem",
+   "line": 80,
+   "type": "\u2200 {\u03c3 : Type u_1} (\u03b1 : \u03c3 \u2192\u2080 \u2115), Singularity.SlopeData.wt 1 \u03b1 = \u2191(Finsupp.degree \u03b1)"
+  },
+  "Singularity.SlopeData.wt_single": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/SlopeData.lean",
+   "kind": "theorem",
+   "line": 76,
+   "type": "\u2200 {\u03c3 : Type u_1} (w : \u03c3 \u2192 \u211d) (l : \u03c3) (n : \u2115), (Singularity.SlopeData.wt w fun\u2080 | l => n) = w l * \u2191n"
+  },
+  "Singularity.SlopeData.wt_single_one": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/SlopeData.lean",
+   "kind": "theorem",
+   "line": 86,
+   "type": "\u2200 {\u03c3 : Type u_1} [inst : DecidableEq \u03c3] (k : \u03c3) (\u03b1 : \u03c3 \u2192\u2080 \u2115), Singularity.SlopeData.wt (Pi.single k 1) \u03b1 = \u2191(\u03b1 k)"
+  },
   "Singularity.SurfaceRuns.Poly4": {
    "axioms": [
     "Classical.choice",
@@ -39062,6 +41023,34 @@
    "line": 81,
    "type": "(A : Type u) \u2192\n  (K : Type v) \u2192 [inst : CommRing A] \u2192 [inst_1 : Field K] \u2192 [inst_2 : Algebra A K] \u2192 Singularity.ZariskiRiemann A K"
   },
+  "Singularity.ZeroOrMem": {
+   "axioms": [
+    "propext"
+   ],
+   "file": "Singularity/Valuation/MixedRadixValue.lean",
+   "kind": "def",
+   "line": 59,
+   "type": "{\u0393\u2080 : Type u_1} \u2192 [inst : LinearOrderedCommGroupWithZero \u0393\u2080] \u2192 Subgroup \u0393\u2080\u02e3 \u2192 \u0393\u2080 \u2192 Prop"
+  },
+  "Singularity.ZeroOrMem.mono": {
+   "axioms": [
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/MixedRadixValue.lean",
+   "kind": "theorem",
+   "line": 63,
+   "type": "\u2200 {\u0393\u2080 : Type u_1} [inst : LinearOrderedCommGroupWithZero \u0393\u2080] {H G : Subgroup \u0393\u2080\u02e3},\n  H \u2264 G \u2192 \u2200 {x : \u0393\u2080}, Singularity.ZeroOrMem H x \u2192 Singularity.ZeroOrMem G x"
+  },
+  "Singularity.ZeroOrMem.mul_units": {
+   "axioms": [
+    "propext"
+   ],
+   "file": "Singularity/Valuation/MixedRadixValue.lean",
+   "kind": "theorem",
+   "line": 70,
+   "type": "\u2200 {\u0393\u2080 : Type u_1} [inst : LinearOrderedCommGroupWithZero \u0393\u2080] {G : Subgroup \u0393\u2080\u02e3} {x : \u0393\u2080},\n  Singularity.ZeroOrMem G x \u2192 \u2200 {g : \u0393\u2080\u02e3}, g \u2208 G \u2192 Singularity.ZeroOrMem G (x * \u2191g)"
+  },
   "Singularity.aChainChart": {
    "axioms": [
     "Classical.choice",
@@ -39645,6 +41634,17 @@
    "line": 49,
    "type": "\u2200 {\u03c3 : Type u_1} {k : Type u_2} [inst : Fintype \u03c3] [inst_1 : Field k] (r : \u03c3 \u2192\u2080 \u2115),\n  (algebraMap (MvPolynomial \u03c3 k) (Singularity.Algebra.OriginLocalRing \u03c3 k)) ((MvPolynomial.monomial r) 1) =\n    \u220f i, (algebraMap (MvPolynomial \u03c3 k) (Singularity.Algebra.OriginLocalRing \u03c3 k)) (MvPolynomial.X i) ^ r i"
   },
+  "Singularity.algebraMap_sub_pow_sub_self": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/ArtinSchreierDistance.lean",
+   "kind": "theorem",
+   "line": 86,
+   "type": "\u2200 {K : Type u_1} {L : Type u_2} [inst : CommRing K] {p : \u2115} [Fact (Nat.Prime p)] [inst_2 : CommRing L]\n  [inst_3 : Algebra K L] [CharP L p] {\u03b8 : L} {a : K},\n  \u03b8 ^ p - \u03b8 = (algebraMap K L) a \u2192\n    \u2200 (c : K), (\u03b8 - (algebraMap K L) c) ^ p - (\u03b8 - (algebraMap K L) c) = (algebraMap K L) (a - (c ^ p - c))"
+  },
   "Singularity.algebraMap_traceToBase": {
    "axioms": [
     "Classical.choice",
@@ -39850,6 +41850,94 @@
    "kind": "theorem",
    "line": 98,
    "type": "\u2200 {K : Type u_1} {L : Type u_2} [inst : Field K] [inst_1 : Field L] [inst_2 : Algebra K L] {W : ValuationSubring L}\n  {\u03b4 : Gal(L/K)}, \u03b4 \u2208 ValuationSubring.decompositionSubgroup K W \u2192 \u2200 (x : L), \u03b4 x \u2208 W \u2194 x \u2208 W"
+  },
+  "Singularity.artinSchreierCorrector": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/ArtinSchreierReducedForm.lean",
+   "kind": "def",
+   "line": 148,
+   "type": "{R : Type u_1} \u2192 [inst : CommRing R] \u2192 \u2115 \u2192 R \u2192 \u2115 \u2192 \u2115 \u2192 (\u2115 \u2192 R) \u2192 Polynomial R"
+  },
+  "Singularity.artinSchreierCorrector_pow_char_sub": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/ArtinSchreierReducedForm.lean",
+   "kind": "theorem",
+   "line": 154,
+   "type": "\u2200 {R : Type u_1} [inst : CommRing R] {p : \u2115} [Fact (Nat.Prime p)] [CharP R p] (c : R) (n a : \u2115) (t : \u2115 \u2192 R),\n  (\u2200 i < a, t (i + 1) ^ p = t i) \u2192\n    Singularity.artinSchreierCorrector p c n a t ^ p - Singularity.artinSchreierCorrector p c n a t =\n      Polynomial.C (t 0) * (Polynomial.X - Polynomial.C c) ^ (p ^ a * n) -\n        Polynomial.C (t a) * (Polynomial.X - Polynomial.C c) ^ n"
+  },
+  "Singularity.artinSchreierInvariant": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/ArtinSchreierReducedForm.lean",
+   "kind": "def",
+   "line": 89,
+   "type": "{R : Type u_1} \u2192 [inst : CommRing R] \u2192 \u2115 \u2192 \u2115 \u2192 \u2115 \u2192 Polynomial R \u2192 Polynomial R"
+  },
+  "Singularity.artinSchreierInvariant_add": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/ArtinSchreierReducedForm.lean",
+   "kind": "theorem",
+   "line": 95,
+   "type": "\u2200 {R : Type u_1} [inst : CommRing R] {p : \u2115} [Fact (Nat.Prime p)] [CharP R p] (n A : \u2115) (f g : Polynomial R),\n  Singularity.artinSchreierInvariant p n A (f + g) =\n    Singularity.artinSchreierInvariant p n A f + Singularity.artinSchreierInvariant p n A g"
+  },
+  "Singularity.artinSchreierInvariant_pow_char_sub": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/ArtinSchreierReducedForm.lean",
+   "kind": "theorem",
+   "line": 107,
+   "type": "\u2200 {R : Type u_1} [inst : CommRing R] {p : \u2115} [Fact (Nat.Prime p)] [CharP R p] {n : \u2115},\n  \u00acp \u2223 n \u2192\n    \u2200 (A : \u2115) (r : Polynomial R),\n      Singularity.artinSchreierInvariant p n A (r ^ p - r) = -(Polynomial.hasseDeriv (p ^ A * n)) r"
+  },
+  "Singularity.artinSchreierInvariant_pow_char_sub_eq_zero": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/ArtinSchreierReducedForm.lean",
+   "kind": "theorem",
+   "line": 130,
+   "type": "\u2200 {R : Type u_1} [inst : CommRing R] {p : \u2115} [Fact (Nat.Prime p)] [CharP R p] {n A : \u2115},\n  \u00acp \u2223 n \u2192 \u2200 {r : Polynomial R}, r.natDegree < p ^ A * n \u2192 Singularity.artinSchreierInvariant p n A (r ^ p - r) = 0"
+  },
+  "Singularity.artinSchreierInvariant_sub": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/ArtinSchreierReducedForm.lean",
+   "kind": "theorem",
+   "line": 101,
+   "type": "\u2200 {R : Type u_1} [inst : CommRing R] {p : \u2115} [Fact (Nat.Prime p)] [CharP R p] (n A : \u2115) (f g : Polynomial R),\n  Singularity.artinSchreierInvariant p n A (f - g) =\n    Singularity.artinSchreierInvariant p n A f - Singularity.artinSchreierInvariant p n A g"
+  },
+  "Singularity.artinSchreierInvariant_sub_pow_char_sub": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/ArtinSchreierReducedForm.lean",
+   "kind": "theorem",
+   "line": 136,
+   "type": "\u2200 {R : Type u_1} [inst : CommRing R] {p : \u2115} [Fact (Nat.Prime p)] [CharP R p] {n A : \u2115},\n  \u00acp \u2223 n \u2192\n    \u2200 (f : Polynomial R) {r : Polynomial R},\n      r.natDegree < p ^ A * n \u2192\n        Singularity.artinSchreierInvariant p n A (f - (r ^ p - r)) = Singularity.artinSchreierInvariant p n A f"
   },
   "Singularity.artinSchreierPoly": {
    "axioms": [
@@ -42494,6 +44582,17 @@
    "kind": "theorem",
    "line": 53,
    "type": "\u2200 {k : Type u_1} [inst : Field k] (p : \u2115) [Fact (Nat.Prime p)] [CharP k p] {e a n : \u2115},\n  p ^ e \u2223 a \u2192 \u00acp ^ e \u2223 n \u2192 \u2191(a.choose n) = 0"
+  },
+  "Singularity.choose_pow_char_pow_mul_modEq": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/ArtinSchreierDistance.lean",
+   "kind": "theorem",
+   "line": 180,
+   "type": "\u2200 {p : \u2115} [Fact (Nat.Prime p)] (a n : \u2115), (p ^ a * n).choose (p ^ a) \u2261 n [MOD p]"
   },
   "Singularity.choose_pow_mul_cast": {
    "axioms": [
@@ -46372,6 +48471,17 @@
    "line": 40,
    "type": "\u2200 {R : Type u_1} [inst : CommRing R] (z x\u2081 y\u2081 : R),\n  z ^ 2 + (z * x\u2081) ^ 3 + (z * y\u2081) ^ 4 = z ^ 2 * (1 + z * x\u2081 ^ 3 + z ^ 2 * y\u2081 ^ 4)"
   },
+  "Singularity.eq_C_eval_add_sum_hasseDeriv": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/ArtinSchreierReducedForm.lean",
+   "kind": "theorem",
+   "line": 177,
+   "type": "\u2200 {R : Type u_1} [inst : CommRing R] (f : Polynomial R) (c : R),\n  f =\n    Polynomial.C (Polynomial.eval c f) +\n      \u2211 k \u2208 Finset.Icc 1 f.natDegree,\n        Polynomial.C (Polynomial.eval c ((Polynomial.hasseDeriv k) f)) * (Polynomial.X - Polynomial.C c) ^ k"
+  },
   "Singularity.eq_centerIdeal_of_ofPrime_le": {
    "axioms": [
     "Classical.choice",
@@ -46459,6 +48569,15 @@
    "line": 56,
    "type": "\u2200 {R : Type u_1} {S : Type u_2} [inst : CommRing R] [inst_1 : CommRing S] [inst_2 : Algebra R S],\n  (\u2200 (s : S), \u2203 n, 0 < n \u2227 \u2203 r, (algebraMap R S) r = s ^ n) \u2192\n    \u2200 {P Q : Ideal S}, P.IsPrime \u2192 Q.IsPrime \u2192 Ideal.comap (algebraMap R S) P = Ideal.comap (algebraMap R S) Q \u2192 P = Q"
   },
+  "Singularity.eq_of_inv_pow_mul_pow_mem": {
+   "axioms": [
+    "propext"
+   ],
+   "file": "Singularity/Valuation/MixedRadixValue.lean",
+   "kind": "theorem",
+   "line": 127,
+   "type": "\u2200 {M : Type u_2} [inst : CommGroup M] {G : Subgroup M} {\u03b3 : M} {e : \u2115},\n  (\u2200 (j : \u2115), 0 < j \u2192 j < e \u2192 \u03b3 ^ j \u2209 G) \u2192 \u2200 {j j' : \u2115}, j < e \u2192 j' < e \u2192 (\u03b3 ^ j)\u207b\u00b9 * \u03b3 ^ j' \u2208 G \u2192 j = j'"
+  },
   "Singularity.eq_of_isMuMinimal": {
    "axioms": [
     "Classical.choice",
@@ -46524,6 +48643,17 @@
    "kind": "theorem",
    "line": 773,
    "type": "\u2200 {k : Type u_1} {R : Type u_2} {\u03b9 : Type u_3} [inst : CommRing k] [inst_1 : CommRing R] [inst_2 : Algebra k R] {p : \u2115}\n  [inst_3 : Fact (Nat.Prime p)] [CharP R p] (\u03b4 : \u03b9 \u2192 Derivation k R R) [inst_5 : Fintype \u03b9] [inst_6 : DecidableEq \u03b9],\n  (\u2200 (l j : \u03b9) (g : R), (\u03b4 l) ((\u03b4 j) g) = (\u03b4 j) ((\u03b4 l) g)) \u2192\n    (\u2200 (l : \u03b9), \u2191(\u03b4 l) ^ p = \u2191(\u03b4 l)) \u2192\n      \u2200 {c d : (\u03b9 \u2192 ZMod p) \u2192 R},\n        (\u2200 (\u03c7 : \u03b9 \u2192 ZMod p), c \u03c7 \u2208 Singularity.commonWeightSpace \u03b4 \u03c7) \u2192\n          (\u2200 (\u03c7 : \u03b9 \u2192 ZMod p), d \u03c7 \u2208 Singularity.commonWeightSpace \u03b4 \u03c7) \u2192 \u2211 \u03c7, c \u03c7 = \u2211 \u03c7, d \u03c7 \u2192 c = d"
+  },
+  "Singularity.eq_of_sum_mixedRadix_eq": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/MixedRadixBasis.lean",
+   "kind": "theorem",
+   "line": 209,
+   "type": "\u2200 {n : \u2115} {R : Type u_1} [inst : CommRing R] {Q : Fin n \u2192 Polynomial R} {e : Fin n \u2192 \u2115},\n  (\u2200 (l : Fin n), (Q l).Monic) \u2192\n    (\u2200 (l : Fin n), (Q l).natDegree = Singularity.mixedRadixWeight e l) \u2192\n      \u2200 {c c' : (Fin n \u2192 \u2115) \u2192 R},\n        \u2211 \u03b1 \u2208 Fintype.piFinset fun l => Finset.range (e l), Polynomial.C (c \u03b1) * \u220f l, Q l ^ \u03b1 l =\n            \u2211 \u03b1 \u2208 Fintype.piFinset fun l => Finset.range (e l), Polynomial.C (c' \u03b1) * \u220f l, Q l ^ \u03b1 l \u2192\n          \u2200 \u03b1 \u2208 Fintype.piFinset fun l => Finset.range (e l), c \u03b1 = c' \u03b1"
   },
   "Singularity.eq_of_valuation_mul_prod_eq": {
    "axioms": [
@@ -46657,6 +48787,17 @@
    "line": 764,
    "type": "\u2200 {k : Type u_1} {R : Type u_2} {\u03b9 : Type u_3} [inst : CommRing k] [inst_1 : CommRing R] [inst_2 : Algebra k R] {p : \u2115}\n  [inst_3 : Fact (Nat.Prime p)] [CharP R p] (\u03b4 : \u03b9 \u2192 Derivation k R R) [inst_5 : Fintype \u03b9] [inst_6 : DecidableEq \u03b9],\n  (\u2200 (l j : \u03b9) (g : R), (\u03b4 l) ((\u03b4 j) g) = (\u03b4 j) ((\u03b4 l) g)) \u2192\n    (\u2200 (l : \u03b9), \u2191(\u03b4 l) ^ p = \u2191(\u03b4 l)) \u2192\n      \u2200 {c : (\u03b9 \u2192 ZMod p) \u2192 R},\n        (\u2200 (\u03c7 : \u03b9 \u2192 ZMod p), c \u03c7 \u2208 Singularity.commonWeightSpace \u03b4 \u03c7) \u2192 \u2211 \u03c7, c \u03c7 = 0 \u2192 \u2200 (\u03c7 : \u03b9 \u2192 ZMod p), c \u03c7 = 0"
   },
+  "Singularity.eq_zero_of_sum_mixedRadix_eq_zero": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/MixedRadixBasis.lean",
+   "kind": "theorem",
+   "line": 180,
+   "type": "\u2200 {n : \u2115} {R : Type u_1} [inst : CommRing R] {Q : Fin n \u2192 Polynomial R} {e : Fin n \u2192 \u2115},\n  (\u2200 (l : Fin n), (Q l).Monic) \u2192\n    (\u2200 (l : Fin n), (Q l).natDegree = Singularity.mixedRadixWeight e l) \u2192\n      \u2200 {c : (Fin n \u2192 \u2115) \u2192 R},\n        \u2211 \u03b1 \u2208 Fintype.piFinset fun l => Finset.range (e l), Polynomial.C (c \u03b1) * \u220f l, Q l ^ \u03b1 l = 0 \u2192\n          \u2200 \u03b1 \u2208 Fintype.piFinset fun l => Finset.range (e l), c \u03b1 = 0"
+  },
   "Singularity.eq_zero_of_sum_mul_pow_eq_zero": {
    "axioms": [
     "Classical.choice",
@@ -46764,6 +48905,17 @@
    "kind": "theorem",
    "line": 468,
    "type": "\u2200 {K : Type u_1} [inst : Field K] {\u03c3 : Type u_2} (p v : \u03c3 \u2192 K) (f : MvPolynomial \u03c3 K) (t : K),\n  Polynomial.eval t ((MvPolynomial.aeval fun i => Polynomial.C (p i) + Polynomial.C (v i) * Polynomial.X) f) =\n    (MvPolynomial.eval fun i => p i + t * v i) f"
+  },
+  "Singularity.eval_artinSchreierInvariant": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/ArtinSchreierDistance.lean",
+   "kind": "theorem",
+   "line": 162,
+   "type": "\u2200 {R : Type u_1} [inst : CommRing R] (p n A : \u2115) (h : Polynomial R) (c : R),\n  Polynomial.eval c (Singularity.artinSchreierInvariant p n A h) =\n    \u2211 a \u2208 Finset.range (A + 1), Polynomial.eval c ((Polynomial.hasseDeriv (p ^ a * n)) h) ^ p ^ (A - a)"
   },
   "Singularity.eval_artinSchreierPoly": {
    "axioms": [
@@ -47583,6 +49735,17 @@
    "line": 152,
    "type": "\u2200 {R : Type u_1} [inst : CommRing R] {I : Ideal R} {f : R} {T : Type u_2} [inst_1 : CommRing T] [inst_2 : Algebra R T],\n  Ideal.map (algebraMap R T) I \u2264 Ideal.span {(algebraMap R T) f} \u2192 (algebraMap R T) f \u2208 nonZeroDivisors T \u2192 \u2203! x, True"
   },
+  "Singularity.existsUnique_sum_mixedRadix": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/MixedRadixBasis.lean",
+   "kind": "theorem",
+   "line": 220,
+   "type": "\u2200 {n : \u2115} {R : Type u_1} [inst : CommRing R] {Q : Fin n \u2192 Polynomial R} {e : Fin n \u2192 \u2115},\n  (\u2200 (l : Fin n), (Q l).Monic) \u2192\n    (\u2200 (l : Fin n), (Q l).natDegree = Singularity.mixedRadixWeight e l) \u2192\n      \u2200 {f : Polynomial R},\n        f.natDegree < \u220f l, e l \u2192\n          \u2203 c,\n            f = \u2211 \u03b1 \u2208 Fintype.piFinset fun l => Finset.range (e l), Polynomial.C (c \u03b1) * \u220f l, Q l ^ \u03b1 l \u2227\n              \u2200 (c' : (Fin n \u2192 \u2115) \u2192 R),\n                f = \u2211 \u03b1 \u2208 Fintype.piFinset fun l => Finset.range (e l), Polynomial.C (c' \u03b1) * \u220f l, Q l ^ \u03b1 l \u2192\n                  \u2200 \u03b1 \u2208 Fintype.piFinset fun l => Finset.range (e l), c' \u03b1 = c \u03b1"
+  },
   "Singularity.existsUnique_valuationSubring_comap_eq": {
    "axioms": [
     "Classical.choice",
@@ -47725,6 +49888,28 @@
    "kind": "theorem",
    "line": 206,
    "type": "\u2200 {K : Type u_1} {L : Type u_2} [inst : Field K] [inst_1 : Field L] [inst_2 : Algebra K L] (p : \u2115)\n  [hp : Fact (Nat.Prime p)] [CharP K p] [FiniteDimensional K L] [IsGalois K L],\n  Module.finrank K L = p \u2192 \u2203 \u03b8, \u03b8 ^ p - \u03b8 \u2208 \u22a5 \u2227 K\u27ee\u03b8\u27ef = \u22a4 \u2227 \u2203 \u03c3, \u03c3 \u03b8 = \u03b8 + 1"
+  },
+  "Singularity.exists_artinSchreier_reducedForm": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/ArtinSchreierReducedForm.lean",
+   "kind": "theorem",
+   "line": 188,
+   "type": "\u2200 {R : Type u_1} [inst : CommRing R] {p : \u2115} [Fact (Nat.Prime p)] [CharP R p] (f : Polynomial R) (c : R)\n  (t : \u2115 \u2192 \u2115 \u2192 R),\n  (\u2200 k \u2208 Finset.Icc 1 f.natDegree, t k 0 = Polynomial.eval c ((Polynomial.hasseDeriv k) f)) \u2192\n    (\u2200 k \u2208 Finset.Icc 1 f.natDegree, \u2200 i < k.factorization p, t k (i + 1) ^ p = t k i) \u2192\n      \u2203 r,\n        f - (r ^ p - r) =\n          Polynomial.C (Polynomial.eval c f) +\n            \u2211 k \u2208 Finset.Icc 1 f.natDegree,\n              Polynomial.C (t k (k.factorization p)) * (Polynomial.X - Polynomial.C c) ^ (k / p ^ k.factorization p)"
+  },
+  "Singularity.exists_artinSchreier_reducedForm_fiberwise": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/ArtinSchreierReducedForm.lean",
+   "kind": "theorem",
+   "line": 209,
+   "type": "\u2200 {R : Type u_1} [inst : CommRing R] {p : \u2115} [Fact (Nat.Prime p)] [CharP R p] (f : Polynomial R) (c : R)\n  (t : \u2115 \u2192 \u2115 \u2192 R),\n  (\u2200 k \u2208 Finset.Icc 1 f.natDegree, t k 0 = Polynomial.eval c ((Polynomial.hasseDeriv k) f)) \u2192\n    (\u2200 k \u2208 Finset.Icc 1 f.natDegree, \u2200 i < k.factorization p, t k (i + 1) ^ p = t k i) \u2192\n      (\u2200 n \u2208 Finset.image (fun k => k / p ^ k.factorization p) (Finset.Icc 1 f.natDegree), \u00acp \u2223 n) \u2227\n        \u2203 r,\n          f - (r ^ p - r) =\n            Polynomial.C (Polynomial.eval c f) +\n              \u2211 n \u2208 Finset.image (fun k => k / p ^ k.factorization p) (Finset.Icc 1 f.natDegree),\n                Polynomial.C\n                    (\u2211 k \u2208 Finset.Icc 1 f.natDegree with k / p ^ k.factorization p = n, t k (k.factorization p)) *\n                  (Polynomial.X - Polynomial.C c) ^ n"
   },
   "Singularity.exists_artinSchreier_tower": {
    "axioms": [
@@ -48111,6 +50296,28 @@
    "line": 59,
    "type": "\u2200 {p : \u2115},\n  Nat.Prime p \u2192\n    \u2200 (S : Finset \u2115) (\u03c6 : \u2115 \u2192 \u211d) (\u039b : \u211d),\n      (\u2200 k \u2208 S, 1 \u2264 k) \u2192\n        (\u2200 k \u2208 S, \u2200 (i : \u2115), 0 < i \u2192 i < k \u2192 \u00acp \u2223 k.choose i \u2192 i \u2208 S \u2227 \u03c6 i + \u2191i * \u039b < \u03c6 k + \u2191k * \u039b) \u2192\n          \u2200 {kstar : \u2115}, kstar \u2208 S \u2192 (\u2200 k \u2208 S, \u03c6 kstar + \u2191kstar * \u039b \u2264 \u03c6 k + \u2191k * \u039b) \u2192 \u2203 a, kstar = p ^ a"
   },
+  "Singularity.exists_eq_sum_mixedRadix": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/MixedRadixBasis.lean",
+   "kind": "theorem",
+   "line": 171,
+   "type": "\u2200 {n : \u2115} {R : Type u_1} [inst : CommRing R] {Q : Fin n \u2192 Polynomial R} {e : Fin n \u2192 \u2115},\n  (\u2200 (l : Fin n), (Q l).Monic) \u2192\n    (\u2200 (l : Fin n), (Q l).natDegree = Singularity.mixedRadixWeight e l) \u2192\n      \u2200 {f : Polynomial R},\n        f.natDegree < \u220f l, e l \u2192\n          \u2203 c, f = \u2211 \u03b1 \u2208 Fintype.piFinset fun l => Finset.range (e l), Polynomial.C (c \u03b1) * \u220f l, Q l ^ \u03b1 l"
+  },
+  "Singularity.exists_eq_sum_mixedRadix_of_coeff_eq_zero": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/MixedRadixBasis.lean",
+   "kind": "theorem",
+   "line": 135,
+   "type": "\u2200 {n : \u2115} {R : Type u_1} [inst : CommRing R] {Q : Fin n \u2192 Polynomial R} {e : Fin n \u2192 \u2115},\n  (\u2200 (l : Fin n), (Q l).Monic) \u2192\n    (\u2200 (l : Fin n), (Q l).natDegree = Singularity.mixedRadixWeight e l) \u2192\n      \u2200 N \u2264 \u220f l, e l,\n        \u2200 (f : Polynomial R),\n          (\u2200 (m : \u2115), N \u2264 m \u2192 f.coeff m = 0) \u2192\n            \u2203 c, f = \u2211 \u03b1 \u2208 Fintype.piFinset fun l => Finset.range (e l), Polynomial.C (c \u03b1) * \u220f l, Q l ^ \u03b1 l"
+  },
   "Singularity.exists_eq_sum_of_eq_sum": {
    "axioms": [
     "Classical.choice",
@@ -48419,6 +50626,17 @@
    "line": 327,
    "type": "\u2200 {k : Type u_1} {K : Type u_2} {L : Type u_3} [inst : Field k] [inst_1 : Field K] [inst_2 : Field L]\n  [inst_3 : Algebra k K] [inst_4 : Algebra k L] [inst_5 : Algebra K L] [IsScalarTower k K L] (p : \u2115)\n  [hp : Fact (Nat.Prime p)] [CharP k p] [PerfectField k] [FiniteDimensional K L] [IsPurelyInseparable K L]\n  {W : ValuationSubring L} {s : Finset K},\n  Singularity.HasRegularCenter k W (\u21d1(algebraMap K L) '' \u2191s) \u2192\n    \u2203 N K\u2080,\n      \u2203 (hK\u2080 : \u2200 (x : K), x ^ p ^ N \u2208 K\u2080),\n        Singularity.HasRegularCenter k ((W.comap (algebraMap K L)).comap (algebraMap (\u21a5K\u2080) K))\n          \u2191(Finset.image (fun y => \u27e8y ^ p ^ N, \u22ef\u27e9) s)"
   },
+  "Singularity.exists_intermediateField_trdeg_add_trdeg_residueField": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/ResidueTranscendenceReduction.lean",
+   "kind": "theorem",
+   "line": 76,
+   "type": "\u2200 {k K : Type u} [inst : Field k] [inst_1 : Field K] [inst_2 : Algebra k K],\n  Singularity.IsFunctionField k K \u2192\n    \u2200 (V : ValuationSubring K) [inst_3 : Algebra k \u21a5V] [IsScalarTower k (\u21a5V) K],\n      \u2203 F,\n        F.FG \u2227\n          (\u2200 c \u2208 F, c \u2208 V) \u2227\n            Singularity.IsFunctionField (\u21a5F) K \u2227\n              Algebra.trdeg (\u21a5F) K + Algebra.trdeg k (IsLocalRing.ResidueField \u21a5V) = Algebra.trdeg k K"
+  },
   "Singularity.exists_isAffineModel_subset_valuationSubring": {
    "axioms": [
     "Classical.choice",
@@ -48528,6 +50746,17 @@
    "kind": "theorem",
    "line": 151,
    "type": "\u2200 {\u03c3 : Type u_1} {k : Type u_2} [inst : CommRing k] [IsReduced k] (p : \u2115) [Fact (Nat.Prime p)] [CharP k p]\n  [PerfectRing k p] (h : MvPolynomial \u03c3 k) (v : \u03c3 \u2192 k),\n  (\u2203 z, z \u2260 0 \u2227 Singularity.IsSingularPoint (Singularity.purelyInseparable p h) fun o => o.elim z v) \u2194\n    (MvPolynomial.eval v) h \u2260 0 \u2227 Singularity.IsCriticalPoint h v"
+  },
+  "Singularity.exists_isTranscendenceBasis_residue": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/ResidueTranscendenceReduction.lean",
+   "kind": "theorem",
+   "line": 58,
+   "type": "\u2200 {k K : Type u} [inst : Field k] [inst_1 : Field K] [inst_2 : Algebra k K] (V : ValuationSubring K)\n  [inst_3 : Algebra k \u21a5V] [IsScalarTower k (\u21a5V) K],\n  \u2203 \u03b9 y, IsTranscendenceBasis k fun i => (IsLocalRing.residue \u21a5V) (y i)"
   },
   "Singularity.exists_isUnit_eq_aeval_sumElim": {
    "axioms": [
@@ -49658,6 +51887,17 @@
    "kind": "theorem",
    "line": 86,
    "type": "\u2200 {K : Type u_1} {L : Type u_2} {\u0393\u2080 : Type u_3} [inst : Field K] [inst_1 : Field L] [inst_2 : Algebra K L]\n  [inst_3 : LinearOrderedCommGroupWithZero \u0393\u2080] (v : Valuation K \u0393\u2080) (w : Valuation L \u0393\u2080) {p : \u2115} [Fact (Nat.Prime p)]\n  [CharP K p],\n  (\u2200 (x : K), w ((algebraMap K L) x) = v x) \u2192\n    \u2200 {f h : K} {\u03b8 : L}, \u03b8 ^ p = (algebraMap K L) f \u2192 f \u2260 h ^ p \u2192 \u2203 a, a \u2260 0 \u2227 w (\u03b8 - (algebraMap K L) h) ^ p = v a"
+  },
+  "Singularity.exists_valuation_eq_sup_mixedRadix": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/MixedRadixBasis.lean",
+   "kind": "theorem",
+   "line": 251,
+   "type": "\u2200 {n : \u2115} {R : Type u_1} [inst : CommRing R] {\u0393\u2080 : Type u_2} [inst_1 : LinearOrderedCommGroupWithZero \u0393\u2080]\n  (v : Valuation (Polynomial R) \u0393\u2080) {Q : Fin n \u2192 Polynomial R} {e : Fin n \u2192 \u2115},\n  (\u2200 (l : Fin n), (Q l).Monic) \u2192\n    (\u2200 (l : Fin n), (Q l).natDegree = Singularity.mixedRadixWeight e l) \u2192\n      \u2200 (H : Subgroup \u0393\u2080\u02e3),\n        (\u2200 (a : R), Singularity.ZeroOrMem H (v (Polynomial.C a))) \u2192\n          \u2200 {\u03b3 : Fin n \u2192 \u0393\u2080\u02e3},\n            (\u2200 (l : Fin n), v (Q l) = \u2191(\u03b3 l)) \u2192\n              (\u2200 (l : Fin n) (j : \u2115), 0 < j \u2192 j < e l \u2192 \u03b3 l ^ j \u2209 Singularity.mixedRadixGroup H \u03b3 l) \u2192\n                \u2200 {f : Polynomial R},\n                  f.natDegree < \u220f l, e l \u2192\n                    \u2203 c,\n                      f = \u2211 \u03b1 \u2208 Fintype.piFinset fun l => Finset.range (e l), Polynomial.C (c \u03b1) * \u220f l, Q l ^ \u03b1 l \u2227\n                        v f =\n                          (Fintype.piFinset fun l => Finset.range (e l)).sup fun \u03b1 =>\n                            v (Polynomial.C (c \u03b1)) * \u220f l, \u2191(\u03b3 l) ^ \u03b1 l"
   },
   "Singularity.exists_valuation_eval_eq": {
    "axioms": [
@@ -51247,6 +53487,17 @@
    "line": 75,
    "type": "\u2200 {k K : Type u} [inst : Field k] [inst_1 : Field K] [inst_2 : Algebra k K],\n  Singularity.IsFunctionField k K \u2192\n    Algebra.trdeg k K \u2264 1 \u2192\n      \u2200 (V : ValuationSubring K) [inst_3 : Algebra k \u21a5V] [IsScalarTower k (\u21a5V) K],\n        Singularity.HasLocalUniformization k V"
   },
+  "Singularity.hasLocalUniformization_of_trdeg_le_trdeg_residueField_add": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/ResidueTranscendenceReduction.lean",
+   "kind": "theorem",
+   "line": 94,
+   "type": "\u2200 {k K : Type u} [inst : Field k] [inst_1 : Field K] [inst_2 : Algebra k K] {p d : \u2115} [CharP k p],\n  (\u2200 m \u2264 d, Singularity.LocalUniformizationInDim p m) \u2192\n    Singularity.IsFunctionField k K \u2192\n      \u2200 (V : ValuationSubring K) [inst_4 : Algebra k \u21a5V] [IsScalarTower k (\u21a5V) K],\n        Algebra.trdeg k K \u2264 Algebra.trdeg k (IsLocalRing.ResidueField \u21a5V) + \u2191d \u2192 Singularity.HasLocalUniformization k V"
+  },
   "Singularity.hasLocalUniformization_of_trdeg_le_trdeg_residueField_add_one": {
    "axioms": [
     "Classical.choice",
@@ -51412,6 +53663,17 @@
    "line": 171,
    "type": "{\u03c3 : Type u_1} \u2192 {k : Type u_2} \u2192 [inst : Field k] \u2192 [DecidableEq \u03c3] \u2192 \u03c3 \u2192 \u2115 \u2192 MvPolynomial \u03c3 k \u2192\u2097[k] MvPolynomial \u03c3 k"
   },
+  "Singularity.hasseDeriv_artinSchreierInvariant_one": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/ArtinSchreierDistance.lean",
+   "kind": "theorem",
+   "line": 201,
+   "type": "\u2200 {R : Type u_1} [inst : CommRing R] {p : \u2115} [Fact (Nat.Prime p)] [CharP R p] {n : \u2115},\n  1 \u2264 n \u2192\n    \u2200 (A : \u2115) (h : Polynomial R),\n      (Polynomial.hasseDeriv (p ^ A * (n - 1))) (Singularity.artinSchreierInvariant p 1 A h) =\n        \u2191n * Singularity.artinSchreierInvariant p n A h"
+  },
   "Singularity.hasseDeriv_expand_of_not_dvd": {
    "axioms": [
     "Classical.choice",
@@ -51456,6 +53718,17 @@
    "line": 96,
    "type": "\u2200 {R : Type u_1} [inst : CommRing R] {p : \u2115} [Fact (Nat.Prime p)] [CharP R p] (g : Polynomial R) (j : \u2115),\n  (Polynomial.hasseDeriv (p * j)) (g ^ p) = (Polynomial.hasseDeriv j) g ^ p"
   },
+  "Singularity.hasseDeriv_mul_pow_char_sub": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/ArtinSchreierReducedForm.lean",
+   "kind": "theorem",
+   "line": 78,
+   "type": "\u2200 {R : Type u_1} [inst : CommRing R] {p : \u2115} [Fact (Nat.Prime p)] [CharP R p] (r : Polynomial R) (j : \u2115),\n  (Polynomial.hasseDeriv (p * j)) (r ^ p - r) = (Polynomial.hasseDeriv j) r ^ p - (Polynomial.hasseDeriv (p * j)) r"
+  },
   "Singularity.hasseDeriv_mul_sub_pow_char": {
    "axioms": [
     "Classical.choice",
@@ -51488,6 +53761,39 @@
    "kind": "theorem",
    "line": 90,
    "type": "\u2200 {R : Type u_1} [inst : CommRing R] {p : \u2115} [Fact (Nat.Prime p)] [CharP R p] (g : Polynomial R) {k : \u2115},\n  \u00acp \u2223 k \u2192 (Polynomial.hasseDeriv k) (g ^ p) = 0"
+  },
+  "Singularity.hasseDeriv_pow_char_pow_of_not_dvd": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/ArtinSchreierReducedForm.lean",
+   "kind": "theorem",
+   "line": 66,
+   "type": "\u2200 {R : Type u_1} [inst : CommRing R] {p : \u2115} [Fact (Nat.Prime p)] [CharP R p] (r : Polynomial R) {a k : \u2115},\n  0 < a \u2192 \u00acp \u2223 k \u2192 (Polynomial.hasseDeriv k) (r ^ p ^ a) = 0"
+  },
+  "Singularity.hasseDeriv_pow_char_sub_of_not_dvd": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/ArtinSchreierReducedForm.lean",
+   "kind": "theorem",
+   "line": 73,
+   "type": "\u2200 {R : Type u_1} [inst : CommRing R] {p : \u2115} [Fact (Nat.Prime p)] [CharP R p] (r : Polynomial R) {k : \u2115},\n  \u00acp \u2223 k \u2192 (Polynomial.hasseDeriv k) (r ^ p - r) = -(Polynomial.hasseDeriv k) r"
+  },
+  "Singularity.hasseDeriv_pow_mul_pow_char_pow": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/ArtinSchreierReducedForm.lean",
+   "kind": "theorem",
+   "line": 56,
+   "type": "\u2200 {R : Type u_1} [inst : CommRing R] {p : \u2115} [Fact (Nat.Prime p)] [CharP R p] (r : Polynomial R) (a j : \u2115),\n  (Polynomial.hasseDeriv (p ^ a * j)) (r ^ p ^ a) = (Polynomial.hasseDeriv j) r ^ p ^ a"
   },
   "Singularity.hasseDeriv_sub_hasseDeriv_eq": {
    "axioms": [
@@ -52248,6 +54554,17 @@
    "line": 252,
    "type": "\u2200 {\u03c3 : Type u_1} {R : Type u_2} [inst : CommSemiring R] (I J : Ideal (MvPolynomial \u03c3 R)),\n  Singularity.idealOrd (I \u2294 J) = min (Singularity.idealOrd I) (Singularity.idealOrd J)"
   },
+  "Singularity.image_mixedRadixIndex": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/MixedRadixBasis.lean",
+   "kind": "theorem",
+   "line": 99,
+   "type": "\u2200 {n : \u2115} (e : Fin n \u2192 \u2115),\n  Finset.image (Singularity.mixedRadixIndex e) (Fintype.piFinset fun l => Finset.range (e l)) = Finset.range (\u220f l, e l)"
+  },
   "Singularity.image_mul_derivLogJacobian_eq": {
    "axioms": [
     "Classical.choice",
@@ -52685,6 +55002,15 @@
    "kind": "theorem",
    "line": 76,
    "type": "\u2200 {K : Type u_2} [inst : Field K] {V : ValuationSubring K} {R : Subring K} {z : K},\n  z \u2208 Singularity.centerSubring V R \u2192 V.valuation z = 1 \u2192 z\u207b\u00b9 \u2208 Singularity.centerSubring V R"
+  },
+  "Singularity.inv_mul_mem_of_mul_eq_mul": {
+   "axioms": [
+    "propext"
+   ],
+   "file": "Singularity/Valuation/MixedRadixValue.lean",
+   "kind": "theorem",
+   "line": 118,
+   "type": "\u2200 {M : Type u_2} [inst : CommGroup M] {G : Subgroup M} {h h' a b : M}, h \u2208 G \u2192 h' \u2208 G \u2192 h * a = h' * b \u2192 a\u207b\u00b9 * b \u2208 G"
   },
   "Singularity.invariantSubring": {
    "axioms": [
@@ -55724,6 +58050,17 @@
    "line": 63,
    "type": "{\u03c3 : Type u_1} \u2192\n  {k : Type u_2} \u2192\n    [inst : Field k] \u2192 [DecidableEq k] \u2192 \u2115 \u2192 (\u03c3 \u2192 k) \u2192 Finset \u03c3 \u00d7 MvPolynomial \u03c3 k \u2192 Finset \u03c3 \u00d7 MvPolynomial \u03c3 k"
   },
+  "Singularity.localUniformizationFour_iff_zeroDimensional": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/ResidueTranscendenceReduction.lean",
+   "kind": "theorem",
+   "line": 134,
+   "type": "Singularity.LocalUniformizationTrdegTwo \u2192\n  Singularity.localUniformization_three \u2192\n    (Singularity.LocalUniformizationFour \u2194\n      \u2200 (p : \u2115), Nat.Prime p \u2192 Singularity.LocalUniformizationZeroDimensionalInDim p 4)"
+  },
   "Singularity.localUniformizationFour_of_problemW": {
    "axioms": [
     "Classical.choice",
@@ -55734,6 +58071,17 @@
    "kind": "theorem",
    "line": 337,
    "type": "(\u2200 (p : \u2115), Nat.Prime p \u2192 \u2200 (k : Type u) [inst : Field k] [CharP k p] [PerfectField k], Singularity.ProblemW p 4 k) \u2192\n  (\u2200 (p : \u2115),\n      Nat.Prime p \u2192\n        \u2200 (k : Type u) [inst : Field k] [CharP k p] [PerfectField k],\n          Singularity.FoliatedLogMonomializationOutsideOpenCase p 4 k) \u2192\n    Singularity.localUniformization_inseparable \u2192\n      (\u2200 (p : \u2115),\n          Nat.Prime p \u2192\n            \u2200 (k : Type u) [inst : Field k] [CharP k p] [PerfectField k], Singularity.MonomialInseparableStep p 4 k) \u2192\n        Singularity.LocalUniformizationOfPerfectFour \u2192 Singularity.LocalUniformizationFour"
+  },
+  "Singularity.localUniformizationInDim_iff_zeroDimensional": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/ResidueTranscendenceReduction.lean",
+   "kind": "theorem",
+   "line": 115,
+   "type": "\u2200 {p n : \u2115},\n  (\u2200 m < n, Singularity.LocalUniformizationInDim p m) \u2192\n    (Singularity.LocalUniformizationInDim p n \u2194 Singularity.LocalUniformizationZeroDimensionalInDim p n)"
   },
   "Singularity.localUniformizationInDim_one": {
    "axioms": [
@@ -59449,6 +61797,83 @@
    "line": 335,
    "type": "\u2200 {F : Type u_1} {E : Type u_2} [inst : Field F] [inst_1 : Field E] [inst_2 : Algebra F E] (p : \u2115)\n  [hp : Fact (Nat.Prime p)] [CharP E p] {y : E} {c : F},\n  (algebraMap F E) c = y ^ p \u2192 y \u2209 (algebraMap F E).range \u2192 minpoly F y = Polynomial.X ^ p - Polynomial.C c"
   },
+  "Singularity.mixedRadixGroup": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/MixedRadixValue.lean",
+   "kind": "def",
+   "line": 193,
+   "type": "{\u0393\u2080 : Type u_1} \u2192\n  [inst : LinearOrderedCommGroupWithZero \u0393\u2080] \u2192 {n : \u2115} \u2192 Subgroup \u0393\u2080\u02e3 \u2192 (Fin n \u2192 \u0393\u2080\u02e3) \u2192 Fin n \u2192 Subgroup \u0393\u2080\u02e3"
+  },
+  "Singularity.mixedRadixIndex": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/MixedRadixBasis.lean",
+   "kind": "def",
+   "line": 73,
+   "type": "{n : \u2115} \u2192 (Fin n \u2192 \u2115) \u2192 (Fin n \u2192 \u2115) \u2192 \u2115"
+  },
+  "Singularity.mixedRadixIndex_eq_finPiFinEquiv": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/MixedRadixBasis.lean",
+   "kind": "theorem",
+   "line": 81,
+   "type": "\u2200 {n : \u2115} {e \u03b1 : Fin n \u2192 \u2115} (h\u03b1 : \u03b1 \u2208 Fintype.piFinset fun l => Finset.range (e l)),\n  Singularity.mixedRadixIndex e \u03b1 = \u2191(finPiFinEquiv fun l => \u27e8\u03b1 l, \u22ef\u27e9)"
+  },
+  "Singularity.mixedRadixIndex_injOn": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/MixedRadixBasis.lean",
+   "kind": "theorem",
+   "line": 89,
+   "type": "\u2200 {n : \u2115} (e : Fin n \u2192 \u2115), Set.InjOn (Singularity.mixedRadixIndex e) \u2191(Fintype.piFinset fun l => Finset.range (e l))"
+  },
+  "Singularity.mixedRadixWeight": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/MixedRadixBasis.lean",
+   "kind": "def",
+   "line": 69,
+   "type": "{n : \u2115} \u2192 (Fin n \u2192 \u2115) \u2192 Fin n \u2192 \u2115"
+  },
+  "Singularity.mixedRadixWeight_zero": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/MixedRadixBasis.lean",
+   "kind": "theorem",
+   "line": 77,
+   "type": "\u2200 {n : \u2115} (e : Fin (n + 1) \u2192 \u2115), Singularity.mixedRadixWeight e 0 = 1"
+  },
+  "Singularity.mixedRadix_injOn": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/MixedRadixValue.lean",
+   "kind": "theorem",
+   "line": 197,
+   "type": "\u2200 {\u0393\u2080 : Type u_1} [inst : LinearOrderedCommGroupWithZero \u0393\u2080] {n : \u2115} (H : Subgroup \u0393\u2080\u02e3) {\u03b3 : Fin n \u2192 \u0393\u2080\u02e3}\n  {e : Fin n \u2192 \u2115},\n  (\u2200 (l : Fin n) (j : \u2115), 0 < j \u2192 j < e l \u2192 \u03b3 l ^ j \u2209 Singularity.mixedRadixGroup H \u03b3 l) \u2192\n    Set.InjOn (fun \u03b1 => \u2191(\u220f l, \u03b3 l ^ \u03b1 l)) \u2191(Fintype.piFinset fun l => Finset.range (e l))"
+  },
   "Singularity.moduleFinite_integralClosure_of_charZero": {
    "axioms": [
     "Classical.choice",
@@ -59503,6 +61928,17 @@
    "kind": "theorem",
    "line": 299,
    "type": "\u2200 (p : \u2115) [hp : Fact (Nat.Prime p)], (Singularity.inseparablePoly p).Monic"
+  },
+  "Singularity.monic_prod_pow": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/MixedRadixBasis.lean",
+   "kind": "theorem",
+   "line": 122,
+   "type": "\u2200 {n : \u2115} {R : Type u_1} [inst : CommRing R] {Q : Fin n \u2192 Polynomial R},\n  (\u2200 (l : Fin n), (Q l).Monic) \u2192 \u2200 (\u03b1 : Fin n \u2192 \u2115), (\u220f l, Q l ^ \u03b1 l).Monic"
   },
   "Singularity.monoPart": {
    "axioms": [
@@ -60272,6 +62708,15 @@
    "line": 617,
    "type": "\u2200 {k : Type u_1} {R : Type u_2} [inst : CommRing k] [inst_1 : CommRing R] [inst_2 : Algebra k R] {p : \u2115}\n  [inst_3 : Fact (Nat.Prime p)] [CharP R p] (\u03b4 : Derivation k R R) {i j : ZMod p} {g h : R},\n  g \u2208 Singularity.weightSpace \u03b4 i \u2192 h \u2208 Singularity.weightSpace \u03b4 j \u2192 g * h \u2208 Singularity.weightSpace \u03b4 (i + j)"
   },
+  "Singularity.mul_pow_ne_mul_pow": {
+   "axioms": [
+    "propext"
+   ],
+   "file": "Singularity/Valuation/MixedRadixValue.lean",
+   "kind": "theorem",
+   "line": 144,
+   "type": "\u2200 {M : Type u_2} [inst : CommGroup M] {G : Subgroup M} {\u03b3 : M} {e : \u2115},\n  (\u2200 (j : \u2115), 0 < j \u2192 j < e \u2192 \u03b3 ^ j \u2209 G) \u2192\n    \u2200 {j j' : \u2115}, j < e \u2192 j' < e \u2192 j \u2260 j' \u2192 \u2200 {h h' : M}, h \u2208 G \u2192 h' \u2208 G \u2192 h * \u03b3 ^ j \u2260 h' * \u03b3 ^ j'"
+  },
   "Singularity.mul_prod_eq_pow_mul_prod_changeParam": {
    "axioms": [
     "Classical.choice",
@@ -60422,6 +62867,17 @@
    "line": 72,
    "type": "\u2200 (p : \u2115) [hp : Fact (Nat.Prime p)] {E : Type u_2} [inst : CommRing E] [CharP E p] (n : \u2115), \u2191n ^ p = \u2191n"
   },
+  "Singularity.natCast_pow_char_pow": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/ArtinSchreierDistance.lean",
+   "kind": "theorem",
+   "line": 194,
+   "type": "\u2200 {p : \u2115} [Fact (Nat.Prime p)] {S : Type u_2} [inst : CommRing S] [CharP S p] (m b : \u2115), \u2191m ^ p ^ b = \u2191m"
+  },
   "Singularity.natCast_succ_le_ord_X_mul": {
    "axioms": [
     "Classical.choice",
@@ -60509,6 +62965,17 @@
    "kind": "theorem",
    "line": 378,
    "type": "\u2200 {K : Type u_1} [inst : Field K] {\u0393\u2080 : Type u_2} [inst_1 : LinearOrderedCommGroupWithZero \u0393\u2080] {v : Valuation K \u0393\u2080}\n  {\u03bd : Valuation (Polynomial K) \u0393\u2080},\n  (\u2200 (a : K), \u03bd (Polynomial.C a) = v a) \u2192\n    \u2200 {n : \u2115},\n      Singularity.macLaneChain v \u03bd (n + 1) \u2260 \u03bd \u2192\n        (Singularity.macLaneChainKey v \u03bd n).natDegree \u2264 (Singularity.macLaneChainKey v \u03bd (n + 1)).natDegree"
+  },
+  "Singularity.natDegree_prod_pow_mixedRadix": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/MixedRadixBasis.lean",
+   "kind": "theorem",
+   "line": 127,
+   "type": "\u2200 {n : \u2115} {R : Type u_1} [inst : CommRing R] {Q : Fin n \u2192 Polynomial R} {e : Fin n \u2192 \u2115},\n  (\u2200 (l : Fin n), (Q l).Monic) \u2192\n    (\u2200 (l : Fin n), (Q l).natDegree = Singularity.mixedRadixWeight e l) \u2192\n      \u2200 (\u03b1 : Fin n \u2192 \u2115), (\u220f l, Q l ^ \u03b1 l).natDegree = Singularity.mixedRadixIndex e \u03b1"
   },
   "Singularity.natTrailingDegree_reflect_of_natDegree_le": {
    "axioms": [
@@ -61055,6 +63522,17 @@
    "line": 53,
    "type": "\u2200 (F : Type u_1) [inst : Field F] [inst_1 : DecidableEq (RatFunc F)],\n  \u00ac\u2203 P,\n      \u2203 (x : P.IsPrime),\n        LocalSubring.ofPrime (algebraMap (Polynomial F) (RatFunc F)).range P \u2264\n          (RatFunc.inftyValuation F).valuationSubring.toLocalSubring"
   },
+  "Singularity.not_exists_min_valuation_sub_pow_sub_self_iff": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/ArtinSchreierDistance.lean",
+   "kind": "theorem",
+   "line": 145,
+   "type": "\u2200 {K : Type u_1} {L : Type u_2} {\u0393\u2080 : Type u_3} [inst : CommRing K] [inst_1 : LinearOrderedCommGroupWithZero \u0393\u2080] {p : \u2115}\n  [Fact (Nat.Prime p)] [inst_3 : Field L] [inst_4 : Algebra K L] [CharP L p] (v : Valuation K \u0393\u2080) (w : Valuation L \u0393\u2080),\n  (\u2200 (x : K), w ((algebraMap K L) x) = v x) \u2192\n    \u2200 {\u03b8 : L} {a : K},\n      \u03b8 ^ p - \u03b8 = (algebraMap K L) a \u2192\n        (\u2200 (u : K), v u \u2264 1 \u2192 \u2203 r, r ^ p - r = u) \u2192\n          (\u2200 (c : K), \u03b8 \u2260 (algebraMap K L) c) \u2192\n            ((\u00ac\u2203 c, \u2200 (c' : K), v (a - (c ^ p - c)) \u2264 v (a - (c' ^ p - c'))) \u2194\n              \u00ac\u2203 c, \u2200 (c' : K), w (\u03b8 - (algebraMap K L) c) \u2264 w (\u03b8 - (algebraMap K L) c'))"
+  },
   "Singularity.not_exists_pow_eq_of_eq_sum": {
    "axioms": [
     "Classical.choice",
@@ -61538,6 +64016,28 @@
    "kind": "theorem",
    "line": 216,
    "type": "\u2200 {\u03c3 : Type u_1} {R : Type u_3} [inst : CommSemiring R] {w : \u03c3 \u2192 \u2115},\n  (\u2200 (i : \u03c3), 0 < w i) \u2192 \u2200 {g : MvPolynomial \u03c3 R}, MvPolynomial.constantCoeff g = 0 \u2192 1 \u2264 Singularity.weightedOrd w g"
+  },
+  "Singularity.one_lt_valuation_of_one_lt_valuation_pow_sub_self": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/ArtinSchreierDistance.lean",
+   "kind": "theorem",
+   "line": 73,
+   "type": "\u2200 {K : Type u_1} {\u0393\u2080 : Type u_2} [inst : Ring K] [inst_1 : LinearOrderedCommGroupWithZero \u0393\u2080] (v : Valuation K \u0393\u2080)\n  {p : \u2115} {z : K}, 1 < v (z ^ p - z) \u2192 1 < v z"
+  },
+  "Singularity.one_lt_valuation_sub_algebraMap": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/ArtinSchreierDistance.lean",
+   "kind": "theorem",
+   "line": 103,
+   "type": "\u2200 {K : Type u_1} {L : Type u_2} {\u0393\u2080 : Type u_3} [inst : CommRing K] [inst_1 : LinearOrderedCommGroupWithZero \u0393\u2080] {p : \u2115}\n  [Fact (Nat.Prime p)] [inst_3 : Field L] [inst_4 : Algebra K L] [CharP L p] (v : Valuation K \u0393\u2080) (w : Valuation L \u0393\u2080),\n  (\u2200 (x : K), w ((algebraMap K L) x) = v x) \u2192\n    \u2200 {\u03b8 : L} {a : K},\n      \u03b8 ^ p - \u03b8 = (algebraMap K L) a \u2192\n        (\u2200 (u : K), v u \u2264 1 \u2192 \u2203 r, r ^ p - r = u) \u2192\n          (\u2200 (c : K), \u03b8 \u2260 (algebraMap K L) c) \u2192 \u2200 (c : K), 1 < w (\u03b8 - (algebraMap K L) c)"
   },
   "Singularity.one_mem_commonWeightSpace_zero": {
    "axioms": [
@@ -67081,6 +69581,17 @@
    "line": 488,
    "type": "\u2200 {p : \u2115} [inst : Fact (Nat.Prime p)], \u2211 i, (1 - (Polynomial.X - Polynomial.C i) ^ (p - 1)) = 1"
   },
+  "Singularity.sum_pow_eq_eval_artinSchreierInvariant": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/ArtinSchreierDistance.lean",
+   "kind": "theorem",
+   "line": 170,
+   "type": "\u2200 {R : Type u_1} [inst : CommRing R] {p : \u2115} [Fact (Nat.Prime p)] [CharP R p] (n A : \u2115) (h : Polynomial R) (c : R)\n  (s : \u2115 \u2192 R),\n  (\u2200 a \u2264 A, s a ^ p ^ a = Polynomial.eval c ((Polynomial.hasseDeriv (p ^ a * n)) h)) \u2192\n    (\u2211 a \u2208 Finset.range (A + 1), s a) ^ p ^ A = Polynomial.eval c (Singularity.artinSchreierInvariant p n A h)"
+  },
   "Singularity.sum_pow_eq_of_pow_eq": {
    "axioms": [
     "Classical.choice",
@@ -68292,6 +70803,17 @@
    "line": 126,
    "type": "\u2200 (k : Type u) (A : Type v) [inst : Field k] [inst_1 : CommRing A] [IsDomain A] [inst_3 : Algebra k A],\n  Algebra.trdeg k (FractionRing A) = Algebra.trdeg k A"
   },
+  "Singularity.trdeg_residueField_le_trdeg": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/ResidueTranscendenceReduction.lean",
+   "kind": "theorem",
+   "line": 69,
+   "type": "\u2200 {k K : Type u} [inst : Field k] [inst_1 : Field K] [inst_2 : Algebra k K] (V : ValuationSubring K)\n  [inst_3 : Algebra k \u21a5V] [IsScalarTower k (\u21a5V) K], Algebra.trdeg k (IsLocalRing.ResidueField \u21a5V) \u2264 Algebra.trdeg k K"
+  },
   "Singularity.trdeg_sub_eq_dim_sub": {
    "axioms": [
     "Classical.choice",
@@ -68765,6 +71287,17 @@
    "line": 42,
    "type": "\u2200 {L : Type u_1} {\u0393\u2080 : Type u_2} [inst : Ring L] [inst_1 : LinearOrderedCommGroupWithZero \u0393\u2080] (v : Valuation L \u0393\u2080)\n  {n : \u2115}, 2 \u2264 n \u2192 \u2200 {\u03b7 : L}, v (\u03b7 ^ n - \u03b7) = 1 \u2192 v \u03b7 = 1"
   },
+  "Singularity.valuation_eq_sup_of_eq_sum_mixedRadix": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/MixedRadixBasis.lean",
+   "kind": "theorem",
+   "line": 239,
+   "type": "\u2200 {n : \u2115} {R : Type u_1} [inst : CommRing R] {\u0393\u2080 : Type u_2} [inst_1 : LinearOrderedCommGroupWithZero \u0393\u2080]\n  (v : Valuation (Polynomial R) \u0393\u2080) (H : Subgroup \u0393\u2080\u02e3),\n  (\u2200 (a : R), Singularity.ZeroOrMem H (v (Polynomial.C a))) \u2192\n    \u2200 {Q : Fin n \u2192 Polynomial R} {\u03b3 : Fin n \u2192 \u0393\u2080\u02e3},\n      (\u2200 (l : Fin n), v (Q l) = \u2191(\u03b3 l)) \u2192\n        \u2200 {e : Fin n \u2192 \u2115},\n          (\u2200 (l : Fin n) (j : \u2115), 0 < j \u2192 j < e l \u2192 \u03b3 l ^ j \u2209 Singularity.mixedRadixGroup H \u03b3 l) \u2192\n            \u2200 {f : Polynomial R} {c : (Fin n \u2192 \u2115) \u2192 R},\n              f = \u2211 \u03b1 \u2208 Fintype.piFinset fun l => Finset.range (e l), Polynomial.C (c \u03b1) * \u220f l, Q l ^ \u03b1 l \u2192\n                v f =\n                  (Fintype.piFinset fun l => Finset.range (e l)).sup fun \u03b1 => v (Polynomial.C (c \u03b1)) * \u220f l, \u2191(\u03b3 l) ^ \u03b1 l"
+  },
   "Singularity.valuation_eval_eq_of_constant_dominant": {
    "axioms": [
     "Classical.choice",
@@ -68996,6 +71529,17 @@
    "line": 22,
    "type": "\u2200 {L : Type u_1} {\u0393\u2080 : Type u_2} [inst : Ring L] [inst_1 : LinearOrderedCommGroupWithZero \u0393\u2080] (v : Valuation L \u0393\u2080)\n  {n : \u2115} {\u03b7 : L}, v \u03b7 \u2264 1 \u2192 v (\u03b7 ^ n - \u03b7) \u2264 1"
   },
+  "Singularity.valuation_pow_sub_self_of_lt_one": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/ArtinSchreierDistance.lean",
+   "kind": "theorem",
+   "line": 59,
+   "type": "\u2200 {K : Type u_1} {\u0393\u2080 : Type u_2} [inst : Ring K] [inst_1 : LinearOrderedCommGroupWithZero \u0393\u2080] (v : Valuation K \u0393\u2080)\n  {p : \u2115}, 2 \u2264 p \u2192 \u2200 {z : K}, v z < 1 \u2192 v (z ^ p - z) = v z"
+  },
   "Singularity.valuation_pow_sub_self_of_one_lt": {
    "axioms": [
     "Classical.choice",
@@ -69084,6 +71628,39 @@
    "line": 68,
    "type": "\u2200 {K : Type u_1} {\u0393\u2080 : Type u_2} [inst : Field K] [inst_1 : LinearOrderedCommGroupWithZero \u0393\u2080] (v : Valuation K \u0393\u2080)\n  {p : \u2115} [Fact (Nat.Prime p)] [CharP K p],\n  (\u2200 (u : K), v u \u2264 1 \u2192 \u2203 r, v r \u2264 1 \u2227 v (u - r ^ p) < 1) \u2192\n    \u2200 {f h : K}, (\u2200 (h' : K), v (f - h ^ p) \u2264 v (f - h' ^ p)) \u2192 f \u2260 h ^ p \u2192 \u2200 (a : K), v (f - h ^ p) \u2260 v (a ^ p)"
   },
+  "Singularity.valuation_sub_pow_sub_self_eq_pow": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/ArtinSchreierDistance.lean",
+   "kind": "theorem",
+   "line": 94,
+   "type": "\u2200 {K : Type u_1} {L : Type u_2} {\u0393\u2080 : Type u_3} [inst : CommRing K] [inst_1 : LinearOrderedCommGroupWithZero \u0393\u2080] {p : \u2115}\n  [Fact (Nat.Prime p)] [inst_3 : CommRing L] [inst_4 : Algebra K L] [CharP L p] (v : Valuation K \u0393\u2080)\n  (w : Valuation L \u0393\u2080),\n  (\u2200 (x : K), w ((algebraMap K L) x) = v x) \u2192\n    \u2200 {\u03b8 : L} {a : K},\n      \u03b8 ^ p - \u03b8 = (algebraMap K L) a \u2192\n        \u2200 {c : K}, 1 < w (\u03b8 - (algebraMap K L) c) \u2192 v (a - (c ^ p - c)) = w (\u03b8 - (algebraMap K L) c) ^ p"
+  },
+  "Singularity.valuation_sub_pow_sub_self_eq_pow_of_forall": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/ArtinSchreierDistance.lean",
+   "kind": "theorem",
+   "line": 135,
+   "type": "\u2200 {K : Type u_1} {L : Type u_2} {\u0393\u2080 : Type u_3} [inst : CommRing K] [inst_1 : LinearOrderedCommGroupWithZero \u0393\u2080] {p : \u2115}\n  [Fact (Nat.Prime p)] [inst_3 : Field L] [inst_4 : Algebra K L] [CharP L p] (v : Valuation K \u0393\u2080) (w : Valuation L \u0393\u2080),\n  (\u2200 (x : K), w ((algebraMap K L) x) = v x) \u2192\n    \u2200 {\u03b8 : L} {a : K},\n      \u03b8 ^ p - \u03b8 = (algebraMap K L) a \u2192\n        (\u2200 (u : K), v u \u2264 1 \u2192 \u2203 r, r ^ p - r = u) \u2192\n          (\u2200 (c : K), \u03b8 \u2260 (algebraMap K L) c) \u2192 \u2200 (c : K), v (a - (c ^ p - c)) = w (\u03b8 - (algebraMap K L) c) ^ p"
+  },
+  "Singularity.valuation_sum_eq_sup": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/MixedRadixValue.lean",
+   "kind": "theorem",
+   "line": 92,
+   "type": "\u2200 {\u0393\u2080 : Type u_1} [inst : LinearOrderedCommGroupWithZero \u0393\u2080] {R : Type u_2} [inst_1 : Ring R] (v : Valuation R \u0393\u2080)\n  {\u03b9 : Type u_3} {s : Finset \u03b9} {f : \u03b9 \u2192 R},\n  (\u2200 i \u2208 s, \u2200 j \u2208 s, v (f i) = v (f j) \u2192 v (f i) \u2260 0 \u2192 i = j) \u2192 v (\u2211 i \u2208 s, f i) = s.sup fun i => v (f i)"
+  },
   "Singularity.valuation_sum_mul_le": {
    "axioms": [
     "Classical.choice",
@@ -69105,6 +71682,28 @@
    "kind": "theorem",
    "line": 66,
    "type": "\u2200 {\u0393\u2080 : Type u_2} [inst : LinearOrderedCommGroupWithZero \u0393\u2080] {R : Type u_3} [inst_1 : Ring R] (v : Valuation R \u0393\u2080)\n  {\u03b9 : Type u_4} {s : Finset \u03b9} {F : \u03b9 \u2192 R} {c C : \u0393\u2080}, 0 < C \u2192 (\u2200 i \u2208 s, v (F i) * c < C) \u2192 v (\u2211 i \u2208 s, F i) * c < C"
+  },
+  "Singularity.valuation_sum_mul_pow_eq_sup": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/MixedRadixValue.lean",
+   "kind": "theorem",
+   "line": 156,
+   "type": "\u2200 {\u0393\u2080 : Type u_1} [inst : LinearOrderedCommGroupWithZero \u0393\u2080] {R : Type u_2} [inst_1 : Ring R] (v : Valuation R \u0393\u2080)\n  (H : Subgroup \u0393\u2080\u02e3) {Q : R} {\u03b3 : \u0393\u2080\u02e3},\n  v Q = \u2191\u03b3 \u2192\n    \u2200 {e : \u2115},\n      (\u2200 (j : \u2115), 0 < j \u2192 j < e \u2192 \u03b3 ^ j \u2209 H) \u2192\n        \u2200 {a : \u2115 \u2192 R},\n          (\u2200 j < e, Singularity.ZeroOrMem H (v (a j))) \u2192\n            v (\u2211 j \u2208 Finset.range e, a j * Q ^ j) = (Finset.range e).sup fun j => v (a j) * \u2191\u03b3 ^ j"
+  },
+  "Singularity.valuation_sum_mul_prod_pow_eq_sup": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/MixedRadixValue.lean",
+   "kind": "theorem",
+   "line": 237,
+   "type": "\u2200 {\u0393\u2080 : Type u_1} [inst : LinearOrderedCommGroupWithZero \u0393\u2080] {n : \u2115} {R : Type u_2} [inst_1 : CommRing R]\n  (v : Valuation R \u0393\u2080) (H : Subgroup \u0393\u2080\u02e3) {Q : Fin n \u2192 R} {\u03b3 : Fin n \u2192 \u0393\u2080\u02e3},\n  (\u2200 (l : Fin n), v (Q l) = \u2191(\u03b3 l)) \u2192\n    \u2200 {e : Fin n \u2192 \u2115},\n      (\u2200 (l : Fin n) (j : \u2115), 0 < j \u2192 j < e l \u2192 \u03b3 l ^ j \u2209 Singularity.mixedRadixGroup H \u03b3 l) \u2192\n        \u2200 {c : (Fin n \u2192 \u2115) \u2192 R},\n          (\u2200 \u03b1 \u2208 Fintype.piFinset fun l => Finset.range (e l), Singularity.ZeroOrMem H (v (c \u03b1))) \u2192\n            v (\u2211 \u03b1 \u2208 Fintype.piFinset fun l => Finset.range (e l), c \u03b1 * \u220f l, Q l ^ \u03b1 l) =\n              (Fintype.piFinset fun l => Finset.range (e l)).sup fun \u03b1 => v (c \u03b1) * \u220f l, \u2191(\u03b3 l) ^ \u03b1 l"
   },
   "Singularity.valuation_trace_le": {
    "axioms": [
@@ -69915,6 +72514,50 @@
    "kind": "theorem",
    "line": 270,
    "type": "\u2200 {\u03c3 : Type u_1} {R : Type u_2} [inst : CommRing R] (f : MvPolynomial (Option \u03c3) R), (Singularity.zShift 0) f = f"
+  },
+  "Singularity.zeroOrMem_finset_sup": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/MixedRadixValue.lean",
+   "kind": "theorem",
+   "line": 77,
+   "type": "\u2200 {\u0393\u2080 : Type u_1} [inst : LinearOrderedCommGroupWithZero \u0393\u2080] {G : Subgroup \u0393\u2080\u02e3} {\u03b9 : Type u_2} (s : Finset \u03b9)\n  {f : \u03b9 \u2192 \u0393\u2080}, (\u2200 i \u2208 s, Singularity.ZeroOrMem G (f i)) \u2192 Singularity.ZeroOrMem G (s.sup f)"
+  },
+  "Singularity.zeroOrMem_valuation_of_natDegree_lt": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/MixedRadixBasis.lean",
+   "kind": "theorem",
+   "line": 265,
+   "type": "\u2200 {n : \u2115} {R : Type u_1} [inst : CommRing R] {\u0393\u2080 : Type u_2} [inst_1 : LinearOrderedCommGroupWithZero \u0393\u2080]\n  (v : Valuation (Polynomial R) \u0393\u2080) {Q : Fin n \u2192 Polynomial R} {e : Fin n \u2192 \u2115},\n  (\u2200 (l : Fin n), (Q l).Monic) \u2192\n    (\u2200 (l : Fin n), (Q l).natDegree = Singularity.mixedRadixWeight e l) \u2192\n      \u2200 (H : Subgroup \u0393\u2080\u02e3),\n        (\u2200 (a : R), Singularity.ZeroOrMem H (v (Polynomial.C a))) \u2192\n          \u2200 {\u03b3 : Fin n \u2192 \u0393\u2080\u02e3},\n            (\u2200 (l : Fin n), v (Q l) = \u2191(\u03b3 l)) \u2192\n              (\u2200 (l : Fin n) (j : \u2115), 0 < j \u2192 j < e l \u2192 \u03b3 l ^ j \u2209 Singularity.mixedRadixGroup H \u03b3 l) \u2192\n                \u2200 {f : Polynomial R},\n                  f.natDegree < \u220f l, e l \u2192 Singularity.ZeroOrMem (H \u2294 Subgroup.closure (Set.range \u03b3)) (v f)"
+  },
+  "Singularity.zeroOrMem_valuation_sum_mul_pow": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/MixedRadixValue.lean",
+   "kind": "theorem",
+   "line": 176,
+   "type": "\u2200 {\u0393\u2080 : Type u_1} [inst : LinearOrderedCommGroupWithZero \u0393\u2080] {R : Type u_2} [inst_1 : Ring R] (v : Valuation R \u0393\u2080)\n  (H : Subgroup \u0393\u2080\u02e3) {Q : R} {\u03b3 : \u0393\u2080\u02e3},\n  v Q = \u2191\u03b3 \u2192\n    \u2200 {e : \u2115},\n      (\u2200 (j : \u2115), 0 < j \u2192 j < e \u2192 \u03b3 ^ j \u2209 H) \u2192\n        \u2200 {a : \u2115 \u2192 R},\n          (\u2200 j < e, Singularity.ZeroOrMem H (v (a j))) \u2192\n            Singularity.ZeroOrMem (H \u2294 Subgroup.zpowers \u03b3) (v (\u2211 j \u2208 Finset.range e, a j * Q ^ j))"
+  },
+  "Singularity.zeroOrMem_valuation_sum_mul_prod_pow": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/MixedRadixValue.lean",
+   "kind": "theorem",
+   "line": 263,
+   "type": "\u2200 {\u0393\u2080 : Type u_1} [inst : LinearOrderedCommGroupWithZero \u0393\u2080] {n : \u2115} {R : Type u_2} [inst_1 : CommRing R]\n  (v : Valuation R \u0393\u2080) (H : Subgroup \u0393\u2080\u02e3) {Q : Fin n \u2192 R} {\u03b3 : Fin n \u2192 \u0393\u2080\u02e3},\n  (\u2200 (l : Fin n), v (Q l) = \u2191(\u03b3 l)) \u2192\n    \u2200 {e : Fin n \u2192 \u2115},\n      (\u2200 (l : Fin n) (j : \u2115), 0 < j \u2192 j < e l \u2192 \u03b3 l ^ j \u2209 Singularity.mixedRadixGroup H \u03b3 l) \u2192\n        \u2200 {c : (Fin n \u2192 \u2115) \u2192 R},\n          (\u2200 \u03b1 \u2208 Fintype.piFinset fun l => Finset.range (e l), Singularity.ZeroOrMem H (v (c \u03b1))) \u2192\n            Singularity.ZeroOrMem (H \u2294 Subgroup.closure (Set.range \u03b3))\n              (v (\u2211 \u03b1 \u2208 Fintype.piFinset fun l => Finset.range (e l), c \u03b1 * \u220f l, Q l ^ \u03b1 l))"
   },
   "Singularity.zero_mem_extremePoints_projPolyhedron": {
    "axioms": [
