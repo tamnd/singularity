@@ -4,7 +4,7 @@
   "record": "records/base-charzero.json"
  },
  "built": "2026-11-29",
- "commit": "134ed3366cdd70f529b33dc9f441601bb3033333",
+ "commit": "38f1dfb39c8c5c6e89b912aa74a431752790044e",
  "decls": {
   "Singularity.AffineLocalUniformizationInDim": {
    "axioms": [
@@ -3115,6 +3115,17 @@
    "line": 25,
    "type": "\u2200 {\u03c3 : Type u_1} {K : Type u_2} [inst : Field K] (p : \u2115) [CharP K p], CharP (MvPowerSeries \u03c3 K) p"
   },
+  "Singularity.Algebra.charP_residueField": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/CoefficientFieldPerfect.lean",
+   "kind": "theorem",
+   "line": 37,
+   "type": "\u2200 (R : Type u_1) [inst : CommRing R] [inst_1 : IsLocalRing R] (p : \u2115) [Fact (Nat.Prime p)] [CharP R p],\n  CharP (IsLocalRing.ResidueField R) p"
+  },
   "Singularity.Algebra.choose_two_add": {
    "axioms": [
     "propext"
@@ -4117,6 +4128,17 @@
    "line": 115,
    "type": "\u2200 {R : Type u_1} [inst : CommRing R] [IsNoetherianRing R] [inst_2 : IsLocalRing R],\n  \u2203 s, (Ideal.span \u2191s).radical = IsLocalRing.maximalIdeal R \u2227 \u2191s.card = ringKrullDim R"
   },
+  "Singularity.Algebra.exists_coefficientField_of_charZero": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/CoefficientFieldCharZero.lean",
+   "kind": "theorem",
+   "line": 94,
+   "type": "\u2200 {R : Type u} [inst : CommRing R] [inst_1 : IsLocalRing R] [IsAdicComplete (IsLocalRing.maximalIdeal R) R]\n  [CharZero (IsLocalRing.ResidueField R)],\n  \u2203 K, (\u2200 (x : \u21a5K), x \u2260 0 \u2192 IsUnit x) \u2227 Function.Surjective fun k => (IsLocalRing.residue R) \u2191k"
+  },
   "Singularity.Algebra.exists_cohenMap": {
    "axioms": [
     "Classical.choice",
@@ -4171,6 +4193,17 @@
    "kind": "theorem",
    "line": 178,
    "type": "\u2200 {R : Type u} [inst : CommRing R] [inst_1 : IsRegularLocalRing R],\n  ringKrullDim R = 2 \u2192\n    \u2200 (P : Ideal R) [IsRegularLocalRing (R \u29f8 P)],\n      ringKrullDim (R \u29f8 P) = 1 \u2192\n        \u2203 x \u2208 IsLocalRing.maximalIdeal R, x \u2209 IsLocalRing.maximalIdeal R ^ 2 \u2227 P = Ideal.span {x}"
+  },
+  "Singularity.Algebra.exists_field_algebra_of_charZero": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/CoefficientFieldCharZero.lean",
+   "kind": "theorem",
+   "line": 172,
+   "type": "\u2200 {R : Type u} [inst : CommRing R] [inst_1 : IsLocalRing R] [IsAdicComplete (IsLocalRing.maximalIdeal R) R]\n  [CharZero (IsLocalRing.ResidueField R)],\n  \u2203 K x x_1, Function.Surjective fun k => (IsLocalRing.residue R) ((algebraMap K R) k)"
   },
   "Singularity.Algebra.exists_fin_cons_span_eq_maximalIdeal": {
    "axioms": [
@@ -4370,6 +4403,17 @@
    "line": 203,
    "type": "\u2200 {R : Type u} [inst : CommRing R] [inst_1 : IsLocalRing R] [IsNoetherianRing R],\n  0 < ringKrullDim R \u2192\n    \u2203 x \u2208 IsLocalRing.maximalIdeal R, x \u2209 IsLocalRing.maximalIdeal R ^ 2 \u2227 \u2200 p \u2208 minimalPrimes R, x \u2209 p"
   },
+  "Singularity.Algebra.exists_mul_eq_one_of_maximal": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/CoefficientFieldCharZero.lean",
+   "kind": "theorem",
+   "line": 42,
+   "type": "\u2200 {R : Type u} [inst : CommRing R] [inst_1 : IsLocalRing R] {K : Subring R},\n  Maximal (fun L => \u2200 x \u2208 L, (IsLocalRing.residue R) x = 0 \u2192 x = 0) K \u2192 \u2200 {x : R}, x \u2208 K \u2192 x \u2260 0 \u2192 \u2203 y \u2208 K, x * y = 1"
+  },
   "Singularity.Algebra.exists_mul_mem_adjoin": {
    "axioms": [
     "Classical.choice",
@@ -4567,6 +4611,17 @@
    "kind": "theorem",
    "line": 522,
    "type": "\u2200 {R : Type u_1} [inst : CommRing R] [IsNoetherianRing R] [inst_2 : IsLocalRing R] (M : Type u_2)\n  [inst_3 : AddCommGroup M] [inst_4 : Module R M] [Module.Finite R M],\n  \u2203 s,\n    (Ideal.span \u2191s).radical = IsLocalRing.maximalIdeal R \u2227\n      \u2191s.card = ringKrullDim R \u2227\n        Singularity.Algebra.IsEventuallyPolynomial\n          (fun n => \u2191(Singularity.Algebra.hilbertSamuel (Ideal.span \u2191s) M n).toNat) (s.card + 1)"
+  },
+  "Singularity.Algebra.exists_ringHom_residue_section_of_perfectRing": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/CoefficientFieldPerfect.lean",
+   "kind": "theorem",
+   "line": 71,
+   "type": "\u2200 {R : Type u} [inst : CommRing R] [inst_1 : IsLocalRing R] [IsAdicComplete (IsLocalRing.maximalIdeal R) R] (p : \u2115)\n  [Fact (Nat.Prime p)] [CharP R p] [PerfectRing (IsLocalRing.ResidueField R) p],\n  \u2203 \u03c4, \u2200 (a : IsLocalRing.ResidueField R), (IsLocalRing.residue R) (\u03c4 a) = a"
   },
   "Singularity.Algebra.exists_ringKrullDim_eq_natCast": {
    "axioms": [
@@ -6276,6 +6331,17 @@
    "kind": "theorem",
    "line": 51,
    "type": "\u2200 (R : Type u_1) [inst : CommRing R] (p : \u2115) [inst_1 : Fact (Nat.Prime p)] [inst_2 : CharP R p],\n  (frobenius R p).Flat \u2192 Function.Injective \u21d1(frobenius R p)"
+  },
+  "Singularity.Algebra.injective_of_surjective_of_ringKrullDim_eq": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/CohenRegular.lean",
+   "kind": "theorem",
+   "line": 121,
+   "type": "\u2200 {K : Type u_3} [inst : Field K] {S : Type u_4} [inst_1 : CommRing S] {n : \u2115},\n  ringKrullDim S = \u2191n \u2192 \u2200 (\u03c6 : MvPowerSeries (Fin n) K \u2192+* S), Function.Surjective \u21d1\u03c6 \u2192 Function.Injective \u21d1\u03c6"
   },
   "Singularity.Algebra.instAddCommGroupFrobeniusPush": {
    "axioms": [
@@ -8393,6 +8459,17 @@
    "line": 92,
    "type": "\u2200 {R : Type u_1} [inst : CommRing R] [inst_1 : IsLocalRing R] {q : Ideal R},\n  q.radical = IsLocalRing.maximalIdeal R \u2192 IsLocalRing.maximalIdeal R \u2208 q.minimalPrimes"
   },
+  "Singularity.Algebra.maximalIdeal_mvPowerSeries_eq_span_range_X": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/CohenRegular.lean",
+   "kind": "theorem",
+   "line": 82,
+   "type": "\u2200 {\u03c3 : Type u_2} {K : Type u_3} [inst : Field K] [Fintype \u03c3],\n  IsLocalRing.maximalIdeal (MvPowerSeries \u03c3 K) = Ideal.span (Set.range MvPowerSeries.X)"
+  },
   "Singularity.Algebra.maximalIdeal_originLocalRing": {
    "axioms": [
     "Classical.choice",
@@ -8545,6 +8622,17 @@
    "kind": "theorem",
    "line": 515,
    "type": "\u2200 {R : Type u} [inst : CommRing R] {I : Ideal R} {r : \u2115} {x : Fin r \u2192 R},\n  I = Ideal.span (Set.range x) \u2192 \u2200 (i : Fin r), x i \u2208 I"
+  },
+  "Singularity.Algebra.mem_of_maximal_of_eval\u2082_eq_zero": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/CoefficientFieldCharZero.lean",
+   "kind": "theorem",
+   "line": 80,
+   "type": "\u2200 {R : Type u} [inst : CommRing R] [inst_1 : IsLocalRing R] {K : Subring R},\n  Maximal (fun L => \u2200 x \u2208 L, (IsLocalRing.residue R) x = 0 \u2192 x = 0) K \u2192\n    \u2200 {a : R},\n      (\u2200 (p : Polynomial \u21a5K),\n          Polynomial.eval\u2082 ((IsLocalRing.residue R).comp K.subtype) ((IsLocalRing.residue R) a) p = 0 \u2192\n            Polynomial.eval\u2082 K.subtype a p = 0) \u2192\n        a \u2208 K"
   },
   "Singularity.Algebra.mem_of_mul_mem_of_isSMulRegular": {
    "axioms": [
@@ -8754,6 +8842,17 @@
    "line": 64,
    "type": "\u2200 {A : Type u_1} [inst : CommRing A] {M : Type u_3} [inst_1 : AddCommGroup M] [inst_2 : Module A M] (I : Ideal A)\n  (J : Submodule A M) (y : \u21a5J), \u2191y \u2208 I \u2022 J \u2192 y \u2208 I \u2022 \u22a4"
   },
+  "Singularity.Algebra.mem_span_X_image_of_coeff_eq_zero": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/CohenRegular.lean",
+   "kind": "theorem",
+   "line": 39,
+   "type": "\u2200 {A : Type u_1} [inst : CommRing A] {\u03c3 : Type u_2} [DecidableEq \u03c3] (s : Finset \u03c3) (f : MvPowerSeries \u03c3 A),\n  (\u2200 (m : \u03c3 \u2192\u2080 \u2115), (\u2200 i \u2208 s, m i = 0) \u2192 (MvPowerSeries.coeff m) f = 0) \u2192 f \u2208 Ideal.span (MvPowerSeries.X '' \u2191s)"
+  },
   "Singularity.Algebra.mem_span_pair_iff_quadraticChartResidue": {
    "axioms": [
     "Classical.choice",
@@ -8775,6 +8874,17 @@
    "kind": "theorem",
    "line": 113,
    "type": "\u2200 {R : Type u} [inst : CommRing R] {a y : R} {J : Ideal R},\n  (Ideal.Quotient.mk (Ideal.span {a})) y \u2208 Ideal.map (Ideal.Quotient.mk (Ideal.span {a})) J \u2194 y \u2208 Ideal.span {a} \u2294 J"
+  },
+  "Singularity.Algebra.mk_teichmullerRingHom": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/CoefficientFieldPerfect.lean",
+   "kind": "theorem",
+   "line": 64,
+   "type": "\u2200 {R : Type u_1} [inst : CommRing R] (p : \u2115) [inst_1 : Fact (Nat.Prime p)] [inst_2 : CharP R p] (I : Ideal R)\n  [inst_3 : CharP (R \u29f8 I) p] [inst_4 : IsAdicComplete I R] (x : Perfection (R \u29f8 I) p),\n  (Ideal.Quotient.mk I) ((Singularity.Algebra.teichmullerRingHom p I) x) = (Perfection.coeff (R \u29f8 I) p 0) x"
   },
   "Singularity.Algebra.mod_eq_of_dvd_sub": {
    "axioms": [
@@ -9907,6 +10017,39 @@
    "kind": "theorem",
    "line": 79,
    "type": "\u2200 {k : Type u_1} [inst : CommRing k] {\u03c3 : Type u_2} (g : MvPolynomial (Option \u03c3) k),\n  MvPolynomial.X Singularity.Algebra.NodeChartVar.u * MvPolynomial.X Singularity.Algebra.NodeChartVar.v -\n      MvPolynomial.X Singularity.Algebra.NodeChartVar.t\u2081 * (MvPolynomial.aeval Singularity.Algebra.nodeChartT) g \u2208\n    Singularity.Algebra.nodeChartIdeal g"
+  },
+  "Singularity.Algebra.nonempty_algEquiv_mvPowerSeries_of_isRegularLocalRing": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/CohenRegular.lean",
+   "kind": "theorem",
+   "line": 153,
+   "type": "\u2200 {R : Type u_1} [inst : CommRing R] [inst_1 : IsRegularLocalRing R] {K : Type u_2} [inst_2 : Field K]\n  [inst_3 : Algebra K R] [IsAdicComplete (IsLocalRing.maximalIdeal R) R],\n  (Function.Surjective fun k => (IsLocalRing.residue R) ((algebraMap K R) k)) \u2192\n    Nonempty (MvPowerSeries (Fin (Submodule.spanFinrank (IsLocalRing.maximalIdeal R))) K \u2243\u2090[K] R)"
+  },
+  "Singularity.Algebra.nonempty_ringEquiv_mvPowerSeries_of_charZero": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/CoefficientFieldCharZero.lean",
+   "kind": "theorem",
+   "line": 183,
+   "type": "\u2200 {R : Type u} [inst : CommRing R] [inst_1 : IsRegularLocalRing R] [IsAdicComplete (IsLocalRing.maximalIdeal R) R]\n  [CharZero (IsLocalRing.ResidueField R)],\n  Nonempty (MvPowerSeries (Fin (Submodule.spanFinrank (IsLocalRing.maximalIdeal R))) (IsLocalRing.ResidueField R) \u2243+* R)"
+  },
+  "Singularity.Algebra.nonempty_ringEquiv_mvPowerSeries_of_perfectRing": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/CoefficientFieldPerfect.lean",
+   "kind": "theorem",
+   "line": 84,
+   "type": "\u2200 {R : Type u} [inst : CommRing R] [inst_1 : IsRegularLocalRing R] [IsAdicComplete (IsLocalRing.maximalIdeal R) R]\n  (p : \u2115) [Fact (Nat.Prime p)] [CharP R p] [PerfectRing (IsLocalRing.ResidueField R) p],\n  Nonempty (MvPowerSeries (Fin (Submodule.spanFinrank (IsLocalRing.maximalIdeal R))) (IsLocalRing.ResidueField R) \u2243+* R)"
   },
   "Singularity.Algebra.nonneg_of_eventually_fwdDiff_iter_eq": {
    "axioms": [
@@ -11281,6 +11424,17 @@
    "line": 108,
    "type": "\u2200 {R : Type u_1} [inst : CommRing R] [IsNoetherianRing R] [inst_2 : IsLocalRing R] {s : Finset R},\n  (Ideal.span \u2191s).radical = IsLocalRing.maximalIdeal R \u2192 ringKrullDim R \u2264 \u2191s.card"
   },
+  "Singularity.Algebra.ringKrullDim_mvPowerSeries_le": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/CohenRegular.lean",
+   "kind": "theorem",
+   "line": 103,
+   "type": "\u2200 {\u03c3 : Type u_2} {K : Type u_3} [inst : Field K] [inst_1 : Fintype \u03c3],\n  ringKrullDim (MvPowerSeries \u03c3 K) \u2264 \u2191(Fintype.card \u03c3)"
+  },
   "Singularity.Algebra.ringKrullDim_originLocalRing": {
    "axioms": [
     "Classical.choice",
@@ -11817,6 +11971,28 @@
    "kind": "theorem",
    "line": 81,
    "type": "\u2200 {A : \u2115 \u2192 Type u_1} {B : \u2115 \u2192 Type u_2} {C : \u2115 \u2192 Type u_3} [inst : (n : \u2115) \u2192 AddCommGroup (A n)]\n  [inst_1 : (n : \u2115) \u2192 AddCommGroup (B n)] [inst_2 : (n : \u2115) \u2192 AddCommGroup (C n)] {tA : (n : \u2115) \u2192 A (n + 1) \u2192+ A n}\n  {tB : (n : \u2115) \u2192 B (n + 1) \u2192+ B n} {tC : (n : \u2115) \u2192 C (n + 1) \u2192+ C n} {f : (n : \u2115) \u2192 A n \u2192+ B n}\n  {g : (n : \u2115) \u2192 B n \u2192+ C n},\n  (\u2200 (n : \u2115) (a : A (n + 1)), (tB n) ((f (n + 1)) a) = (f n) ((tA n) a)) \u2192\n    (\u2200 (n : \u2115) (b : B (n + 1)), (tC n) ((g (n + 1)) b) = (g n) ((tB n) b)) \u2192\n      (\u2200 (n : \u2115) (b : B n), (g n) b = 0 \u2194 \u2203 a, (f n) a = b) \u2192\n        (\u2200 (n : \u2115), Function.Surjective \u21d1(g n)) \u2192\n          (\u2200 (n : \u2115), Function.Surjective \u21d1(tA n)) \u2192\n            Set.SurjOn (Singularity.Algebra.invLimMap g) (Singularity.Algebra.invLim tB) (Singularity.Algebra.invLim tC)"
+  },
+  "Singularity.Algebra.teichmullerRingHom": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/CoefficientFieldPerfect.lean",
+   "kind": "def",
+   "line": 58,
+   "type": "{R : Type u_1} \u2192\n  [inst : CommRing R] \u2192\n    (p : \u2115) \u2192\n      [inst_1 : Fact (Nat.Prime p)] \u2192\n        [CharP R p] \u2192 (I : Ideal R) \u2192 [inst_3 : CharP (R \u29f8 I) p] \u2192 [IsAdicComplete I R] \u2192 Perfection (R \u29f8 I) p \u2192+* R"
+  },
+  "Singularity.Algebra.teichmuller_add": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/CoefficientFieldPerfect.lean",
+   "kind": "theorem",
+   "line": 48,
+   "type": "\u2200 {R : Type u_1} [inst : CommRing R] (p : \u2115) [inst_1 : Fact (Nat.Prime p)] [CharP R p] (I : Ideal R)\n  [inst_3 : CharP (R \u29f8 I) p] [inst_4 : IsAdicComplete I R] (x y : Perfection (R \u29f8 I) p),\n  (Perfection.teichmuller p I) (x + y) = (Perfection.teichmuller p I) x + (Perfection.teichmuller p I) y"
   },
   "Singularity.Algebra.tmul_eq_tmul_of_isReduced": {
    "axioms": [
@@ -39834,6 +40010,17 @@
    "line": 0,
    "type": "\u2200 {\u03c3 : Type u_1} {k : Type u_2} [inst : CommSemiring k] [inst_1 : DecidableEq \u03c3] {inst_2 : DecidableEq k}\n  [inst_3 : DecidableEq k] (\u0394 \u0394_1 : Finset \u03c3),\n  \u0394 = \u0394_1 \u2192\n    \u2200 (j j_1 : \u03c3),\n      j = j_1 \u2192 \u2200 (t t_1 : \u03c3 \u2192 k), t = t_1 \u2192 Singularity.blowupDivisor \u0394 j t = Singularity.blowupDivisor \u0394_1 j_1 t_1"
   },
+  "Singularity.blowupDivisor_fin_two": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/LogJacobianBlowupPrincipal.lean",
+   "kind": "theorem",
+   "line": 245,
+   "type": "\u2200 {k : Type u_1} [inst : CommRing k] [inst_1 : DecidableEq k] (t : Fin 2 \u2192 k), Singularity.blowupDivisor {0} 0 t = {0}"
+  },
   "Singularity.blowupExamplePoly": {
    "axioms": [
     "Classical.choice",
@@ -42966,6 +43153,17 @@
    "line": 320,
    "type": "\u2200 {\u03c3 : Type u_1} {k : Type u_2} [inst : CommSemiring k] {v : \u03c3 \u2192\u2080 \u2115},\n  v \u2260 0 \u2192 \u2200 (c : k), MvPowerSeries.constantCoeff ((MvPowerSeries.monomial v) c) = 0"
   },
+  "Singularity.constantCoeff_pointChart": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/LogJacobianBlowupPrincipal.lean",
+   "kind": "theorem",
+   "line": 109,
+   "type": "\u2200 {\u03c3 : Type u_1} {k : Type u_2} [inst : CommRing k] [inst_1 : DecidableEq \u03c3] (j : \u03c3) (t : \u03c3 \u2192 k) (f : MvPolynomial \u03c3 k),\n  MvPolynomial.constantCoeff ((Singularity.pointChart j t) f) = MvPolynomial.constantCoeff f"
+  },
   "Singularity.constantCoeff_smul_add_X_mul_pderiv": {
    "axioms": [
     "Classical.choice",
@@ -45876,6 +46074,17 @@
    "line": 145,
    "type": "\u2200 {K : Type u_1} {L : Type u_2} [inst : Field K] [inst_1 : Field L] [inst_2 : Algebra K L] (p : \u2115)\n  [inst_3 : ExpChar K p] [inst_4 : IsPurelyInseparable K L] (V : ValuationSubring K) (W : ValuationSubring L),\n  W.comap (algebraMap K L) = V \u2192 W = Singularity.purelyInseparableExtension p V"
   },
+  "Singularity.eq_span_or_eq_span_and_le_mul_maximalIdeal": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/LogJacobianBlowupPrincipal.lean",
+   "kind": "theorem",
+   "line": 278,
+   "type": "\u2200 {R : Type u_1} [inst : CommRing R] [inst_1 : IsLocalRing R] {P N : Ideal R} {h : R},\n  P \u2294 N = Ideal.span {h} \u2192 P = Ideal.span {h} \u2228 N = Ideal.span {h} \u2227 P \u2264 Ideal.span {h} * IsLocalRing.maximalIdeal R"
+  },
   "Singularity.eq_sum_expansionCoeff": {
    "axioms": [
     "Classical.choice",
@@ -48065,6 +48274,17 @@
    "line": 566,
    "type": "\u2200 {\u03c3 : Type u_1} {R : Type u_2} [inst : CommRing R] [inst_1 : DecidableEq \u03c3] [IsDomain R] {l : List (Finset \u03c3 \u00d7 \u03c3)}\n  {I : Ideal (MvPolynomial \u03c3 R)},\n  Singularity.IsChartSeqOfOrder 1 l I \u2192\n    Singularity.chartSeqTransform 1 l I = \u22a4 \u2192\n      \u2203 e, Ideal.map (Singularity.chartSeqMap l) I = Ideal.span {(MvPolynomial.monomial e) 1}"
   },
+  "Singularity.exists_map_logJacobian_pointChart_eq_span": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/LogJacobianBlowupPrincipal.lean",
+   "kind": "theorem",
+   "line": 400,
+   "type": "\u2200 {\u03c3 : Type u_1} {k : Type u_2} [inst : Field k] [inst_1 : DecidableEq \u03c3] [inst_2 : DecidableEq k] [Fintype \u03c3]\n  {\u0394 : Finset \u03c3} {j : \u03c3} {t : \u03c3 \u2192 k} {g h : MvPolynomial \u03c3 k},\n  Ideal.map (algebraMap (MvPolynomial \u03c3 k) (Singularity.OriginLocalRing \u03c3 k)) (Singularity.logJacobian \u0394 g) =\n      Ideal.span {(algebraMap (MvPolynomial \u03c3 k) (Singularity.OriginLocalRing \u03c3 k)) h} \u2192\n    \u2203 e \u2264 1,\n      Ideal.map (algebraMap (MvPolynomial \u03c3 k) (Singularity.OriginLocalRing \u03c3 k))\n          (Singularity.logJacobian (Singularity.blowupDivisor \u0394 j t) ((Singularity.pointChart j t) g)) =\n        Ideal.span\n          {(algebraMap (MvPolynomial \u03c3 k) (Singularity.OriginLocalRing \u03c3 k))\n              ((Singularity.pointChart j t) h * MvPolynomial.X j ^ e)}"
+  },
   "Singularity.exists_map_monomial_eq_of_adapted": {
    "axioms": [
     "Classical.choice",
@@ -48624,6 +48844,17 @@
    "kind": "theorem",
    "line": 315,
    "type": "\u2200 {K : Type u_1} {L : Type u_2} [inst : Field K] [inst_1 : Field L] [inst_2 : Algebra K L] (p : \u2115)\n  [hp : Fact (Nat.Prime p)] [CharP K p] [FiniteDimensional K L] [IsPurelyInseparable K L] (W : ValuationSubring L)\n  (M : IntermediateField K L),\n  \u2203 r E \u03b8, E 0 = M \u2227 E r = \u22a4 \u2227 \u2200 i < r, Singularity.IsInseparableStep p W (E i) (E (i + 1)) (\u03b8 i)"
+  },
+  "Singularity.exists_regular_not_smooth": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/RegularNotSmooth.lean",
+   "kind": "theorem",
+   "line": 118,
+   "type": "\u2200 (p : \u2115) [inst : Fact (Nat.Prime p)],\n  \u2203 A x x_1,\n    Algebra.FiniteType (RatFunc (ZMod p)) A \u2227\n      ringKrullDim A = 1 \u2227 IsRegularRing A \u2227 \u00acAlgebra.Smooth (RatFunc (ZMod p)) A"
   },
   "Singularity.exists_regular_of_wellFounded": {
    "axioms": [
@@ -49251,6 +49482,17 @@
    "kind": "theorem",
    "line": 151,
    "type": "\u2200 {\u03c3 : Type u_1} {k : Type u_2} [inst : CommSemiring k] (f : Polynomial (MvPowerSeries \u03c3 k)),\n  Set.extremePoints \u211d (Singularity.projPolyhedron f) \u2286 Singularity.projPoints f"
+  },
+  "Singularity.fact_irreducible_X_pow_sub_C_ratFunc": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/RegularNotSmooth.lean",
+   "kind": "theorem",
+   "line": 113,
+   "type": "\u2200 (p : \u2115) [inst : Fact (Nat.Prime p)], Fact (Irreducible (Polynomial.X ^ p - Polynomial.C RatFunc.X))"
   },
   "Singularity.factorialSeries": {
    "axioms": [
@@ -51880,6 +52122,17 @@
    "kind": "theorem",
    "line": 70,
    "type": "\u2200 {K : Type u_1} [inst : Field K] (p : \u2115) [hp : Fact (Nat.Prime p)] [CharP K p] (a : K),\n  Irreducible (Polynomial.X ^ p - Polynomial.C a) \u2194 \u2200 (b : K), b ^ p \u2260 a"
+  },
+  "Singularity.irreducible_X_pow_sub_C_ratFunc": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/RegularNotSmooth.lean",
+   "kind": "theorem",
+   "line": 108,
+   "type": "\u2200 (p : \u2115) [inst : Fact (Nat.Prime p)], Irreducible (Polynomial.X ^ p - Polynomial.C RatFunc.X)"
   },
   "Singularity.irreducible_X_pow_sub_xy": {
    "axioms": [
@@ -54998,6 +55251,17 @@
    "line": 84,
    "type": "{\u03c3 : Type u_1} \u2192 {k : Type u_2} \u2192 [inst : CommSemiring k] \u2192 Finset \u03c3 \u2192 MvPolynomial \u03c3 k \u2192 Ideal (MvPolynomial \u03c3 k)"
   },
+  "Singularity.logJacobianBoundary": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/LogJacobianBlowupPrincipal.lean",
+   "kind": "def",
+   "line": 69,
+   "type": "{\u03c3 : Type u_1} \u2192 {k : Type u_2} \u2192 [inst : CommSemiring k] \u2192 Finset \u03c3 \u2192 MvPolynomial \u03c3 k \u2192 Ideal (MvPolynomial \u03c3 k)"
+  },
   "Singularity.logJacobianCaseIdeal": {
    "axioms": [
     "Classical.choice",
@@ -55327,6 +55591,17 @@
    "kind": "theorem",
    "line": 388,
    "type": "\u2200 {\u03c3 : Type u_1} {k : Type u_2} [inst : Field k] {\u0394 : Finset \u03c3} {g \u03c8 : MvPolynomial \u03c3 k},\n  \u03c8 \u2208 Singularity.logJacobianDirectrixSet \u0394 g \u2192\n    Singularity.logJacobianDirectrix \u0394 g \u2264\n      Singularity.directrix ((MvPolynomial.homogeneousComponent (Singularity.logJacobianOrder \u0394 g).toNat) \u03c8)"
+  },
+  "Singularity.logJacobianFree": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/LogJacobianBlowupPrincipal.lean",
+   "kind": "def",
+   "line": 74,
+   "type": "{\u03c3 : Type u_1} \u2192 {k : Type u_2} \u2192 [inst : CommSemiring k] \u2192 Finset \u03c3 \u2192 MvPolynomial \u03c3 k \u2192 Ideal (MvPolynomial \u03c3 k)"
   },
   "Singularity.logJacobianFullDirectrix": {
    "axioms": [
@@ -56098,6 +56373,17 @@
    "line": 421,
    "type": "\u2200 {\u03c3 : Type u_1} {k : Type u_2} [inst : Field k] {p : \u2115} [CharP k p] {a : \u03c3 \u2192\u2080 \u2115} {\u0394 : Finset \u03c3},\n  (\u2200 i \u2209 \u0394, p \u2223 a i) \u2192\n    \u2200 {i\u2080 : \u03c3},\n      i\u2080 \u2208 \u0394 \u2192\n        \u00acp \u2223 a i\u2080 \u2192\n          \u2200 (u : k) (c : Fin p \u2192 MvPolynomial \u03c3 k),\n            Singularity.logJacobian \u0394 (\u2211 i, c i ^ p * (MvPolynomial.monomial a) u ^ \u2191i) =\n              Ideal.span {(\u2211 i, \u2191\u2191i * c i ^ p * (MvPolynomial.monomial a) u ^ (\u2191i - 1)) * (MvPolynomial.monomial a) u}"
   },
+  "Singularity.logJacobian_eq_sup": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/LogJacobianBlowupPrincipal.lean",
+   "kind": "theorem",
+   "line": 79,
+   "type": "\u2200 {\u03c3 : Type u_1} {k : Type u_2} [inst : CommSemiring k] (\u0394 : Finset \u03c3) (g : MvPolynomial \u03c3 k),\n  Singularity.logJacobian \u0394 g = Singularity.logJacobianBoundary \u0394 g \u2294 Singularity.logJacobianFree \u0394 g"
+  },
   "Singularity.logJacobian_le_map_of_adapted": {
    "axioms": [
     "Classical.choice",
@@ -56164,6 +56450,17 @@
    "line": 132,
    "type": "\u2200 {\u03c3 : Type u_1} {k : Type u_2} [inst : CommSemiring k] (\u0394 : Finset \u03c3) {u : MvPolynomial \u03c3 k},\n  (\u2200 (i : \u03c3), (MvPolynomial.pderiv i) u = 0) \u2192\n    \u2200 (g : MvPolynomial \u03c3 k), Singularity.logJacobian \u0394 (u * g) = Ideal.span {u} * Singularity.logJacobian \u0394 g"
   },
+  "Singularity.logJacobian_pointChart_empty": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/LogJacobianBlowupPrincipal.lean",
+   "kind": "theorem",
+   "line": 221,
+   "type": "\u2200 {\u03c3 : Type u_1} {k : Type u_2} [inst : CommRing k] [inst_1 : DecidableEq \u03c3] [inst_2 : DecidableEq k] [Fintype \u03c3]\n  (j : \u03c3) (t : \u03c3 \u2192 k) (g : MvPolynomial \u03c3 k),\n  Singularity.logJacobian (Singularity.blowupDivisor \u2205 j t) ((Singularity.pointChart j t) g) =\n    Ideal.span {MvPolynomial.X j} * Ideal.map (Singularity.pointChart j t) (Singularity.logJacobian \u2205 g)"
+  },
   "Singularity.logJacobian_pointChart_eq": {
    "axioms": [
     "Classical.choice",
@@ -56174,6 +56471,17 @@
    "kind": "theorem",
    "line": 383,
    "type": "\u2200 {\u03c3 : Type u_1} {k : Type u_2} [inst : CommRing k] [inst_1 : DecidableEq \u03c3] [inst_2 : DecidableEq k] (p : \u2115)\n  [CharP k p] {\u0394 : Finset \u03c3} {j : \u03c3} {t : \u03c3 \u2192 k} {g g' : MvPolynomial \u03c3 k},\n  (Singularity.pointChart j t) g = MvPolynomial.X j ^ p * g' \u2192\n    Singularity.logJacobian (Singularity.blowupDivisor \u0394 j t) ((Singularity.pointChart j t) g) =\n      Ideal.span {MvPolynomial.X j ^ p} * Singularity.logJacobian (Singularity.blowupDivisor \u0394 j t) g'"
+  },
+  "Singularity.logJacobian_pointChart_fin_two": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/LogJacobianBlowupPrincipal.lean",
+   "kind": "theorem",
+   "line": 251,
+   "type": "\u2200 {k : Type u_1} [inst : CommRing k] [inst_1 : DecidableEq k] (t : Fin 2 \u2192 k) (g : MvPolynomial (Fin 2) k),\n  Singularity.logJacobian (Singularity.blowupDivisor {0} 0 t) ((Singularity.pointChart 0 t) g) =\n    Ideal.span\n      {(Singularity.pointChart 0 t) (MvPolynomial.X 0 * (MvPolynomial.pderiv 0) g) +\n          MvPolynomial.X 0 * (MvPolynomial.X 1 + MvPolynomial.C (t 1)) *\n            (Singularity.pointChart 0 t) ((MvPolynomial.pderiv 1) g),\n        MvPolynomial.X 0 * (Singularity.pointChart 0 t) ((MvPolynomial.pderiv 1) g)}"
   },
   "Singularity.logJacobian_pow_mul": {
    "axioms": [
@@ -56984,6 +57292,61 @@
    "line": 177,
    "type": "\u2200 {\u03c3 : Type u_1} {k : Type u_2} [inst : Field k] [DecidableEq \u03c3] [Fintype \u03c3] {\u0394 : Finset \u03c3}\n  {\u03c6 \u03c8 : MvPolynomial \u03c3 k \u2192\u2090[k] MvPolynomial \u03c3 k},\n  (\u2200 (h : MvPolynomial \u03c3 k), \u03c8 (\u03c6 h) = h) \u2192\n    (\u2200 (h : MvPolynomial \u03c3 k), \u03c6 (\u03c8 h) = h) \u2192\n      (\u2200 l \u2208 \u0394, \u2203 c, \u03c6 (MvPolynomial.X l) = MvPolynomial.C c * MvPolynomial.X l) \u2192\n        \u2200 (h : MvPolynomial \u03c3 k), Ideal.map \u03c6 (Singularity.logJacobian \u0394 h) = Singularity.logJacobian \u0394 (\u03c6 h)"
   },
+  "Singularity.map_logJacobian_pointChart_empty_eq_span": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/LogJacobianBlowupPrincipal.lean",
+   "kind": "theorem",
+   "line": 418,
+   "type": "\u2200 {\u03c3 : Type u_1} {k : Type u_2} [inst : Field k] [inst_1 : DecidableEq \u03c3] [inst_2 : DecidableEq k] [Fintype \u03c3] {j : \u03c3}\n  {t : \u03c3 \u2192 k} {g h : MvPolynomial \u03c3 k},\n  Ideal.map (algebraMap (MvPolynomial \u03c3 k) (Singularity.OriginLocalRing \u03c3 k)) (Singularity.logJacobian \u2205 g) =\n      Ideal.span {(algebraMap (MvPolynomial \u03c3 k) (Singularity.OriginLocalRing \u03c3 k)) h} \u2192\n    Ideal.map (algebraMap (MvPolynomial \u03c3 k) (Singularity.OriginLocalRing \u03c3 k))\n        (Singularity.logJacobian (Singularity.blowupDivisor \u2205 j t) ((Singularity.pointChart j t) g)) =\n      Ideal.span\n        {(algebraMap (MvPolynomial \u03c3 k) (Singularity.OriginLocalRing \u03c3 k))\n            ((Singularity.pointChart j t) h * MvPolynomial.X j)}"
+  },
+  "Singularity.map_logJacobian_pointChart_eq_of_mem": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/LogJacobianBlowupPrincipal.lean",
+   "kind": "theorem",
+   "line": 347,
+   "type": "\u2200 {\u03c3 : Type u_1} {k : Type u_2} [inst : Field k] [inst_1 : DecidableEq \u03c3] [inst_2 : DecidableEq k] [Fintype \u03c3]\n  {\u0394 : Finset \u03c3} {j : \u03c3} {t : \u03c3 \u2192 k} {g h : MvPolynomial \u03c3 k},\n  Ideal.map (algebraMap (MvPolynomial \u03c3 k) (Singularity.OriginLocalRing \u03c3 k)) (Singularity.logJacobian \u0394 g) =\n      Ideal.span {(algebraMap (MvPolynomial \u03c3 k) (Singularity.OriginLocalRing \u03c3 k)) h} \u2192\n    (algebraMap (MvPolynomial \u03c3 k) (Singularity.OriginLocalRing \u03c3 k)) h \u2208\n        Ideal.map (algebraMap (MvPolynomial \u03c3 k) (Singularity.OriginLocalRing \u03c3 k))\n          (Singularity.logJacobianBoundary \u0394 g) \u2192\n      Ideal.map (algebraMap (MvPolynomial \u03c3 k) (Singularity.OriginLocalRing \u03c3 k))\n          (Singularity.logJacobian (Singularity.blowupDivisor \u0394 j t) ((Singularity.pointChart j t) g)) =\n        Ideal.span {(algebraMap (MvPolynomial \u03c3 k) (Singularity.OriginLocalRing \u03c3 k)) ((Singularity.pointChart j t) h)}"
+  },
+  "Singularity.map_logJacobian_pointChart_eq_of_notMem": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/LogJacobianBlowupPrincipal.lean",
+   "kind": "theorem",
+   "line": 372,
+   "type": "\u2200 {\u03c3 : Type u_1} {k : Type u_2} [inst : Field k] [inst_1 : DecidableEq \u03c3] [inst_2 : DecidableEq k] [Fintype \u03c3]\n  {\u0394 : Finset \u03c3} {j : \u03c3} {t : \u03c3 \u2192 k} {g h : MvPolynomial \u03c3 k},\n  Ideal.map (algebraMap (MvPolynomial \u03c3 k) (Singularity.OriginLocalRing \u03c3 k)) (Singularity.logJacobian \u0394 g) =\n      Ideal.span {(algebraMap (MvPolynomial \u03c3 k) (Singularity.OriginLocalRing \u03c3 k)) h} \u2192\n    (algebraMap (MvPolynomial \u03c3 k) (Singularity.OriginLocalRing \u03c3 k)) h \u2209\n        Ideal.map (algebraMap (MvPolynomial \u03c3 k) (Singularity.OriginLocalRing \u03c3 k))\n          (Singularity.logJacobianBoundary \u0394 g) \u2192\n      Ideal.map (algebraMap (MvPolynomial \u03c3 k) (Singularity.OriginLocalRing \u03c3 k))\n          (Singularity.logJacobian (Singularity.blowupDivisor \u0394 j t) ((Singularity.pointChart j t) g)) =\n        Ideal.span\n          {(algebraMap (MvPolynomial \u03c3 k) (Singularity.OriginLocalRing \u03c3 k))\n              ((Singularity.pointChart j t) h * MvPolynomial.X j)}"
+  },
+  "Singularity.map_logJacobian_pointChart_eq_sup": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/LogJacobianBlowupPrincipal.lean",
+   "kind": "theorem",
+   "line": 313,
+   "type": "\u2200 {\u03c3 : Type u_1} {k : Type u_2} [inst : Field k] [inst_1 : DecidableEq \u03c3] [inst_2 : DecidableEq k] [Fintype \u03c3]\n  (\u0394 : Finset \u03c3) (j : \u03c3) (t : \u03c3 \u2192 k) (g : MvPolynomial \u03c3 k),\n  Ideal.map (algebraMap (MvPolynomial \u03c3 k) (Singularity.OriginLocalRing \u03c3 k))\n      (Singularity.logJacobian (Singularity.blowupDivisor \u0394 j t) ((Singularity.pointChart j t) g)) =\n    Ideal.map (algebraMap (MvPolynomial \u03c3 k) (Singularity.OriginLocalRing \u03c3 k))\n      (Ideal.map (Singularity.pointChart j t) (Singularity.logJacobianBoundary \u0394 g) \u2294\n        Ideal.span {MvPolynomial.X j} * Ideal.map (Singularity.pointChart j t) (Singularity.logJacobianFree \u0394 g))"
+  },
+  "Singularity.map_logJacobian_pointChart_eq_sup_originChartHom": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/LogJacobianBlowupPrincipal.lean",
+   "kind": "theorem",
+   "line": 333,
+   "type": "\u2200 {\u03c3 : Type u_1} {k : Type u_2} [inst : Field k] [inst_1 : DecidableEq \u03c3] [inst_2 : DecidableEq k] [Fintype \u03c3]\n  (\u0394 : Finset \u03c3) (j : \u03c3) (t : \u03c3 \u2192 k) (g : MvPolynomial \u03c3 k),\n  Ideal.map (algebraMap (MvPolynomial \u03c3 k) (Singularity.OriginLocalRing \u03c3 k))\n      (Singularity.logJacobian (Singularity.blowupDivisor \u0394 j t) ((Singularity.pointChart j t) g)) =\n    Ideal.map (Singularity.originChartHom j t)\n        (Ideal.map (algebraMap (MvPolynomial \u03c3 k) (Singularity.OriginLocalRing \u03c3 k))\n          (Singularity.logJacobianBoundary \u0394 g)) \u2294\n      Ideal.span {(algebraMap (MvPolynomial \u03c3 k) (Singularity.OriginLocalRing \u03c3 k)) (MvPolynomial.X j)} *\n        Ideal.map (Singularity.originChartHom j t)\n          (Ideal.map (algebraMap (MvPolynomial \u03c3 k) (Singularity.OriginLocalRing \u03c3 k))\n            (Singularity.logJacobianFree \u0394 g))"
+  },
   "Singularity.map_logJacobian_pow_mul_of_constantCoeff_ne_zero": {
    "axioms": [
     "Classical.choice",
@@ -57094,6 +57457,28 @@
    "line": 446,
    "type": "\u2200 {K : Type u_1} [inst : Field K] {\u0393\u2080 : Type u_2} [inst_1 : LinearOrderedCommGroupWithZero \u0393\u2080]\n  {\u03bc : Valuation (Polynomial K) \u0393\u2080} {\u03c6 : Polynomial K} {\u03b3 : \u0393\u2080},\n  \u03c6.Monic \u2192 0 < \u03c6.natDegree \u2192 \u2200 (f : Polynomial K), \u03bc (f %\u2098 \u03c6) \u2264 Singularity.augmentedValuationFun \u03bc \u03c6 \u03b3 f"
   },
+  "Singularity.map_originChartHom_map": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/LogJacobianBlowupPrincipal.lean",
+   "kind": "theorem",
+   "line": 152,
+   "type": "\u2200 {\u03c3 : Type u_1} {k : Type u_2} [inst : Field k] [inst_1 : DecidableEq \u03c3] (j : \u03c3) (t : \u03c3 \u2192 k)\n  (I : Ideal (MvPolynomial \u03c3 k)),\n  Ideal.map (Singularity.originChartHom j t)\n      (Ideal.map (algebraMap (MvPolynomial \u03c3 k) (Singularity.OriginLocalRing \u03c3 k)) I) =\n    Ideal.map (algebraMap (MvPolynomial \u03c3 k) (Singularity.OriginLocalRing \u03c3 k))\n      (Ideal.map (Singularity.pointChart j t) I)"
+  },
+  "Singularity.map_originChartHom_maximalIdeal_le": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/LogJacobianBlowupPrincipal.lean",
+   "kind": "theorem",
+   "line": 162,
+   "type": "\u2200 {\u03c3 : Type u_1} {k : Type u_2} [inst : Field k] [inst_1 : DecidableEq \u03c3] (j : \u03c3) (t : \u03c3 \u2192 k),\n  Ideal.map (Singularity.originChartHom j t) (IsLocalRing.maximalIdeal (Singularity.OriginLocalRing \u03c3 k)) \u2264\n    Ideal.span {(algebraMap (MvPolynomial \u03c3 k) (Singularity.OriginLocalRing \u03c3 k)) (MvPolynomial.X j)}"
+  },
   "Singularity.map_pointChart_eq_span_mul_chartTransformIdeal": {
    "axioms": [
     "Classical.choice",
@@ -57137,6 +57522,28 @@
    "kind": "theorem",
    "line": 389,
    "type": "\u2200 {\u03c3 : Type u_1} {k : Type u_2} [inst : CommRing k] [inst_1 : DecidableEq \u03c3] [inst_2 : DecidableEq k] [Fintype \u03c3]\n  (p : \u2115) [CharP k p] {\u0394 : Finset \u03c3} {j : \u03c3} {t : \u03c3 \u2192 k} {g g' : MvPolynomial \u03c3 k},\n  (Singularity.pointChart j t) g = MvPolynomial.X j ^ p * g' \u2192\n    Ideal.map (Singularity.pointChart j t) (Singularity.logJacobianTangent \u0394 g) \u2264\n      Ideal.span {MvPolynomial.X j ^ p} * Singularity.logJacobian (Singularity.blowupDivisor \u0394 j t) g'"
+  },
+  "Singularity.map_pointChart_logJacobianTangent_le_sup": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/LogJacobianBlowupPrincipal.lean",
+   "kind": "theorem",
+   "line": 193,
+   "type": "\u2200 {\u03c3 : Type u_1} {k : Type u_2} [inst : CommRing k] [inst_1 : DecidableEq \u03c3] (\u0394 : Finset \u03c3) (j : \u03c3) (t : \u03c3 \u2192 k)\n  (g : MvPolynomial \u03c3 k),\n  Ideal.map (Singularity.pointChart j t) (Singularity.logJacobianTangent \u0394 g) \u2264\n    Ideal.map (Singularity.pointChart j t) (Singularity.logJacobianBoundary \u0394 g) \u2294\n      Ideal.span {MvPolynomial.X j} * Ideal.map (Singularity.pointChart j t) (Singularity.logJacobianFree \u0394 g)"
+  },
+  "Singularity.map_pointChart_originIdeal_le": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/LogJacobianBlowupPrincipal.lean",
+   "kind": "theorem",
+   "line": 123,
+   "type": "\u2200 {\u03c3 : Type u_1} {k : Type u_2} [inst : Field k] [inst_1 : DecidableEq \u03c3] (j : \u03c3) (t : \u03c3 \u2192 k),\n  Ideal.map (Singularity.pointChart j t) (Singularity.originIdeal \u03c3 k) \u2264 Ideal.span {MvPolynomial.X j}"
   },
   "Singularity.map_pointChart_span_le": {
    "axioms": [
@@ -60021,6 +60428,39 @@
    "line": 153,
    "type": "\u2200 {E : Type u_1} {E' : Type u_2} [inst : Field E] [inst_1 : Field E'] [inst_2 : Algebra E E'] {p : \u2115} [ExpChar E' p]\n  {\u03b8 : E'}, \u03b8 \u2209 Set.range \u21d1(algebraMap E E') \u2192 \u2200 {f : E}, (algebraMap E E') f = \u03b8 ^ p \u2192 \u00ac\u2203 g, g ^ p = f"
   },
+  "Singularity.not_formallySmooth_of_retraction": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/RegularNotSmooth.lean",
+   "kind": "theorem",
+   "line": 94,
+   "type": "\u2200 {K : Type u_1} [inst : Field K] (p : \u2115) [Fact (Nat.Prime p)] [CharP K p] (a : K) {S : Type u_2} [inst_3 : CommRing S]\n  [inst_4 : Algebra K S] (i : AdjoinRoot (Polynomial.X ^ p - Polynomial.C a) \u2192\u2090[K] S)\n  (r : S \u2192\u2090[K] AdjoinRoot (Polynomial.X ^ p - Polynomial.C a)),\n  (\u2200 (x : AdjoinRoot (Polynomial.X ^ p - Polynomial.C a)), r (i x) = x) \u2192 \u00acAlgebra.FormallySmooth K S"
+  },
+  "Singularity.not_formallySmooth_of_retraction_of_eq": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/RegularNotSmooth.lean",
+   "kind": "theorem",
+   "line": 40,
+   "type": "\u2200 {K : Type u_1} [inst : Field K] (p : \u2115) [Fact (Nat.Prime p)] [CharP K p] (a : K) (f : Polynomial K),\n  f = Polynomial.X ^ p - Polynomial.C a \u2192\n    \u2200 {S : Type u_2} [inst_3 : CommRing S] [inst_4 : Algebra K S] (i : AdjoinRoot f \u2192\u2090[K] S) (r : S \u2192\u2090[K] AdjoinRoot f),\n      (\u2200 (x : AdjoinRoot f), r (i x) = x) \u2192 \u00acAlgebra.FormallySmooth K S"
+  },
+  "Singularity.not_formallySmooth_polynomial_adjoinRoot": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/RegularNotSmooth.lean",
+   "kind": "theorem",
+   "line": 100,
+   "type": "\u2200 {K : Type u_1} [inst : Field K] (p : \u2115) [Fact (Nat.Prime p)] [CharP K p] (a : K),\n  \u00acAlgebra.FormallySmooth K (Polynomial (AdjoinRoot (Polynomial.X ^ p - Polynomial.C a)))"
+  },
   "Singularity.not_isField_of_ne_top": {
    "axioms": [
     "Classical.choice",
@@ -61517,6 +61957,28 @@
    "line": 407,
    "type": "\u2200 {k : Type u_1} [inst : Field k] (\u03c6 : PowerSeries k),\n  (((Polynomial.taylor \u03c6) (Polynomial.X ^ 2 + Polynomial.C (PowerSeries.X ^ 3))).coeff 0).order \u2264 3"
   },
+  "Singularity.originChartHom": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/LogJacobianBlowupPrincipal.lean",
+   "kind": "def",
+   "line": 140,
+   "type": "{\u03c3 : Type u_1} \u2192\n  {k : Type u_2} \u2192\n    [inst : Field k] \u2192\n      [DecidableEq \u03c3] \u2192 \u03c3 \u2192 (\u03c3 \u2192 k) \u2192 Singularity.OriginLocalRing \u03c3 k \u2192+* Singularity.OriginLocalRing \u03c3 k"
+  },
+  "Singularity.originChartHom_algebraMap": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/LogJacobianBlowupPrincipal.lean",
+   "kind": "theorem",
+   "line": 147,
+   "type": "\u2200 {\u03c3 : Type u_1} {k : Type u_2} [inst : Field k] [inst_1 : DecidableEq \u03c3] (j : \u03c3) (t : \u03c3 \u2192 k) (f : MvPolynomial \u03c3 k),\n  (Singularity.originChartHom j t) ((algebraMap (MvPolynomial \u03c3 k) (Singularity.OriginLocalRing \u03c3 k)) f) =\n    (algebraMap (MvPolynomial \u03c3 k) (Singularity.OriginLocalRing \u03c3 k)) ((Singularity.pointChart j t) f)"
+  },
   "Singularity.originDehom": {
    "axioms": [
     "Classical.choice",
@@ -61571,6 +62033,17 @@
    "kind": "def",
    "line": 55,
    "type": "(\u03c3 : Type u_1) \u2192 (k : Type u_2) \u2192 [inst : Field k] \u2192 Ideal (MvPolynomial \u03c3 k)"
+  },
+  "Singularity.originIdeal_eq_comap_pointChart": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/LogJacobianBlowupPrincipal.lean",
+   "kind": "theorem",
+   "line": 131,
+   "type": "\u2200 {\u03c3 : Type u_1} {k : Type u_2} [inst : Field k] [inst_1 : DecidableEq \u03c3] (j : \u03c3) (t : \u03c3 \u2192 k),\n  Singularity.originIdeal \u03c3 k = Ideal.comap (\u2191(Singularity.pointChart j t)) (Singularity.originIdeal \u03c3 k)"
   },
   "Singularity.originIdeal_isPrime": {
    "axioms": [
@@ -62579,6 +63052,17 @@
    "kind": "theorem",
    "line": 341,
    "type": "\u2200 {\u03c3 : Type u_1} {k : Type u_2} [inst : Field k] [inst_1 : DecidableEq \u03c3] (j : \u03c3) (t : Option \u03c3 \u2192 k)\n  (g : MvPolynomial \u03c3 k),\n  (Singularity.pointChart (some j) t) ((MvPolynomial.rename some) g) =\n    (MvPolynomial.rename some) ((Singularity.pointChart j fun l => t (some l)) g)"
+  },
+  "Singularity.pointChart_sub_C_constantCoeff_mem": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/LogJacobianBlowupPrincipal.lean",
+   "kind": "theorem",
+   "line": 92,
+   "type": "\u2200 {\u03c3 : Type u_1} {k : Type u_2} [inst : CommRing k] [inst_1 : DecidableEq \u03c3] (j : \u03c3) (t : \u03c3 \u2192 k) (f : MvPolynomial \u03c3 k),\n  (Singularity.pointChart j t) f - MvPolynomial.C (MvPolynomial.constantCoeff f) \u2208 Ideal.span {MvPolynomial.X j}"
   },
   "Singularity.pointChart_sum_X_mul_pderiv": {
    "axioms": [
@@ -65376,6 +65860,17 @@
    "line": 336,
    "type": "\u2200 {\u03c3 : Type u_1} {k : Type u_2} [inst : CommRing k] [inst_1 : DecidableEq \u03c3] [inst_2 : DecidableEq k] [Fintype \u03c3]\n  (\u0394 : Finset \u03c3) (j : \u03c3) (t : \u03c3 \u2192 k) (g : MvPolynomial \u03c3 k),\n  Ideal.span {Singularity.blowupUnit \u0394 j t} *\n      Singularity.logJacobian (Singularity.blowupDivisor \u0394 j t) ((Singularity.pointChart j t) g) \u2264\n    Ideal.map (Singularity.pointChart j t) (Singularity.logJacobianTangent \u0394 g)"
   },
+  "Singularity.span_mul_logJacobian_pointChart_le_sup": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/LogJacobianBlowupPrincipal.lean",
+   "kind": "theorem",
+   "line": 213,
+   "type": "\u2200 {\u03c3 : Type u_1} {k : Type u_2} [inst : CommRing k] [inst_1 : DecidableEq \u03c3] [inst_2 : DecidableEq k] [Fintype \u03c3]\n  (\u0394 : Finset \u03c3) (j : \u03c3) (t : \u03c3 \u2192 k) (g : MvPolynomial \u03c3 k),\n  Ideal.span {Singularity.blowupUnit \u0394 j t} *\n      Singularity.logJacobian (Singularity.blowupDivisor \u0394 j t) ((Singularity.pointChart j t) g) \u2264\n    Ideal.map (Singularity.pointChart j t) (Singularity.logJacobianBoundary \u0394 g) \u2294\n      Ideal.span {MvPolynomial.X j} * Ideal.map (Singularity.pointChart j t) (Singularity.logJacobianFree \u0394 g)"
+  },
   "Singularity.span_pow_le_span_pow": {
    "axioms": [
     "Quot.sound",
@@ -65936,6 +66431,17 @@
    "kind": "theorem",
    "line": 221,
    "type": "\u2200 {\u03b9 : Type u_1} {r : \u03b9 \u2192 \u2115} {p : \u2115} [inst : DecidableEq \u03b9] {J : Finset \u03b9},\n  p \u2264 \u2211 j \u2208 J, r j \u2192\n    (\u2200 J' \u2282 J, \u2211 j \u2208 J', r j < p) \u2192\n      \u2200 {j\u2080 i : \u03b9},\n        j\u2080 \u2208 J \u2192\n          i \u2208 J.erase j\u2080 \u2192\n            \u2200 {J\u2080 : Finset \u03b9},\n              J\u2080 \u2286 (J.erase j\u2080).erase i \u2192 \u2200 {n : \u2115}, p \u2264 n \u2192 \u2211 j \u2208 J\u2080, r j + 2 \u2264 p \u2227 n - p + \u2211 j \u2208 J\u2080, r j \u2264 n - 2"
+  },
+  "Singularity.sup_le_logJacobian_pointChart": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/LogJacobianBlowupPrincipal.lean",
+   "kind": "theorem",
+   "line": 179,
+   "type": "\u2200 {\u03c3 : Type u_1} {k : Type u_2} [inst : CommRing k] [inst_1 : DecidableEq \u03c3] [inst_2 : DecidableEq k] [Fintype \u03c3]\n  (\u0394 : Finset \u03c3) (j : \u03c3) (t : \u03c3 \u2192 k) (g : MvPolynomial \u03c3 k),\n  Ideal.map (Singularity.pointChart j t) (Singularity.logJacobianBoundary \u0394 g) \u2294\n      Ideal.span {MvPolynomial.X j} * Ideal.map (Singularity.pointChart j t) (Singularity.logJacobianFree \u0394 g) \u2264\n    Singularity.logJacobian (Singularity.blowupDivisor \u0394 j t) ((Singularity.pointChart j t) g)"
   },
   "Singularity.surface_relation_mem_sq": {
    "axioms": [
