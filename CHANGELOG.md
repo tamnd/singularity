@@ -6,6 +6,7 @@ Each release has a section. The newest release is first.
 
 ### Changed
 
+- The Lean records are pinned at tamnd/singularity-lean 3d1539f, the merge of tamnd/singularity-lean#399, with 7152 declarations. The new results are the type $A_{m-2}$ of the chart of the blowup of $A_m$, Proposition 5.3.8 of Volume 1 in an abstract form, and parts 1 and 3 of Theorem 5.1.7 in part.
 - The Lean records are pinned at tamnd/singularity-lean 734652d, the merge of tamnd/singularity-lean#396, with 7086 declarations. The new results are Proposition 5.1.6 of Volume 1 in full, part 2 of Theorem 4.4.9 for a perfect residue field and Step 2 of Proposition 5.3.8.
 
 ## 0.4.69 - 2026-11-29
