@@ -4,7 +4,7 @@
   "record": "records/base-charzero.json"
  },
  "built": "2026-11-29",
- "commit": "38f1dfb39c8c5c6e89b912aa74a431752790044e",
+ "commit": "45a4f44d4a0606e85c1f4c1fc27c107fa7e8300c",
  "decls": {
   "Singularity.AffineLocalUniformizationInDim": {
    "axioms": [
@@ -1818,6 +1818,105 @@
    "kind": "def",
    "line": 95,
    "type": "Type u_1 \u2192 (k : Type u_2) \u2192 [Field k] \u2192 Type (max u_1 u_2)"
+  },
+  "Singularity.Algebra.PartialLift": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/CoefficientFieldSmooth.lean",
+   "kind": "inductive",
+   "line": 75,
+   "type": "{K\u2080 : Type u_1} \u2192\n  {L : Type u_2} \u2192\n    {B : Type u_3} \u2192\n      [inst : Field K\u2080] \u2192\n        [inst_1 : Field L] \u2192\n          [inst_2 : Algebra K\u2080 L] \u2192\n            [inst_3 : CommRing B] \u2192 [inst_4 : Algebra K\u2080 B] \u2192 (I : Ideal B) \u2192 (L \u2192\u2090[K\u2080] B \u29f8 I) \u2192 Type (max u_2 u_3)"
+  },
+  "Singularity.Algebra.PartialLift.carrier": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/CoefficientFieldSmooth.lean",
+   "kind": "def",
+   "line": 78,
+   "type": "{K\u2080 : Type u_1} \u2192\n  {L : Type u_2} \u2192\n    {B : Type u_3} \u2192\n      [inst : Field K\u2080] \u2192\n        [inst_1 : Field L] \u2192\n          [inst_2 : Algebra K\u2080 L] \u2192\n            [inst_3 : CommRing B] \u2192\n              [inst_4 : Algebra K\u2080 B] \u2192\n                {I : Ideal B} \u2192 {f : L \u2192\u2090[K\u2080] B \u29f8 I} \u2192 Singularity.Algebra.PartialLift I f \u2192 IntermediateField K\u2080 L"
+  },
+  "Singularity.Algebra.PartialLift.ctorIdx": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/CoefficientFieldSmooth.lean",
+   "kind": "def",
+   "line": 0,
+   "type": "{K\u2080 : Type u_1} \u2192\n  {L : Type u_2} \u2192\n    {B : Type u_3} \u2192\n      {inst : Field K\u2080} \u2192\n        {inst_1 : Field L} \u2192\n          {inst_2 : Algebra K\u2080 L} \u2192\n            {inst_3 : CommRing B} \u2192\n              {inst_4 : Algebra K\u2080 B} \u2192 {I : Ideal B} \u2192 {f : L \u2192\u2090[K\u2080] B \u29f8 I} \u2192 Singularity.Algebra.PartialLift I f \u2192 \u2115"
+  },
+  "Singularity.Algebra.PartialLift.emb": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/CoefficientFieldSmooth.lean",
+   "kind": "def",
+   "line": 80,
+   "type": "{K\u2080 : Type u_1} \u2192\n  {L : Type u_2} \u2192\n    {B : Type u_3} \u2192\n      [inst : Field K\u2080] \u2192\n        [inst_1 : Field L] \u2192\n          [inst_2 : Algebra K\u2080 L] \u2192\n            [inst_3 : CommRing B] \u2192\n              [inst_4 : Algebra K\u2080 B] \u2192\n                {I : Ideal B} \u2192\n                  {f : L \u2192\u2090[K\u2080] B \u29f8 I} \u2192 (self : Singularity.Algebra.PartialLift I f) \u2192 \u21a5self.carrier \u2192\u2090[K\u2080] B"
+  },
+  "Singularity.Algebra.PartialLift.mk.inj": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/CoefficientFieldSmooth.lean",
+   "kind": "theorem",
+   "line": 0,
+   "type": "\u2200 {K\u2080 : Type u_1} {L : Type u_2} {B : Type u_3} {inst : Field K\u2080} {inst_1 : Field L} {inst_2 : Algebra K\u2080 L}\n  {inst_3 : CommRing B} {inst_4 : Algebra K\u2080 B} {I : Ideal B} {f : L \u2192\u2090[K\u2080] B \u29f8 I} {carrier : IntermediateField K\u2080 L}\n  {emb : \u21a5carrier \u2192\u2090[K\u2080] B} {mk_emb : \u2200 (x : \u21a5carrier), (Ideal.Quotient.mk I) (emb x) = f \u2191x}\n  {carrier_1 : IntermediateField K\u2080 L} {emb_1 : \u21a5carrier_1 \u2192\u2090[K\u2080] B}\n  {mk_emb_1 : \u2200 (x : \u21a5carrier_1), (Ideal.Quotient.mk I) (emb_1 x) = f \u2191x},\n  { carrier := carrier, emb := emb, mk_emb := mk_emb } = { carrier := carrier_1, emb := emb_1, mk_emb := mk_emb_1 } \u2192\n    carrier = carrier_1 \u2227 emb \u224d emb_1"
+  },
+  "Singularity.Algebra.PartialLift.mk.injEq": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/CoefficientFieldSmooth.lean",
+   "kind": "theorem",
+   "line": 0,
+   "type": "\u2200 {K\u2080 : Type u_1} {L : Type u_2} {B : Type u_3} [inst : Field K\u2080] [inst_1 : Field L] [inst_2 : Algebra K\u2080 L]\n  [inst_3 : CommRing B] [inst_4 : Algebra K\u2080 B] {I : Ideal B} {f : L \u2192\u2090[K\u2080] B \u29f8 I} (carrier : IntermediateField K\u2080 L)\n  (emb : \u21a5carrier \u2192\u2090[K\u2080] B) (mk_emb : \u2200 (x : \u21a5carrier), (Ideal.Quotient.mk I) (emb x) = f \u2191x)\n  (carrier_1 : IntermediateField K\u2080 L) (emb_1 : \u21a5carrier_1 \u2192\u2090[K\u2080] B)\n  (mk_emb_1 : \u2200 (x : \u21a5carrier_1), (Ideal.Quotient.mk I) (emb_1 x) = f \u2191x),\n  ({ carrier := carrier, emb := emb, mk_emb := mk_emb } = { carrier := carrier_1, emb := emb_1, mk_emb := mk_emb_1 }) =\n    (carrier = carrier_1 \u2227 emb \u224d emb_1)"
+  },
+  "Singularity.Algebra.PartialLift.mk.sizeOf_spec": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/CoefficientFieldSmooth.lean",
+   "kind": "theorem",
+   "line": 0,
+   "type": "\u2200 {K\u2080 : Type u_1} {L : Type u_2} {B : Type u_3} [inst : Field K\u2080] [inst_1 : Field L] [inst_2 : Algebra K\u2080 L]\n  [inst_3 : CommRing B] [inst_4 : Algebra K\u2080 B] {I : Ideal B} {f : L \u2192\u2090[K\u2080] B \u29f8 I} [inst_5 : SizeOf K\u2080]\n  [inst_6 : SizeOf L] [inst_7 : SizeOf B] (carrier : IntermediateField K\u2080 L) (emb : \u21a5carrier \u2192\u2090[K\u2080] B)\n  (mk_emb : \u2200 (x : \u21a5carrier), (Ideal.Quotient.mk I) (emb x) = f \u2191x),\n  sizeOf { carrier := carrier, emb := emb, mk_emb := mk_emb } = 1 + sizeOf carrier + sizeOf emb"
+  },
+  "Singularity.Algebra.PartialLift.mk_emb": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/CoefficientFieldSmooth.lean",
+   "kind": "theorem",
+   "line": 82,
+   "type": "\u2200 {K\u2080 : Type u_1} {L : Type u_2} {B : Type u_3} [inst : Field K\u2080] [inst_1 : Field L] [inst_2 : Algebra K\u2080 L]\n  [inst_3 : CommRing B] [inst_4 : Algebra K\u2080 B] {I : Ideal B} {f : L \u2192\u2090[K\u2080] B \u29f8 I}\n  (self : Singularity.Algebra.PartialLift I f) (x : \u21a5self.carrier), (Ideal.Quotient.mk I) (self.emb x) = f \u2191x"
+  },
+  "Singularity.Algebra.PartialLift.noConfusionType": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/CoefficientFieldSmooth.lean",
+   "kind": "def",
+   "line": 0,
+   "type": "Sort u \u2192\n  {K\u2080 : Type u_1} \u2192\n    {L : Type u_2} \u2192\n      {B : Type u_3} \u2192\n        [inst : Field K\u2080] \u2192\n          [inst_1 : Field L] \u2192\n            [inst_2 : Algebra K\u2080 L] \u2192\n              [inst_3 : CommRing B] \u2192\n                [inst_4 : Algebra K\u2080 B] \u2192\n                  {I : Ideal B} \u2192\n                    {f : L \u2192\u2090[K\u2080] B \u29f8 I} \u2192\n                      Singularity.Algebra.PartialLift I f \u2192\n                        {K\u2080' : Type u_1} \u2192\n                          {L' : Type u_2} \u2192\n                            {B' : Type u_3} \u2192\n                              [inst' : Field K\u2080'] \u2192\n                                [inst'_1 : Field L'] \u2192\n                                  [inst'_2 : Algebra K\u2080' L'] \u2192\n                                    [inst'_3 : CommRing B'] \u2192\n                                      [inst'_4 : Algebra K\u2080' B'] \u2192\n                                        {I' : Ideal B'} \u2192\n                                          {f' : L' \u2192\u2090[K\u2080'] B' \u29f8 I'} \u2192 Singularity.Algebra.PartialLift I' f' \u2192 Sort u"
   },
   "Singularity.Algebra.RamifiedDVR.LocalRingAtPX": {
    "axioms": [
@@ -4117,6 +4216,17 @@
    "line": 123,
    "type": "\u2200 {R : Type u_1} [inst : CommRing R] [inst_1 : IsLocalRing R] [IsAdicComplete (IsLocalRing.maximalIdeal R) R]\n  (g : Polynomial R) (a\u2080 : R),\n  Polynomial.eval a\u2080 g \u2208 IsLocalRing.maximalIdeal R \u2192\n    IsUnit (Polynomial.eval a\u2080 (Polynomial.derivative g)) \u2192\n      \u2203! a, Polynomial.eval a g = 0 \u2227 a - a\u2080 \u2208 IsLocalRing.maximalIdeal R"
   },
+  "Singularity.Algebra.exists_algHom_residue_section_of_formallySmooth": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/CoefficientFieldSmooth.lean",
+   "kind": "theorem",
+   "line": 49,
+   "type": "\u2200 {k : Type u_1} [inst : CommRing k] {R : Type u} [inst_1 : CommRing R] [inst_2 : IsLocalRing R] [inst_3 : Algebra k R]\n  [IsAdicComplete (IsLocalRing.maximalIdeal R) R] [Algebra.FormallySmooth k (IsLocalRing.ResidueField R)],\n  \u2203 \u03c4, \u2200 (a : IsLocalRing.ResidueField R), (IsLocalRing.residue R) (\u03c4 a) = a"
+  },
   "Singularity.Algebra.exists_card_eq_ringKrullDim": {
    "axioms": [
     "Classical.choice",
@@ -4347,6 +4457,17 @@
    "kind": "theorem",
    "line": 49,
    "type": "\u2200 (n : \u2115) (R : Type u) [inst : CommRing R] [inst_1 : IsRegularLocalRing R],\n  ringKrullDim R = \u2191n \u2192\n    \u2203 rs, rs.length = n \u2227 Ideal.ofList rs = IsLocalRing.maximalIdeal R \u2227 RingTheory.Sequence.IsRegular R rs"
+  },
+  "Singularity.Algebra.exists_lift_of_forall_pow": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/CoefficientFieldSmooth.lean",
+   "kind": "theorem",
+   "line": 84,
+   "type": "\u2200 {K\u2080 : Type u_1} {L : Type u_2} {B : Type u_3} [inst : Field K\u2080] [inst_1 : Field L] [inst_2 : Algebra K\u2080 L]\n  [inst_3 : CommRing B] [inst_4 : Algebra K\u2080 B] (p : \u2115) [hp : Fact (Nat.Prime p)] [CharP L p] (I : Ideal B)\n  (f : L \u2192\u2090[K\u2080] B \u29f8 I),\n  (\u2200 (x : L), \u2203 c, (algebraMap K\u2080 L) c = x ^ p) \u2192\n    (\u2200 (x : L) (c : K\u2080) (\u03b2 : B),\n        (algebraMap K\u2080 L) c = x ^ p \u2192 (Ideal.Quotient.mk I) \u03b2 = f x \u2192 \u03b2 ^ p = (algebraMap K\u2080 B) c) \u2192\n      \u2203 g, (Ideal.Quotient.mk\u2090 K\u2080 I).comp g = f"
   },
   "Singularity.Algebra.exists_lift_succ": {
    "axioms": [
@@ -5194,6 +5315,17 @@
    "kind": "theorem",
    "line": 233,
    "type": "\u2200 {R : Type u_1} {S : Type u_2} {P : Type u_3} [inst : CommRing R] [inst_1 : CommRing S] [inst_2 : CommRing P]\n  [inst_3 : Algebra R S] [inst_4 : Algebra R P] [inst_5 : Algebra P S] [IsScalarTower R P S] [IsRegularLocalRing P]\n  [inst_8 : IsRegularLocalRing S] [Algebra.FormallySmooth R P] [Module.Free P \u03a9[P\u2044R]] [Module.Finite P \u03a9[P\u2044R]]\n  [Algebra.FormallySmooth R (IsLocalRing.ResidueField S)],\n  Function.Surjective \u21d1(algebraMap P S) \u2192 Algebra.FormallySmooth R S"
+  },
+  "Singularity.Algebra.formallySmooth_zmod_of_field": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/CoefficientFieldSmooth.lean",
+   "kind": "theorem",
+   "line": 212,
+   "type": "\u2200 (p : \u2115) [hp : Fact (Nat.Prime p)] (L : Type u_4) [inst : Field L] [inst_1 : Algebra (ZMod p) L],\n  Algebra.FormallySmooth (ZMod p) L"
   },
   "Singularity.Algebra.free_and_finrank_frobeniusPush": {
    "axioms": [
@@ -10029,6 +10161,17 @@
    "line": 153,
    "type": "\u2200 {R : Type u_1} [inst : CommRing R] [inst_1 : IsRegularLocalRing R] {K : Type u_2} [inst_2 : Field K]\n  [inst_3 : Algebra K R] [IsAdicComplete (IsLocalRing.maximalIdeal R) R],\n  (Function.Surjective fun k => (IsLocalRing.residue R) ((algebraMap K R) k)) \u2192\n    Nonempty (MvPowerSeries (Fin (Submodule.spanFinrank (IsLocalRing.maximalIdeal R))) K \u2243\u2090[K] R)"
   },
+  "Singularity.Algebra.nonempty_ringEquiv_mvPowerSeries_of_charP": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/CoefficientFieldSmooth.lean",
+   "kind": "theorem",
+   "line": 286,
+   "type": "\u2200 {R : Type u} [inst : CommRing R] [inst_1 : IsRegularLocalRing R] [IsAdicComplete (IsLocalRing.maximalIdeal R) R]\n  (p : \u2115) [Fact (Nat.Prime p)] [CharP R p],\n  Nonempty (MvPowerSeries (Fin (Submodule.spanFinrank (IsLocalRing.maximalIdeal R))) (IsLocalRing.ResidueField R) \u2243+* R)"
+  },
   "Singularity.Algebra.nonempty_ringEquiv_mvPowerSeries_of_charZero": {
    "axioms": [
     "Classical.choice",
@@ -10039,6 +10182,17 @@
    "kind": "theorem",
    "line": 183,
    "type": "\u2200 {R : Type u} [inst : CommRing R] [inst_1 : IsRegularLocalRing R] [IsAdicComplete (IsLocalRing.maximalIdeal R) R]\n  [CharZero (IsLocalRing.ResidueField R)],\n  Nonempty (MvPowerSeries (Fin (Submodule.spanFinrank (IsLocalRing.maximalIdeal R))) (IsLocalRing.ResidueField R) \u2243+* R)"
+  },
+  "Singularity.Algebra.nonempty_ringEquiv_mvPowerSeries_of_formallySmooth": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/CoefficientFieldSmooth.lean",
+   "kind": "theorem",
+   "line": 58,
+   "type": "\u2200 (k : Type u_1) [inst : CommRing k] {R : Type u} [inst_1 : CommRing R] [inst_2 : IsRegularLocalRing R]\n  [inst_3 : Algebra k R] [IsAdicComplete (IsLocalRing.maximalIdeal R) R]\n  [Algebra.FormallySmooth k (IsLocalRing.ResidueField R)],\n  Nonempty (MvPowerSeries (Fin (Submodule.spanFinrank (IsLocalRing.maximalIdeal R))) (IsLocalRing.ResidueField R) \u2243+* R)"
   },
   "Singularity.Algebra.nonempty_ringEquiv_mvPowerSeries_of_perfectRing": {
    "axioms": [
@@ -40612,6 +40766,17 @@
    "line": 167,
    "type": "\u2200 {\u03c3 : Type u_1} {k : Type u_2} [inst : CommSemiring k] [inst_1 : DecidableEq \u03c3] (S : Finset \u03c3) (j : \u03c3) (t : \u03c3 \u2192 k),\n  (Singularity.centerChart S j t) (MvPolynomial.X j) = MvPolynomial.X j"
   },
+  "Singularity.centerChart_curveExample": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/LogJacobianCurveBlowupNotPrincipal.lean",
+   "kind": "theorem",
+   "line": 187,
+   "type": "\u2200 {k : Type u_1} [inst : Field k] (m : \u2115),\n  (Singularity.centerChart {0, 1} 0 0) (Singularity.curveExample m) =\n    MvPolynomial.X 0 * MvPolynomial.X 1 + MvPolynomial.X 2 ^ m"
+  },
   "Singularity.centerChart_monomial": {
    "axioms": [
     "Classical.choice",
@@ -40688,6 +40853,17 @@
    "kind": "def",
    "line": 99,
    "type": "{\u03c3 : Type u_1} \u2192\n  {k : Type u_2} \u2192 [CommSemiring k] \u2192 [DecidableEq \u03c3] \u2192 [DecidableEq k] \u2192 Finset \u03c3 \u2192 Finset \u03c3 \u2192 \u03c3 \u2192 (\u03c3 \u2192 k) \u2192 Finset \u03c3"
+  },
+  "Singularity.centerDivisor_curveExample": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/LogJacobianCurveBlowupNotPrincipal.lean",
+   "kind": "theorem",
+   "line": 193,
+   "type": "\u2200 {k : Type u_1} [inst : Field k] [inst_1 : DecidableEq k] {\u0394 : Finset (Fin 3)},\n  \u0394 \u2286 {0} \u2192 Singularity.centerDivisor \u0394 {0, 1} 0 0 = {0}"
   },
   "Singularity.centerDivisor_univ": {
    "axioms": [
@@ -42803,6 +42979,17 @@
    "line": 374,
    "type": "{\u03c3 : Type u_1} \u2192 {R : Type u_2} \u2192 [inst : CommRing R] \u2192 \u2115 \u2192 Ideal (MvPolynomial \u03c3 R) \u2192 Ideal (MvPolynomial \u03c3 R)"
   },
+  "Singularity.cohen_structure": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/CohenStructure.lean",
+   "kind": "theorem",
+   "line": 31,
+   "type": "\u2200 {R : Type u} [inst : CommRing R] [inst_1 : IsRegularLocalRing R] [IsAdicComplete (IsLocalRing.maximalIdeal R) R],\n  (\u2203 K, IsField \u21a5K) \u2192\n    Nonempty\n      (MvPowerSeries (Fin (Submodule.spanFinrank (IsLocalRing.maximalIdeal R))) (IsLocalRing.ResidueField R) \u2243+* R)"
+  },
   "Singularity.cohomOne": {
    "axioms": [
     "Classical.choice",
@@ -43064,6 +43251,17 @@
    "kind": "theorem",
    "line": 151,
    "type": "\u2200 {k : Type u_1} [inst : Field k] {g' : LaurentPolynomial k},\n  LaurentPolynomial.T 1 * g' = 1 \u2192\n    Singularity.IsPOneTransition (LaurentPolynomial.T 1) 1 \u2227 Singularity.IsPOneTransition g' (-1)"
+  },
+  "Singularity.constantCoeff_aeval_ite_zero": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/LogJacobianCurveBlowupNotPrincipal.lean",
+   "kind": "theorem",
+   "line": 116,
+   "type": "\u2200 {\u03c3 : Type u_1} {k : Type u_2} [inst : Field k] [inst_1 : DecidableEq \u03c3] (j : \u03c3) (f : MvPolynomial \u03c3 k),\n  MvPolynomial.constantCoeff ((MvPolynomial.aeval fun l => if l = j then 0 else MvPolynomial.X l) f) =\n    MvPolynomial.constantCoeff f"
   },
   "Singularity.constantCoeff_aeval_translate": {
    "axioms": [
@@ -44203,6 +44401,17 @@
    "kind": "theorem",
    "line": 194,
    "type": "\u2200 {R : Type u_1} [inst : CommRing R], 3 = 0 \u2192 \u2200 (x y : R), Ideal.span {y ^ 2 - x ^ 3 - x, -3 * x ^ 2 - 1, 2 * y} = \u22a4"
+  },
+  "Singularity.curveExample": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/LogJacobianCurveBlowupNotPrincipal.lean",
+   "kind": "def",
+   "line": 170,
+   "type": "{k : Type u_1} \u2192 [inst : Field k] \u2192 \u2115 \u2192 MvPolynomial (Fin 3) k"
   },
   "Singularity.curveNodeOrigin": {
    "axioms": [
@@ -48273,6 +48482,17 @@
    "kind": "theorem",
    "line": 566,
    "type": "\u2200 {\u03c3 : Type u_1} {R : Type u_2} [inst : CommRing R] [inst_1 : DecidableEq \u03c3] [IsDomain R] {l : List (Finset \u03c3 \u00d7 \u03c3)}\n  {I : Ideal (MvPolynomial \u03c3 R)},\n  Singularity.IsChartSeqOfOrder 1 l I \u2192\n    Singularity.chartSeqTransform 1 l I = \u22a4 \u2192\n      \u2203 e, Ideal.map (Singularity.chartSeqMap l) I = Ideal.span {(MvPolynomial.monomial e) 1}"
+  },
+  "Singularity.exists_map_logJacobian_pointChart_curveExample_eq_span": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/LogJacobianCurveBlowupNotPrincipal.lean",
+   "kind": "theorem",
+   "line": 255,
+   "type": "\u2200 {k : Type u_1} [inst : Field k] [inst_1 : DecidableEq k] {\u0394 : Finset (Fin 3)} (m : \u2115),\n  1 \u2209 \u0394 \u2192\n    \u2200 (j : Fin 3) (t : Fin 3 \u2192 k),\n      \u2203 e \u2264 1,\n        Ideal.map (algebraMap (MvPolynomial (Fin 3) k) (Singularity.OriginLocalRing (Fin 3) k))\n            (Singularity.logJacobian (Singularity.blowupDivisor \u0394 j t)\n              ((Singularity.pointChart j t) (Singularity.curveExample m))) =\n          Ideal.span\n            {(algebraMap (MvPolynomial (Fin 3) k) (Singularity.OriginLocalRing (Fin 3) k)) (MvPolynomial.X j ^ e)}"
   },
   "Singularity.exists_map_logJacobian_pointChart_eq_span": {
    "axioms": [
@@ -56274,6 +56494,17 @@
    "line": 210,
    "type": "\u2200 {\u03c3 : Type u_1} {k : Type u_2} [inst : CommSemiring k] (p : \u2115) [CharP k p] (\u0394 : Finset \u03c3) (g h : MvPolynomial \u03c3 k),\n  Singularity.logJacobian \u0394 (g + h ^ p) = Singularity.logJacobian \u0394 g"
   },
+  "Singularity.logJacobian_centerChart_curveExample": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/LogJacobianCurveBlowupNotPrincipal.lean",
+   "kind": "theorem",
+   "line": 204,
+   "type": "\u2200 {k : Type u_1} [inst : Field k] [inst_1 : DecidableEq k] {m : \u2115} {\u0394 : Finset (Fin 3)},\n  \u0394 \u2286 {0} \u2192\n    \u2191m \u2260 0 \u2192\n      Singularity.logJacobian (Singularity.centerDivisor \u0394 {0, 1} 0 0)\n          ((Singularity.centerChart {0, 1} 0 0) (Singularity.curveExample m)) =\n        Ideal.span {MvPolynomial.X 0, MvPolynomial.X 2 ^ (m - 1)}"
+  },
   "Singularity.logJacobian_centerChart_eq": {
    "axioms": [
     "Classical.choice",
@@ -56317,6 +56548,17 @@
    "kind": "theorem",
    "line": 237,
    "type": "\u2200 {\u03c3 : Type u_1} {k : Type u_2} [inst : CommSemiring k] (p : \u2115) [CharP k p] (\u0394 : Finset \u03c3) (g : MvPolynomial \u03c3 k),\n  Singularity.logJacobian \u0394 (Singularity.cleanPart p g) = Singularity.logJacobian \u0394 g"
+  },
+  "Singularity.logJacobian_curveExample": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/LogJacobianCurveBlowupNotPrincipal.lean",
+   "kind": "theorem",
+   "line": 176,
+   "type": "\u2200 {k : Type u_1} [inst : Field k] {\u0394 : Finset (Fin 3)} (m : \u2115),\n  1 \u2209 \u0394 \u2192 Singularity.logJacobian \u0394 (Singularity.curveExample m) = \u22a4"
   },
   "Singularity.logJacobian_eq_bot_iff": {
    "axioms": [
@@ -58517,6 +58759,17 @@
    "line": 102,
    "type": "\u2200 {R : Type u_1} [inst : CommRing R] {I J : Ideal R} {f : R} {b : \u21a5(Singularity.idealChart I f)},\n  (\u2203 k,\n      (algebraMap R \u21a5(Singularity.idealChart I f)) f ^ k * ((algebraMap R \u21a5(Singularity.idealChart I f)) f * b) \u2208\n        Ideal.map (algebraMap R \u21a5(Singularity.idealChart I f)) J) \u2192\n    \u2203 k,\n      (algebraMap R \u21a5(Singularity.idealChart I f)) f ^ k * b \u2208 Ideal.map (algebraMap R \u21a5(Singularity.idealChart I f)) J"
   },
+  "Singularity.mem_span_singleton_or_of_span_pair_eq": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/LogJacobianCurveBlowupNotPrincipal.lean",
+   "kind": "theorem",
+   "line": 77,
+   "type": "\u2200 {R : Type u_1} [inst : CommRing R] [IsLocalRing R] {a b f : R},\n  Ideal.span {a, b} = Ideal.span {f} \u2192 b \u2208 Ideal.span {a} \u2228 a \u2208 Ideal.span {b}"
+  },
   "Singularity.mem_stableDerivations": {
    "axioms": [
     "Quot.sound",
@@ -59504,6 +59757,17 @@
    "line": 235,
    "type": "\u2200 {K : Type u_1} [inst : Field K] {M : Matrix (Fin 2) (Fin 2) K},\n  M.det \u2260 0 \u2192 \u2200 (v : Fin 2 \u2192 K), M\u207b\u00b9.mulVec (M.mulVec v) = v"
   },
+  "Singularity.mul_X_pow_notMem_span_X_pow": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/LogJacobianCurveBlowupNotPrincipal.lean",
+   "kind": "theorem",
+   "line": 127,
+   "type": "\u2200 {\u03c3 : Type u_1} {k : Type u_2} [inst : Field k] [DecidableEq \u03c3] {i j : \u03c3},\n  i \u2260 j \u2192\n    \u2200 (a : \u2115) {b : \u2115},\n      1 \u2264 b \u2192\n        \u2200 {u : MvPolynomial \u03c3 k},\n          MvPolynomial.constantCoeff u \u2260 0 \u2192 u * MvPolynomial.X i ^ a \u2209 Ideal.span {MvPolynomial.X j ^ b}"
+  },
   "Singularity.mul_derivIdeal_derivIdeal_le": {
    "axioms": [
     "Classical.choice",
@@ -60472,6 +60736,17 @@
    "line": 32,
    "type": "\u2200 {K : Type u_1} [inst : Field K] {V : ValuationSubring K}, V \u2260 \u22a4 \u2192 \u00acIsField \u21a5V"
   },
+  "Singularity.not_isPrincipal_map_logJacobian_centerChart_curveExample": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/LogJacobianCurveBlowupNotPrincipal.lean",
+   "kind": "theorem",
+   "line": 237,
+   "type": "\u2200 {k : Type u_1} [inst : Field k] [inst_1 : DecidableEq k] {m : \u2115} {\u0394 : Finset (Fin 3)},\n  \u0394 \u2286 {0} \u2192\n    2 \u2264 m \u2192\n      \u2191m \u2260 0 \u2192\n        \u00acSubmodule.IsPrincipal\n            (Ideal.map (algebraMap (MvPolynomial (Fin 3) k) (Singularity.OriginLocalRing (Fin 3) k))\n              (Singularity.logJacobian (Singularity.centerDivisor \u0394 {0, 1} 0 0)\n                ((Singularity.centerChart {0, 1} 0 0) (Singularity.curveExample m))))"
+  },
   "Singularity.not_isResonant_initialForm": {
    "axioms": [
     "Classical.choice",
@@ -60603,6 +60878,17 @@
    "kind": "theorem",
    "line": 373,
    "type": "\u2200 {F : Type u_1} {E : Type u_2} [inst : Field F] [inst_1 : Field E] [inst_2 : Algebra F E] (p : \u2115)\n  [hp : Fact (Nat.Prime p)] [CharP F p] [CharP E p] {y : E} {c : F},\n  (algebraMap F E) c = y ^ p \u2192\n    y \u2209 (algebraMap F E).range \u2192 \u2200 (F' : IntermediateField F E) [Algebra.IsSeparable F \u21a5F'], y \u2209 F'"
+  },
+  "Singularity.not_mem_span_X_pow_originLocalRing": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/LogJacobianCurveBlowupNotPrincipal.lean",
+   "kind": "theorem",
+   "line": 140,
+   "type": "\u2200 {\u03c3 : Type u_1} {k : Type u_2} [inst : Field k] [DecidableEq \u03c3] {i j : \u03c3},\n  i \u2260 j \u2192\n    \u2200 (a : \u2115) {b : \u2115},\n      1 \u2264 b \u2192\n        (algebraMap (MvPolynomial \u03c3 k) (Singularity.OriginLocalRing \u03c3 k)) (MvPolynomial.X i ^ a) \u2209\n          Ideal.span {(algebraMap (MvPolynomial \u03c3 k) (Singularity.OriginLocalRing \u03c3 k)) (MvPolynomial.X j ^ b)}"
   },
   "Singularity.not_moduleFinite_of_not_moduleFinite_integralClosure": {
    "axioms": [
