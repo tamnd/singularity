@@ -4,7 +4,7 @@
   "record": "records/base-charzero.json"
  },
  "built": "2026-11-29",
- "commit": "677322dd3a82171821fe56263123a0d14ce651e1",
+ "commit": "05c27a7fb3ae6a4f91953e2052576bf960be687b",
  "decls": {
   "Singularity.AffineLocalUniformizationInDim": {
    "axioms": [
@@ -5341,6 +5341,72 @@
    "line": 372,
    "type": "\u2200 {R : Type u} [inst : CommRing R] [inst_1 : IsRegularLocalRing R] (P : MvPolynomial (Fin (1 + 1)) R),\n  Singularity.Algebra.dehomogenizeResidue P =\n    \u2211 s \u2208 P.support, Polynomial.C ((IsLocalRing.residue R) (P.coeff s)) * Polynomial.X ^ s 1"
   },
+  "Singularity.Algebra.depth_eq_length_of_isRegular_of_maximal": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/RegularSequenceLength.lean",
+   "kind": "theorem",
+   "line": 228,
+   "type": "\u2200 {R : Type u} [inst : CommRing R] [inst_1 : IsLocalRing R] [IsNoetherianRing R] [inst_3 : Small.{v, u} R]\n  (M : ModuleCat R) [Module.Finite R \u2191M] (rs : List R),\n  RingTheory.Sequence.IsRegular (\u2191M) rs \u2192\n    (\u2200 r \u2208 rs, r \u2208 IsLocalRing.maximalIdeal R) \u2192\n      (\u2200 x \u2208 IsLocalRing.maximalIdeal R, \u00acIsSMulRegular (\u2191M \u29f8 Ideal.ofList rs \u2022 \u22a4) x) \u2192 IsLocalRing.depth M = \u2191rs.length"
+  },
+  "Singularity.Algebra.depth_eq_zero_iff_forall_not_isSMulRegular": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/RegularSequenceLength.lean",
+   "kind": "theorem",
+   "line": 201,
+   "type": "\u2200 {R : Type u} [inst : CommRing R] [inst_1 : IsLocalRing R] [IsNoetherianRing R] [inst_3 : Small.{v, u} R]\n  (M : ModuleCat R) [Module.Finite R \u2191M],\n  IsLocalRing.depth M = 0 \u2194 \u2200 x \u2208 IsLocalRing.maximalIdeal R, \u00acIsSMulRegular (\u2191M) x"
+  },
+  "Singularity.Algebra.depth_le_ringKrullDim_quotient_of_isAssociatedPrime": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/RegularSequenceLength.lean",
+   "kind": "theorem",
+   "line": 163,
+   "type": "\u2200 {R : Type u} [inst : CommRing R] [inst_1 : IsLocalRing R] [IsNoetherianRing R] [inst_3 : Small.{v, u} R]\n  (M : ModuleCat R) [Module.Finite R \u2191M] {p : Ideal R},\n  IsAssociatedPrime p \u2191M \u2192 \u2191(IsLocalRing.depth M) \u2264 ringKrullDim (R \u29f8 p)"
+  },
+  "Singularity.Algebra.depth_le_supportDim": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/RegularSequenceLength.lean",
+   "kind": "theorem",
+   "line": 182,
+   "type": "\u2200 {R : Type u} [inst : CommRing R] [inst_1 : IsLocalRing R] [IsNoetherianRing R] [inst_3 : Small.{v, u} R]\n  (M : ModuleCat R) [Module.Finite R \u2191M] [Nontrivial \u2191M], \u2191(IsLocalRing.depth M) \u2264 Module.supportDim R \u2191M"
+  },
+  "Singularity.Algebra.depth_lt_top": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/RegularSequenceLength.lean",
+   "kind": "theorem",
+   "line": 193,
+   "type": "\u2200 {R : Type u} [inst : CommRing R] [inst_1 : IsLocalRing R] [IsNoetherianRing R] [inst_3 : Small.{v, u} R]\n  (M : ModuleCat R) [Module.Finite R \u2191M] [Nontrivial \u2191M], IsLocalRing.depth M < \u22a4"
+  },
+  "Singularity.Algebra.depth_sub_one_le_depth_quotSMulTop": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/RegularSequenceLength.lean",
+   "kind": "theorem",
+   "line": 220,
+   "type": "\u2200 {R : Type u} [inst : CommRing R] [inst_1 : IsLocalRing R] [inst_2 : Small.{v, u} R] (M : ModuleCat R) {x : R},\n  IsSMulRegular (\u2191M) x \u2192 IsLocalRing.depth M - 1 \u2264 IsLocalRing.depth \u21a7(QuotSMulTop x \u2191M)"
+  },
   "Singularity.Algebra.derivation_example_1_8_19": {
    "axioms": [
     "Classical.choice",
@@ -6070,6 +6136,17 @@
    "line": 54,
    "type": "\u2200 {A : \u2115 \u2192 Type u_1} {B : \u2115 \u2192 Type u_2} {C : \u2115 \u2192 Type u_3} [inst : (n : \u2115) \u2192 AddCommGroup (A n)]\n  [inst_1 : (n : \u2115) \u2192 AddCommGroup (B n)] [inst_2 : (n : \u2115) \u2192 AddCommGroup (C n)] {tA : (n : \u2115) \u2192 A (n + 1) \u2192+ A n}\n  {tB : (n : \u2115) \u2192 B (n + 1) \u2192+ B n} {f : (n : \u2115) \u2192 A n \u2192+ B n} {g : (n : \u2115) \u2192 B n \u2192+ C n},\n  (\u2200 (n : \u2115) (a : A (n + 1)), (tB n) ((f (n + 1)) a) = (f n) ((tA n) a)) \u2192\n    (\u2200 (n : \u2115), Function.Injective \u21d1(f n)) \u2192\n      (\u2200 (n : \u2115) (b : B n), (g n) b = 0 \u2194 \u2203 a, (f n) a = b) \u2192\n        \u2200 {x : (n : \u2115) \u2192 B n},\n          x \u2208 Singularity.Algebra.invLim tB \u2192\n            (\u2200 (n : \u2115), (g n) (x n) = 0) \u2192 \u2203 y \u2208 Singularity.Algebra.invLim tA, Singularity.Algebra.invLimMap f y = x"
   },
+  "Singularity.Algebra.exists_isAssociatedPrime_quotSMulTop_of_isSMulRegular": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/RegularSequenceLength.lean",
+   "kind": "theorem",
+   "line": 85,
+   "type": "\u2200 {R : Type u} [inst : CommRing R] [inst_1 : IsLocalRing R] [IsNoetherianRing R] {M : Type u_1}\n  [inst_3 : AddCommGroup M] [inst_4 : Module R M] [Module.Finite R M] {p : Ideal R},\n  IsAssociatedPrime p M \u2192\n    \u2200 {x : R},\n      x \u2208 IsLocalRing.maximalIdeal R \u2192 IsSMulRegular M x \u2192 \u2203 q, IsAssociatedPrime q (QuotSMulTop x M) \u2227 p \u2264 q \u2227 x \u2208 q"
+  },
   "Singularity.Algebra.exists_isCohenRing_of_perfectRing": {
    "axioms": [
     "Classical.choice",
@@ -6202,6 +6279,17 @@
    "line": 83,
    "type": "\u2200 {p : \u2115} {k : Type u_1} {K : Type u_2} [inst : Field k] [inst_1 : Field K] [inst_2 : Algebra k K]\n  [hp : Fact (Nat.Prime p)] [PerfectField k] [inst_4 : CharP K p] [Algebra.EssFiniteType k K],\n  \u2203 B,\n    IsTranscendenceBasis k Subtype.val \u2227\n      Algebra.IsSeparable (\u21a5(IntermediateField.adjoin k \u2191B)) K \u2227\n        Singularity.Algebra.IsPBasis k p B \u2227\n          Algebra.trdeg k K = \u2191B.card \u2227\n            Module.finrank (\u21a5(frobenius K p).range) K = p ^ B.card \u2227 Module.finrank K \u03a9[K\u2044k] = B.card"
   },
+  "Singularity.Algebra.exists_isRegular_append_maximal": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/RegularSequenceLength.lean",
+   "kind": "theorem",
+   "line": 270,
+   "type": "\u2200 {R : Type u} [inst : CommRing R] [inst_1 : IsLocalRing R] [IsNoetherianRing R] [Small.{v, u} R] (M : ModuleCat R)\n  [Module.Finite R \u2191M] (rs : List R),\n  RingTheory.Sequence.IsRegular (\u2191M) rs \u2192\n    (\u2200 r \u2208 rs, r \u2208 IsLocalRing.maximalIdeal R) \u2192\n      \u2203 rs',\n        RingTheory.Sequence.IsRegular (\u2191M) (rs ++ rs') \u2227\n          (\u2200 r \u2208 rs ++ rs', r \u2208 IsLocalRing.maximalIdeal R) \u2227\n            \u2200 x \u2208 IsLocalRing.maximalIdeal R, \u00acIsSMulRegular (\u2191M \u29f8 Ideal.ofList (rs ++ rs') \u2022 \u22a4) x"
+  },
   "Singularity.Algebra.exists_isRegular_ofList_eq_maximalIdeal": {
    "axioms": [
     "Classical.choice",
@@ -6289,6 +6377,28 @@
    "kind": "theorem",
    "line": 194,
    "type": "\u2200 {R : Type u} [inst : CommRing R] [inst_1 : IsLocalRing R] {x : R} (hx : x \u2208 IsLocalRing.maximalIdeal R),\n  x \u2209 IsLocalRing.maximalIdeal R ^ 2 \u2192 \u2203 g, g \u27e8x, hx\u27e9 = 1"
+  },
+  "Singularity.Algebra.exists_maximalIdeal_eq_span_range_cons": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/CohenWittRegular.lean",
+   "kind": "theorem",
+   "line": 253,
+   "type": "\u2200 {R : Type u_1} [inst : CommRing R] [inst_1 : IsLocalRing R] [IsNoetherianRing R] {a : R},\n  a \u2208 IsLocalRing.maximalIdeal R \u2192\n    a \u2209 IsLocalRing.maximalIdeal R ^ 2 \u2192\n      \u2203 n,\n        Submodule.spanFinrank (IsLocalRing.maximalIdeal R) = n + 1 \u2227\n          \u2203 x, IsLocalRing.maximalIdeal R = Ideal.span (Set.range (Fin.cons a x))"
+  },
+  "Singularity.Algebra.exists_maximalIdeal_eq_span_range_cons_of_span": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/CohenWittRegular.lean",
+   "kind": "theorem",
+   "line": 207,
+   "type": "\u2200 {R : Type u_1} [inst : CommRing R] [inst_1 : IsLocalRing R] {a : R},\n  a \u2208 IsLocalRing.maximalIdeal R \u2192\n    a \u2209 IsLocalRing.maximalIdeal R ^ 2 \u2192\n      \u2200 {d : \u2115} (y : Fin d \u2192 R),\n        IsLocalRing.maximalIdeal R = Ideal.span (Set.range y) \u2192\n          \u2203 n, d = n + 1 \u2227 \u2203 x, IsLocalRing.maximalIdeal R = Ideal.span (Set.range (Fin.cons a x))"
   },
   "Singularity.Algebra.exists_maximalIdeal_eq_span_range_fin": {
    "axioms": [
@@ -6565,6 +6675,17 @@
    "line": 62,
    "type": "\u2200 {A : Type u} {N : Type v} [inst : CommRing A] [inst_1 : CommRing N] [inst_2 : Algebra A N] (I : Ideal A)\n  (P : Ideal (A \u29f8 I)) [inst_3 : P.IsPrime],\n  \u2203 e,\n    \u2200 (c : (Ideal.comap (Ideal.Quotient.mk I) P).ResidueField) (n : N),\n      e (c \u2297\u209c[A] n) =\n        (Singularity.Algebra.residueFieldQuotientEquiv I P) c \u2297\u209c[A \u29f8 I]\n          (Ideal.Quotient.mk (Ideal.map (algebraMap A N) I)) n"
   },
+  "Singularity.Algebra.exists_ringEquiv_mvPowerSeries_wittVector_of_natCast_notMem_sq": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/CohenWittRegular.lean",
+   "kind": "theorem",
+   "line": 271,
+   "type": "\u2200 (p : \u2115) [inst : Fact (Nat.Prime p)] {R : Type u_1} [inst_1 : CommRing R] [inst_2 : IsRegularLocalRing R]\n  [inst_3 : IsAdicComplete (IsLocalRing.maximalIdeal R) R] [inst_4 : CharP (IsLocalRing.ResidueField R) p]\n  {k : Type u_2} [inst_5 : Field k] [inst_6 : CharP k p] [inst_7 : PerfectRing k p]\n  (e : IsLocalRing.ResidueField R \u2243+* k),\n  \u2191p \u2209 IsLocalRing.maximalIdeal R ^ 2 \u2192\n    \u2200 {d : \u2115},\n      ringKrullDim R = \u2191d \u2192\n        \u2203 \u03c6, \u2200 (a : WittVector p k), \u03c6 (MvPowerSeries.C a) = (Singularity.Algebra.wittVectorLift p e) a"
+  },
   "Singularity.Algebra.exists_ringEquiv_of_isCohenRing": {
    "axioms": [
     "Classical.choice",
@@ -6575,6 +6696,17 @@
    "kind": "theorem",
    "line": 125,
    "type": "\u2200 (p : \u2115) [Fact (Nat.Prime p)] {k : Type u} [inst : Field k] [CharP k p] [PerfectRing k p] {C : Type v}\n  [inst_3 : CommRing C] [inst_4 : IsDomain C] [inst_5 : IsDiscreteValuationRing C]\n  [IsAdicComplete (IsLocalRing.maximalIdeal C) C] {C' : Type w} [inst_7 : CommRing C'] [inst_8 : IsDomain C']\n  [inst_9 : IsDiscreteValuationRing C'] [IsAdicComplete (IsLocalRing.maximalIdeal C') C'],\n  IsLocalRing.maximalIdeal C = Ideal.span {\u2191p} \u2192\n    IsLocalRing.maximalIdeal C' = Ideal.span {\u2191p} \u2192\n      \u2200 (e : IsLocalRing.ResidueField C \u2243+* k) (e' : IsLocalRing.ResidueField C' \u2243+* k),\n        \u2203 \u03c8, \u2200 (y : C), e' ((IsLocalRing.residue C') (\u03c8 y)) = e ((IsLocalRing.residue C) y)"
+  },
+  "Singularity.Algebra.exists_ringEquiv_quotient_mvPowerSeries_wittVector_of_natCast_mem_sq": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/CohenWittRegular.lean",
+   "kind": "theorem",
+   "line": 341,
+   "type": "\u2200 (p : \u2115) [inst : Fact (Nat.Prime p)] {R : Type u_1} [inst_1 : CommRing R] [inst_2 : IsRegularLocalRing R]\n  [IsAdicComplete (IsLocalRing.maximalIdeal R) R] [CharP (IsLocalRing.ResidueField R) p] {k : Type u_2}\n  [inst_5 : Field k] [inst_6 : CharP k p] [inst_7 : PerfectRing k p] (e : IsLocalRing.ResidueField R \u2243+* k),\n  \u2191p \u2208 IsLocalRing.maximalIdeal R ^ 2 \u2192\n    \u2200 {d : \u2115},\n      ringKrullDim R = \u2191d \u2192\n        \u2203 g \u2208 IsLocalRing.maximalIdeal (MvPowerSeries (Fin d) (WittVector p k)) ^ 2,\n          Nonempty (MvPowerSeries (Fin d) (WittVector p k) \u29f8 Ideal.span {\u2191p - g} \u2243+* R)"
   },
   "Singularity.Algebra.exists_ringEquiv_wittVector_of_isCohenRing": {
    "axioms": [
@@ -8692,6 +8824,17 @@
    "line": 121,
    "type": "\u2200 {K : Type u_3} [inst : Field K] {S : Type u_4} [inst_1 : CommRing S] {n : \u2115},\n  ringKrullDim S = \u2191n \u2192 \u2200 (\u03c6 : MvPowerSeries (Fin n) K \u2192+* S), Function.Surjective \u21d1\u03c6 \u2192 Function.Injective \u21d1\u03c6"
   },
+  "Singularity.Algebra.injective_of_surjective_of_ringKrullDim_le": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/CohenWittRegular.lean",
+   "kind": "theorem",
+   "line": 51,
+   "type": "\u2200 {A : Type u_1} [inst : CommRing A] [IsDomain A] {S : Type u_2} [inst_2 : CommRing S] {n : \u2115},\n  ringKrullDim A \u2264 \u2191n \u2192 ringKrullDim S = \u2191n \u2192 \u2200 (\u03c6 : A \u2192+* S), Function.Surjective \u21d1\u03c6 \u2192 Function.Injective \u21d1\u03c6"
+  },
   "Singularity.Algebra.injective_ringHom_wittVector_of_natCast_ne_zero": {
    "axioms": [
     "Classical.choice",
@@ -9461,6 +9604,28 @@
    "line": 189,
    "type": "\u2200 (A : Type u) [inst : CommRing A] [IsDedekindDomain A] [CharZero A], Singularity.Algebra.IsGRing A"
   },
+  "Singularity.Algebra.isGRing_of_isDedekindDomain_of_charZero_fractionRing": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/DedekindGRing.lean",
+   "kind": "theorem",
+   "line": 52,
+   "type": "\u2200 (A : Type u) [inst : CommRing A] [IsDedekindDomain A] [CharZero (FractionRing A)], Singularity.Algebra.IsGRing A"
+  },
+  "Singularity.Algebra.isGRing_of_isDedekindDomain_of_isFractionRing": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/DedekindGRing.lean",
+   "kind": "theorem",
+   "line": 45,
+   "type": "\u2200 (A : Type u) [inst : CommRing A] [IsDedekindDomain A] (K : Type u_1) [inst_2 : Field K] [inst_3 : Algebra A K]\n  [IsFractionRing A K] [CharZero K], Singularity.Algebra.IsGRing A"
+  },
   "Singularity.Algebra.isGRing_polynomial": {
    "axioms": [
     "Classical.choice",
@@ -9471,6 +9636,17 @@
    "kind": "theorem",
    "line": 206,
    "type": "\u2200 (k : Type u) [inst : Field k] [CharZero k], Singularity.Algebra.IsGRing (Polynomial k)"
+  },
+  "Singularity.Algebra.isGRing_ringOfIntegers": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/DedekindGRing.lean",
+   "kind": "theorem",
+   "line": 57,
+   "type": "\u2200 (K : Type u) [inst : Field K] [NumberField K], Singularity.Algebra.IsGRing (NumberField.RingOfIntegers K)"
   },
   "Singularity.Algebra.isGeometricallyRegular_of_charZero": {
    "axioms": [
@@ -9570,6 +9746,17 @@
    "kind": "theorem",
    "line": 227,
    "type": "\u2200 (R : Type u) [inst : CommRing R] [IsRegularLocalRing R], IsIntegrallyClosed R"
+  },
+  "Singularity.Algebra.isJ1_of_isDedekindDomain": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/DedekindGRing.lean",
+   "kind": "theorem",
+   "line": 86,
+   "type": "\u2200 (A : Type u) [inst : CommRing A] [IsDedekindDomain A], Singularity.Algebra.IsJ1 A"
   },
   "Singularity.Algebra.isJ2_of_field": {
    "axioms": [
@@ -10319,6 +10506,17 @@
    "line": 74,
    "type": "\u2200 {R : Type u} [inst : CommRing R] [IsRegularLocalRing R] (p : Ideal R) [inst_2 : p.IsPrime],\n  IsRegularLocalRing (Localization.AtPrime p)"
   },
+  "Singularity.Algebra.isRegularLocalRing_localization_of_isDedekindDomain": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/DedekindGRing.lean",
+   "kind": "theorem",
+   "line": 62,
+   "type": "\u2200 (A : Type u) [inst : CommRing A] [IsDedekindDomain A] (p : Ideal A) [inst_2 : p.IsPrime],\n  IsRegularLocalRing (Localization.AtPrime p)"
+  },
   "Singularity.Algebra.isRegularLocalRing_localization_quotient_of_derivation": {
    "axioms": [
     "Classical.choice",
@@ -10582,6 +10780,17 @@
    "kind": "theorem",
    "line": 88,
    "type": "\u2200 (R : Type u_1) [inst : CommRing R] [IsArtinianRing R] [IsReduced R], IsRegularRing R"
+  },
+  "Singularity.Algebra.isRegularRing_of_isDedekindDomain": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/DedekindGRing.lean",
+   "kind": "theorem",
+   "line": 76,
+   "type": "\u2200 (A : Type u) [inst : CommRing A] [IsDedekindDomain A], IsRegularRing A"
   },
   "Singularity.Algebra.isRegularRing_of_isLocalization": {
    "axioms": [
@@ -11119,6 +11328,17 @@
    "line": 199,
    "type": "\u2200 {R : Type u} [inst : CommRing R] {S : Type w} [inst_1 : CommRing S] [inst_2 : Algebra R S] {N : Type v}\n  [inst_3 : AddCommGroup N] [inst_4 : Module S N] [inst_5 : Module R N] [inst_6 : IsScalarTower R S N]\n  {\ud835\udca9 : \u2115 \u2192 Submodule R N} (\u03bc : N \u2192\u2097[S] N) (h\u03bc : \u2200 (n : \u2115), \u2200 y \u2208 \ud835\udca9 n, \u03bc y \u2208 \ud835\udca9 (n + 1)) (n : \u2115),\n  Module.length R \u21a5(\ud835\udca9 n) =\n    Module.length R \u21a5(Singularity.Algebra.kerGrading \u03bc \ud835\udca9 n) +\n      Module.length R \u21a5(Singularity.Algebra.gradedMap \u03bc h\u03bc n).range"
   },
+  "Singularity.Algebra.length_eq_length_of_isRegular_of_maximal": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/RegularSequenceLength.lean",
+   "kind": "theorem",
+   "line": 257,
+   "type": "\u2200 {R : Type u} [inst : CommRing R] [inst_1 : IsLocalRing R] [IsNoetherianRing R] [Small.{v, u} R] (M : ModuleCat R)\n  [Module.Finite R \u2191M] (rs rs' : List R),\n  RingTheory.Sequence.IsRegular (\u2191M) rs \u2192\n    (\u2200 r \u2208 rs, r \u2208 IsLocalRing.maximalIdeal R) \u2192\n      (\u2200 x \u2208 IsLocalRing.maximalIdeal R, \u00acIsSMulRegular (\u2191M \u29f8 Ideal.ofList rs \u2022 \u22a4) x) \u2192\n        RingTheory.Sequence.IsRegular (\u2191M) rs' \u2192\n          (\u2200 r \u2208 rs', r \u2208 IsLocalRing.maximalIdeal R) \u2192\n            (\u2200 x \u2208 IsLocalRing.maximalIdeal R, \u00acIsSMulRegular (\u2191M \u29f8 Ideal.ofList rs' \u2022 \u22a4) x) \u2192 rs.length = rs'.length"
+  },
   "Singularity.Algebra.length_grPiece_affineOriginRing": {
    "axioms": [
     "Classical.choice",
@@ -11162,6 +11382,17 @@
    "kind": "theorem",
    "line": 303,
    "type": "\u2200 {R : Type u} [inst : CommRing R] {S : Type w} [inst_1 : CommRing S] [inst_2 : Algebra R S] {N : Type v}\n  [inst_3 : AddCommGroup N] [inst_4 : Module S N] [inst_5 : Module R N] [inst_6 : IsScalarTower R S N]\n  {\ud835\udca9 : \u2115 \u2192 Submodule R N} (\u03bc : N \u2192\u2097[S] N),\n  (\u2200 (n : \u2115), Module.length R \u21a5(\ud835\udca9 n) \u2260 \u22a4) \u2192 \u2200 (n : \u2115), Module.length R \u21a5(Singularity.Algebra.kerGrading \u03bc \ud835\udca9 n) \u2260 \u22a4"
+  },
+  "Singularity.Algebra.length_le_ringKrullDim_quotient_of_isRegular": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/RegularSequenceLength.lean",
+   "kind": "theorem",
+   "line": 133,
+   "type": "\u2200 {R : Type u} [inst : CommRing R] [inst_1 : IsLocalRing R] [IsNoetherianRing R] {M : Type u_1}\n  [inst_3 : AddCommGroup M] [inst_4 : Module R M] [Module.Finite R M] (rs : List R),\n  RingTheory.Sequence.IsRegular M rs \u2192\n    (\u2200 r \u2208 rs, r \u2208 IsLocalRing.maximalIdeal R) \u2192\n      \u2200 {p : Ideal R}, IsAssociatedPrime p M \u2192 \u2191rs.length \u2264 ringKrullDim (R \u29f8 p)"
   },
   "Singularity.Algebra.length_ne_top_of_smul_eq_bot": {
    "axioms": [
@@ -11548,6 +11779,17 @@
    "line": 92,
    "type": "\u2200 {R : Type u_1} [inst : CommRing R] [inst_1 : IsLocalRing R] {q : Ideal R},\n  q.radical = IsLocalRing.maximalIdeal R \u2192 IsLocalRing.maximalIdeal R \u2208 q.minimalPrimes"
   },
+  "Singularity.Algebra.maximalIdeal_mvPowerSeries_eq_span_insert": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/CohenWittRegular.lean",
+   "kind": "theorem",
+   "line": 75,
+   "type": "\u2200 {A : Type u_1} [inst : CommRing A] [inst_1 : IsLocalRing A] {\u03c3 : Type u_2} [Fintype \u03c3] {\u03c0 : A},\n  IsLocalRing.maximalIdeal A = Ideal.span {\u03c0} \u2192\n    IsLocalRing.maximalIdeal (MvPowerSeries \u03c3 A) = Ideal.span (insert (MvPowerSeries.C \u03c0) (Set.range MvPowerSeries.X))"
+  },
   "Singularity.Algebra.maximalIdeal_mvPowerSeries_eq_span_range_X": {
    "axioms": [
     "Classical.choice",
@@ -11712,6 +11954,17 @@
    "kind": "theorem",
    "line": 261,
    "type": "\u2200 {S : Type u} [inst : CommRing S] [inst_1 : IsRegularLocalRing S] {f : S},\n  f \u2208 IsLocalRing.maximalIdeal S \u2192\n    f \u2209 IsLocalRing.maximalIdeal S ^ 2 \u2192\n      \u2200 (N : \u2115) {g : S}, f * g \u2208 IsLocalRing.maximalIdeal S ^ (N + 1) \u2192 g \u2208 IsLocalRing.maximalIdeal S ^ N"
+  },
+  "Singularity.Algebra.mem_minimalPrimes_of_depth_eq": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/RegularSequenceLength.lean",
+   "kind": "theorem",
+   "line": 357,
+   "type": "\u2200 {R : Type u} [inst : CommRing R] [inst_1 : IsLocalRing R] [IsNoetherianRing R],\n  \u2191(IsLocalRing.depth \u21a7R) = ringKrullDim R \u2192 \u2200 {p : Ideal R}, IsAssociatedPrime p R \u2192 p \u2208 minimalPrimes R"
   },
   "Singularity.Algebra.mem_nagataRingBase": {
    "axioms": [
@@ -14294,6 +14547,17 @@
    "line": 45,
    "type": "\u2200 {R : Type u_1} [inst : CommRing R] [inst_1 : IsLocalRing R] [IsNoetherianRing R] {r : \u2115} (t : Fin r \u2192 R),\n  Ideal.span (Set.range t) = IsLocalRing.maximalIdeal R \u2192\n    Submodule.spanFinrank (IsLocalRing.maximalIdeal R) = r \u2192 \u2200 (i : Fin r), t i \u2209 IsLocalRing.maximalIdeal R ^ 2"
   },
+  "Singularity.Algebra.notMem_of_isAssociatedPrime_of_isSMulRegular": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/RegularSequenceLength.lean",
+   "kind": "theorem",
+   "line": 76,
+   "type": "\u2200 {R : Type u} [inst : CommRing R] [IsNoetherianRing R] {M : Type u_1} [inst_2 : AddCommGroup M] [inst_3 : Module R M]\n  {p : Ideal R}, IsAssociatedPrime p M \u2192 \u2200 {x : R}, IsSMulRegular M x \u2192 x \u2209 p"
+  },
   "Singularity.Algebra.not_eventually_hilbertSamuel_le_of_lt_ringKrullDim": {
    "axioms": [
     "Classical.choice",
@@ -15645,6 +15909,17 @@
    "line": 84,
    "type": "\u2200 {B C : Type u} [inst : CommRing B] [inst_1 : CommRing C] [inst_2 : Algebra B C] (T : Submonoid B)\n  [IsLocalization T C],\n  Singularity.Algebra.regularLocus C = PrimeSpectrum.comap (algebraMap B C) \u207b\u00b9' Singularity.Algebra.regularLocus B"
   },
+  "Singularity.Algebra.regularLocus_eq_univ_of_isDedekindDomain": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/DedekindGRing.lean",
+   "kind": "theorem",
+   "line": 81,
+   "type": "\u2200 (A : Type u) [inst : CommRing A] [IsDedekindDomain A], Singularity.Algebra.regularLocus A = Set.univ"
+  },
   "Singularity.Algebra.regularLocus_eq_univ_of_isRegularRing": {
    "axioms": [
     "Classical.choice",
@@ -15975,6 +16250,17 @@
    "line": 103,
    "type": "\u2200 {\u03c3 : Type u_2} {K : Type u_3} [inst : Field K] [inst_1 : Fintype \u03c3],\n  ringKrullDim (MvPowerSeries \u03c3 K) \u2264 \u2191(Fintype.card \u03c3)"
   },
+  "Singularity.Algebra.ringKrullDim_mvPowerSeries_le_card_add_one": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/CohenWittRegular.lean",
+   "kind": "theorem",
+   "line": 114,
+   "type": "\u2200 {A : Type u_1} [inst : CommRing A] [inst_1 : IsLocalRing A] {\u03c3 : Type u_2} [inst_2 : Fintype \u03c3] [IsNoetherianRing A]\n  {\u03c0 : A}, IsLocalRing.maximalIdeal A = Ideal.span {\u03c0} \u2192 ringKrullDim (MvPowerSeries \u03c3 A) \u2264 \u2191(Fintype.card \u03c3 + 1)"
+  },
   "Singularity.Algebra.ringKrullDim_originLocalRing": {
    "axioms": [
     "Classical.choice",
@@ -15997,6 +16283,17 @@
    "line": 274,
    "type": "\u2200 {R : Type u} [inst : CommRing R] [inst_1 : IsRegularLocalRing R] {x : R} {y : Fin 1 \u2192 R}\n  (hd : ringKrullDim R = \u2191(1 + 1)) (hg : IsLocalRing.maximalIdeal R = Ideal.span (Set.range (Fin.cons x y)))\n  (h : \u21a5(Singularity.Algebra.blowupChart R x)) (\ud835\udd2b : Ideal \u21a5(Singularity.Algebra.blowupChart R x)) [inst_2 : \ud835\udd2b.IsPrime],\n  \ud835\udd2b = Ideal.span {(algebraMap R \u21a5(Singularity.Algebra.blowupChart R x)) x, h} \u2192\n    (Singularity.Algebra.quadraticChartResidue hd hg) h \u2260 0 \u2192 ringKrullDim (Localization.AtPrime \ud835\udd2b) = 2"
   },
+  "Singularity.Algebra.ringKrullDim_quotient_add_one_le_of_lt": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/RegularSequenceLength.lean",
+   "kind": "theorem",
+   "line": 54,
+   "type": "\u2200 {R : Type u} [inst : CommRing R] {p q : Ideal R} [p.IsPrime] [q.IsPrime],\n  p < q \u2192 ringKrullDim (R \u29f8 q) + 1 \u2264 ringKrullDim (R \u29f8 p)"
+  },
   "Singularity.Algebra.ringKrullDim_quotient_add_one_le_of_ne_bot": {
    "axioms": [
     "Classical.choice",
@@ -16007,6 +16304,17 @@
    "kind": "theorem",
    "line": 116,
    "type": "\u2200 {D : Type u_1} [inst : CommRing D] [IsDomain D] {I : Ideal D}, I \u2260 \u22a5 \u2192 ringKrullDim (D \u29f8 I) + 1 \u2264 ringKrullDim D"
+  },
+  "Singularity.Algebra.ringKrullDim_quotient_eq_of_depth_eq": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/RegularSequenceLength.lean",
+   "kind": "theorem",
+   "line": 350,
+   "type": "\u2200 {R : Type u} [inst : CommRing R] [inst_1 : IsLocalRing R] [IsNoetherianRing R],\n  \u2191(IsLocalRing.depth \u21a7R) = ringKrullDim R \u2192\n    \u2200 {p : Ideal R}, IsAssociatedPrime p R \u2192 ringKrullDim (R \u29f8 p) = ringKrullDim R"
   },
   "Singularity.Algebra.ringKrullDim_quotient_lt_of_ne_bot": {
    "axioms": [
@@ -16414,6 +16722,17 @@
    "line": 25,
    "type": "\u2200 {R : Type u} [inst : CommRing R] {\u03b9 : Type u_1} [inst_1 : Fintype \u03b9] (f : \u03b9 \u2192 R),\n  Submodule.spanFinrank (Ideal.span (Set.range f)) \u2264 Fintype.card \u03b9"
   },
+  "Singularity.Algebra.spanFinrank_span_range_le_card": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/CohenWittRegular.lean",
+   "kind": "theorem",
+   "line": 64,
+   "type": "\u2200 {A : Type u_1} [inst : CommRing A] {\u03b9 : Type u_2} [inst_1 : Fintype \u03b9] (v : \u03b9 \u2192 A),\n  Submodule.spanFinrank (Ideal.span (Set.range v)) \u2264 Fintype.card \u03b9"
+  },
   "Singularity.Algebra.span_D_pBasis": {
    "axioms": [
     "Classical.choice",
@@ -16598,6 +16917,17 @@
    "kind": "theorem",
    "line": 81,
    "type": "\u2200 {A : \u2115 \u2192 Type u_1} {B : \u2115 \u2192 Type u_2} {C : \u2115 \u2192 Type u_3} [inst : (n : \u2115) \u2192 AddCommGroup (A n)]\n  [inst_1 : (n : \u2115) \u2192 AddCommGroup (B n)] [inst_2 : (n : \u2115) \u2192 AddCommGroup (C n)] {tA : (n : \u2115) \u2192 A (n + 1) \u2192+ A n}\n  {tB : (n : \u2115) \u2192 B (n + 1) \u2192+ B n} {tC : (n : \u2115) \u2192 C (n + 1) \u2192+ C n} {f : (n : \u2115) \u2192 A n \u2192+ B n}\n  {g : (n : \u2115) \u2192 B n \u2192+ C n},\n  (\u2200 (n : \u2115) (a : A (n + 1)), (tB n) ((f (n + 1)) a) = (f n) ((tA n) a)) \u2192\n    (\u2200 (n : \u2115) (b : B (n + 1)), (tC n) ((g (n + 1)) b) = (g n) ((tB n) b)) \u2192\n      (\u2200 (n : \u2115) (b : B n), (g n) b = 0 \u2194 \u2203 a, (f n) a = b) \u2192\n        (\u2200 (n : \u2115), Function.Surjective \u21d1(g n)) \u2192\n          (\u2200 (n : \u2115), Function.Surjective \u21d1(tA n)) \u2192\n            Set.SurjOn (Singularity.Algebra.invLimMap g) (Singularity.Algebra.invLim tB) (Singularity.Algebra.invLim tC)"
+  },
+  "Singularity.Algebra.surjective_of_forall_eq_add_mul": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/CohenWittRegular.lean",
+   "kind": "theorem",
+   "line": 127,
+   "type": "\u2200 {A : Type u_1} [inst : CommRing A] {\u03c3 : Type u_2} {R : Type u_3} [inst_1 : CommRing R] [inst_2 : IsLocalRing R]\n  [IsNoetherianRing R] {\u03c0 : A} [IsPrecomplete (Ideal.span {\u03c0}) A] (\u03c6 : MvPowerSeries \u03c3 A \u2192+* R),\n  \u03c6 (MvPowerSeries.C \u03c0) \u2208 IsLocalRing.maximalIdeal R \u2192\n    (\u2200 (r : R), \u2203 f t, r = \u03c6 f + \u03c6 (MvPowerSeries.C \u03c0) * t) \u2192 Function.Surjective \u21d1\u03c6"
   },
   "Singularity.Algebra.surjective_ringHom_wittVector_of_isCohenRing": {
    "axioms": [
@@ -33659,6 +33989,39 @@
    "line": 61,
    "type": "\u2200 {A : Type u_1} {M : Type u_2} {M' : Type u_3} {Q : Type u_4} [inst : Ring A] [inst_1 : AddCommGroup M]\n  [inst_2 : AddCommGroup M'] [inst_3 : AddCommGroup Q] [inst_4 : Module A M] [inst_5 : Module A M']\n  [inst_6 : Module A Q] (f : M \u2192\u2097[A] M') (g : M' \u2192\u2097[A] Q),\n  Function.Injective \u21d1f \u2192\n    Function.Surjective \u21d1g \u2192\n      Function.Exact \u21d1f \u21d1g \u2192 Module.length A M \u2260 \u22a4 \u2192 Module.length A M' \u2264 Module.length A M \u2192 Subsingleton Q"
   },
+  "Singularity.LocalUniformizationAbhyankarCell": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/LocalUniformizationCells.lean",
+   "kind": "def",
+   "line": 183,
+   "type": "\u2115 \u2192 \u2115 \u2192 Prop"
+  },
+  "Singularity.LocalUniformizationCell": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/LocalUniformizationCells.lean",
+   "kind": "def",
+   "line": 173,
+   "type": "\u2115 \u2192 \u2115 \u2192 \u2115 \u2192 Prop"
+  },
+  "Singularity.LocalUniformizationDefectOneCell": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/LocalUniformizationCells.lean",
+   "kind": "def",
+   "line": 187,
+   "type": "\u2115 \u2192 \u2115 \u2192 Prop"
+  },
   "Singularity.LocalUniformizationFour": {
    "axioms": [
     "Classical.choice",
@@ -33724,6 +34087,39 @@
    "kind": "def",
    "line": 280,
    "type": "\u2115 \u2192 \u2115 \u2192 Prop"
+  },
+  "Singularity.LocalUniformizationRankOneAlgebraicInDim": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/LocalUniformizationCells.lean",
+   "kind": "def",
+   "line": 167,
+   "type": "\u2115 \u2192 \u2115 \u2192 Prop"
+  },
+  "Singularity.LocalUniformizationRankOneInDim": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/LocalUniformizationCells.lean",
+   "kind": "def",
+   "line": 155,
+   "type": "\u2115 \u2192 \u2115 \u2192 Prop"
+  },
+  "Singularity.LocalUniformizationRankOneInDim.of_localUniformizationInDim": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/LocalUniformizationCells.lean",
+   "kind": "theorem",
+   "line": 207,
+   "type": "\u2200 {p n : \u2115}, Singularity.LocalUniformizationInDim p n \u2192 Singularity.LocalUniformizationRankOneInDim p n"
   },
   "Singularity.LocalUniformizationTrdegTwo": {
    "axioms": [
@@ -42620,6 +43016,17 @@
    "kind": "def",
    "line": 175,
    "type": "{X Y : AlgebraicGeometry.Scheme} \u2192 (Y \u27f6 X) \u2192 Prop"
+  },
+  "Singularity.RankOneReductionInDim": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/LocalUniformizationCells.lean",
+   "kind": "def",
+   "line": 161,
+   "type": "\u2115 \u2192 \u2115 \u2192 Prop"
   },
   "Singularity.RankTwoExample.K": {
    "axioms": [
@@ -58929,6 +59336,17 @@
    "line": 315,
    "type": "\u2200 {K : Type u_1} {L : Type u_2} [inst : Field K] [inst_1 : Field L] [inst_2 : Algebra K L] (p : \u2115)\n  [hp : Fact (Nat.Prime p)] [CharP K p] [FiniteDimensional K L] [IsPurelyInseparable K L] (W : ValuationSubring L)\n  (M : IntermediateField K L),\n  \u2203 r E \u03b8, E 0 = M \u2227 E r = \u22a4 \u2227 \u2200 i < r, Singularity.IsInseparableStep p W (E i) (E (i + 1)) (\u03b8 i)"
   },
+  "Singularity.exists_rationalRank_eq_of_ringKrullDim_eq_one": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/LocalUniformizationCells.lean",
+   "kind": "theorem",
+   "line": 128,
+   "type": "\u2200 {k : Type u_2} [inst : Field k] {K : Type u_3} [inst_1 : Field K] [inst_2 : Algebra k K] {n : \u2115},\n  Algebra.trdeg k K = \u2191n \u2192\n    \u2200 (V : ValuationSubring K) [inst_3 : Algebra k \u21a5V] [IsScalarTower k (\u21a5V) K],\n      ringKrullDim \u21a5V = 1 \u2192 \u2203 r, 1 \u2264 r \u2227 r \u2264 n \u2227 Singularity.rationalRank V = \u2191r"
+  },
   "Singularity.exists_regular_not_smooth": {
    "axioms": [
     "Classical.choice",
@@ -60803,6 +61221,17 @@
    "line": 383,
    "type": "\u2200 (p n : \u2115) [hp : Fact (Nat.Prime p)] {k : Type u} [inst : Field k] [inst_1 : CharP k p] [PerfectField k],\n  Singularity.localUniformization_inseparable \u2192\n    Singularity.RegularCenterInseparableStep p n k \u2192\n      \u2200 {K : Type u} [inst_3 : Field K] [inst_4 : Algebra k K],\n        Singularity.IsFunctionField k K \u2192\n          Algebra.trdeg k K = \u2191n \u2192\n            \u2200 (V : ValuationSubring K) [inst_5 : Algebra k \u21a5V] [IsScalarTower k (\u21a5V) K],\n              Singularity.HasLocalUniformization k V"
   },
+  "Singularity.hasLocalUniformization_of_residueTrdeg_ne_zero": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/LocalUniformizationCells.lean",
+   "kind": "theorem",
+   "line": 231,
+   "type": "\u2200 {p n : \u2115},\n  (\u2200 m < n, Singularity.LocalUniformizationInDim p m) \u2192\n    \u2200 {k K : Type u} [inst : Field k] [CharP k p] [inst_2 : Field K] [inst_3 : Algebra k K],\n      Singularity.IsFunctionField k K \u2192\n        Algebra.trdeg k K = \u2191n \u2192\n          \u2200 (V : ValuationSubring K) [inst_4 : Algebra k \u21a5V] [IsScalarTower k (\u21a5V) K],\n            Singularity.residueTrdeg k V \u2260 0 \u2192 Singularity.HasLocalUniformization k V"
+  },
   "Singularity.hasLocalUniformization_of_separableClosure": {
    "axioms": [
     "Classical.choice",
@@ -62491,6 +62920,28 @@
    "line": 455,
    "type": "\u2200 (p : \u2115) [hp : Fact (Nat.Prime p)] {R : Type u_1} [inst : CommRing R] [IsDomain R] [CharP R p] [IsIntegrallyClosed R]\n  {g : R},\n  (\u2200 (a : R), a ^ p \u2260 g) \u2192\n    Irreducible (Polynomial.map (algebraMap R (FractionRing R)) (Polynomial.X ^ p + Polynomial.C g))"
   },
+  "Singularity.isAbhyankarValuation_iff": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/LocalUniformizationCells.lean",
+   "kind": "theorem",
+   "line": 103,
+   "type": "\u2200 {K : Type u_1} [inst : Field K] {k : Type u_2} [inst_1 : Field k] [inst_2 : Algebra k K] (V : ValuationSubring K)\n  [inst_3 : Algebra k \u21a5V],\n  Singularity.IsAbhyankarValuation k V \u2194 Singularity.rationalRank V + Singularity.residueTrdeg k V = Algebra.trdeg k K"
+  },
+  "Singularity.isAbhyankarValuation_iff_of_cell": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/LocalUniformizationCells.lean",
+   "kind": "theorem",
+   "line": 143,
+   "type": "\u2200 {k : Type u_2} [inst : Field k] {K : Type u_3} [inst_1 : Field K] [inst_2 : Algebra k K] {r s : \u2115},\n  Algebra.trdeg k K = \u2191(r + s) \u2192\n    \u2200 (V : ValuationSubring K) [inst_3 : Algebra k \u21a5V],\n      Singularity.residueTrdeg k V = 0 \u2192\n        Singularity.rationalRank V = \u2191r \u2192 (Singularity.IsAbhyankarValuation k V \u2194 s = 0)"
+  },
   "Singularity.isAlgebraic_of_isFractionRing": {
    "axioms": [
     "Classical.choice",
@@ -62816,6 +63267,17 @@
    "kind": "theorem",
    "line": 245,
    "type": "\u2200 {k : Type u_1} {K : Type u_2} [inst : Field k] [inst_1 : Field K] [inst_2 : Algebra k K] {K\u2080 : IntermediateField k K}\n  {z : K},\n  Singularity.IsEtaleGenerator K\u2080 \u22a4 z \u2194\n    (\u21a5K\u2080)\u27eez\u27ef = \u22a4 \u2227 (Polynomial.aeval z) (Polynomial.derivative (minpoly (\u21a5K\u2080) z)) \u2260 0"
+  },
+  "Singularity.isField_of_subsingleton_units_valueGroup": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/LocalUniformizationCells.lean",
+   "kind": "theorem",
+   "line": 108,
+   "type": "\u2200 {K : Type u_1} [inst : Field K] (V : ValuationSubring K), Subsingleton V.ValueGroup\u02e3 \u2192 IsField \u21a5V"
   },
   "Singularity.isField_tensorProduct_of_isDomain": {
    "axioms": [
@@ -65575,6 +66037,28 @@
    "line": 63,
    "type": "{\u03c3 : Type u_1} \u2192\n  {k : Type u_2} \u2192\n    [inst : Field k] \u2192 [DecidableEq k] \u2192 \u2115 \u2192 (\u03c3 \u2192 k) \u2192 Finset \u03c3 \u00d7 MvPolynomial \u03c3 k \u2192 Finset \u03c3 \u00d7 MvPolynomial \u03c3 k"
   },
+  "Singularity.localUniformizationCell_of_localUniformizationInDim": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/LocalUniformizationCells.lean",
+   "kind": "theorem",
+   "line": 202,
+   "type": "\u2200 {p r s : \u2115}, Singularity.LocalUniformizationInDim p (r + s) \u2192 Singularity.LocalUniformizationCell p r s"
+  },
+  "Singularity.localUniformizationCell_zero_left": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/LocalUniformizationCells.lean",
+   "kind": "theorem",
+   "line": 197,
+   "type": "\u2200 {p s : \u2115}, Singularity.LocalUniformizationCell p 0 s"
+  },
   "Singularity.localUniformizationFour_iff_zeroDimensional": {
    "axioms": [
     "Classical.choice",
@@ -65585,6 +66069,17 @@
    "kind": "theorem",
    "line": 134,
    "type": "Singularity.LocalUniformizationTrdegTwo \u2192\n  Singularity.localUniformization_three \u2192\n    (Singularity.LocalUniformizationFour \u2194\n      \u2200 (p : \u2115), Nat.Prime p \u2192 Singularity.LocalUniformizationZeroDimensionalInDim p 4)"
+  },
+  "Singularity.localUniformizationFour_of_cells": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/LocalUniformizationCells.lean",
+   "kind": "theorem",
+   "line": 267,
+   "type": "(\u2200 (p : \u2115), Nat.Prime p \u2192 Singularity.RankOneReductionInDim p 4) \u2192\n  Singularity.LocalUniformizationTrdegTwo \u2192\n    Singularity.localUniformization_three \u2192\n      (\u2200 (p : \u2115), Nat.Prime p \u2192 Singularity.LocalUniformizationAbhyankarCell p 4) \u2192\n        (\u2200 (p : \u2115), Nat.Prime p \u2192 Singularity.LocalUniformizationDefectOneCell p 3) \u2192\n          (\u2200 (p : \u2115), Nat.Prime p \u2192 Singularity.LocalUniformizationCell p 2 2) \u2192\n            (\u2200 (p : \u2115), Nat.Prime p \u2192 Singularity.LocalUniformizationCell p 1 3) \u2192 Singularity.LocalUniformizationFour"
   },
   "Singularity.localUniformizationFour_of_problemW": {
    "axioms": [
@@ -65608,6 +66103,17 @@
    "line": 115,
    "type": "\u2200 {p n : \u2115},\n  (\u2200 m < n, Singularity.LocalUniformizationInDim p m) \u2192\n    (Singularity.LocalUniformizationInDim p n \u2194 Singularity.LocalUniformizationZeroDimensionalInDim p n)"
   },
+  "Singularity.localUniformizationInDim_of_cells": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/LocalUniformizationCells.lean",
+   "kind": "theorem",
+   "line": 248,
+   "type": "\u2200 {p n : \u2115},\n  Singularity.RankOneReductionInDim p n \u2192\n    (\u2200 m < n, Singularity.LocalUniformizationInDim p m) \u2192\n      (\u2200 (r s : \u2115), r + s = n \u2192 1 \u2264 r \u2192 Singularity.LocalUniformizationCell p r s) \u2192\n        Singularity.LocalUniformizationInDim p n"
+  },
   "Singularity.localUniformizationInDim_one": {
    "axioms": [
     "Classical.choice",
@@ -65629,6 +66135,17 @@
    "kind": "theorem",
    "line": 173,
    "type": "\u2200 (p : \u2115), Singularity.LocalUniformizationInDim p 0"
+  },
+  "Singularity.localUniformizationRankOneAlgebraicInDim_iff_cells": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/LocalUniformizationCells.lean",
+   "kind": "theorem",
+   "line": 212,
+   "type": "\u2200 {p n : \u2115},\n  Singularity.LocalUniformizationRankOneAlgebraicInDim p n \u2194\n    \u2200 (r s : \u2115), r + s = n \u2192 1 \u2264 r \u2192 Singularity.LocalUniformizationCell p r s"
   },
   "Singularity.localUniformization_abhyankar": {
    "axioms": [
@@ -75291,6 +75808,39 @@
    "line": 482,
    "type": "\u2200 (p : \u2115) [inst : Fact (Nat.Prime p)] (b : RatFunc (ZMod p)), b ^ p \u2260 -RatFunc.X"
   },
+  "Singularity.rationalRank": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/LocalUniformizationCells.lean",
+   "kind": "def",
+   "line": 80,
+   "type": "{K : Type u_1} \u2192 [inst : Field K] \u2192 ValuationSubring K \u2192 Cardinal.{u_1}"
+  },
+  "Singularity.rationalRank_eq_rank_int": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/LocalUniformizationCells.lean",
+   "kind": "theorem",
+   "line": 91,
+   "type": "\u2200 {K : Type u_1} [inst : Field K] (V : ValuationSubring K),\n  Singularity.rationalRank V = Module.rank \u2124 (Additive V.ValueGroup\u02e3)"
+  },
+  "Singularity.rationalRank_ne_zero_of_ringKrullDim_eq_one": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/LocalUniformizationCells.lean",
+   "kind": "theorem",
+   "line": 119,
+   "type": "\u2200 {K : Type u_1} [inst : Field K] (V : ValuationSubring K), ringKrullDim \u21a5V = 1 \u2192 Singularity.rationalRank V \u2260 0"
+  },
   "Singularity.reesChartMap": {
    "axioms": [
     "Classical.choice",
@@ -75972,6 +76522,28 @@
    "kind": "theorem",
    "line": 357,
    "type": "\u2200 {K : Type u_1} {L : Type u_2} [inst : Field K] [inst_1 : Field L] [inst_2 : Algebra K L] {\u0393\u2080 : Type u_3}\n  {\u0393\u2081 : Type u_4} [inst_3 : LinearOrderedCommGroupWithZero \u0393\u2080] [inst_4 : LinearOrderedCommGroupWithZero \u0393\u2081]\n  (vK : Valuation K \u0393\u2080) (vL : Valuation L \u0393\u2081) [inst_5 : vK.HasExtension vL] {\u03b9 : Type u_5} {\u03ba : Type u_6} (x : \u03b9 \u2192 L\u02e3),\n  (LinearIndependent \u2124 fun i =>\n      Additive.ofMul\n        ((QuotientGroup.mk' (\u2191(Valuation.comap (algebraMap K L) vL)).valueGroup) ((Units.map \u2191vL) (x i)))) \u2192\n    \u2200 (y : \u03ba \u2192 \u21a5vL.valuationSubring),\n      (AlgebraicIndependent (IsLocalRing.ResidueField \u21a5vK.valuationSubring) fun j =>\n          (IsLocalRing.residue \u21a5vL.valuationSubring) (y j)) \u2192\n        Singularity.residueIntermediateField vK vL\n            (IntermediateField.adjoin K (Set.range (Sum.elim (fun i => \u2191(x i)) fun j => \u2191(y j)))) =\n          IntermediateField.adjoin (IsLocalRing.ResidueField \u21a5vK.valuationSubring)\n            (Set.range fun j => (IsLocalRing.residue \u21a5vL.valuationSubring) (y j))"
+  },
+  "Singularity.residueTrdeg": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/LocalUniformizationCells.lean",
+   "kind": "def",
+   "line": 87,
+   "type": "{K : Type u_1} \u2192\n  [inst : Field K] \u2192 (k : Type u_2) \u2192 [inst_1 : Field k] \u2192 (V : ValuationSubring K) \u2192 [Algebra k \u21a5V] \u2192 Cardinal.{u_1}"
+  },
+  "Singularity.residueTrdeg_eq_zero_iff": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/LocalUniformizationCells.lean",
+   "kind": "theorem",
+   "line": 98,
+   "type": "\u2200 {K : Type u_1} [inst : Field K] {k : Type u_2} [inst_1 : Field k] (V : ValuationSubring K) [inst_2 : Algebra k \u21a5V],\n  Singularity.residueTrdeg k V = 0 \u2194 Algebra.IsAlgebraic k (IsLocalRing.ResidueField \u21a5V)"
   },
   "Singularity.residue_aeval_eq_aeval_map_residue": {
    "axioms": [
