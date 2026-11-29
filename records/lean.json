@@ -4,7 +4,7 @@
   "record": "records/base-charzero.json"
  },
  "built": "2026-11-29",
- "commit": "1202855d36e3412e818dd877a48058f5f0ba0982",
+ "commit": "99da7f95b465509d917e076030afdb8094237c9e",
  "decls": {
   "Singularity.AffineLocalUniformizationInDim": {
    "axioms": [
@@ -3575,6 +3575,39 @@
    "line": 29,
    "type": "\u2200 {R : Type u} [inst : CommRing R] (t : Set R) (J : Ideal R),\n  Ideal.comap (Ideal.Quotient.mk (Ideal.span t)) (Ideal.map (Ideal.Quotient.mk (Ideal.span t)) J) = J \u2294 Ideal.span t"
   },
+  "Singularity.Algebra.comap_map_pow_localization_of_forall": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/RegularPrimePowers.lean",
+   "kind": "theorem",
+   "line": 214,
+   "type": "\u2200 {R : Type u} [inst : CommRing R] (P : Ideal R) [inst_1 : P.IsPrime] (n : \u2115),\n  (\u2200 s \u2209 P, \u2200 (a : R), s * a \u2208 P ^ n \u2192 a \u2208 P ^ n) \u2192\n    Ideal.comap (algebraMap R (Localization.AtPrime P)) (Ideal.map (algebraMap R (Localization.AtPrime P)) (P ^ n)) =\n      P ^ n"
+  },
+  "Singularity.Algebra.comap_map_pow_localization_of_isRegularLocalRing": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/RegularPrimePowers.lean",
+   "kind": "theorem",
+   "line": 224,
+   "type": "\u2200 {R : Type u} [inst : CommRing R] [IsRegularLocalRing R] (P : Ideal R) [inst_2 : P.IsPrime]\n  [IsRegularLocalRing (R \u29f8 P)] (n : \u2115),\n  Ideal.comap (algebraMap R (Localization.AtPrime P)) (Ideal.map (algebraMap R (Localization.AtPrime P)) (P ^ n)) =\n    P ^ n"
+  },
+  "Singularity.Algebra.comap_map_pow_localization_of_isRegularRing": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/RegularPrimePowers.lean",
+   "kind": "theorem",
+   "line": 298,
+   "type": "\u2200 {R : Type u} [inst : CommRing R] [IsRegularRing R] (P : Ideal R) [inst_2 : P.IsPrime] [IsRegularRing (R \u29f8 P)] (n : \u2115),\n  Ideal.comap (algebraMap R (Localization.AtPrime P)) (Ideal.map (algebraMap R (Localization.AtPrime P)) (P ^ n)) =\n    P ^ n"
+  },
   "Singularity.Algebra.constantCoeff_mem_sq_of_mem_sq": {
    "axioms": [
     "Classical.choice",
@@ -4523,6 +4556,17 @@
    "kind": "theorem",
    "line": 49,
    "type": "\u2200 (n : \u2115) (R : Type u) [inst : CommRing R] [inst_1 : IsRegularLocalRing R],\n  ringKrullDim R = \u2191n \u2192\n    \u2203 rs, rs.length = n \u2227 Ideal.ofList rs = IsLocalRing.maximalIdeal R \u2227 RingTheory.Sequence.IsRegular R rs"
+  },
+  "Singularity.Algebra.exists_isWeaklyRegular_ofList_eq_of_ringKrullDim_eq": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/RegularPrimePowers.lean",
+   "kind": "theorem",
+   "line": 118,
+   "type": "\u2200 (n : \u2115) (R : Type u) [inst : CommRing R] [inst_1 : IsRegularLocalRing R],\n  ringKrullDim R = \u2191n \u2192\n    \u2200 (P : Ideal R) [P.IsPrime] [IsRegularLocalRing (R \u29f8 P)],\n      \u2203 xs, Ideal.ofList xs = P \u2227 RingTheory.Sequence.IsWeaklyRegular R xs \u2227 \u2200 x \u2208 xs, x \u2208 IsLocalRing.maximalIdeal R"
   },
   "Singularity.Algebra.exists_length_quotient_add_le": {
    "axioms": [
@@ -9085,6 +9129,28 @@
    "line": 142,
    "type": "\u2200 (r : \u2115) (R : Type u) [inst : CommRing R] [inst_1 : IsLocalRing R] [IsNoetherianRing R] (rs : List R),\n  rs.length = r \u2192\n    RingTheory.Sequence.IsWeaklyRegular R rs \u2192\n      (\u2200 a \u2208 rs, a \u2208 IsLocalRing.maximalIdeal R) \u2192\n        \u2200 (z : R),\n          (\u2200 (y : R), z * y \u2208 Ideal.ofList rs \u2192 y \u2208 Ideal.ofList rs) \u2192\n            \u2200 (n : \u2115) (y : R), z * y \u2208 Ideal.ofList rs ^ n \u2192 y \u2208 Ideal.ofList rs ^ n"
   },
+  "Singularity.Algebra.mem_pow_of_mul_mem_of_isRegularLocalRing_quotient": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/RegularPrimePowers.lean",
+   "kind": "theorem",
+   "line": 195,
+   "type": "\u2200 {R : Type u} [inst : CommRing R] [IsRegularLocalRing R] (P : Ideal R) [P.IsPrime] [IsRegularLocalRing (R \u29f8 P)]\n  {s a : R}, s \u2209 P \u2192 \u2200 (n : \u2115), s * a \u2208 P ^ n \u2192 a \u2208 P ^ n"
+  },
+  "Singularity.Algebra.mem_pow_of_mul_mem_of_isRegularRing": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/RegularPrimePowers.lean",
+   "kind": "theorem",
+   "line": 232,
+   "type": "\u2200 {R : Type u} [inst : CommRing R] [IsRegularRing R] (P : Ideal R) [P.IsPrime] [IsRegularRing (R \u29f8 P)] {s a : R},\n  s \u2209 P \u2192 \u2200 (n : \u2115), s * a \u2208 P ^ n \u2192 a \u2208 P ^ n"
+  },
   "Singularity.Algebra.mem_pow_of_mul_mem_of_isWeaklyRegular": {
    "axioms": [
     "Classical.choice",
@@ -10578,6 +10644,17 @@
    "kind": "theorem",
    "line": 123,
    "type": "\u2200 {R : Type u} [inst : CommRing R] [inst_1 : IsLocalRing R] {x : R},\n  x \u2260 0 \u2192 (\u2200 y \u2208 IsLocalRing.maximalIdeal R, x * y = 0) \u2192 \u2200 [Nontrivial (R \u29f8 Ideal.span {x})], \u00acIsRegularLocalRing R"
+  },
+  "Singularity.Algebra.not_le_maximalIdeal_sq_of_isRegularLocalRing_quotient": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/RegularPrimePowers.lean",
+   "kind": "theorem",
+   "line": 46,
+   "type": "\u2200 {R : Type u} [inst : CommRing R] [inst_1 : IsRegularLocalRing R] {P : Ideal R} [IsRegularLocalRing (R \u29f8 P)],\n  P \u2260 \u22a5 \u2192 \u00acP \u2264 IsLocalRing.maximalIdeal R ^ 2"
   },
   "Singularity.Algebra.of_quotient_span_singleton": {
    "axioms": [
@@ -40076,6 +40153,1456 @@
    "kind": "def",
    "line": 264,
    "type": "\u2115 \u2192 \u2115 \u2192 (k : Type v) \u2192 [Field k] \u2192 Prop"
+  },
+  "Singularity.TwoRises.Poly": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/TwoRises.lean",
+   "kind": "def",
+   "line": 392,
+   "type": "Type"
+  },
+  "Singularity.TwoRises.Term": {
+   "axioms": [],
+   "file": "Singularity/Invariant/TwoRises.lean",
+   "kind": "inductive",
+   "line": 320,
+   "type": "Type"
+  },
+  "Singularity.TwoRises.Term.a": {
+   "axioms": [],
+   "file": "Singularity/Invariant/TwoRises.lean",
+   "kind": "def",
+   "line": 326,
+   "type": "Singularity.TwoRises.Term \u2192 \u2115"
+  },
+  "Singularity.TwoRises.Term.b": {
+   "axioms": [],
+   "file": "Singularity/Invariant/TwoRises.lean",
+   "kind": "def",
+   "line": 328,
+   "type": "Singularity.TwoRises.Term \u2192 \u2115"
+  },
+  "Singularity.TwoRises.Term.c": {
+   "axioms": [],
+   "file": "Singularity/Invariant/TwoRises.lean",
+   "kind": "def",
+   "line": 330,
+   "type": "Singularity.TwoRises.Term \u2192 \u2115"
+  },
+  "Singularity.TwoRises.Term.ctorIdx": {
+   "axioms": [],
+   "file": "Singularity/Invariant/TwoRises.lean",
+   "kind": "def",
+   "line": 0,
+   "type": "Singularity.TwoRises.Term \u2192 \u2115"
+  },
+  "Singularity.TwoRises.Term.eval": {
+   "axioms": [],
+   "file": "Singularity/Invariant/TwoRises.lean",
+   "kind": "def",
+   "line": 337,
+   "type": "{R : Type u_1} \u2192 [CommRing R] \u2192 Singularity.TwoRises.Term \u2192 R \u2192 R \u2192 R \u2192 R \u2192 R"
+  },
+  "Singularity.TwoRises.Term.eval_X": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/TwoRises.lean",
+   "kind": "theorem",
+   "line": 421,
+   "type": "\u2200 (m : Singularity.TwoRises.Term),\n  m.eval (MvPolynomial.X 0) (MvPolynomial.X 1) (MvPolynomial.X 2) (MvPolynomial.X 3) =\n    (MvPolynomial.monomial m.exp) \u2191m.n"
+  },
+  "Singularity.TwoRises.Term.exp": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/TwoRises.lean",
+   "kind": "def",
+   "line": 399,
+   "type": "Singularity.TwoRises.Term \u2192 Fin 4 \u2192\u2080 \u2115"
+  },
+  "Singularity.TwoRises.Term.exp_apply_three": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/TwoRises.lean",
+   "kind": "theorem",
+   "line": 426,
+   "type": "\u2200 (m : Singularity.TwoRises.Term), m.exp 3 = 6 - m.i"
+  },
+  "Singularity.TwoRises.Term.i": {
+   "axioms": [],
+   "file": "Singularity/Invariant/TwoRises.lean",
+   "kind": "def",
+   "line": 324,
+   "type": "Singularity.TwoRises.Term \u2192 \u2115"
+  },
+  "Singularity.TwoRises.Term.key": {
+   "axioms": [],
+   "file": "Singularity/Invariant/TwoRises.lean",
+   "kind": "def",
+   "line": 350,
+   "type": "Singularity.TwoRises.Term \u2192 \u2115 \u00d7 \u2115 \u00d7 \u2115 \u00d7 \u2115"
+  },
+  "Singularity.TwoRises.Term.key_eq_of_exp_eq": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/TwoRises.lean",
+   "kind": "theorem",
+   "line": 429,
+   "type": "\u2200 {m m' : Singularity.TwoRises.Term}, m.i \u2264 6 \u2192 m'.i \u2264 6 \u2192 m.exp = m'.exp \u2192 m.key = m'.key"
+  },
+  "Singularity.TwoRises.Term.live": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/TwoRises.lean",
+   "kind": "def",
+   "line": 354,
+   "type": "Singularity.TwoRises.Term \u2192 Bool"
+  },
+  "Singularity.TwoRises.Term.live_iff": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/TwoRises.lean",
+   "kind": "theorem",
+   "line": 382,
+   "type": "\u2200 (m : Singularity.TwoRises.Term), m.live = true \u2194 \u2191m.n \u2260 0"
+  },
+  "Singularity.TwoRises.Term.mk.inj": {
+   "axioms": [],
+   "file": "Singularity/Invariant/TwoRises.lean",
+   "kind": "theorem",
+   "line": 0,
+   "type": "\u2200 {i a b c : \u2115} {n : \u2124} {i_1 a_1 b_1 c_1 : \u2115} {n_1 : \u2124},\n  { i := i, a := a, b := b, c := c, n := n } = { i := i_1, a := a_1, b := b_1, c := c_1, n := n_1 } \u2192\n    i = i_1 \u2227 a = a_1 \u2227 b = b_1 \u2227 c = c_1 \u2227 n = n_1"
+  },
+  "Singularity.TwoRises.Term.mk.injEq": {
+   "axioms": [
+    "propext"
+   ],
+   "file": "Singularity/Invariant/TwoRises.lean",
+   "kind": "theorem",
+   "line": 0,
+   "type": "\u2200 (i a b c : \u2115) (n : \u2124) (i_1 a_1 b_1 c_1 : \u2115) (n_1 : \u2124),\n  ({ i := i, a := a, b := b, c := c, n := n } = { i := i_1, a := a_1, b := b_1, c := c_1, n := n_1 }) =\n    (i = i_1 \u2227 a = a_1 \u2227 b = b_1 \u2227 c = c_1 \u2227 n = n_1)"
+  },
+  "Singularity.TwoRises.Term.mk.sizeOf_spec": {
+   "axioms": [],
+   "file": "Singularity/Invariant/TwoRises.lean",
+   "kind": "theorem",
+   "line": 0,
+   "type": "\u2200 (i a b c : \u2115) (n : \u2124),\n  sizeOf { i := i, a := a, b := b, c := c, n := n } = 1 + sizeOf i + sizeOf a + sizeOf b + sizeOf c + sizeOf n"
+  },
+  "Singularity.TwoRises.Term.n": {
+   "axioms": [],
+   "file": "Singularity/Invariant/TwoRises.lean",
+   "kind": "def",
+   "line": 332,
+   "type": "Singularity.TwoRises.Term \u2192 \u2124"
+  },
+  "Singularity.TwoRises.Term.noConfusionType": {
+   "axioms": [],
+   "file": "Singularity/Invariant/TwoRises.lean",
+   "kind": "def",
+   "line": 0,
+   "type": "Sort u \u2192 Singularity.TwoRises.Term \u2192 Singularity.TwoRises.Term \u2192 Sort u"
+  },
+  "Singularity.TwoRises.Term.pt": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/TwoRises.lean",
+   "kind": "def",
+   "line": 404,
+   "type": "Singularity.TwoRises.Term \u2192 Singularity.SlopeData.Pt (Fin 3)"
+  },
+  "Singularity.TwoRises.Term.wdot": {
+   "axioms": [],
+   "file": "Singularity/Invariant/TwoRises.lean",
+   "kind": "def",
+   "line": 358,
+   "type": "Singularity.TwoRises.Term \u2192 \u2115 \u00d7 \u2115 \u00d7 \u2115 \u2192 \u2115"
+  },
+  "Singularity.TwoRises.branchData": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/TwoRises.lean",
+   "kind": "def",
+   "line": 1242,
+   "type": "\u2115 \u2192 Singularity.SlopeData.Data (Fin 3)"
+  },
+  "Singularity.TwoRises.branchData_two_rises": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/TwoRises.lean",
+   "kind": "theorem",
+   "line": 1263,
+   "type": "Singularity.SlopeData.IsRise Singularity.TwoRises.branchData 0 \u2227\n  \u00acSingularity.SlopeData.IsRise Singularity.TwoRises.branchData 1 \u2227\n    \u00acSingularity.SlopeData.IsRise Singularity.TwoRises.branchData 2 \u2227\n      \u00acSingularity.SlopeData.IsRise Singularity.TwoRises.branchData 3 \u2227\n        Singularity.SlopeData.IsRise Singularity.TwoRises.branchData 4"
+  },
+  "Singularity.TwoRises.dataOf_eq_zData": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/TwoRises.lean",
+   "kind": "theorem",
+   "line": 598,
+   "type": "\u2200 {\u0393 : Type u_1} {supp : \u0393 \u2192 Finset (Singularity.SlopeData.Pt (Fin 3))} {z : \u0393},\n  Singularity.SlopeData.IsPrepared supp Singularity.TwoRises.dataWeights z \u2192\n    \u2200 (E : Finset (Fin 3)), Singularity.SlopeData.dataOf supp E = Singularity.TwoRises.zData (supp z) E"
+  },
+  "Singularity.TwoRises.dataWeights": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/TwoRises.lean",
+   "kind": "def",
+   "line": 594,
+   "type": "Set (Fin 3 \u2192 \u211d)"
+  },
+  "Singularity.TwoRises.evalTerms": {
+   "axioms": [],
+   "file": "Singularity/Invariant/TwoRises.lean",
+   "kind": "def",
+   "line": 346,
+   "type": "{R : Type u_1} \u2192 [CommRing R] \u2192 List Singularity.TwoRises.Term \u2192 R \u2192 R \u2192 R \u2192 R \u2192 R"
+  },
+  "Singularity.TwoRises.germF": {
+   "axioms": [],
+   "file": "Singularity/Invariant/TwoRises.lean",
+   "kind": "def",
+   "line": 85,
+   "type": "{R : Type u_1} \u2192 [CommRing R] \u2192 R \u2192 R \u2192 R \u2192 R"
+  },
+  "Singularity.TwoRises.germN": {
+   "axioms": [
+    "propext"
+   ],
+   "file": "Singularity/Invariant/TwoRises.lean",
+   "kind": "def",
+   "line": 109,
+   "type": "{R : Type u_1} \u2192 [CommRing R] \u2192 R \u2192 R \u2192 R \u2192 R \u2192 R"
+  },
+  "Singularity.TwoRises.germN_divisorial": {
+   "axioms": [
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/TwoRises.lean",
+   "kind": "theorem",
+   "line": 266,
+   "type": "\u2200 {R : Type u_1} [inst : CommRing R] [CharP R 3] (y\u2080 y\u2081 y\u2082 z : R),\n  Singularity.TwoRises.germN y\u2080 y\u2081 y\u2082 (y\u2080 * z) = y\u2080 ^ 6 * Singularity.TwoRises.germN\u2080 y\u2080 y\u2081 y\u2082 z"
+  },
+  "Singularity.TwoRises.germN_eq_termsN": {
+   "axioms": [
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/TwoRises.lean",
+   "kind": "theorem",
+   "line": 936,
+   "type": "\u2200 {R : Type u_1} [inst : CommRing R] (y\u2080 y\u2081 y\u2082 Z : R),\n  Singularity.TwoRises.germN y\u2080 y\u2081 y\u2082 Z = Singularity.TwoRises.evalTerms Singularity.TwoRises.termsN y\u2080 y\u2081 y\u2082 Z"
+  },
+  "Singularity.TwoRises.germNu": {
+   "axioms": [
+    "propext"
+   ],
+   "file": "Singularity/Invariant/TwoRises.lean",
+   "kind": "def",
+   "line": 101,
+   "type": "{R : Type u_1} \u2192 [CommRing R] \u2192 R \u2192 R \u2192 R \u2192 R \u2192 R"
+  },
+  "Singularity.TwoRises.germNu_one_add": {
+   "axioms": [
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/TwoRises.lean",
+   "kind": "theorem",
+   "line": 195,
+   "type": "\u2200 {R : Type u_1} [inst : CommRing R] (y\u2080 y\u2081 y\u2082 Z : R),\n  Singularity.TwoRises.germNu y\u2080 y\u2081 (1 + y\u2082) Z = Singularity.TwoRises.germN y\u2080 y\u2081 y\u2082 Z"
+  },
+  "Singularity.TwoRises.germNz": {
+   "axioms": [
+    "propext"
+   ],
+   "file": "Singularity/Invariant/TwoRises.lean",
+   "kind": "def",
+   "line": 95,
+   "type": "{R : Type u_1} \u2192 [CommRing R] \u2192 R \u2192 R \u2192 R \u2192 R \u2192 R"
+  },
+  "Singularity.TwoRises.germNz_eq_termsNz": {
+   "axioms": [
+    "propext"
+   ],
+   "file": "Singularity/Invariant/TwoRises.lean",
+   "kind": "theorem",
+   "line": 928,
+   "type": "\u2200 {R : Type u_1} [inst : CommRing R] (y\u2080 y\u2081 y\u2082 z : R),\n  Singularity.TwoRises.germNz y\u2080 y\u2081 (1 + y\u2082) z = Singularity.TwoRises.evalTerms Singularity.TwoRises.termsNz y\u2080 y\u2081 y\u2082 z"
+  },
+  "Singularity.TwoRises.germNz_translate": {
+   "axioms": [
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/TwoRises.lean",
+   "kind": "theorem",
+   "line": 242,
+   "type": "\u2200 {R : Type u_1} [inst : CommRing R] [CharP R 3] (y\u2080 y\u2081 u Z : R),\n  Singularity.TwoRises.germNz y\u2080 y\u2081 u (Z - y\u2080 * y\u2081) = Singularity.TwoRises.germNu y\u2080 y\u2081 u Z"
+  },
+  "Singularity.TwoRises.germN\u2080": {
+   "axioms": [
+    "propext"
+   ],
+   "file": "Singularity/Invariant/TwoRises.lean",
+   "kind": "def",
+   "line": 118,
+   "type": "{R : Type u_1} \u2192 [CommRing R] \u2192 R \u2192 R \u2192 R \u2192 R \u2192 R"
+  },
+  "Singularity.TwoRises.germN\u2080_chart": {
+   "axioms": [
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/TwoRises.lean",
+   "kind": "theorem",
+   "line": 273,
+   "type": "\u2200 {R : Type u_1} [inst : CommRing R] [CharP R 3] (y\u2080 y\u2081 y\u2082 z : R),\n  Singularity.TwoRises.germN\u2080 y\u2080 (y\u2080 * y\u2081) (y\u2080 * y\u2082) (y\u2080 * z) = y\u2080 ^ 6 * Singularity.TwoRises.germN\u2081 y\u2080 y\u2081 y\u2082 z"
+  },
+  "Singularity.TwoRises.germN\u2080_eq_termsN\u2080": {
+   "axioms": [
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/TwoRises.lean",
+   "kind": "theorem",
+   "line": 943,
+   "type": "\u2200 {R : Type u_1} [inst : CommRing R] (y\u2080 y\u2081 y\u2082 z : R),\n  Singularity.TwoRises.germN\u2080 y\u2080 y\u2081 y\u2082 z = Singularity.TwoRises.evalTerms Singularity.TwoRises.termsN\u2080 y\u2080 y\u2081 y\u2082 z"
+  },
+  "Singularity.TwoRises.germN\u2081": {
+   "axioms": [
+    "propext"
+   ],
+   "file": "Singularity/Invariant/TwoRises.lean",
+   "kind": "def",
+   "line": 126,
+   "type": "{R : Type u_1} \u2192 [CommRing R] \u2192 R \u2192 R \u2192 R \u2192 R \u2192 R"
+  },
+  "Singularity.TwoRises.germN\u2081_chart": {
+   "axioms": [
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/TwoRises.lean",
+   "kind": "theorem",
+   "line": 201,
+   "type": "\u2200 {R : Type u_1} [inst : CommRing R] (y\u2080 y\u2081 y\u2082 z : R),\n  Singularity.TwoRises.germN\u2081 (y\u2082 * y\u2080) (y\u2082 * y\u2081) y\u2082 (y\u2082 * z) = y\u2082 ^ 6 * Singularity.TwoRises.germN\u2082 y\u2080 y\u2081 y\u2082 z"
+  },
+  "Singularity.TwoRises.germN\u2081_eq_termsN\u2081": {
+   "axioms": [
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/TwoRises.lean",
+   "kind": "theorem",
+   "line": 950,
+   "type": "\u2200 {R : Type u_1} [inst : CommRing R] (y\u2080 y\u2081 y\u2082 z : R),\n  Singularity.TwoRises.germN\u2081 y\u2080 y\u2081 y\u2082 z = Singularity.TwoRises.evalTerms Singularity.TwoRises.termsN\u2081 y\u2080 y\u2081 y\u2082 z"
+  },
+  "Singularity.TwoRises.germN\u2082": {
+   "axioms": [
+    "propext"
+   ],
+   "file": "Singularity/Invariant/TwoRises.lean",
+   "kind": "def",
+   "line": 134,
+   "type": "{R : Type u_1} \u2192 [CommRing R] \u2192 R \u2192 R \u2192 R \u2192 R \u2192 R"
+  },
+  "Singularity.TwoRises.germN\u2082_chart": {
+   "axioms": [
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/TwoRises.lean",
+   "kind": "theorem",
+   "line": 307,
+   "type": "\u2200 {R : Type u_1} [inst : CommRing R] [CharP R 3] (y\u2080 w\u2081 v Z : R),\n  Singularity.TwoRises.germN\u2082 y\u2080 (y\u2080 * w\u2081) (y\u2080 * v) (y\u2080 * (Z - 2 * y\u2080 * w\u2081)) =\n    y\u2080 ^ 6 * Singularity.TwoRises.germN\u2083 y\u2080 w\u2081 v Z"
+  },
+  "Singularity.TwoRises.germN\u2082_chart_pre": {
+   "axioms": [
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/TwoRises.lean",
+   "kind": "theorem",
+   "line": 208,
+   "type": "\u2200 {R : Type u_1} [inst : CommRing R] (y\u2080 w\u2081 v z : R),\n  Singularity.TwoRises.germN\u2082 y\u2080 (y\u2080 * w\u2081) (y\u2080 * v) (y\u2080 * z) = y\u2080 ^ 6 * Singularity.TwoRises.germN\u2083z y\u2080 w\u2081 v z"
+  },
+  "Singularity.TwoRises.germN\u2082_eq_termsN\u2082": {
+   "axioms": [
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/TwoRises.lean",
+   "kind": "theorem",
+   "line": 957,
+   "type": "\u2200 {R : Type u_1} [inst : CommRing R] (y\u2080 y\u2081 y\u2082 z : R),\n  Singularity.TwoRises.germN\u2082 y\u2080 y\u2081 y\u2082 z = Singularity.TwoRises.evalTerms Singularity.TwoRises.termsN\u2082 y\u2080 y\u2081 y\u2082 z"
+  },
+  "Singularity.TwoRises.germN\u2083": {
+   "axioms": [
+    "propext"
+   ],
+   "file": "Singularity/Invariant/TwoRises.lean",
+   "kind": "def",
+   "line": 166,
+   "type": "{R : Type u_1} \u2192 [CommRing R] \u2192 R \u2192 R \u2192 R \u2192 R \u2192 R"
+  },
+  "Singularity.TwoRises.germN\u2083_eq_termsN\u2083One": {
+   "axioms": [
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/TwoRises.lean",
+   "kind": "theorem",
+   "line": 983,
+   "type": "\u2200 {R : Type u_1} [inst : CommRing R] (y\u2080 w\u2081 w\u2082 Z : R),\n  Singularity.TwoRises.germN\u2083 y\u2080 w\u2081 (1 + w\u2082) Z =\n    Singularity.TwoRises.evalTerms Singularity.TwoRises.termsN\u2083One y\u2080 w\u2081 w\u2082 Z"
+  },
+  "Singularity.TwoRises.germN\u2083_eq_termsN\u2083Two": {
+   "axioms": [
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/TwoRises.lean",
+   "kind": "theorem",
+   "line": 992,
+   "type": "\u2200 {R : Type u_1} [inst : CommRing R] (y\u2080 w\u2081 w\u2082 Z : R),\n  Singularity.TwoRises.germN\u2083 y\u2080 w\u2081 (2 + w\u2082) Z =\n    Singularity.TwoRises.evalTerms Singularity.TwoRises.termsN\u2083Two y\u2080 w\u2081 w\u2082 Z"
+  },
+  "Singularity.TwoRises.germN\u2083z": {
+   "axioms": [
+    "propext"
+   ],
+   "file": "Singularity/Invariant/TwoRises.lean",
+   "kind": "def",
+   "line": 145,
+   "type": "{R : Type u_1} \u2192 [CommRing R] \u2192 R \u2192 R \u2192 R \u2192 R \u2192 R"
+  },
+  "Singularity.TwoRises.germN\u2083z_eq_termsN\u2083zOne": {
+   "axioms": [
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/TwoRises.lean",
+   "kind": "theorem",
+   "line": 965,
+   "type": "\u2200 {R : Type u_1} [inst : CommRing R] (y\u2080 w\u2081 w\u2082 z : R),\n  Singularity.TwoRises.germN\u2083z y\u2080 w\u2081 (1 + w\u2082) z =\n    Singularity.TwoRises.evalTerms Singularity.TwoRises.termsN\u2083zOne y\u2080 w\u2081 w\u2082 z"
+  },
+  "Singularity.TwoRises.germN\u2083z_eq_termsN\u2083zTwo": {
+   "axioms": [
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/TwoRises.lean",
+   "kind": "theorem",
+   "line": 974,
+   "type": "\u2200 {R : Type u_1} [inst : CommRing R] (y\u2080 w\u2081 w\u2082 z : R),\n  Singularity.TwoRises.germN\u2083z y\u2080 w\u2081 (2 + w\u2082) z =\n    Singularity.TwoRises.evalTerms Singularity.TwoRises.termsN\u2083zTwo y\u2080 w\u2081 w\u2082 z"
+  },
+  "Singularity.TwoRises.germN\u2083z_translate": {
+   "axioms": [
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/TwoRises.lean",
+   "kind": "theorem",
+   "line": 282,
+   "type": "\u2200 {R : Type u_1} [inst : CommRing R] [CharP R 3] (y\u2080 w\u2081 v Z : R),\n  Singularity.TwoRises.germN\u2083z y\u2080 w\u2081 v (Z - 2 * y\u2080 * w\u2081) = Singularity.TwoRises.germN\u2083 y\u2080 w\u2081 v Z"
+  },
+  "Singularity.TwoRises.germR\u2086": {
+   "axioms": [
+    "propext"
+   ],
+   "file": "Singularity/Invariant/TwoRises.lean",
+   "kind": "def",
+   "line": 157,
+   "type": "{R : Type u_1} \u2192 [CommRing R] \u2192 R \u2192 R \u2192 R \u2192 R"
+  },
+  "Singularity.TwoRises.germW": {
+   "axioms": [],
+   "file": "Singularity/Invariant/TwoRises.lean",
+   "kind": "def",
+   "line": 89,
+   "type": "{R : Type u_1} \u2192 [CommRing R] \u2192 R \u2192 R \u2192 R \u2192 R \u2192 R"
+  },
+  "Singularity.TwoRises.germW_chart": {
+   "axioms": [
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/TwoRises.lean",
+   "kind": "theorem",
+   "line": 252,
+   "type": "\u2200 {R : Type u_1} [inst : CommRing R] [CharP R 3] (y\u2080 y\u2081 u Z : R),\n  Singularity.TwoRises.germW y\u2080 (y\u2080 * y\u2081) (y\u2080 * u) (y\u2080 * (Z - y\u2080 * y\u2081)) = y\u2080 ^ 6 * Singularity.TwoRises.germNu y\u2080 y\u2081 u Z"
+  },
+  "Singularity.TwoRises.germW_chart_N": {
+   "axioms": [
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/TwoRises.lean",
+   "kind": "theorem",
+   "line": 260,
+   "type": "\u2200 {R : Type u_1} [inst : CommRing R] [CharP R 3] (y\u2080 y\u2081 y\u2082 Z : R),\n  Singularity.TwoRises.germW y\u2080 (y\u2080 * y\u2081) (y\u2080 * (1 + y\u2082)) (y\u2080 * (Z - y\u2080 * y\u2081)) =\n    y\u2080 ^ 6 * Singularity.TwoRises.germN y\u2080 y\u2081 y\u2082 Z"
+  },
+  "Singularity.TwoRises.germW_chart_pre": {
+   "axioms": [
+    "propext"
+   ],
+   "file": "Singularity/Invariant/TwoRises.lean",
+   "kind": "theorem",
+   "line": 188,
+   "type": "\u2200 {R : Type u_1} [inst : CommRing R] (y\u2080 y\u2081 u z : R),\n  Singularity.TwoRises.germW y\u2080 (y\u2080 * y\u2081) (y\u2080 * u) (y\u2080 * z) = y\u2080 ^ 6 * Singularity.TwoRises.germNz y\u2080 y\u2081 u z"
+  },
+  "Singularity.TwoRises.germW_eq_terms\u03be\u2080": {
+   "axioms": [
+    "propext"
+   ],
+   "file": "Singularity/Invariant/TwoRises.lean",
+   "kind": "theorem",
+   "line": 921,
+   "type": "\u2200 {R : Type u_1} [inst : CommRing R] (x\u2080 x\u2081 x\u2082 z : R),\n  Singularity.TwoRises.germW x\u2080 x\u2081 x\u2082 z = Singularity.TwoRises.evalTerms Singularity.TwoRises.terms\u03be\u2080 x\u2080 x\u2081 x\u2082 z"
+  },
+  "Singularity.TwoRises.instDecidableEqTerm": {
+   "axioms": [],
+   "file": "Singularity/Invariant/TwoRises.lean",
+   "kind": "def",
+   "line": 333,
+   "type": "DecidableEq Singularity.TwoRises.Term"
+  },
+  "Singularity.TwoRises.instDecidableEqTerm.decEq": {
+   "axioms": [],
+   "file": "Singularity/Invariant/TwoRises.lean",
+   "kind": "def",
+   "line": 333,
+   "type": "(x x_1 : Singularity.TwoRises.Term) \u2192 Decidable (x = x_1)"
+  },
+  "Singularity.TwoRises.keysDistinct": {
+   "axioms": [],
+   "file": "Singularity/Invariant/TwoRises.lean",
+   "kind": "def",
+   "line": 362,
+   "type": "List Singularity.TwoRises.Term \u2192 Bool"
+  },
+  "Singularity.TwoRises.keysDistinct.eq_def": {
+   "axioms": [],
+   "file": "Singularity/Invariant/TwoRises.lean",
+   "kind": "theorem",
+   "line": 0,
+   "type": "\u2200 (x : List Singularity.TwoRises.Term),\n  Singularity.TwoRises.keysDistinct x =\n    match x with\n    | [] => true\n    | m :: L => (L.all fun m' => m.key != m'.key) && Singularity.TwoRises.keysDistinct L"
+  },
+  "Singularity.TwoRises.level": {
+   "axioms": [],
+   "file": "Singularity/Invariant/TwoRises.lean",
+   "kind": "def",
+   "line": 377,
+   "type": "List Singularity.TwoRises.Term \u2192 \u2115 \u2192 \u2115 \u2192 List Singularity.TwoRises.Term"
+  },
+  "Singularity.TwoRises.phiCheck": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/TwoRises.lean",
+   "kind": "def",
+   "line": 371,
+   "type": "List Singularity.TwoRises.Term \u2192 \u2115 \u00d7 \u2115 \u00d7 \u2115 \u2192 \u2115 \u2192 \u2115 \u2192 Bool"
+  },
+  "Singularity.TwoRises.phi_Nz": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/TwoRises.lean",
+   "kind": "theorem",
+   "line": 1079,
+   "type": "Singularity.SlopeData.phi (Singularity.TwoRises.ptsOf Singularity.TwoRises.polyNz) 1 = 2"
+  },
+  "Singularity.TwoRises.phi_N\u2083z_one": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/TwoRises.lean",
+   "kind": "theorem",
+   "line": 1097,
+   "type": "Singularity.SlopeData.phi (Singularity.TwoRises.ptsOf (Singularity.TwoRises.polyN\u2083z 1)) 1 = 2"
+  },
+  "Singularity.TwoRises.phi_N\u2083z_two": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/TwoRises.lean",
+   "kind": "theorem",
+   "line": 1102,
+   "type": "Singularity.SlopeData.phi (Singularity.TwoRises.ptsOf (Singularity.TwoRises.polyN\u2083z 2)) 1 = 2"
+  },
+  "Singularity.TwoRises.phi_suppOf": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/TwoRises.lean",
+   "kind": "theorem",
+   "line": 545,
+   "type": "\u2200 {L : List Singularity.TwoRises.Term},\n  Singularity.TwoRises.wellFormed L = true \u2192\n    \u2200 {w : \u2115 \u00d7 \u2115 \u00d7 \u2115} {p q : \u2115} {t : \u211d},\n      Singularity.TwoRises.phiCheck L w p q = true \u2192\n        \u2191p / \u2191q = t \u2192 Singularity.SlopeData.phi (Singularity.TwoRises.suppOf L) (Singularity.TwoRises.toW w) = t"
+  },
+  "Singularity.TwoRises.polyN": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/TwoRises.lean",
+   "kind": "def",
+   "line": 1012,
+   "type": "Singularity.TwoRises.Poly"
+  },
+  "Singularity.TwoRises.polyNz": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/TwoRises.lean",
+   "kind": "def",
+   "line": 1009,
+   "type": "Singularity.TwoRises.Poly"
+  },
+  "Singularity.TwoRises.polyN\u2080": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/TwoRises.lean",
+   "kind": "def",
+   "line": 1015,
+   "type": "Singularity.TwoRises.Poly"
+  },
+  "Singularity.TwoRises.polyN\u2081": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/TwoRises.lean",
+   "kind": "def",
+   "line": 1018,
+   "type": "Singularity.TwoRises.Poly"
+  },
+  "Singularity.TwoRises.polyN\u2082": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/TwoRises.lean",
+   "kind": "def",
+   "line": 1021,
+   "type": "Singularity.TwoRises.Poly"
+  },
+  "Singularity.TwoRises.polyN\u2083": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/TwoRises.lean",
+   "kind": "def",
+   "line": 1028,
+   "type": "ZMod 3 \u2192 Singularity.TwoRises.Poly"
+  },
+  "Singularity.TwoRises.polyN\u2083z": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/TwoRises.lean",
+   "kind": "def",
+   "line": 1024,
+   "type": "ZMod 3 \u2192 Singularity.TwoRises.Poly"
+  },
+  "Singularity.TwoRises.polyW": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/TwoRises.lean",
+   "kind": "def",
+   "line": 1006,
+   "type": "Singularity.TwoRises.Poly"
+  },
+  "Singularity.TwoRises.ptOfExp": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/TwoRises.lean",
+   "kind": "def",
+   "line": 408,
+   "type": "(Fin 4 \u2192\u2080 \u2115) \u2192 Singularity.SlopeData.Pt (Fin 3)"
+  },
+  "Singularity.TwoRises.ptOfExp_exp": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/TwoRises.lean",
+   "kind": "theorem",
+   "line": 488,
+   "type": "\u2200 {m : Singularity.TwoRises.Term}, m.i \u2264 6 \u2192 Singularity.TwoRises.ptOfExp m.exp = m.pt"
+  },
+  "Singularity.TwoRises.ptsOf": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/TwoRises.lean",
+   "kind": "def",
+   "line": 412,
+   "type": "Singularity.TwoRises.Poly \u2192 Finset (Singularity.SlopeData.Pt (Fin 3))"
+  },
+  "Singularity.TwoRises.ptsOf_polyN": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/TwoRises.lean",
+   "kind": "theorem",
+   "line": 1039,
+   "type": "Singularity.TwoRises.ptsOf Singularity.TwoRises.polyN = Singularity.TwoRises.suppOf Singularity.TwoRises.termsN"
+  },
+  "Singularity.TwoRises.ptsOf_polyNz": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/TwoRises.lean",
+   "kind": "theorem",
+   "line": 1035,
+   "type": "Singularity.TwoRises.ptsOf Singularity.TwoRises.polyNz = Singularity.TwoRises.suppOf Singularity.TwoRises.termsNz"
+  },
+  "Singularity.TwoRises.ptsOf_polyN\u2080": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/TwoRises.lean",
+   "kind": "theorem",
+   "line": 1043,
+   "type": "Singularity.TwoRises.ptsOf Singularity.TwoRises.polyN\u2080 = Singularity.TwoRises.suppOf Singularity.TwoRises.termsN\u2080"
+  },
+  "Singularity.TwoRises.ptsOf_polyN\u2081": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/TwoRises.lean",
+   "kind": "theorem",
+   "line": 1047,
+   "type": "Singularity.TwoRises.ptsOf Singularity.TwoRises.polyN\u2081 = Singularity.TwoRises.suppOf Singularity.TwoRises.termsN\u2081"
+  },
+  "Singularity.TwoRises.ptsOf_polyN\u2082": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/TwoRises.lean",
+   "kind": "theorem",
+   "line": 1051,
+   "type": "Singularity.TwoRises.ptsOf Singularity.TwoRises.polyN\u2082 = Singularity.TwoRises.suppOf Singularity.TwoRises.termsN\u2082"
+  },
+  "Singularity.TwoRises.ptsOf_polyN\u2083_one": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/TwoRises.lean",
+   "kind": "theorem",
+   "line": 1063,
+   "type": "Singularity.TwoRises.ptsOf (Singularity.TwoRises.polyN\u2083 1) = Singularity.TwoRises.suppOf Singularity.TwoRises.termsN\u2083One"
+  },
+  "Singularity.TwoRises.ptsOf_polyN\u2083_two": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/TwoRises.lean",
+   "kind": "theorem",
+   "line": 1067,
+   "type": "Singularity.TwoRises.ptsOf (Singularity.TwoRises.polyN\u2083 2) = Singularity.TwoRises.suppOf Singularity.TwoRises.termsN\u2083Two"
+  },
+  "Singularity.TwoRises.ptsOf_polyN\u2083z_one": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/TwoRises.lean",
+   "kind": "theorem",
+   "line": 1055,
+   "type": "Singularity.TwoRises.ptsOf (Singularity.TwoRises.polyN\u2083z 1) =\n  Singularity.TwoRises.suppOf Singularity.TwoRises.termsN\u2083zOne"
+  },
+  "Singularity.TwoRises.ptsOf_polyN\u2083z_two": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/TwoRises.lean",
+   "kind": "theorem",
+   "line": 1059,
+   "type": "Singularity.TwoRises.ptsOf (Singularity.TwoRises.polyN\u2083z 2) =\n  Singularity.TwoRises.suppOf Singularity.TwoRises.termsN\u2083zTwo"
+  },
+  "Singularity.TwoRises.ptsOf_polyW": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/TwoRises.lean",
+   "kind": "theorem",
+   "line": 1031,
+   "type": "Singularity.TwoRises.ptsOf Singularity.TwoRises.polyW = Singularity.TwoRises.suppOf Singularity.TwoRises.terms\u03be\u2080"
+  },
+  "Singularity.TwoRises.ptsOf_toPoly": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/TwoRises.lean",
+   "kind": "theorem",
+   "line": 495,
+   "type": "\u2200 {L : List Singularity.TwoRises.Term},\n  Singularity.TwoRises.wellFormed L = true \u2192\n    Singularity.TwoRises.ptsOf (Singularity.TwoRises.toPoly L) = Singularity.TwoRises.suppOf L"
+  },
+  "Singularity.TwoRises.rise_N\u2082_N\u2083": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/TwoRises.lean",
+   "kind": "theorem",
+   "line": 1257,
+   "type": "\u2200 {l : ZMod 3},\n  l \u2260 0 \u2192\n    (Singularity.TwoRises.zData (Singularity.TwoRises.ptsOf Singularity.TwoRises.polyN\u2082) {0, 2}).\u03c9 <\n      (Singularity.TwoRises.zData (Singularity.TwoRises.ptsOf (Singularity.TwoRises.polyN\u2083 l)) {0}).\u03c9"
+  },
+  "Singularity.TwoRises.rise_N\u2082_of_isPrepared": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/TwoRises.lean",
+   "kind": "theorem",
+   "line": 1285,
+   "type": "\u2200 {\u0393 : Type u_1} {\u0393' : Type u_2} {supp : \u0393 \u2192 Finset (Singularity.SlopeData.Pt (Fin 3))}\n  {supp' : \u0393' \u2192 Finset (Singularity.SlopeData.Pt (Fin 3))} {z : \u0393} {z' : \u0393'} {l : ZMod 3},\n  l \u2260 0 \u2192\n    Singularity.SlopeData.IsPrepared supp Singularity.TwoRises.dataWeights z \u2192\n      Singularity.SlopeData.IsPrepared supp' Singularity.TwoRises.dataWeights z' \u2192\n        supp z = Singularity.TwoRises.ptsOf Singularity.TwoRises.polyN\u2082 \u2192\n          supp' z' = Singularity.TwoRises.ptsOf (Singularity.TwoRises.polyN\u2083 l) \u2192\n            (Singularity.SlopeData.dataOf supp {0, 2}).\u03c9 < (Singularity.SlopeData.dataOf supp' {0}).\u03c9"
+  },
+  "Singularity.TwoRises.rise_\u03be\u2080_N": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/TwoRises.lean",
+   "kind": "theorem",
+   "line": 1252,
+   "type": "(Singularity.TwoRises.zData (Singularity.TwoRises.ptsOf Singularity.TwoRises.polyW) {0, 2}).\u03c9 <\n  (Singularity.TwoRises.zData (Singularity.TwoRises.ptsOf Singularity.TwoRises.polyN) {0}).\u03c9"
+  },
+  "Singularity.TwoRises.rise_\u03be\u2080_of_isPrepared": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/TwoRises.lean",
+   "kind": "theorem",
+   "line": 1272,
+   "type": "\u2200 {\u0393 : Type u_1} {\u0393' : Type u_2} {supp : \u0393 \u2192 Finset (Singularity.SlopeData.Pt (Fin 3))}\n  {supp' : \u0393' \u2192 Finset (Singularity.SlopeData.Pt (Fin 3))} {z : \u0393} {z' : \u0393'},\n  Singularity.SlopeData.IsPrepared supp Singularity.TwoRises.dataWeights z \u2192\n    Singularity.SlopeData.IsPrepared supp' Singularity.TwoRises.dataWeights z' \u2192\n      supp z = Singularity.TwoRises.ptsOf Singularity.TwoRises.polyW \u2192\n        supp' z' = Singularity.TwoRises.ptsOf Singularity.TwoRises.polyN \u2192\n          (Singularity.SlopeData.dataOf supp {0, 2}).\u03c9 < (Singularity.SlopeData.dataOf supp' {0}).\u03c9"
+  },
+  "Singularity.TwoRises.sextic": {
+   "axioms": [],
+   "file": "Singularity/Invariant/TwoRises.lean",
+   "kind": "def",
+   "line": 81,
+   "type": "{R : Type u_1} \u2192 [CommRing R] \u2192 R \u2192 R \u2192 R \u2192 R \u2192 R \u2192 R"
+  },
+  "Singularity.TwoRises.sextic_chart": {
+   "axioms": [
+    "propext"
+   ],
+   "file": "Singularity/Invariant/TwoRises.lean",
+   "kind": "theorem",
+   "line": 180,
+   "type": "\u2200 {R : Type u_1} [inst : CommRing R] (t a\u2082 a\u2083 a\u2085 a\u2086 z : R),\n  Singularity.TwoRises.sextic (t ^ 2 * a\u2082) (t ^ 3 * a\u2083) (t ^ 5 * a\u2085) (t ^ 6 * a\u2086) (t * z) =\n    t ^ 6 * Singularity.TwoRises.sextic a\u2082 a\u2083 a\u2085 a\u2086 z"
+  },
+  "Singularity.TwoRises.sextic_translate": {
+   "axioms": [
+    "propext"
+   ],
+   "file": "Singularity/Invariant/TwoRises.lean",
+   "kind": "theorem",
+   "line": 229,
+   "type": "\u2200 {R : Type u_1} [inst : CommRing R] [CharP R 3] (a\u2082 a\u2083 a\u2085 a\u2086 c Z : R),\n  Singularity.TwoRises.sextic a\u2082 a\u2083 a\u2085 a\u2086 (Z + c) =\n    Singularity.TwoRises.sextic a\u2082 (a\u2083 + a\u2082 * c + 2 * c ^ 3) (a\u2085 + a\u2082 * c ^ 3)\n      (a\u2086 + a\u2085 * c + a\u2083 * c ^ 3 + a\u2082 * c ^ 4 + c ^ 6) Z"
+  },
+  "Singularity.TwoRises.slope_pt": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/TwoRises.lean",
+   "kind": "theorem",
+   "line": 540,
+   "type": "\u2200 (w : \u2115 \u00d7 \u2115 \u00d7 \u2115) (m : Singularity.TwoRises.Term),\n  Singularity.SlopeData.slope (Singularity.TwoRises.toW w) m.pt = \u2191(m.wdot w) / \u2191m.i"
+  },
+  "Singularity.TwoRises.sq_sub_one_of_sq_eq_one": {
+   "axioms": [
+    "propext"
+   ],
+   "file": "Singularity/Invariant/TwoRises.lean",
+   "kind": "theorem",
+   "line": 215,
+   "type": "\u2200 {R : Type u_1} [inst : CommRing R] {l : R}, l ^ 2 = 1 \u2192 \u2200 (w\u2082 : R), (l + w\u2082) ^ 2 - 1 = 2 * l * w\u2082 + w\u2082 ^ 2"
+  },
+  "Singularity.TwoRises.sumTerms": {
+   "axioms": [],
+   "file": "Singularity/Invariant/TwoRises.lean",
+   "kind": "def",
+   "line": 341,
+   "type": "{R : Type u_1} \u2192 [CommRing R] \u2192 R \u2192 R \u2192 R \u2192 R \u2192 List Singularity.TwoRises.Term \u2192 R"
+  },
+  "Singularity.TwoRises.sumTerms.eq_def": {
+   "axioms": [],
+   "file": "Singularity/Invariant/TwoRises.lean",
+   "kind": "theorem",
+   "line": 0,
+   "type": "\u2200 {R : Type u_1} [inst : CommRing R] (y\u2080 y\u2081 y\u2082 z : R) (x : List Singularity.TwoRises.Term),\n  Singularity.TwoRises.sumTerms y\u2080 y\u2081 y\u2082 z x =\n    match x with\n    | [] => 0\n    | m :: L => m.eval y\u2080 y\u2081 y\u2082 z + Singularity.TwoRises.sumTerms y\u2080 y\u2081 y\u2082 z L"
+  },
+  "Singularity.TwoRises.suppOf": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/TwoRises.lean",
+   "kind": "def",
+   "line": 417,
+   "type": "List Singularity.TwoRises.Term \u2192 Finset (Singularity.SlopeData.Pt (Fin 3))"
+  },
+  "Singularity.TwoRises.support_monomial_add": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/TwoRises.lean",
+   "kind": "theorem",
+   "line": 439,
+   "type": "\u2200 {e : Fin 4 \u2192\u2080 \u2115} {c : ZMod 3} {p : Singularity.TwoRises.Poly},\n  e \u2209 MvPolynomial.support p \u2192\n    ((MvPolynomial.monomial e) c + p).support =\n      if c = 0 then MvPolynomial.support p else insert e (MvPolynomial.support p)"
+  },
+  "Singularity.TwoRises.support_sumTerms": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/TwoRises.lean",
+   "kind": "theorem",
+   "line": 448,
+   "type": "\u2200 (L : List Singularity.TwoRises.Term),\n  (\u2200 m \u2208 L, m.i \u2264 6) \u2192\n    Singularity.TwoRises.keysDistinct L = true \u2192\n      (Singularity.TwoRises.sumTerms (MvPolynomial.X 0) (MvPolynomial.X 1) (MvPolynomial.X 2) (MvPolynomial.X 3)\n            L).support =\n        (List.map Singularity.TwoRises.Term.exp (List.filter Singularity.TwoRises.Term.live L)).toFinset"
+  },
+  "Singularity.TwoRises.support_toPoly": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/TwoRises.lean",
+   "kind": "theorem",
+   "line": 469,
+   "type": "\u2200 {L : List Singularity.TwoRises.Term},\n  Singularity.TwoRises.wellFormed L = true \u2192\n    MvPolynomial.support (Singularity.TwoRises.toPoly L) =\n      insert (fun\u2080 | 3 => 6)\n        (List.map Singularity.TwoRises.Term.exp (List.filter Singularity.TwoRises.Term.live L)).toFinset"
+  },
+  "Singularity.TwoRises.termsN": {
+   "axioms": [],
+   "file": "Singularity/Invariant/TwoRises.lean",
+   "kind": "def",
+   "line": 631,
+   "type": "List Singularity.TwoRises.Term"
+  },
+  "Singularity.TwoRises.termsNz": {
+   "axioms": [],
+   "file": "Singularity/Invariant/TwoRises.lean",
+   "kind": "def",
+   "line": 620,
+   "type": "List Singularity.TwoRises.Term"
+  },
+  "Singularity.TwoRises.termsN\u2080": {
+   "axioms": [],
+   "file": "Singularity/Invariant/TwoRises.lean",
+   "kind": "def",
+   "line": 643,
+   "type": "List Singularity.TwoRises.Term"
+  },
+  "Singularity.TwoRises.termsN\u2081": {
+   "axioms": [],
+   "file": "Singularity/Invariant/TwoRises.lean",
+   "kind": "def",
+   "line": 655,
+   "type": "List Singularity.TwoRises.Term"
+  },
+  "Singularity.TwoRises.termsN\u2082": {
+   "axioms": [],
+   "file": "Singularity/Invariant/TwoRises.lean",
+   "kind": "def",
+   "line": 667,
+   "type": "List Singularity.TwoRises.Term"
+  },
+  "Singularity.TwoRises.termsN\u2083One": {
+   "axioms": [],
+   "file": "Singularity/Invariant/TwoRises.lean",
+   "kind": "def",
+   "line": 776,
+   "type": "List Singularity.TwoRises.Term"
+  },
+  "Singularity.TwoRises.termsN\u2083Two": {
+   "axioms": [],
+   "file": "Singularity/Invariant/TwoRises.lean",
+   "kind": "def",
+   "line": 844,
+   "type": "List Singularity.TwoRises.Term"
+  },
+  "Singularity.TwoRises.termsN\u2083zOne": {
+   "axioms": [],
+   "file": "Singularity/Invariant/TwoRises.lean",
+   "kind": "def",
+   "line": 679,
+   "type": "List Singularity.TwoRises.Term"
+  },
+  "Singularity.TwoRises.termsN\u2083zTwo": {
+   "axioms": [],
+   "file": "Singularity/Invariant/TwoRises.lean",
+   "kind": "def",
+   "line": 726,
+   "type": "List Singularity.TwoRises.Term"
+  },
+  "Singularity.TwoRises.terms\u03be\u2080": {
+   "axioms": [],
+   "file": "Singularity/Invariant/TwoRises.lean",
+   "kind": "def",
+   "line": 613,
+   "type": "List Singularity.TwoRises.Term"
+  },
+  "Singularity.TwoRises.toPoly": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/TwoRises.lean",
+   "kind": "def",
+   "line": 395,
+   "type": "List Singularity.TwoRises.Term \u2192 Singularity.TwoRises.Poly"
+  },
+  "Singularity.TwoRises.toW": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/TwoRises.lean",
+   "kind": "def",
+   "line": 520,
+   "type": "\u2115 \u00d7 \u2115 \u00d7 \u2115 \u2192 Fin 3 \u2192 \u211d"
+  },
+  "Singularity.TwoRises.toW_e\u2080": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/TwoRises.lean",
+   "kind": "theorem",
+   "line": 528,
+   "type": "Singularity.TwoRises.toW (1, 0, 0) = Pi.single 0 1"
+  },
+  "Singularity.TwoRises.toW_e\u2081": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/TwoRises.lean",
+   "kind": "theorem",
+   "line": 532,
+   "type": "Singularity.TwoRises.toW (0, 1, 0) = Pi.single 1 1"
+  },
+  "Singularity.TwoRises.toW_e\u2082": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/TwoRises.lean",
+   "kind": "theorem",
+   "line": 536,
+   "type": "Singularity.TwoRises.toW (0, 0, 1) = Pi.single 2 1"
+  },
+  "Singularity.TwoRises.toW_one": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/TwoRises.lean",
+   "kind": "theorem",
+   "line": 524,
+   "type": "Singularity.TwoRises.toW (1, 1, 1) = 1"
+  },
+  "Singularity.TwoRises.vertex_Nz": {
+   "axioms": [
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/TwoRises.lean",
+   "kind": "theorem",
+   "line": 1084,
+   "type": "\u2200 {R : Type u_1} [inst : CommRing R] [CharP R 3] (y\u2080 y\u2081 y\u2082 z : R),\n  Singularity.TwoRises.evalTerms (Singularity.TwoRises.level Singularity.TwoRises.termsNz 2 1) y\u2080 y\u2081 y\u2082 z =\n    (z + y\u2080 * y\u2081) ^ 6"
+  },
+  "Singularity.TwoRises.vertex_N\u2083z_one": {
+   "axioms": [
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/TwoRises.lean",
+   "kind": "theorem",
+   "line": 1107,
+   "type": "\u2200 {R : Type u_1} [inst : CommRing R] [CharP R 3] (y\u2080 w\u2081 w\u2082 z : R),\n  Singularity.TwoRises.evalTerms (Singularity.TwoRises.level Singularity.TwoRises.termsN\u2083zOne 2 1) y\u2080 w\u2081 w\u2082 z =\n    (z + 2 * y\u2080 * w\u2081) ^ 6"
+  },
+  "Singularity.TwoRises.vertex_N\u2083z_two": {
+   "axioms": [
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/TwoRises.lean",
+   "kind": "theorem",
+   "line": 1120,
+   "type": "\u2200 {R : Type u_1} [inst : CommRing R] [CharP R 3] (y\u2080 w\u2081 w\u2082 z : R),\n  Singularity.TwoRises.evalTerms (Singularity.TwoRises.level Singularity.TwoRises.termsN\u2083zTwo 2 1) y\u2080 w\u2081 w\u2082 z =\n    (z + 2 * y\u2080 * w\u2081) ^ 6"
+  },
+  "Singularity.TwoRises.wellFormed": {
+   "axioms": [],
+   "file": "Singularity/Invariant/TwoRises.lean",
+   "kind": "def",
+   "line": 367,
+   "type": "List Singularity.TwoRises.Term \u2192 Bool"
+  },
+  "Singularity.TwoRises.wellFormed_termsN": {
+   "axioms": [],
+   "file": "Singularity/Invariant/TwoRises.lean",
+   "kind": "theorem",
+   "line": 640,
+   "type": "Singularity.TwoRises.wellFormed Singularity.TwoRises.termsN = true"
+  },
+  "Singularity.TwoRises.wellFormed_termsNz": {
+   "axioms": [],
+   "file": "Singularity/Invariant/TwoRises.lean",
+   "kind": "theorem",
+   "line": 628,
+   "type": "Singularity.TwoRises.wellFormed Singularity.TwoRises.termsNz = true"
+  },
+  "Singularity.TwoRises.wellFormed_termsN\u2080": {
+   "axioms": [],
+   "file": "Singularity/Invariant/TwoRises.lean",
+   "kind": "theorem",
+   "line": 652,
+   "type": "Singularity.TwoRises.wellFormed Singularity.TwoRises.termsN\u2080 = true"
+  },
+  "Singularity.TwoRises.wellFormed_termsN\u2081": {
+   "axioms": [],
+   "file": "Singularity/Invariant/TwoRises.lean",
+   "kind": "theorem",
+   "line": 664,
+   "type": "Singularity.TwoRises.wellFormed Singularity.TwoRises.termsN\u2081 = true"
+  },
+  "Singularity.TwoRises.wellFormed_termsN\u2082": {
+   "axioms": [],
+   "file": "Singularity/Invariant/TwoRises.lean",
+   "kind": "theorem",
+   "line": 676,
+   "type": "Singularity.TwoRises.wellFormed Singularity.TwoRises.termsN\u2082 = true"
+  },
+  "Singularity.TwoRises.wellFormed_termsN\u2083One": {
+   "axioms": [],
+   "file": "Singularity/Invariant/TwoRises.lean",
+   "kind": "theorem",
+   "line": 841,
+   "type": "Singularity.TwoRises.wellFormed Singularity.TwoRises.termsN\u2083One = true"
+  },
+  "Singularity.TwoRises.wellFormed_termsN\u2083Two": {
+   "axioms": [],
+   "file": "Singularity/Invariant/TwoRises.lean",
+   "kind": "theorem",
+   "line": 916,
+   "type": "Singularity.TwoRises.wellFormed Singularity.TwoRises.termsN\u2083Two = true"
+  },
+  "Singularity.TwoRises.wellFormed_termsN\u2083zOne": {
+   "axioms": [],
+   "file": "Singularity/Invariant/TwoRises.lean",
+   "kind": "theorem",
+   "line": 723,
+   "type": "Singularity.TwoRises.wellFormed Singularity.TwoRises.termsN\u2083zOne = true"
+  },
+  "Singularity.TwoRises.wellFormed_termsN\u2083zTwo": {
+   "axioms": [],
+   "file": "Singularity/Invariant/TwoRises.lean",
+   "kind": "theorem",
+   "line": 773,
+   "type": "Singularity.TwoRises.wellFormed Singularity.TwoRises.termsN\u2083zTwo = true"
+  },
+  "Singularity.TwoRises.wellFormed_terms\u03be\u2080": {
+   "axioms": [],
+   "file": "Singularity/Invariant/TwoRises.lean",
+   "kind": "theorem",
+   "line": 617,
+   "type": "Singularity.TwoRises.wellFormed Singularity.TwoRises.terms\u03be\u2080 = true"
+  },
+  "Singularity.TwoRises.zData": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/TwoRises.lean",
+   "kind": "def",
+   "line": 574,
+   "type": "Finset (Singularity.SlopeData.Pt (Fin 3)) \u2192 Finset (Fin 3) \u2192 Singularity.SlopeData.Data (Fin 3)"
+  },
+  "Singularity.TwoRises.zData_N": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/TwoRises.lean",
+   "kind": "theorem",
+   "line": 1147,
+   "type": "Singularity.TwoRises.zData (Singularity.TwoRises.ptsOf Singularity.TwoRises.polyN) {0} =\n  { \u03b4 := 7 / 3, \u03bc := ![1, 1 / 2, 0], E := {0} }"
+  },
+  "Singularity.TwoRises.zData_N\u2080": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/TwoRises.lean",
+   "kind": "theorem",
+   "line": 1155,
+   "type": "Singularity.TwoRises.zData (Singularity.TwoRises.ptsOf Singularity.TwoRises.polyN\u2080) {0} =\n  { \u03b4 := 4 / 3, \u03bc := ![0, 1 / 2, 0], E := {0} }"
+  },
+  "Singularity.TwoRises.zData_N\u2080_eq_divStep": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/TwoRises.lean",
+   "kind": "theorem",
+   "line": 1203,
+   "type": "Singularity.TwoRises.zData (Singularity.TwoRises.ptsOf Singularity.TwoRises.polyN\u2080) {0} =\n  (Singularity.TwoRises.zData (Singularity.TwoRises.ptsOf Singularity.TwoRises.polyN) {0}).divStep 0"
+  },
+  "Singularity.TwoRises.zData_N\u2081": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/TwoRises.lean",
+   "kind": "theorem",
+   "line": 1163,
+   "type": "Singularity.TwoRises.zData (Singularity.TwoRises.ptsOf Singularity.TwoRises.polyN\u2081) {0} =\n  { \u03b4 := 8 / 5, \u03bc := ![1 / 3, 1 / 2, 0], E := {0} }"
+  },
+  "Singularity.TwoRises.zData_N\u2082": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/TwoRises.lean",
+   "kind": "theorem",
+   "line": 1171,
+   "type": "Singularity.TwoRises.zData (Singularity.TwoRises.ptsOf Singularity.TwoRises.polyN\u2082) {0, 2} =\n  { \u03b4 := 2, \u03bc := ![1 / 3, 1 / 2, 3 / 5], E := {0, 2} }"
+  },
+  "Singularity.TwoRises.zData_N\u2083": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/TwoRises.lean",
+   "kind": "theorem",
+   "line": 1197,
+   "type": "\u2200 {l : ZMod 3},\n  l \u2260 0 \u2192\n    Singularity.TwoRises.zData (Singularity.TwoRises.ptsOf (Singularity.TwoRises.polyN\u2083 l)) {0} =\n      { \u03b4 := 13 / 6, \u03bc := ![1, 1 / 2, 0], E := {0} }"
+  },
+  "Singularity.TwoRises.zData_N\u2083_one": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/TwoRises.lean",
+   "kind": "theorem",
+   "line": 1179,
+   "type": "Singularity.TwoRises.zData (Singularity.TwoRises.ptsOf (Singularity.TwoRises.polyN\u2083 1)) {0} =\n  { \u03b4 := 13 / 6, \u03bc := ![1, 1 / 2, 0], E := {0} }"
+  },
+  "Singularity.TwoRises.zData_N\u2083_two": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/TwoRises.lean",
+   "kind": "theorem",
+   "line": 1188,
+   "type": "Singularity.TwoRises.zData (Singularity.TwoRises.ptsOf (Singularity.TwoRises.polyN\u2083 2)) {0} =\n  { \u03b4 := 13 / 6, \u03bc := ![1, 1 / 2, 0], E := {0} }"
+  },
+  "Singularity.TwoRises.zData_suppOf": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/TwoRises.lean",
+   "kind": "theorem",
+   "line": 580,
+   "type": "\u2200 {L : List Singularity.TwoRises.Term},\n  Singularity.TwoRises.wellFormed L = true \u2192\n    \u2200 (E : Finset (Fin 3)) {p q p\u2080 q\u2080 p\u2081 q\u2081 p\u2082 q\u2082 : \u2115} {\u03b4 \u03bc\u2080 \u03bc\u2081 \u03bc\u2082 : \u211d},\n      Singularity.TwoRises.phiCheck L (1, 1, 1) p q = true \u2192\n        \u2191p / \u2191q = \u03b4 \u2192\n          Singularity.TwoRises.phiCheck L (1, 0, 0) p\u2080 q\u2080 = true \u2192\n            \u2191p\u2080 / \u2191q\u2080 = \u03bc\u2080 \u2192\n              Singularity.TwoRises.phiCheck L (0, 1, 0) p\u2081 q\u2081 = true \u2192\n                \u2191p\u2081 / \u2191q\u2081 = \u03bc\u2081 \u2192\n                  Singularity.TwoRises.phiCheck L (0, 0, 1) p\u2082 q\u2082 = true \u2192\n                    \u2191p\u2082 / \u2191q\u2082 = \u03bc\u2082 \u2192\n                      Singularity.TwoRises.zData (Singularity.TwoRises.suppOf L) E =\n                        { \u03b4 := \u03b4, \u03bc := ![\u03bc\u2080, \u03bc\u2081, \u03bc\u2082], E := E }"
+  },
+  "Singularity.TwoRises.zData_\u03be\u2080": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/TwoRises.lean",
+   "kind": "theorem",
+   "line": 1139,
+   "type": "Singularity.TwoRises.zData (Singularity.TwoRises.ptsOf Singularity.TwoRises.polyW) {0, 2} =\n  { \u03b4 := 2, \u03bc := ![1 / 5, 1 / 2, 1 / 2], E := {0, 2} }"
+  },
+  "Singularity.TwoRises.\u03c9_N": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/TwoRises.lean",
+   "kind": "theorem",
+   "line": 1218,
+   "type": "(Singularity.TwoRises.zData (Singularity.TwoRises.ptsOf Singularity.TwoRises.polyN) {0}).\u03c9 = 4 / 3"
+  },
+  "Singularity.TwoRises.\u03c9_N\u2080": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/TwoRises.lean",
+   "kind": "theorem",
+   "line": 1223,
+   "type": "(Singularity.TwoRises.zData (Singularity.TwoRises.ptsOf Singularity.TwoRises.polyN\u2080) {0}).\u03c9 = 4 / 3"
+  },
+  "Singularity.TwoRises.\u03c9_N\u2081": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/TwoRises.lean",
+   "kind": "theorem",
+   "line": 1227,
+   "type": "(Singularity.TwoRises.zData (Singularity.TwoRises.ptsOf Singularity.TwoRises.polyN\u2081) {0}).\u03c9 = 19 / 15"
+  },
+  "Singularity.TwoRises.\u03c9_N\u2082": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/TwoRises.lean",
+   "kind": "theorem",
+   "line": 1232,
+   "type": "(Singularity.TwoRises.zData (Singularity.TwoRises.ptsOf Singularity.TwoRises.polyN\u2082) {0, 2}).\u03c9 = 16 / 15"
+  },
+  "Singularity.TwoRises.\u03c9_N\u2083": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/TwoRises.lean",
+   "kind": "theorem",
+   "line": 1237,
+   "type": "\u2200 {l : ZMod 3},\n  l \u2260 0 \u2192 (Singularity.TwoRises.zData (Singularity.TwoRises.ptsOf (Singularity.TwoRises.polyN\u2083 l)) {0}).\u03c9 = 7 / 6"
+  },
+  "Singularity.TwoRises.\u03c9_\u03be\u2080": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/TwoRises.lean",
+   "kind": "theorem",
+   "line": 1213,
+   "type": "(Singularity.TwoRises.zData (Singularity.TwoRises.ptsOf Singularity.TwoRises.polyW) {0, 2}).\u03c9 = 13 / 10"
   },
   "Singularity.Valuation.exists_hasExtension": {
    "axioms": [
