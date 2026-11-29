@@ -4,6 +4,10 @@ Each release has a section. The newest release is first.
 
 ## Unreleased
 
+### Changed
+
+- The Lean records are pinned at tamnd/singularity-lean 734652d, the merge of tamnd/singularity-lean#396, with 7086 declarations. The new results are Proposition 5.1.6 of Volume 1 in full, part 2 of Theorem 4.4.9 for a perfect residue field and Step 2 of Proposition 5.3.8.
+
 ## 0.4.69 - 2026-11-29
 
 ### Added

@@ -4,7 +4,7 @@
   "record": "records/base-charzero.json"
  },
  "built": "2026-11-29",
- "commit": "96f10a57e6cc867fd804186709fafd95998b24ad",
+ "commit": "734652d2ce29c1796bc76beaa10859ef67c7c7c3",
  "decls": {
   "Singularity.AffineLocalUniformizationInDim": {
    "axioms": [
@@ -2638,6 +2638,17 @@
    "line": 148,
    "type": "\u2200 {\u03c3 A : Type u} [inst : CommRing A] [IsLocalRing A] (i j : \u03c3) (h : A),\n  MvPowerSeries.X i * MvPowerSeries.X j - MvPowerSeries.C h \u2260 0"
   },
+  "Singularity.Algebra.adicCompletionAlgHomOfMapLE": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/NagataStepTwo.lean",
+   "kind": "def",
+   "line": 90,
+   "type": "{R S : Type u} \u2192\n  [inst : CommRing R] \u2192\n    [inst_1 : CommRing S] \u2192\n      [inst_2 : Algebra R S] \u2192\n        (I : Ideal R) \u2192 (J : Ideal S) \u2192 Ideal.map (algebraMap R S) I \u2264 J \u2192 AdicCompletion I R \u2192\u2090[R] AdicCompletion J S"
+  },
   "Singularity.Algebra.adicCompletionLocalPolynomialRingEquiv": {
    "axioms": [
     "Classical.choice",
@@ -2693,6 +2704,28 @@
    "line": 51,
    "type": "{S : Type u_1} \u2192\n  {A : Type u_2} \u2192\n    [inst : CommRing S] \u2192\n      [inst_1 : CommRing A] \u2192\n        (I : Ideal S) \u2192\n          (J : Ideal A) \u2192\n            (e : (n : \u2115) \u2192 S \u29f8 I ^ n \u2243+* A \u29f8 J ^ n) \u2192\n              (\u2200 {m n : \u2115} (hle : m \u2264 n) (x : S \u29f8 I ^ n),\n                  (Ideal.Quotient.factorPow J hle) ((e n) x) = (e m) ((Ideal.Quotient.factorPow I hle) x)) \u2192\n                AdicCompletion I S \u2243+* AdicCompletion J A"
   },
+  "Singularity.Algebra.adicCompletionTensorProductAlgEquivOfIsDiscreteValuationRing": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/NagataStepTwo.lean",
+   "kind": "def",
+   "line": 219,
+   "type": "(R R' : Type u) \u2192\n  [inst : CommRing R] \u2192\n    [inst_1 : IsDomain R] \u2192\n      [inst_2 : IsDiscreteValuationRing R] \u2192\n        [inst_3 : CommRing R'] \u2192\n          [inst_4 : IsDomain R'] \u2192\n            [inst_5 : IsDiscreteValuationRing R'] \u2192\n              [inst_6 : Algebra R R'] \u2192\n                [Module.Finite R R'] \u2192\n                  Function.Injective \u21d1(algebraMap R R') \u2192\n                    TensorProduct R (AdicCompletion (IsLocalRing.maximalIdeal R) R) R' \u2243\u2090[R]\n                      AdicCompletion (IsLocalRing.maximalIdeal R') R'"
+  },
+  "Singularity.Algebra.adicCompletion_eq_zero_of_adicQuotientMapPow_eq_zero": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/NagataStepTwo.lean",
+   "kind": "theorem",
+   "line": 76,
+   "type": "\u2200 {R S : Type u} [inst : CommRing R] [inst_1 : CommRing S] [inst_2 : Algebra R S] (I : Ideal R) (J : Ideal S)\n  (hIJ : Ideal.map (algebraMap R S) I \u2264 J) {c : \u2115},\n  J ^ c \u2264 Ideal.map (algebraMap R S) I \u2192\n    \u2200 (x : AdicCompletion I S), (\u2200 (n : \u2115), (Singularity.Algebra.adicQuotientMapPow I J hIJ n) (\u2191x n) = 0) \u2192 x = 0"
+  },
   "Singularity.Algebra.adicCompletion_factorPow_eval\u2090": {
    "axioms": [
     "Classical.choice",
@@ -2725,6 +2758,50 @@
    "kind": "theorem",
    "line": 46,
    "type": "\u2200 {R : Type u} [inst : CommRing R] [IsNoetherianRing R] (I : Ideal R) {N M P : Type u} [inst_2 : AddCommGroup N]\n  [inst_3 : Module R N] [inst_4 : AddCommGroup M] [inst_5 : Module R M] [inst_6 : AddCommGroup P] [inst_7 : Module R P]\n  [Module.Finite R M] {f : N \u2192\u2097[R] M} {g : M \u2192\u2097[R] P},\n  Function.Injective \u21d1f \u2192\n    Function.Exact \u21d1f \u21d1g \u2192\n      Function.Surjective \u21d1g \u2192\n        Function.Injective \u21d1((AdicCompletion.map I) f) \u2227\n          Function.Exact \u21d1((AdicCompletion.map I) f) \u21d1((AdicCompletion.map I) g) \u2227\n            Function.Surjective \u21d1((AdicCompletion.map I) g)"
+  },
+  "Singularity.Algebra.adicQuotientMapPow": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/NagataStepTwo.lean",
+   "kind": "def",
+   "line": 63,
+   "type": "{R S : Type u} \u2192\n  [inst : CommRing R] \u2192\n    [inst_1 : CommRing S] \u2192\n      [inst_2 : Algebra R S] \u2192\n        (I : Ideal R) \u2192 (J : Ideal S) \u2192 Ideal.map (algebraMap R S) I \u2264 J \u2192 (n : \u2115) \u2192 S \u29f8 I ^ n \u2022 \u22a4 \u2192\u2097[R] S \u29f8 J ^ n"
+  },
+  "Singularity.Algebra.adicQuotientMapPow.congr_simp": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/NagataStepTwo.lean",
+   "kind": "theorem",
+   "line": 0,
+   "type": "\u2200 {R S : Type u} [inst : CommRing R] [inst_1 : CommRing S] [inst_2 : Algebra R S] (I : Ideal R) (J : Ideal S)\n  (hIJ : Ideal.map (algebraMap R S) I \u2264 J) (n : \u2115),\n  Singularity.Algebra.adicQuotientMapPow I J hIJ n = Singularity.Algebra.adicQuotientMapPow I J hIJ n"
+  },
+  "Singularity.Algebra.adicQuotientMapPow_mk": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/NagataStepTwo.lean",
+   "kind": "theorem",
+   "line": 71,
+   "type": "\u2200 {R S : Type u} [inst : CommRing R] [inst_1 : CommRing S] [inst_2 : Algebra R S] (I : Ideal R) (J : Ideal S)\n  (hIJ : Ideal.map (algebraMap R S) I \u2264 J) (n : \u2115) (y : S),\n  (Singularity.Algebra.adicQuotientMapPow I J hIJ n) (Submodule.Quotient.mk y) = (Ideal.Quotient.mk (J ^ n)) y"
+  },
+  "Singularity.Algebra.adicQuotientMapPow_ofTensorProduct": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/NagataStepTwo.lean",
+   "kind": "theorem",
+   "line": 120,
+   "type": "\u2200 {R S : Type u} [inst : CommRing R] [inst_1 : CommRing S] [inst_2 : Algebra R S] (I : Ideal R) (J : Ideal S)\n  (hIJ : Ideal.map (algebraMap R S) I \u2264 J) (t : TensorProduct R (AdicCompletion I R) S) (n : \u2115),\n  (Singularity.Algebra.adicQuotientMapPow I J hIJ n) (\u2191((AdicCompletion.ofTensorProduct I S) t) n) =\n    (AdicCompletion.eval\u2090 J n) ((Singularity.Algebra.tensorAdicCompletionAlgHom I J hIJ) t)"
   },
   "Singularity.Algebra.adjoin_le_span_pMonomial": {
    "axioms": [
@@ -2846,6 +2923,17 @@
    "kind": "theorem",
    "line": 196,
    "type": "\u2200 (\u03c3 : Type u_1) (k : Type u_2) [inst : Field k],\n  Function.Injective fun i =>\n    (algebraMap (MvPolynomial \u03c3 k) (Singularity.Algebra.OriginLocalRing \u03c3 k)) (MvPolynomial.X i)"
+  },
+  "Singularity.Algebra.algebraMap_adicCompletion_injective_of_isDiscreteValuationRing": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/GenericFormalFibre.lean",
+   "kind": "theorem",
+   "line": 67,
+   "type": "\u2200 (R : Type u_1) [inst : CommRing R] [inst_1 : IsDomain R] [inst_2 : IsDiscreteValuationRing R],\n  Function.Injective \u21d1(algebraMap R (AdicCompletion (IsLocalRing.maximalIdeal R) R))"
   },
   "Singularity.Algebra.algebraMap_away_injective": {
    "axioms": [
@@ -3550,6 +3638,17 @@
    "line": 91,
    "type": "\u2200 (\u03c3 : Type u_1) (K : Type u_2) [inst : Field K] (p : \u2115) [inst_1 : CharP K p] [inst_2 : Fact (Nat.Prime p)]\n  [PerfectRing K p] (e : \u2115), Function.Bijective \u21d1(Singularity.Algebra.frobeniusToPowSubalgebra \u03c3 K p e)"
   },
+  "Singularity.Algebra.bijective_includeLeft_residueField_adicCompletion": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/GenericFormalFibre.lean",
+   "kind": "theorem",
+   "line": 120,
+   "type": "\u2200 (R : Type u_1) [inst : CommRing R] [IsNoetherianRing R] [inst_2 : IsLocalRing R],\n  Function.Bijective \u21d1Algebra.TensorProduct.includeLeft"
+  },
   "Singularity.Algebra.blowupChart": {
    "axioms": [
     "Classical.choice",
@@ -3911,6 +4010,17 @@
    "kind": "theorem",
    "line": 25,
    "type": "\u2200 {\u03c3 : Type u_1} {K : Type u_2} [inst : Field K] (p : \u2115) [CharP K p], CharP (MvPowerSeries \u03c3 K) p"
+  },
+  "Singularity.Algebra.charP_quotient_maximalIdeal_of_charP_residueField": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/CohenWittLift.lean",
+   "kind": "theorem",
+   "line": 110,
+   "type": "\u2200 (p : \u2115) {R : Type v} [inst : CommRing R] [inst_1 : IsLocalRing R] [CharP (IsLocalRing.ResidueField R) p],\n  CharP (R \u29f8 IsLocalRing.maximalIdeal R) p"
   },
   "Singularity.Algebra.charP_residueField": {
    "axioms": [
@@ -5200,6 +5310,28 @@
    "line": 439,
    "type": "\u2200 (p : \u2115) [inst : Fact (Nat.Prime p)] {R : Type u_1} [inst_1 : CommRing R] [inst_2 : IsLocalRing R]\n  [IsAdicComplete (IsLocalRing.maximalIdeal R) R] [CharP (IsLocalRing.ResidueField R) p], \u2203 \u03c6, IsLocalHom \u03c6"
   },
+  "Singularity.Algebra.exists_isLocalHom_wittVector": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/CohenWittLift.lean",
+   "kind": "theorem",
+   "line": 201,
+   "type": "\u2200 (p : \u2115) [inst : Fact (Nat.Prime p)] {R : Type v} [inst_1 : CommRing R] [inst_2 : IsLocalRing R] [IsNoetherianRing R]\n  [IsAdicComplete (IsLocalRing.maximalIdeal R) R] [CharP (IsLocalRing.ResidueField R) p] {k : Type u} [inst_6 : Field k]\n  [CharP k p] [PerfectRing k p] (e : IsLocalRing.ResidueField R \u2243+* k),\n  \u2203 \u03c6, IsLocalHom \u03c6 \u2227 \u2200 (x : WittVector p k), e ((IsLocalRing.residue R) (\u03c6 x)) = x.coeff 0"
+  },
+  "Singularity.Algebra.exists_isLocalHom_wittVector_residueField": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/CohenWittLift.lean",
+   "kind": "theorem",
+   "line": 207,
+   "type": "\u2200 (p : \u2115) [inst : Fact (Nat.Prime p)] {R : Type v} [inst_1 : CommRing R] [inst_2 : IsLocalRing R] [IsNoetherianRing R]\n  [IsAdicComplete (IsLocalRing.maximalIdeal R) R] [CharP (IsLocalRing.ResidueField R) p]\n  [PerfectRing (IsLocalRing.ResidueField R) p],\n  \u2203 \u03c6, IsLocalHom \u03c6 \u2227 \u2200 (x : WittVector p (IsLocalRing.ResidueField R)), (IsLocalRing.residue R) (\u03c6 x) = x.coeff 0"
+  },
   "Singularity.Algebra.exists_isPBasis": {
    "axioms": [
     "Classical.choice",
@@ -5298,6 +5430,17 @@
    "kind": "theorem",
    "line": 38,
    "type": "\u2200 {R : Type u_1} [inst : CommRing R] [inst_1 : IsLocalRing R] [IsNoetherianRing R],\n  \u2203 x, IsLocalRing.maximalIdeal R = Ideal.span (Set.range x)"
+  },
+  "Singularity.Algebra.exists_maximalIdeal_pow_eq_map_maximalIdeal": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/NagataStepTwo.lean",
+   "kind": "theorem",
+   "line": 206,
+   "type": "\u2200 (R R' : Type u) [inst : CommRing R] [inst_1 : IsDomain R] [inst_2 : IsDiscreteValuationRing R] [inst_3 : CommRing R']\n  [inst_4 : IsDomain R'] [inst_5 : IsDiscreteValuationRing R'] [inst_6 : Algebra R R'],\n  Function.Injective \u21d1(algebraMap R R') \u2192\n    \u2203 e, IsLocalRing.maximalIdeal R' ^ e = Ideal.map (algebraMap R R') (IsLocalRing.maximalIdeal R)"
   },
   "Singularity.Algebra.exists_mem_maximalIdeal_notMem_sq_mem_nonZeroDivisors": {
    "axioms": [
@@ -5760,6 +5903,17 @@
    "kind": "theorem",
    "line": 136,
    "type": "\u2200 {\u03c3 : Type u_1} {k : Type u_2} {k' : Type u_3} [inst : Field k] [inst_1 : Field k'] [inst_2 : Algebra k k'] (p e : \u2115)\n  [ExpChar k' p] (root : k \u2192 k') (f : MvPolynomial \u03c3 k),\n  (\u2200 c \u2208 f.coeffs, root c ^ p ^ e = (algebraMap k k') c) \u2192\n    (MvPolynomial.expand (p ^ e)) ((MvPolynomial.map (algebraMap k k')) f) =\n      (\u2211 \u03b1 \u2208 f.support, (MvPolynomial.monomial \u03b1) (root (f.coeff \u03b1))) ^ p ^ e"
+  },
+  "Singularity.Algebra.fact_not_isUnit_natCast_of_charP_residueField": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/CohenWittLift.lean",
+   "kind": "theorem",
+   "line": 98,
+   "type": "\u2200 (p : \u2115) {R : Type v} [inst : CommRing R] [inst_1 : IsLocalRing R] [CharP (IsLocalRing.ResidueField R) p],\n  Fact \u00acIsUnit \u2191p"
   },
   "Singularity.Algebra.factorPow_comp_padicToQuotPow": {
    "axioms": [
@@ -7694,6 +7848,17 @@
    "line": 41,
    "type": "\u2200 {A : \u2115 \u2192 Type u_1} {B : \u2115 \u2192 Type u_2} [inst : (n : \u2115) \u2192 AddCommGroup (A n)] [inst_1 : (n : \u2115) \u2192 AddCommGroup (B n)]\n  {tA : (n : \u2115) \u2192 A (n + 1) \u2192+ A n} {tB : (n : \u2115) \u2192 B (n + 1) \u2192+ B n} {f : (n : \u2115) \u2192 A n \u2192+ B n},\n  (\u2200 (n : \u2115) (a : A (n + 1)), (tB n) ((f (n + 1)) a) = (f n) ((tA n) a)) \u2192\n    \u2200 {x : (n : \u2115) \u2192 A n},\n      x \u2208 Singularity.Algebra.invLim tA \u2192 Singularity.Algebra.invLimMap f x \u2208 Singularity.Algebra.invLim tB"
   },
+  "Singularity.Algebra.irreducible_algebraMap_adicCompletion": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/GenericFormalFibre.lean",
+   "kind": "theorem",
+   "line": 73,
+   "type": "\u2200 {R : Type u_1} [inst : CommRing R] [inst_1 : IsDomain R] [inst_2 : IsDiscreteValuationRing R] {\u03d6 : R},\n  Irreducible \u03d6 \u2192 Irreducible ((algebraMap R (AdicCompletion (IsLocalRing.maximalIdeal R) R)) \u03d6)"
+  },
   "Singularity.Algebra.isAdicComplete_map_adicCompletion": {
    "axioms": [
     "Classical.choice",
@@ -7704,6 +7869,28 @@
    "kind": "theorem",
    "line": 162,
    "type": "\u2200 {R : Type u_1} [inst : CommRing R] (I : Ideal R),\n  I.FG \u2192 IsAdicComplete (Ideal.map (algebraMap R (AdicCompletion I R)) I) (AdicCompletion I R)"
+  },
+  "Singularity.Algebra.isAdicComplete_of_le_maximalIdeal": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/CohenWittLift.lean",
+   "kind": "theorem",
+   "line": 63,
+   "type": "\u2200 {R : Type u_1} [inst : CommRing R] [inst_1 : IsLocalRing R] [IsNoetherianRing R]\n  [IsAdicComplete (IsLocalRing.maximalIdeal R) R] {I : Ideal R}, I \u2264 IsLocalRing.maximalIdeal R \u2192 IsAdicComplete I R"
+  },
+  "Singularity.Algebra.isAdicComplete_span_natCast_of_charP_residueField": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/CohenWittLift.lean",
+   "kind": "theorem",
+   "line": 103,
+   "type": "\u2200 (p : \u2115) {R : Type v} [inst : CommRing R] [inst_1 : IsLocalRing R] [IsNoetherianRing R]\n  [IsAdicComplete (IsLocalRing.maximalIdeal R) R] [CharP (IsLocalRing.ResidueField R) p],\n  IsAdicComplete (Ideal.span {\u2191p}) R"
   },
   "Singularity.Algebra.isCatenary_of_isDedekindDomain": {
    "axioms": [
@@ -7777,6 +7964,17 @@
    "line": 99,
    "type": "\u2200 {k : Type u_1} {A : Type u_2} [inst : CommRing k] [inst_1 : CommRing A] [inst_2 : Algebra k A] (n : \u2115),\n  Singularity.Algebra.IsDiffOp n 0"
   },
+  "Singularity.Algebra.isDiscreteValuationRing_adicCompletion": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/GenericFormalFibre.lean",
+   "kind": "theorem",
+   "line": 60,
+   "type": "\u2200 (R : Type u_1) [inst : CommRing R] [inst_1 : IsDomain R] [inst_2 : IsDiscreteValuationRing R],\n  IsDiscreteValuationRing (AdicCompletion (IsLocalRing.maximalIdeal R) R)"
+  },
   "Singularity.Algebra.isDiscreteValuationRing_integralClosure_of_forall_pow": {
    "axioms": [
     "Classical.choice",
@@ -7809,6 +8007,28 @@
    "kind": "theorem",
    "line": 136,
    "type": "\u2200 (\u03c3 : Type u_1) (k : Type u_2) [inst : Field k] [Finite \u03c3],\n  IsDomain\n    (AdicCompletion (IsLocalRing.maximalIdeal (Singularity.Algebra.LocalPolynomialRing \u03c3 k))\n      (Singularity.Algebra.LocalPolynomialRing \u03c3 k))"
+  },
+  "Singularity.Algebra.isDomain_adicCompletion_of_isDiscreteValuationRing": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/GenericFormalFibre.lean",
+   "kind": "theorem",
+   "line": 49,
+   "type": "\u2200 (R : Type u_1) [inst : CommRing R] [inst_1 : IsDomain R] [inst_2 : IsDiscreteValuationRing R],\n  IsDomain (AdicCompletion (IsLocalRing.maximalIdeal R) R)"
+  },
+  "Singularity.Algebra.isDomain_adicCompletion_tensorProduct_of_isDiscreteValuationRing": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/NagataStepTwo.lean",
+   "kind": "theorem",
+   "line": 234,
+   "type": "\u2200 (R R' : Type u) [inst : CommRing R] [inst_1 : IsDomain R] [inst_2 : IsDiscreteValuationRing R] [inst_3 : CommRing R']\n  [inst_4 : IsDomain R'] [IsDiscreteValuationRing R'] [inst_6 : Algebra R R'] [Module.Finite R R'],\n  Function.Injective \u21d1(algebraMap R R') \u2192 IsDomain (TensorProduct R (AdicCompletion (IsLocalRing.maximalIdeal R) R) R')"
   },
   "Singularity.Algebra.isDomain_blowupChart": {
    "axioms": [
@@ -7853,6 +8073,17 @@
    "kind": "theorem",
    "line": 86,
    "type": "\u2200 {R : Type u} [inst : CommRing R] [inst_1 : IsRegularLocalRing R] {x : R} {y : Fin 1 \u2192 R},\n  ringKrullDim R = \u2191(1 + 1) \u2192\n    IsLocalRing.maximalIdeal R = Ideal.span (Set.range (Fin.cons x y)) \u2192 IsDomain \u21a5(Singularity.Algebra.blowupChart R x)"
+  },
+  "Singularity.Algebra.isDomain_tensorProduct_adicCompletion_of_isDiscreteValuationRing": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/NagataStepTwo.lean",
+   "kind": "theorem",
+   "line": 241,
+   "type": "\u2200 (R R' : Type u) [inst : CommRing R] [inst_1 : IsDomain R] [inst_2 : IsDiscreteValuationRing R] [inst_3 : CommRing R']\n  [inst_4 : IsDomain R'] [IsDiscreteValuationRing R'] [inst_6 : Algebra R R'] [Module.Finite R R'],\n  Function.Injective \u21d1(algebraMap R R') \u2192 IsDomain (TensorProduct R R' (AdicCompletion (IsLocalRing.maximalIdeal R) R))"
   },
   "Singularity.Algebra.isDvdClosed_of_isDvdClosed_quotient": {
    "axioms": [
@@ -8063,6 +8294,39 @@
    "line": 26,
    "type": "\u2200 {F : Type u_1} {R : Type u_2} [inst : Field F] [inst_1 : CommRing R] [Nontrivial R] (f : F \u2192+* R), IsField \u21a5f.range"
   },
+  "Singularity.Algebra.isField_residueField_bot_tensorProduct_adicCompletion": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/GenericFormalFibre.lean",
+   "kind": "theorem",
+   "line": 113,
+   "type": "\u2200 (R : Type u_1) [inst : CommRing R] [inst_1 : IsDomain R] [inst_2 : IsDiscreteValuationRing R],\n  IsField (TensorProduct R \u22a5.ResidueField (AdicCompletion (IsLocalRing.maximalIdeal R) R))"
+  },
+  "Singularity.Algebra.isField_tensorProduct_adicCompletion": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/GenericFormalFibre.lean",
+   "kind": "theorem",
+   "line": 81,
+   "type": "\u2200 (R : Type u_1) [inst : CommRing R] [inst_1 : IsDomain R] [inst_2 : IsDiscreteValuationRing R] (K : Type u_2)\n  [inst_3 : Field K] [inst_4 : Algebra R K] [IsFractionRing R K],\n  IsField (TensorProduct R K (AdicCompletion (IsLocalRing.maximalIdeal R) R))"
+  },
+  "Singularity.Algebra.isGRing_int": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/GenericFormalFibre.lean",
+   "kind": "theorem",
+   "line": 202,
+   "type": "Singularity.Algebra.IsGRing \u2124"
+  },
   "Singularity.Algebra.isGRing_of_field": {
    "axioms": [
     "Classical.choice",
@@ -8073,6 +8337,28 @@
    "kind": "theorem",
    "line": 185,
    "type": "\u2200 (K : Type u) [inst : Field K], Singularity.Algebra.IsGRing K"
+  },
+  "Singularity.Algebra.isGRing_of_isDedekindDomain": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/GenericFormalFibre.lean",
+   "kind": "theorem",
+   "line": 189,
+   "type": "\u2200 (A : Type u) [inst : CommRing A] [IsDedekindDomain A] [CharZero A], Singularity.Algebra.IsGRing A"
+  },
+  "Singularity.Algebra.isGRing_polynomial": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/GenericFormalFibre.lean",
+   "kind": "theorem",
+   "line": 206,
+   "type": "\u2200 (k : Type u) [inst : Field k] [CharZero k], Singularity.Algebra.IsGRing (Polynomial k)"
   },
   "Singularity.Algebra.isGeometricallyRegular_of_charZero": {
    "axioms": [
@@ -8194,6 +8480,17 @@
    "kind": "theorem",
    "line": 429,
    "type": "\u2200 (p : \u2115) [inst : Fact (Nat.Prime p)] {R : Type u_1} [inst_1 : CommRing R] [inst_2 : IsLocalRing R]\n  [inst_3 : IsAdicComplete (IsLocalRing.maximalIdeal R) R] [inst_4 : CharP (IsLocalRing.ResidueField R) p],\n  IsLocalHom (Singularity.Algebra.padicIntToComplete p)"
+  },
+  "Singularity.Algebra.isLocalHom_wittVectorLift": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/CohenWittLift.lean",
+   "kind": "theorem",
+   "line": 183,
+   "type": "\u2200 (p : \u2115) [inst : Fact (Nat.Prime p)] {R : Type v} [inst_1 : CommRing R] [inst_2 : IsLocalRing R]\n  [inst_3 : IsNoetherianRing R] [inst_4 : IsAdicComplete (IsLocalRing.maximalIdeal R) R]\n  [inst_5 : CharP (IsLocalRing.ResidueField R) p] {k : Type u} [inst_6 : Field k] [inst_7 : CharP k p]\n  [inst_8 : PerfectRing k p] (e : IsLocalRing.ResidueField R \u2243+* k), IsLocalHom (Singularity.Algebra.wittVectorLift p e)"
   },
   "Singularity.Algebra.isLocalRing_adjoinRoot_X_pow_sub_C": {
    "axioms": [
@@ -8635,6 +8932,17 @@
    "line": 173,
    "type": "\u2200 (A : Type u) [inst : CommRing A] [inst_1 : IsDomain A],\n  Singularity.Algebra.IsRegularAlgebra (Localization.AtPrime \u22a5)\n    (AdicCompletion (IsLocalRing.maximalIdeal (Localization.AtPrime \u22a5)) (Localization.AtPrime \u22a5))"
   },
+  "Singularity.Algebra.isRegularAlgebra_adicCompletion_of_isDiscreteValuationRing": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/GenericFormalFibre.lean",
+   "kind": "theorem",
+   "line": 172,
+   "type": "\u2200 (R : Type u) [inst : CommRing R] [inst_1 : IsDomain R] [inst_2 : IsDiscreteValuationRing R] [CharZero R],\n  Singularity.Algebra.IsRegularAlgebra R (AdicCompletion (IsLocalRing.maximalIdeal R) R)"
+  },
   "Singularity.Algebra.isRegularAlgebra_of_algEquiv": {
    "axioms": [
     "Classical.choice",
@@ -8656,6 +8964,17 @@
    "kind": "theorem",
    "line": 290,
    "type": "\u2200 (R : Type u_1) [inst : CommRing R] [IsNoetherianRing R] [inst_2 : IsLocalRing R],\n  IsRegularLocalRing (AdicCompletion (IsLocalRing.maximalIdeal R) R) \u2194 IsRegularLocalRing R"
+  },
+  "Singularity.Algebra.isRegularLocalRing_adicCompletion_of_isDiscreteValuationRing": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/GenericFormalFibre.lean",
+   "kind": "theorem",
+   "line": 44,
+   "type": "\u2200 (R : Type u_1) [inst : CommRing R] [inst_1 : IsDomain R] [inst_2 : IsDiscreteValuationRing R],\n  IsRegularLocalRing (AdicCompletion (IsLocalRing.maximalIdeal R) R)"
   },
   "Singularity.Algebra.isRegularLocalRing_adjoinRoot_X_pow_sub_C": {
    "axioms": [
@@ -9798,6 +10117,17 @@
    "line": 167,
    "type": "\u2200 {R : Type u_1} [inst : CommRing R] (I : Ideal R), I.FG \u2192 Ideal.map (algebraMap R (AdicCompletion I R)) I \u2264 \u22a5.jacobson"
   },
+  "Singularity.Algebra.map_maximalIdeal_le_maximalIdeal_of_isIntegral": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/NagataStepTwo.lean",
+   "kind": "theorem",
+   "line": 190,
+   "type": "\u2200 (R : Type u_1) (S : Type u_2) [inst : CommRing R] [inst_1 : CommRing S] [inst_2 : IsLocalRing R]\n  [inst_3 : IsLocalRing S] [inst_4 : Algebra R S] [Algebra.IsIntegral R S],\n  Ideal.map (algebraMap R S) (IsLocalRing.maximalIdeal R) \u2264 IsLocalRing.maximalIdeal S"
+  },
   "Singularity.Algebra.map_maximalIdeal_le_of_isMaximal": {
    "axioms": [
     "Classical.choice",
@@ -10083,6 +10413,17 @@
    "line": 515,
    "type": "\u2200 {R : Type u} [inst : CommRing R] {I : Ideal R} {r : \u2115} {x : Fin r \u2192 R},\n  I = Ideal.span (Set.range x) \u2192 \u2200 (i : Fin r), x i \u2208 I"
   },
+  "Singularity.Algebra.mem_of_forall_mem_sup_maximalIdeal_pow": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/CohenWittLift.lean",
+   "kind": "theorem",
+   "line": 52,
+   "type": "\u2200 {R : Type u_1} [inst : CommRing R] [inst_1 : IsLocalRing R] [IsNoetherianRing R] {J : Ideal R} {r : R},\n  (\u2200 (n : \u2115), r \u2208 J \u2294 IsLocalRing.maximalIdeal R ^ n) \u2192 r \u2208 J"
+  },
   "Singularity.Algebra.mem_of_maximal_of_eval\u2082_eq_zero": {
    "axioms": [
     "Classical.choice",
@@ -10137,6 +10478,17 @@
    "kind": "theorem",
    "line": 55,
    "type": "\u2200 {\u03c3 : Type u_1} {K : Type u_2} [inst : CommRing K] {q : \u2115} {f : MvPolynomial \u03c3 K},\n  f \u2208 Singularity.Algebra.powSubalgebraPoly \u03c3 K q \u2194 \u2200 (\u03b2 : \u03c3 \u2192\u2080 \u2115), (\u00ac\u2200 (i : \u03c3), q \u2223 \u03b2 i) \u2192 f.coeff \u03b2 = 0"
+  },
+  "Singularity.Algebra.mem_pow_of_mem_pow_smul_top": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/NagataStepTwo.lean",
+   "kind": "theorem",
+   "line": 47,
+   "type": "\u2200 {R S : Type u} [inst : CommRing R] [inst_1 : CommRing S] [inst_2 : Algebra R S] (I : Ideal R) (J : Ideal S),\n  Ideal.map (algebraMap R S) I \u2264 J \u2192 \u2200 {n : \u2115} {y : S}, y \u2208 I ^ n \u2022 \u22a4 \u2192 y \u2208 J ^ n"
   },
   "Singularity.Algebra.mem_pow_of_mul_mem_aux": {
    "axioms": [
@@ -10225,6 +10577,17 @@
    "kind": "theorem",
    "line": 274,
    "type": "\u2200 {R : Type u} [inst : CommRing R] [inst_1 : IsRegularLocalRing R] {d : \u2115},\n  ringKrullDim R = \u2191(d + 1) \u2192\n    \u2200 {g : Fin (d + 1) \u2192 R},\n      IsLocalRing.maximalIdeal R = Ideal.span (Set.range g) \u2192\n        \u2200 {k n : \u2115} {v : R}, g 0 ^ n * v \u2208 IsLocalRing.maximalIdeal R ^ (k + n) \u2192 v \u2208 IsLocalRing.maximalIdeal R ^ k"
+  },
+  "Singularity.Algebra.mem_pow_smul_top_of_mem_pow": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/NagataStepTwo.lean",
+   "kind": "theorem",
+   "line": 53,
+   "type": "\u2200 {R S : Type u} [inst : CommRing R] [inst_1 : CommRing S] [inst_2 : Algebra R S] (I : Ideal R) (J : Ideal S) {c : \u2115},\n  J ^ c \u2264 Ideal.map (algebraMap R S) I \u2192 \u2200 {n : \u2115} {y : S}, y \u2208 J ^ (c * n + n) \u2192 y \u2208 I ^ n \u2022 \u22a4"
   },
   "Singularity.Algebra.mem_prodIdeal": {
    "axioms": [
@@ -10487,6 +10850,17 @@
    "kind": "theorem",
    "line": 389,
    "type": "\u2200 (p : \u2115) {R : Type u_1} [inst : CommRing R] [inst_1 : IsLocalRing R] [CharP (IsLocalRing.ResidueField R) p],\n  \u2191p \u2208 IsLocalRing.maximalIdeal R"
+  },
+  "Singularity.Algebra.natCast_mem_maximalIdeal_of_charP_residueField": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/CohenWittLift.lean",
+   "kind": "theorem",
+   "line": 92,
+   "type": "\u2200 (p : \u2115) {R : Type v} [inst : CommRing R] [inst_1 : IsLocalRing R] [CharP (IsLocalRing.ResidueField R) p],\n  \u2191p \u2208 IsLocalRing.maximalIdeal R"
   },
   "Singularity.Algebra.natDegree_dehomogenizeResidue_le": {
    "axioms": [
@@ -12457,6 +12831,17 @@
    "line": 33,
    "type": "\u2200 {\u03c3 : Type u_1} {K : Type u_2} [inst : Field K] (p : \u2115) [CharP K p] [Fact (Nat.Prime p)] (e : \u2115),\n  Function.Injective fun f => f ^ p ^ e"
   },
+  "Singularity.Algebra.pow_le_comap_pow_of_map_le": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/NagataStepTwo.lean",
+   "kind": "theorem",
+   "line": 41,
+   "type": "\u2200 {R S : Type u} [inst : CommRing R] [inst_1 : CommRing S] [inst_2 : Algebra R S] (I : Ideal R) (J : Ideal S),\n  Ideal.map (algebraMap R S) I \u2264 J \u2192 \u2200 (n : \u2115), I ^ n \u2264 Ideal.comap (algebraMap R S) (J ^ n)"
+  },
   "Singularity.Algebra.pow_mem_pSubring": {
    "axioms": [
     "Classical.choice",
@@ -12818,6 +13203,17 @@
    "line": 63,
    "type": "\u2200 {k : Type v} [inst : CommRing k] {A : Type u} [inst_1 : CommRing A] [inst_2 : Algebra k A] (D : Derivation k A A)\n  (I : Ideal A) (h : \u2200 x \u2208 I, D x \u2208 I) (a : A),\n  (Singularity.Algebra.quotientDerivation D I h) ((Ideal.Quotient.mk I) a) = (Ideal.Quotient.mk I) (D a)"
   },
+  "Singularity.Algebra.quotient_mk_eq_eval\u2090_of_le": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/NagataStepTwo.lean",
+   "kind": "theorem",
+   "line": 147,
+   "type": "\u2200 {S : Type u} [inst : CommRing S] (J : Ideal S) {k l : \u2115},\n  k \u2264 l \u2192\n    \u2200 (z : AdicCompletion J S) {y : S},\n      (Ideal.Quotient.mk (J ^ l)) y = (AdicCompletion.eval\u2090 J l) z \u2192\n        (Ideal.Quotient.mk (J ^ k)) y = (AdicCompletion.eval\u2090 J k) z"
+  },
   "Singularity.Algebra.quotient_span_singleton": {
    "axioms": [
     "Classical.choice",
@@ -13016,6 +13412,17 @@
    "line": 56,
    "type": "\u2200 (p : \u2115) [hp : Fact (Nat.Prime p)] (k : Type u) [inst : Field k] [inst_1 : CharP k p] [inst_2 : PerfectRing k p]\n  (x : WittVector p k),\n  (Singularity.Algebra.residueFieldWittVectorEquiv p k) ((IsLocalRing.residue (WittVector p k)) x) = x.coeff 0"
   },
+  "Singularity.Algebra.residueField_map_wittVectorLift": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/CohenWittLift.lean",
+   "kind": "theorem",
+   "line": 194,
+   "type": "\u2200 (p : \u2115) [inst : Fact (Nat.Prime p)] {R : Type v} [inst_1 : CommRing R] [inst_2 : IsLocalRing R]\n  [inst_3 : IsNoetherianRing R] [inst_4 : IsAdicComplete (IsLocalRing.maximalIdeal R) R]\n  [inst_5 : CharP (IsLocalRing.ResidueField R) p] {k : Type u} [inst_6 : Field k] [inst_7 : CharP k p]\n  [inst_8 : PerfectRing k p] (e : IsLocalRing.ResidueField R \u2243+* k) (b : IsLocalRing.ResidueField (WittVector p k)),\n  e ((IsLocalRing.ResidueField.map (Singularity.Algebra.wittVectorLift p e)) b) =\n    (Singularity.Algebra.residueFieldWittVectorEquiv p k) b"
+  },
   "Singularity.Algebra.residue_eq_of_pow_eq": {
    "axioms": [
     "Classical.choice",
@@ -13026,6 +13433,17 @@
    "kind": "theorem",
    "line": 326,
    "type": "\u2200 {R : Type u_1} [inst : CommRing R] [inst_1 : IsLocalRing R] (p : \u2115) [Fact (Nat.Prime p)]\n  [CharP (IsLocalRing.ResidueField R) p] [PerfectRing (IsLocalRing.ResidueField R) p] {a b : R} (n : \u2115),\n  (IsLocalRing.residue R) (a ^ p ^ n) = (IsLocalRing.residue R) (b ^ p ^ n) \u2192\n    (IsLocalRing.residue R) a = (IsLocalRing.residue R) b"
+  },
+  "Singularity.Algebra.residue_wittVectorLift": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/CohenWittLift.lean",
+   "kind": "theorem",
+   "line": 166,
+   "type": "\u2200 (p : \u2115) [inst : Fact (Nat.Prime p)] {R : Type v} [inst_1 : CommRing R] [inst_2 : IsLocalRing R]\n  [inst_3 : IsNoetherianRing R] [inst_4 : IsAdicComplete (IsLocalRing.maximalIdeal R) R]\n  [inst_5 : CharP (IsLocalRing.ResidueField R) p] {k : Type u} [inst_6 : Field k] [inst_7 : CharP k p]\n  [inst_8 : PerfectRing k p] (e : IsLocalRing.ResidueField R \u2243+* k) (x : WittVector p k),\n  (IsLocalRing.residue R) ((Singularity.Algebra.wittVectorLift p e) x) = e.symm (x.coeff 0)"
   },
   "Singularity.Algebra.ringHom_residueField_padicInt_subsingleton": {
    "axioms": [
@@ -13048,6 +13466,17 @@
    "kind": "theorem",
    "line": 259,
    "type": "\u2200 (R : Type u_1) [inst : CommRing R] [IsNoetherianRing R] [inst_2 : IsLocalRing R],\n  ringKrullDim (AdicCompletion (IsLocalRing.maximalIdeal R) R) = ringKrullDim R"
+  },
+  "Singularity.Algebra.ringKrullDim_adicCompletion_of_isDiscreteValuationRing": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/GenericFormalFibre.lean",
+   "kind": "theorem",
+   "line": 55,
+   "type": "\u2200 (R : Type u_1) [inst : CommRing R] [inst_1 : IsDomain R] [inst_2 : IsDiscreteValuationRing R],\n  ringKrullDim (AdicCompletion (IsLocalRing.maximalIdeal R) R) = 1"
   },
   "Singularity.Algebra.ringKrullDim_adjoinRoot": {
    "axioms": [
@@ -13762,6 +14191,17 @@
    "line": 81,
    "type": "\u2200 {A : \u2115 \u2192 Type u_1} {B : \u2115 \u2192 Type u_2} {C : \u2115 \u2192 Type u_3} [inst : (n : \u2115) \u2192 AddCommGroup (A n)]\n  [inst_1 : (n : \u2115) \u2192 AddCommGroup (B n)] [inst_2 : (n : \u2115) \u2192 AddCommGroup (C n)] {tA : (n : \u2115) \u2192 A (n + 1) \u2192+ A n}\n  {tB : (n : \u2115) \u2192 B (n + 1) \u2192+ B n} {tC : (n : \u2115) \u2192 C (n + 1) \u2192+ C n} {f : (n : \u2115) \u2192 A n \u2192+ B n}\n  {g : (n : \u2115) \u2192 B n \u2192+ C n},\n  (\u2200 (n : \u2115) (a : A (n + 1)), (tB n) ((f (n + 1)) a) = (f n) ((tA n) a)) \u2192\n    (\u2200 (n : \u2115) (b : B (n + 1)), (tC n) ((g (n + 1)) b) = (g n) ((tB n) b)) \u2192\n      (\u2200 (n : \u2115) (b : B n), (g n) b = 0 \u2194 \u2203 a, (f n) a = b) \u2192\n        (\u2200 (n : \u2115), Function.Surjective \u21d1(g n)) \u2192\n          (\u2200 (n : \u2115), Function.Surjective \u21d1(tA n)) \u2192\n            Set.SurjOn (Singularity.Algebra.invLimMap g) (Singularity.Algebra.invLim tB) (Singularity.Algebra.invLim tC)"
   },
+  "Singularity.Algebra.teichmullerModP": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/CohenWittLift.lean",
+   "kind": "def",
+   "line": 143,
+   "type": "(p : \u2115) \u2192\n  [inst : Fact (Nat.Prime p)] \u2192\n    {R : Type v} \u2192\n      [inst_1 : CommRing R] \u2192\n        [inst_2 : IsLocalRing R] \u2192\n          [IsNoetherianRing R] \u2192\n            [IsAdicComplete (IsLocalRing.maximalIdeal R) R] \u2192\n              [inst_5 : CharP (IsLocalRing.ResidueField R) p] \u2192\n                Perfection (R \u29f8 IsLocalRing.maximalIdeal R) p \u2192+* ModP R p"
+  },
   "Singularity.Algebra.teichmullerRingHom": {
    "axioms": [
     "Classical.choice",
@@ -13784,6 +14224,94 @@
    "line": 48,
    "type": "\u2200 {R : Type u_1} [inst : CommRing R] (p : \u2115) [inst_1 : Fact (Nat.Prime p)] [CharP R p] (I : Ideal R)\n  [inst_3 : CharP (R \u29f8 I) p] [inst_4 : IsAdicComplete I R] (x y : Perfection (R \u29f8 I) p),\n  (Perfection.teichmuller p I) (x + y) = (Perfection.teichmuller p I) x + (Perfection.teichmuller p I) y"
   },
+  "Singularity.Algebra.teichmuller\u2080_add_sub_mem_span_natCast": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/CohenWittLift.lean",
+   "kind": "theorem",
+   "line": 117,
+   "type": "\u2200 (p : \u2115) [inst : Fact (Nat.Prime p)] {R : Type v} [inst_1 : CommRing R] [inst_2 : IsLocalRing R] [IsNoetherianRing R]\n  [inst_4 : IsAdicComplete (IsLocalRing.maximalIdeal R) R] [inst_5 : CharP (IsLocalRing.ResidueField R) p]\n  (x y : Perfection (R \u29f8 IsLocalRing.maximalIdeal R) p),\n  (Perfection.teichmuller\u2080 p (IsLocalRing.maximalIdeal R)) (x + y) -\n        (Perfection.teichmuller\u2080 p (IsLocalRing.maximalIdeal R)) x -\n      (Perfection.teichmuller\u2080 p (IsLocalRing.maximalIdeal R)) y \u2208\n    Ideal.span {\u2191p}"
+  },
+  "Singularity.Algebra.tensorAdicCompletionAlgEquiv": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/NagataStepTwo.lean",
+   "kind": "def",
+   "line": 175,
+   "type": "{R S : Type u} \u2192\n  [inst : CommRing R] \u2192\n    [inst_1 : CommRing S] \u2192\n      [inst_2 : Algebra R S] \u2192\n        (I : Ideal R) \u2192\n          (J : Ideal S) \u2192\n            [IsNoetherianRing R] \u2192\n              [Module.Finite R S] \u2192\n                Ideal.map (algebraMap R S) I \u2264 J \u2192\n                  {c : \u2115} \u2192\n                    J ^ c \u2264 Ideal.map (algebraMap R S) I \u2192\n                      TensorProduct R (AdicCompletion I R) S \u2243\u2090[R] AdicCompletion J S"
+  },
+  "Singularity.Algebra.tensorAdicCompletionAlgHom": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/NagataStepTwo.lean",
+   "kind": "def",
+   "line": 107,
+   "type": "{R S : Type u} \u2192\n  [inst : CommRing R] \u2192\n    [inst_1 : CommRing S] \u2192\n      [inst_2 : Algebra R S] \u2192\n        (I : Ideal R) \u2192\n          (J : Ideal S) \u2192\n            Ideal.map (algebraMap R S) I \u2264 J \u2192 TensorProduct R (AdicCompletion I R) S \u2192\u2090[R] AdicCompletion J S"
+  },
+  "Singularity.Algebra.tensorAdicCompletionAlgHom.congr_simp": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/NagataStepTwo.lean",
+   "kind": "theorem",
+   "line": 0,
+   "type": "\u2200 {R S : Type u} [inst : CommRing R] [inst_1 : CommRing S] [inst_2 : Algebra R S] (I : Ideal R) (J : Ideal S)\n  (hIJ : Ideal.map (algebraMap R S) I \u2264 J),\n  Singularity.Algebra.tensorAdicCompletionAlgHom I J hIJ = Singularity.Algebra.tensorAdicCompletionAlgHom I J hIJ"
+  },
+  "Singularity.Algebra.tensorAdicCompletionAlgHom_injective": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/NagataStepTwo.lean",
+   "kind": "theorem",
+   "line": 136,
+   "type": "\u2200 {R S : Type u} [inst : CommRing R] [inst_1 : CommRing S] [inst_2 : Algebra R S] (I : Ideal R) (J : Ideal S)\n  [IsNoetherianRing R] [Module.Finite R S] (hIJ : Ideal.map (algebraMap R S) I \u2264 J) {c : \u2115},\n  J ^ c \u2264 Ideal.map (algebraMap R S) I \u2192 Function.Injective \u21d1(Singularity.Algebra.tensorAdicCompletionAlgHom I J hIJ)"
+  },
+  "Singularity.Algebra.tensorAdicCompletionAlgHom_surjective": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/NagataStepTwo.lean",
+   "kind": "theorem",
+   "line": 156,
+   "type": "\u2200 {R S : Type u} [inst : CommRing R] [inst_1 : CommRing S] [inst_2 : Algebra R S] (I : Ideal R) (J : Ideal S)\n  [IsNoetherianRing R] [Module.Finite R S] (hIJ : Ideal.map (algebraMap R S) I \u2264 J) {c : \u2115},\n  J ^ c \u2264 Ideal.map (algebraMap R S) I \u2192 Function.Surjective \u21d1(Singularity.Algebra.tensorAdicCompletionAlgHom I J hIJ)"
+  },
+  "Singularity.Algebra.tensorAdicCompletionAlgHom_tmul": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/NagataStepTwo.lean",
+   "kind": "theorem",
+   "line": 113,
+   "type": "\u2200 {R S : Type u} [inst : CommRing R] [inst_1 : CommRing S] [inst_2 : Algebra R S] (I : Ideal R) (J : Ideal S)\n  (hIJ : Ideal.map (algebraMap R S) I \u2264 J) (r : AdicCompletion I R) (y : S),\n  (Singularity.Algebra.tensorAdicCompletionAlgHom I J hIJ) (r \u2297\u209c[R] y) =\n    (Singularity.Algebra.adicCompletionAlgHomOfMapLE I J hIJ) r * (AdicCompletion.of J S) y"
+  },
+  "Singularity.Algebra.tensorProductAdicCompletionAlgEquivOfIsDiscreteValuationRing": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/NagataStepTwo.lean",
+   "kind": "def",
+   "line": 227,
+   "type": "(R R' : Type u) \u2192\n  [inst : CommRing R] \u2192\n    [inst_1 : IsDomain R] \u2192\n      [inst_2 : IsDiscreteValuationRing R] \u2192\n        [inst_3 : CommRing R'] \u2192\n          [inst_4 : IsDomain R'] \u2192\n            [inst_5 : IsDiscreteValuationRing R'] \u2192\n              [inst_6 : Algebra R R'] \u2192\n                [Module.Finite R R'] \u2192\n                  Function.Injective \u21d1(algebraMap R R') \u2192\n                    TensorProduct R R' (AdicCompletion (IsLocalRing.maximalIdeal R) R) \u2243\u2090[R]\n                      AdicCompletion (IsLocalRing.maximalIdeal R') R'"
+  },
   "Singularity.Algebra.tmul_eq_tmul_of_isReduced": {
    "axioms": [
     "Classical.choice",
@@ -13805,6 +14333,17 @@
    "kind": "theorem",
    "line": 328,
    "type": "\u2200 {R : Type u_1} {A : Type u_2} {B : Type u_3} [inst : CommRing R] [inst_1 : CommRing A] [inst_2 : CommRing B]\n  [inst_3 : Algebra R A] [inst_4 : Algebra R B] (p : \u2115) [hp : Fact (Nat.Prime p)] [CharP R p] (a : A) (b : B) (c : R),\n  a ^ p = (algebraMap R A) c \u2192 b ^ p = (algebraMap R B) c \u2192 (a \u2297\u209c[R] 1 - 1 \u2297\u209c[R] b) ^ p = 0"
+  },
+  "Singularity.Algebra.toPreTiltOfResidueFieldEquiv": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/CohenWittLift.lean",
+   "kind": "def",
+   "line": 155,
+   "type": "(p : \u2115) \u2192\n  [inst : Fact (Nat.Prime p)] \u2192\n    {R : Type v} \u2192\n      [inst_1 : CommRing R] \u2192\n        [inst_2 : IsLocalRing R] \u2192\n          [IsNoetherianRing R] \u2192\n            [IsAdicComplete (IsLocalRing.maximalIdeal R) R] \u2192\n              [inst_5 : CharP (IsLocalRing.ResidueField R) p] \u2192\n                {k : Type u} \u2192\n                  [inst_6 : Field k] \u2192\n                    [CharP k p] \u2192 [PerfectRing k p] \u2192 IsLocalRing.ResidueField R \u2243+* k \u2192 k \u2192+* PreTilt R p"
   },
   "Singularity.Algebra.two_mul_choose_two_add": {
    "axioms": [
@@ -13860,6 +14399,17 @@
    "kind": "theorem",
    "line": 160,
    "type": "\u2200 {\u03c3 : Type u_1} {k : Type u_2} [inst : Field k] [inst_1 : DecidableEq \u03c3] [inst_2 : Fintype \u03c3],\n  Singularity.Algebra.varsIdeal \u03c3 k Finset.univ = Singularity.Algebra.originIdeal \u03c3 k"
+  },
+  "Singularity.Algebra.wittVectorLift": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/CohenWittLift.lean",
+   "kind": "def",
+   "line": 162,
+   "type": "(p : \u2115) \u2192\n  [inst : Fact (Nat.Prime p)] \u2192\n    {R : Type v} \u2192\n      [inst_1 : CommRing R] \u2192\n        [inst_2 : IsLocalRing R] \u2192\n          [IsNoetherianRing R] \u2192\n            [IsAdicComplete (IsLocalRing.maximalIdeal R) R] \u2192\n              [CharP (IsLocalRing.ResidueField R) p] \u2192\n                {k : Type u} \u2192\n                  [inst_6 : Field k] \u2192\n                    [CharP k p] \u2192 [PerfectRing k p] \u2192 IsLocalRing.ResidueField R \u2243+* k \u2192 WittVector p k \u2192+* R"
   },
   "Singularity.Algebra.wittVector_isCohenRing": {
    "axioms": [
@@ -52085,6 +52635,17 @@
    "line": 56,
    "type": "\u2200 {L : Type u_1} [inst : Field L] (f : Polynomial L) {n : \u2115},\n  f.natDegree \u2264 n \u2192\n    \u2200 (c x : L),\n      Polynomial.eval x f - Polynomial.eval c f =\n        \u2211 k \u2208 Finset.Icc 1 n, Polynomial.eval c ((Polynomial.hasseDeriv k) f) * (x - c) ^ k"
   },
+  "Singularity.eval_sub_eval_sub_mul_eq_sum_Ico": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/LinearSwap.lean",
+   "kind": "theorem",
+   "line": 50,
+   "type": "\u2200 {L : Type u_1} [inst : Field L] (f : Polynomial L) (a t : L),\n  Polynomial.eval t f - Polynomial.eval a f - Polynomial.eval a ((Polynomial.hasseDeriv 1) f) * (t - a) =\n    \u2211 j \u2208 Finset.Ico 2 (f.natDegree + 1), Polynomial.eval a ((Polynomial.hasseDeriv j) f) * (t - a) ^ j"
+  },
   "Singularity.eval_translateBy_neg_blowupUnit_ne_zero": {
    "axioms": [
     "Classical.choice",
@@ -54022,6 +54583,17 @@
    "kind": "theorem",
    "line": 67,
    "type": "\u2200 {\u03c3 : Type u_1} {k : Type u_2} [inst : Field k] {\u0394 : Finset \u03c3} {\u03c6 \u03c8 : MvPolynomial \u03c3 k \u2192\u2090[k] MvPolynomial \u03c3 k},\n  (\u2200 (h : MvPolynomial \u03c3 k), \u03c8 (\u03c6 h) = h) \u2192\n    (\u2200 l \u2208 \u0394, \u2203 c, \u03c6 (MvPolynomial.X l) = MvPolynomial.C c * MvPolynomial.X l) \u2192\n      \u2200 (s : \u03c3 \u2192\u2080 \u2115),\n        (\u2200 i \u2209 \u0394, s i = 0) \u2192\n          \u2203 c, c \u2260 0 \u2227 \u03c6 ((MvPolynomial.monomial s) 1) = MvPolynomial.C c * (MvPolynomial.monomial s) 1"
+  },
+  "Singularity.exists_mem_adjoin_valuation_sub_lt": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/LinearSwap.lean",
+   "kind": "theorem",
+   "line": 127,
+   "type": "\u2200 {K : Type u_1} {L : Type u_2} [inst : Field K] [inst_1 : Field L] [inst_2 : Algebra K L] {\u0393\u2080 : Type u_3}\n  [inst_3 : LinearOrderedCommGroupWithZero \u0393\u2080] (v : Valuation L \u0393\u2080) (f P : Polynomial K) (a : K) (t \u03b8 : L),\n  (Polynomial.aeval \u03b8) P = (Polynomial.aeval t) f \u2192\n    Polynomial.eval a ((Polynomial.hasseDeriv 1) f) \u2260 0 \u2192\n      \u2200 {\u03c1 : \u0393\u2080},\n        0 < \u03c1 \u2192\n          (\u2200 j \u2208 Finset.Icc 2 f.natDegree,\n              v ((algebraMap K L) (Polynomial.eval a ((Polynomial.hasseDeriv j) f))) * v (t - (algebraMap K L) a) ^ j <\n                v ((algebraMap K L) (Polynomial.eval a ((Polynomial.hasseDeriv 1) f))) * \u03c1) \u2192\n            \u2203 t' \u2208 K\u27ee\u03b8\u27ef, v (t' - t) < \u03c1"
   },
   "Singularity.exists_mem_commonWeightSpace_span_eq": {
    "axioms": [
@@ -61118,6 +61690,39 @@
    "kind": "theorem",
    "line": 61,
    "type": "\u2200 {\u03b9 : Type u_1} {R : Type u_2} [inst : CommRing R] [inst_1 : Fintype \u03b9] (x : \u03b9 \u2192 R) (f : MvPolynomial \u03b9 R),\n  Singularity.linearPartAt x f \u2208 Singularity.pointIdeal x"
+  },
+  "Singularity.linearSwap_mem_adjoin": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/LinearSwap.lean",
+   "kind": "theorem",
+   "line": 107,
+   "type": "\u2200 {K : Type u_1} {L : Type u_2} [inst : Field K] [inst_1 : Field L] [inst_2 : Algebra K L] (f P : Polynomial K) (a : K)\n  (t \u03b8 : L),\n  (Polynomial.aeval \u03b8) P = (Polynomial.aeval t) f \u2192\n    (algebraMap K L) a +\n        ((Polynomial.aeval t) f - (algebraMap K L) (Polynomial.eval a f)) /\n          (algebraMap K L) (Polynomial.eval a ((Polynomial.hasseDeriv 1) f)) \u2208\n      K\u27ee\u03b8\u27ef"
+  },
+  "Singularity.linearSwap_mem_adjoin_of_artinSchreier": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/LinearSwap.lean",
+   "kind": "theorem",
+   "line": 120,
+   "type": "\u2200 {K : Type u_1} {L : Type u_2} [inst : Field K] [inst_1 : Field L] [inst_2 : Algebra K L] (f : Polynomial K) (a : K)\n  (t \u03b8 : L) (p : \u2115),\n  \u03b8 ^ p - \u03b8 = (Polynomial.aeval t) f \u2192\n    (algebraMap K L) a +\n        ((Polynomial.aeval t) f - (algebraMap K L) (Polynomial.eval a f)) /\n          (algebraMap K L) (Polynomial.eval a ((Polynomial.hasseDeriv 1) f)) \u2208\n      K\u27ee\u03b8\u27ef"
+  },
+  "Singularity.linearSwap_sub_eq_sum_div": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/LinearSwap.lean",
+   "kind": "theorem",
+   "line": 62,
+   "type": "\u2200 {L : Type u_1} [inst : Field L] (f : Polynomial L) (a t : L),\n  Polynomial.eval a ((Polynomial.hasseDeriv 1) f) \u2260 0 \u2192\n    a + (Polynomial.eval t f - Polynomial.eval a f) / Polynomial.eval a ((Polynomial.hasseDeriv 1) f) - t =\n      (\u2211 j \u2208 Finset.Ico 2 (f.natDegree + 1), Polynomial.eval a ((Polynomial.hasseDeriv j) f) * (t - a) ^ j) /\n        Polynomial.eval a ((Polynomial.hasseDeriv 1) f)"
   },
   "Singularity.localPoint": {
    "axioms": [
@@ -74662,6 +75267,28 @@
    "kind": "theorem",
    "line": 85,
    "type": "\u2200 {K : Type u_1} {\u0393\u2080 : Type u_2} [inst : Ring K] [inst_1 : LinearOrderedCommGroupWithZero \u0393\u2080] (v : Valuation K \u0393\u2080)\n  {p : \u2115}, 2 \u2264 p \u2192 \u2200 {f : K}, 1 < v f \u2192 (\u2200 (c : K), v f \u2260 v c ^ p) \u2192 \u2200 (c : K), v f \u2264 v (f - (c ^ p - c))"
+  },
+  "Singularity.valuation_linearSwap_sub_eq": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/LinearSwap.lean",
+   "kind": "theorem",
+   "line": 88,
+   "type": "\u2200 {L : Type u_1} {\u0393\u2080 : Type u_2} [inst : Field L] [inst_1 : LinearOrderedCommGroupWithZero \u0393\u2080] (v : Valuation L \u0393\u2080)\n  (f : Polynomial L) (a t : L),\n  Polynomial.eval a ((Polynomial.hasseDeriv 1) f) \u2260 0 \u2192\n    t \u2260 a \u2192\n      (\u2200 j \u2208 Finset.Icc 2 f.natDegree,\n          v (Polynomial.eval a ((Polynomial.hasseDeriv j) f)) * v (t - a) ^ j <\n            v (Polynomial.eval a ((Polynomial.hasseDeriv 1) f)) * v (t - a)) \u2192\n        v (a + (Polynomial.eval t f - Polynomial.eval a f) / Polynomial.eval a ((Polynomial.hasseDeriv 1) f) - a) =\n          v (t - a)"
+  },
+  "Singularity.valuation_linearSwap_sub_lt": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/LinearSwap.lean",
+   "kind": "theorem",
+   "line": 73,
+   "type": "\u2200 {L : Type u_1} {\u0393\u2080 : Type u_2} [inst : Field L] [inst_1 : LinearOrderedCommGroupWithZero \u0393\u2080] (v : Valuation L \u0393\u2080)\n  (f : Polynomial L) (a t : L),\n  Polynomial.eval a ((Polynomial.hasseDeriv 1) f) \u2260 0 \u2192\n    \u2200 {\u03c1 : \u0393\u2080},\n      0 < \u03c1 \u2192\n        (\u2200 j \u2208 Finset.Icc 2 f.natDegree,\n            v (Polynomial.eval a ((Polynomial.hasseDeriv j) f)) * v (t - a) ^ j <\n              v (Polynomial.eval a ((Polynomial.hasseDeriv 1) f)) * \u03c1) \u2192\n          v (a + (Polynomial.eval t f - Polynomial.eval a f) / Polynomial.eval a ((Polynomial.hasseDeriv 1) f) - t) < \u03c1"
   },
   "Singularity.valuation_lt_one_iff_eq_zero_or_inv_notMem": {
    "axioms": [
