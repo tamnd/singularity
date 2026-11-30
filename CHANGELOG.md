@@ -4,6 +4,8 @@ Each release has a section. The newest release is first.
 
 ## Unreleased
 
+## 0.4.79 - 2026-12-01
+
 ### Changed
 
 - Close the node SG0000000N, the theorem of Kunz. Its Lean statement and proof are now `Singularity.Algebra.isRegularLocalRing_iff_flat_frobenius`.
