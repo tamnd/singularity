@@ -4,6 +4,8 @@ Each release has a section. The newest release is first.
 
 ## Unreleased
 
+## 0.4.75 - 2026-11-30
+
 ### Changed
 
 - Pin the Lean record at commit 01b151c of singularity-lean, the merge of tamnd/singularity-lean#435 (release 0.4.92). The record has 7606 declarations. It adds the Cohen ring of a field that is finitely generated over a perfect field, and the proof that an algebra of finite type over a field is universally catenary.
