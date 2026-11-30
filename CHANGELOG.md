@@ -6,6 +6,7 @@ Each release has a section. The newest release is first.
 
 ### Changed
 
+- Close the node SG0000000N, the theorem of Kunz. Its Lean statement and proof are now `Singularity.Algebra.isRegularLocalRing_iff_flat_frobenius`.
 - Pin the Lean record at commit 4775c83 of singularity-lean, the merge of tamnd/singularity-lean#455. The record has 7827 declarations. It adds the converse of the theorem of Kunz in each dimension.
 
 ## 0.4.78 - 2026-11-30
