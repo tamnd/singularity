@@ -4,6 +4,8 @@ Each release has a section. The newest release is first.
 
 ## Unreleased
 
+## 0.4.78 - 2026-11-30
+
 ### Changed
 
 - Pin the Lean record at commit f630637 of singularity-lean, the merge of tamnd/singularity-lean#446. The record has 7766 declarations. It adds the converse of the theorem of Kunz in dimension at most 1.
