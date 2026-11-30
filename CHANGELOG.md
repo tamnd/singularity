@@ -4,6 +4,10 @@ Each release has a section. The newest release is first.
 
 ## Unreleased
 
+### Changed
+
+- Pin the Lean record at commit aca7202 of singularity-lean, the merge of tamnd/singularity-lean#443. The record has 7724 declarations. It adds the proof that a Dedekind domain of characteristic $0$, for example $\mathbb{Z}$, is J-2, and that the regular locus of a scheme locally of finite type over it is open.
+
 ## 0.4.76 - 2026-11-30
 
 ### Changed
