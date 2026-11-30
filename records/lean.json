@@ -4,7 +4,7 @@
   "record": "records/base-charzero.json"
  },
  "built": "2026-11-30",
- "commit": "01b151c44bd5404e50bd460789e4adfe49774531",
+ "commit": "24d07bf716ff008256857597ddbb4f3bb9241f02",
  "decls": {
   "Singularity.AffineLocalUniformizationInDim": {
    "axioms": [
@@ -208,6 +208,611 @@
    "kind": "theorem",
    "line": 0,
    "type": "sizeOf Singularity.Algebra.AmVar.z = 1"
+  },
+  "Singularity.Algebra.CohenTower.Loc": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/CohenRingDirectLimit.lean",
+   "kind": "def",
+   "line": 329,
+   "type": "{K : Type u} \u2192 [Field K] \u2192 Set K \u2192 Type u"
+  },
+  "Singularity.Algebra.CohenTower.Obj": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/CohenRingDirectLimit.lean",
+   "kind": "inductive",
+   "line": 450,
+   "type": "\u2115 \u2192 (K : Type u) \u2192 [Field K] \u2192 Type u"
+  },
+  "Singularity.Algebra.CohenTower.Obj.J": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/CohenRingDirectLimit.lean",
+   "kind": "def",
+   "line": 455,
+   "type": "{p : \u2115} \u2192\n  {K : Type u} \u2192\n    [inst : Field K] \u2192\n      (self : Singularity.Algebra.CohenTower.Obj p K) \u2192 Ideal (Singularity.Algebra.CohenTower.Loc self.S)"
+  },
+  "Singularity.Algebra.CohenTower.Obj.S": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/CohenRingDirectLimit.lean",
+   "kind": "def",
+   "line": 453,
+   "type": "{p : \u2115} \u2192 {K : Type u} \u2192 [inst : Field K] \u2192 Singularity.Algebra.CohenTower.Obj p K \u2192 Set K"
+  },
+  "Singularity.Algebra.CohenTower.Obj.S_eq_univ_of_isMax": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/CohenRingDirectLimit.lean",
+   "kind": "theorem",
+   "line": 859,
+   "type": "\u2200 {K : Type u} [inst : Field K] {p : \u2115} {m : Singularity.Algebra.CohenTower.Obj p K}, IsMax m \u2192 m.S = Set.univ"
+  },
+  "Singularity.Algebra.CohenTower.Obj.ctorIdx": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/CohenRingDirectLimit.lean",
+   "kind": "def",
+   "line": 0,
+   "type": "{p : \u2115} \u2192 {K : Type u} \u2192 {inst : Field K} \u2192 Singularity.Algebra.CohenTower.Obj p K \u2192 \u2115"
+  },
+  "Singularity.Algebra.CohenTower.Obj.ev": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/CohenRingDirectLimit.lean",
+   "kind": "def",
+   "line": 495,
+   "type": "{K : Type u} \u2192\n  [inst : Field K] \u2192\n    {p : \u2115} \u2192 (o : Singularity.Algebra.CohenTower.Obj p K) \u2192 Singularity.Algebra.CohenTower.Loc o.S \u29f8 o.J \u2192+* K"
+  },
+  "Singularity.Algebra.CohenTower.Obj.ev_mk": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/CohenRingDirectLimit.lean",
+   "kind": "theorem",
+   "line": 499,
+   "type": "\u2200 {K : Type u} [inst : Field K] {p : \u2115} (o : Singularity.Algebra.CohenTower.Obj p K)\n  (x : Singularity.Algebra.CohenTower.Loc o.S),\n  o.ev ((Ideal.Quotient.mk o.J) x) = (Singularity.Algebra.CohenTower.evalLoc o.S) x"
+  },
+  "Singularity.Algebra.CohenTower.Obj.evalLoc_eq_zero_of_mem": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/CohenRingDirectLimit.lean",
+   "kind": "theorem",
+   "line": 486,
+   "type": "\u2200 {K : Type u} [inst : Field K] {p : \u2115} (o : Singularity.Algebra.CohenTower.Obj p K)\n  {x : Singularity.Algebra.CohenTower.Loc o.S}, x \u2208 o.J \u2192 (Singularity.Algebra.CohenTower.evalLoc o.S) x = 0"
+  },
+  "Singularity.Algebra.CohenTower.Obj.good": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/CohenRingDirectLimit.lean",
+   "kind": "theorem",
+   "line": 457,
+   "type": "\u2200 {p : \u2115} {K : Type u} [inst : Field K] (self : Singularity.Algebra.CohenTower.Obj p K),\n  Singularity.Algebra.IsPUniformized p (Singularity.Algebra.CohenTower.Loc self.S \u29f8 self.J)"
+  },
+  "Singularity.Algebra.CohenTower.Obj.instPreorder": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/CohenRingDirectLimit.lean",
+   "kind": "def",
+   "line": 463,
+   "type": "{K : Type u} \u2192 [inst : Field K] \u2192 {p : \u2115} \u2192 Preorder (Singularity.Algebra.CohenTower.Obj p K)"
+  },
+  "Singularity.Algebra.CohenTower.Obj.isLocalHom_ev": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/CohenRingDirectLimit.lean",
+   "kind": "theorem",
+   "line": 509,
+   "type": "\u2200 {K : Type u} [inst : Field K] {p : \u2115} (o : Singularity.Algebra.CohenTower.Obj p K), IsLocalHom o.ev"
+  },
+  "Singularity.Algebra.CohenTower.Obj.isUnit_of_ev_ne_zero": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/CohenRingDirectLimit.lean",
+   "kind": "theorem",
+   "line": 503,
+   "type": "\u2200 {K : Type u} [inst : Field K] {p : \u2115} (o : Singularity.Algebra.CohenTower.Obj p K)\n  {y : Singularity.Algebra.CohenTower.Loc o.S \u29f8 o.J}, o.ev y \u2260 0 \u2192 IsUnit y"
+  },
+  "Singularity.Algebra.CohenTower.Obj.le_iff": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/CohenRingDirectLimit.lean",
+   "kind": "theorem",
+   "line": 471,
+   "type": "\u2200 {K : Type u} [inst : Field K] {p : \u2115} {a b : Singularity.Algebra.CohenTower.Obj p K},\n  a \u2264 b \u2194 \u2203 (h : a.S \u2286 b.S), a.J = Ideal.comap (Singularity.Algebra.CohenTower.locMap h) b.J"
+  },
+  "Singularity.Algebra.CohenTower.Obj.mem_iff_of_le": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/CohenRingDirectLimit.lean",
+   "kind": "theorem",
+   "line": 480,
+   "type": "\u2200 {K : Type u} [inst : Field K] {p : \u2115} {a b : Singularity.Algebra.CohenTower.Obj p K},\n  a \u2264 b \u2192\n    \u2200 (h' : a.S \u2286 b.S) (y : Singularity.Algebra.CohenTower.Loc a.S),\n      y \u2208 a.J \u2194 (Singularity.Algebra.CohenTower.locMap h') y \u2208 b.J"
+  },
+  "Singularity.Algebra.CohenTower.Obj.mk.inj": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/CohenRingDirectLimit.lean",
+   "kind": "theorem",
+   "line": 0,
+   "type": "\u2200 {p : \u2115} {K : Type u} {inst : Field K} {S : Set K} {J : Ideal (Singularity.Algebra.CohenTower.Loc S)}\n  {good : Singularity.Algebra.IsPUniformized p (Singularity.Algebra.CohenTower.Loc S \u29f8 J)} {S_1 : Set K}\n  {J_1 : Ideal (Singularity.Algebra.CohenTower.Loc S_1)}\n  {good_1 : Singularity.Algebra.IsPUniformized p (Singularity.Algebra.CohenTower.Loc S_1 \u29f8 J_1)},\n  { S := S, J := J, good := good } = { S := S_1, J := J_1, good := good_1 } \u2192 S = S_1 \u2227 J \u224d J_1"
+  },
+  "Singularity.Algebra.CohenTower.Obj.mk.injEq": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/CohenRingDirectLimit.lean",
+   "kind": "theorem",
+   "line": 0,
+   "type": "\u2200 {p : \u2115} {K : Type u} [inst : Field K] (S : Set K) (J : Ideal (Singularity.Algebra.CohenTower.Loc S))\n  (good : Singularity.Algebra.IsPUniformized p (Singularity.Algebra.CohenTower.Loc S \u29f8 J)) (S_1 : Set K)\n  (J_1 : Ideal (Singularity.Algebra.CohenTower.Loc S_1))\n  (good_1 : Singularity.Algebra.IsPUniformized p (Singularity.Algebra.CohenTower.Loc S_1 \u29f8 J_1)),\n  ({ S := S, J := J, good := good } = { S := S_1, J := J_1, good := good_1 }) = (S = S_1 \u2227 J \u224d J_1)"
+  },
+  "Singularity.Algebra.CohenTower.Obj.mk.sizeOf_spec": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/CohenRingDirectLimit.lean",
+   "kind": "theorem",
+   "line": 0,
+   "type": "\u2200 {p : \u2115} {K : Type u} [inst : Field K] [inst_1 : SizeOf K] (S : Set K)\n  (J : Ideal (Singularity.Algebra.CohenTower.Loc S))\n  (good : Singularity.Algebra.IsPUniformized p (Singularity.Algebra.CohenTower.Loc S \u29f8 J)),\n  sizeOf { S := S, J := J, good := good } = 1 + sizeOf J + sizeOf good"
+  },
+  "Singularity.Algebra.CohenTower.Obj.noConfusionType": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/CohenRingDirectLimit.lean",
+   "kind": "def",
+   "line": 0,
+   "type": "Sort u_1 \u2192\n  {p : \u2115} \u2192\n    {K : Type u} \u2192\n      [inst : Field K] \u2192\n        Singularity.Algebra.CohenTower.Obj p K \u2192\n          {p' : \u2115} \u2192 {K' : Type u} \u2192 [inst' : Field K'] \u2192 Singularity.Algebra.CohenTower.Obj p' K' \u2192 Sort u_1"
+  },
+  "Singularity.Algebra.CohenTower.Obj.subset_of_le": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/CohenRingDirectLimit.lean",
+   "kind": "theorem",
+   "line": 475,
+   "type": "\u2200 {K : Type u} [inst : Field K] {p : \u2115} {a b : Singularity.Algebra.CohenTower.Obj p K}, a \u2264 b \u2192 a.S \u2286 b.S"
+  },
+  "Singularity.Algebra.CohenTower.base": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/CohenRingDirectLimit.lean",
+   "kind": "def",
+   "line": 547,
+   "type": "{K : Type u} \u2192 [inst : Field K] \u2192 (p : \u2115) \u2192 [Fact (Nat.Prime p)] \u2192 [CharP K p] \u2192 Singularity.Algebra.CohenTower.Obj p K"
+  },
+  "Singularity.Algebra.CohenTower.evalLoc": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/CohenRingDirectLimit.lean",
+   "kind": "def",
+   "line": 412,
+   "type": "{K : Type u} \u2192 [inst : Field K] \u2192 (S : Set K) \u2192 Singularity.Algebra.CohenTower.Loc S \u2192+* K"
+  },
+  "Singularity.Algebra.CohenTower.evalLoc_algebraMap": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/CohenRingDirectLimit.lean",
+   "kind": "theorem",
+   "line": 417,
+   "type": "\u2200 {K : Type u} [inst : Field K] (S : Set K) (q : MvPolynomial \u2191S \u2124),\n  (Singularity.Algebra.CohenTower.evalLoc S)\n      ((algebraMap (MvPolynomial \u2191S \u2124) (Singularity.Algebra.CohenTower.Loc S)) q) =\n    (Singularity.Algebra.CohenTower.evalPoly S) q"
+  },
+  "Singularity.Algebra.CohenTower.evalLoc_locMap": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/CohenRingDirectLimit.lean",
+   "kind": "theorem",
+   "line": 422,
+   "type": "\u2200 {K : Type u} [inst : Field K] {S T : Set K} (h : S \u2286 T) (x : Singularity.Algebra.CohenTower.Loc S),\n  (Singularity.Algebra.CohenTower.evalLoc T) ((Singularity.Algebra.CohenTower.locMap h) x) =\n    (Singularity.Algebra.CohenTower.evalLoc S) x"
+  },
+  "Singularity.Algebra.CohenTower.evalPoly": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/CohenRingDirectLimit.lean",
+   "kind": "def",
+   "line": 322,
+   "type": "{K : Type u} \u2192 [inst : Field K] \u2192 (S : Set K) \u2192 MvPolynomial \u2191S \u2124 \u2192+* K"
+  },
+  "Singularity.Algebra.CohenTower.evalPoly_C": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/CohenRingDirectLimit.lean",
+   "kind": "theorem",
+   "line": 336,
+   "type": "\u2200 {K : Type u} [inst : Field K] (S : Set K) (r : \u2124), (Singularity.Algebra.CohenTower.evalPoly S) (MvPolynomial.C r) = \u2191r"
+  },
+  "Singularity.Algebra.CohenTower.evalPoly_X": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/CohenRingDirectLimit.lean",
+   "kind": "theorem",
+   "line": 332,
+   "type": "\u2200 {K : Type u} [inst : Field K] (S : Set K) (s : \u2191S),\n  (Singularity.Algebra.CohenTower.evalPoly S) (MvPolynomial.X s) = \u2191s"
+  },
+  "Singularity.Algebra.CohenTower.evalPoly_comp_rename": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/CohenRingDirectLimit.lean",
+   "kind": "theorem",
+   "line": 340,
+   "type": "\u2200 {K : Type u} [inst : Field K] {S T : Set K} (h : S \u2286 T),\n  (Singularity.Algebra.CohenTower.evalPoly T).comp (MvPolynomial.rename (Set.inclusion h)).toRingHom =\n    Singularity.Algebra.CohenTower.evalPoly S"
+  },
+  "Singularity.Algebra.CohenTower.evalPoly_ne_zero": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/CohenRingDirectLimit.lean",
+   "kind": "theorem",
+   "line": 352,
+   "type": "\u2200 {K : Type u} [inst : Field K] {S : Set K} (s : \u21a5(RingHom.ker (Singularity.Algebra.CohenTower.evalPoly S)).primeCompl),\n  (Singularity.Algebra.CohenTower.evalPoly S) \u2191s \u2260 0"
+  },
+  "Singularity.Algebra.CohenTower.evalPoly_rename": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/CohenRingDirectLimit.lean",
+   "kind": "theorem",
+   "line": 347,
+   "type": "\u2200 {K : Type u} [inst : Field K] {S T : Set K} (h : S \u2286 T) (q : MvPolynomial \u2191S \u2124),\n  (Singularity.Algebra.CohenTower.evalPoly T) ((MvPolynomial.rename (Set.inclusion h)) q) =\n    (Singularity.Algebra.CohenTower.evalPoly S) q"
+  },
+  "Singularity.Algebra.CohenTower.exists_isMax": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/CohenRingDirectLimit.lean",
+   "kind": "theorem",
+   "line": 854,
+   "type": "\u2200 {K : Type u} [inst : Field K] (p : \u2115) [Fact (Nat.Prime p)] [CharP K p], \u2203 m, IsMax m"
+  },
+  "Singularity.Algebra.CohenTower.exists_le_insert": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/CohenRingDirectLimit.lean",
+   "kind": "theorem",
+   "line": 831,
+   "type": "\u2200 {K : Type u} [inst : Field K] {p : \u2115} (o : Singularity.Algebra.CohenTower.Obj p K) {a : K},\n  a \u2209 o.S \u2192 \u2203 o', o \u2264 o' \u2227 a \u2208 o'.S"
+  },
+  "Singularity.Algebra.CohenTower.exists_le_of_extension": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/CohenRingDirectLimit.lean",
+   "kind": "theorem",
+   "line": 697,
+   "type": "\u2200 {K : Type u} [inst : Field K] {p : \u2115} (o : Singularity.Algebra.CohenTower.Obj p K) {a : K},\n  a \u2209 o.S \u2192\n    \u2200 {B : Type u} [inst_1 : CommRing B],\n      Singularity.Algebra.IsPUniformized p B \u2192\n        \u2200 (\u03ba : Singularity.Algebra.CohenTower.Loc o.S \u2192+* B),\n          RingHom.ker \u03ba = o.J \u2192\n            \u2200 (b : B) (evB : B \u2192+* K),\n              (\u2200 (x : Singularity.Algebra.CohenTower.Loc o.S),\n                  evB (\u03ba x) = (Singularity.Algebra.CohenTower.evalLoc o.S) x) \u2192\n                evB b = a \u2192\n                  (\u2200 (y : B), evB y \u2260 0 \u2192 IsUnit y) \u2192\n                    (\u2200 (x : B),\n                        \u2203 y z, evB (Polynomial.eval\u2082 \u03ba b z) \u2260 0 \u2227 x * Polynomial.eval\u2082 \u03ba b z = Polynomial.eval\u2082 \u03ba b y) \u2192\n                      \u2203 o', o \u2264 o' \u2227 a \u2208 o'.S"
+  },
+  "Singularity.Algebra.CohenTower.exists_locMap_eq": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/CohenRingDirectLimit.lean",
+   "kind": "theorem",
+   "line": 566,
+   "type": "\u2200 {K : Type u} [inst : Field K] {p : \u2115} {c : Set (Singularity.Algebra.CohenTower.Obj p K)},\n  IsChain (fun x1 x2 => x1 \u2264 x2) c \u2192\n    c.Nonempty \u2192\n      \u2200 (x : Singularity.Algebra.CohenTower.Loc (Singularity.Algebra.CohenTower.supS c)),\n        \u2203 i, \u2203 (hi : i \u2208 c), \u2203 y, (Singularity.Algebra.CohenTower.locMap \u22ef) y = x"
+  },
+  "Singularity.Algebra.CohenTower.exists_mvPolynomial_hom": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/CohenRingDirectLimit.lean",
+   "kind": "theorem",
+   "line": 669,
+   "type": "\u2200 {K : Type u} [inst : Field K] {S : Set K} {a : K},\n  a \u2209 S \u2192\n    \u2200 {B : Type u_1} [inst_1 : CommRing B] (\u03ba : Singularity.Algebra.CohenTower.Loc S \u2192+* B) (b : B),\n      \u2203 \u03c8P,\n        (\u2200 (q : MvPolynomial \u2191S \u2124),\n            \u03c8P ((MvPolynomial.rename (Set.inclusion \u22ef)) q) =\n              \u03ba ((algebraMap (MvPolynomial \u2191S \u2124) (Singularity.Algebra.CohenTower.Loc S)) q)) \u2227\n          \u03c8P (MvPolynomial.X \u27e8a, \u22ef\u27e9) = b"
+  },
+  "Singularity.Algebra.CohenTower.exists_step": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/CohenRingDirectLimit.lean",
+   "kind": "theorem",
+   "line": 758,
+   "type": "\u2200 {K : Type u} [inst : Field K] {p : \u2115} {A : Type u} [inst_1 : CommRing A],\n  Singularity.Algebra.IsPUniformized p A \u2192\n    \u2200 (evA : A \u2192+* K),\n      (\u2200 (y : A), evA y \u2260 0 \u2192 IsUnit y) \u2192\n        \u2200 (a : K),\n          \u2203 B x \u03b8 b evB,\n            Singularity.Algebra.IsPUniformized p B \u2227\n              Function.Injective \u21d1\u03b8 \u2227\n                (\u2200 (y : A), evB (\u03b8 y) = evA y) \u2227\n                  evB b = a \u2227\n                    (\u2200 (y : B), evB y \u2260 0 \u2192 IsUnit y) \u2227\n                      \u2200 (x_1 : B),\n                        \u2203 y z, evB (Polynomial.eval\u2082 \u03b8 b z) \u2260 0 \u2227 x_1 * Polynomial.eval\u2082 \u03b8 b z = Polynomial.eval\u2082 \u03b8 b y"
+  },
+  "Singularity.Algebra.CohenTower.instIsPrimeMvPolynomialElemIntKerRingHomEvalPoly": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/CohenRingDirectLimit.lean",
+   "kind": "theorem",
+   "line": 326,
+   "type": "\u2200 {K : Type u} [inst : Field K] (S : Set K), (RingHom.ker (Singularity.Algebra.CohenTower.evalPoly S)).IsPrime"
+  },
+  "Singularity.Algebra.CohenTower.isPUniformized_loc_empty": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/CohenRingDirectLimit.lean",
+   "kind": "theorem",
+   "line": 515,
+   "type": "\u2200 {K : Type u} [inst : Field K] (p : \u2115) [Fact (Nat.Prime p)] [CharP K p],\n  Singularity.Algebra.IsPUniformized p (Singularity.Algebra.CohenTower.Loc \u2205)"
+  },
+  "Singularity.Algebra.CohenTower.isUnit_of_evalLoc_ne_zero": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/CohenRingDirectLimit.lean",
+   "kind": "theorem",
+   "line": 432,
+   "type": "\u2200 {K : Type u} [inst : Field K] {S : Set K} {x : Singularity.Algebra.CohenTower.Loc S},\n  (Singularity.Algebra.CohenTower.evalLoc S) x \u2260 0 \u2192 IsUnit x"
+  },
+  "Singularity.Algebra.CohenTower.le_top": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/CohenRingDirectLimit.lean",
+   "kind": "theorem",
+   "line": 658,
+   "type": "\u2200 {K : Type u} [inst : Field K] {p : \u2115} {c : Set (Singularity.Algebra.CohenTower.Obj p K)}\n  (hc : IsChain (fun x1 x2 => x1 \u2264 x2) c) (hne : c.Nonempty) {i : Singularity.Algebra.CohenTower.Obj p K},\n  i \u2208 c \u2192 i \u2264 Singularity.Algebra.CohenTower.top c hc hne"
+  },
+  "Singularity.Algebra.CohenTower.locMap": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/CohenRingDirectLimit.lean",
+   "kind": "def",
+   "line": 368,
+   "type": "{K : Type u} \u2192\n  [inst : Field K] \u2192\n    {S T : Set K} \u2192 S \u2286 T \u2192 Singularity.Algebra.CohenTower.Loc S \u2192+* Singularity.Algebra.CohenTower.Loc T"
+  },
+  "Singularity.Algebra.CohenTower.locMap.congr_simp": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/CohenRingDirectLimit.lean",
+   "kind": "theorem",
+   "line": 0,
+   "type": "\u2200 {K : Type u} [inst : Field K] {S T : Set K} (h : S \u2286 T),\n  Singularity.Algebra.CohenTower.locMap h = Singularity.Algebra.CohenTower.locMap h"
+  },
+  "Singularity.Algebra.CohenTower.locMap_algebraMap": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/CohenRingDirectLimit.lean",
+   "kind": "theorem",
+   "line": 373,
+   "type": "\u2200 {K : Type u} [inst : Field K] {S T : Set K} (h : S \u2286 T) (q : MvPolynomial \u2191S \u2124),\n  (Singularity.Algebra.CohenTower.locMap h)\n      ((algebraMap (MvPolynomial \u2191S \u2124) (Singularity.Algebra.CohenTower.Loc S)) q) =\n    (algebraMap (MvPolynomial \u2191T \u2124) (Singularity.Algebra.CohenTower.Loc T)) ((MvPolynomial.rename (Set.inclusion h)) q)"
+  },
+  "Singularity.Algebra.CohenTower.locMap_comp": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/CohenRingDirectLimit.lean",
+   "kind": "theorem",
+   "line": 379,
+   "type": "\u2200 {K : Type u} [inst : Field K] {S T U : Set K} (h1 : S \u2286 T) (h2 : T \u2286 U),\n  (Singularity.Algebra.CohenTower.locMap h2).comp (Singularity.Algebra.CohenTower.locMap h1) =\n    Singularity.Algebra.CohenTower.locMap \u22ef"
+  },
+  "Singularity.Algebra.CohenTower.locMap_injective": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/CohenRingDirectLimit.lean",
+   "kind": "theorem",
+   "line": 399,
+   "type": "\u2200 {K : Type u} [inst : Field K] {S T : Set K} (h : S \u2286 T), Function.Injective \u21d1(Singularity.Algebra.CohenTower.locMap h)"
+  },
+  "Singularity.Algebra.CohenTower.locMap_locMap": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/CohenRingDirectLimit.lean",
+   "kind": "theorem",
+   "line": 387,
+   "type": "\u2200 {K : Type u} [inst : Field K] {S T U : Set K} (h1 : S \u2286 T) (h2 : T \u2286 U) (x : Singularity.Algebra.CohenTower.Loc S),\n  (Singularity.Algebra.CohenTower.locMap h2) ((Singularity.Algebra.CohenTower.locMap h1) x) =\n    (Singularity.Algebra.CohenTower.locMap \u22ef) x"
+  },
+  "Singularity.Algebra.CohenTower.locMap_mem_supJ_iff": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/CohenRingDirectLimit.lean",
+   "kind": "theorem",
+   "line": 624,
+   "type": "\u2200 {K : Type u} [inst : Field K] {p : \u2115} {c : Set (Singularity.Algebra.CohenTower.Obj p K)}\n  (hc : IsChain (fun x1 x2 => x1 \u2264 x2) c) (hne : c.Nonempty) {i : Singularity.Algebra.CohenTower.Obj p K} (hi : i \u2208 c)\n  (y : Singularity.Algebra.CohenTower.Loc i.S),\n  (Singularity.Algebra.CohenTower.locMap \u22ef) y \u2208 Singularity.Algebra.CohenTower.supJ c hc hne \u2194 y \u2208 i.J"
+  },
+  "Singularity.Algebra.CohenTower.locMap_refl": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/CohenRingDirectLimit.lean",
+   "kind": "theorem",
+   "line": 392,
+   "type": "\u2200 {K : Type u} [inst : Field K] (S : Set K),\n  Singularity.Algebra.CohenTower.locMap \u22ef = RingHom.id (Singularity.Algebra.CohenTower.Loc S)"
+  },
+  "Singularity.Algebra.CohenTower.mem_supJ": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/CohenRingDirectLimit.lean",
+   "kind": "theorem",
+   "line": 618,
+   "type": "\u2200 {K : Type u} [inst : Field K] {p : \u2115} {c : Set (Singularity.Algebra.CohenTower.Obj p K)}\n  (hc : IsChain (fun x1 x2 => x1 \u2264 x2) c) (hne : c.Nonempty)\n  (x : Singularity.Algebra.CohenTower.Loc (Singularity.Algebra.CohenTower.supS c)),\n  x \u2208 Singularity.Algebra.CohenTower.supJ c hc hne \u2194\n    \u2203 i, \u2203 (hi : i \u2208 c), \u2203 y \u2208 i.J, (Singularity.Algebra.CohenTower.locMap \u22ef) y = x"
+  },
+  "Singularity.Algebra.CohenTower.natCast_pow_ne_zero": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/CohenRingDirectLimit.lean",
+   "kind": "theorem",
+   "line": 437,
+   "type": "\u2200 {K : Type u} [inst : Field K] (S : Set K) {p : \u2115}, p \u2260 0 \u2192 \u2200 (n : \u2115), \u2191p ^ n \u2260 0"
+  },
+  "Singularity.Algebra.CohenTower.primeCompl_le_comap": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/CohenRingDirectLimit.lean",
+   "kind": "theorem",
+   "line": 357,
+   "type": "\u2200 {K : Type u} [inst : Field K] {S T : Set K} (h : S \u2286 T),\n  (RingHom.ker (Singularity.Algebra.CohenTower.evalPoly S)).primeCompl \u2264\n    Submonoid.comap (MvPolynomial.rename (Set.inclusion h)).toRingHom\n      (RingHom.ker (Singularity.Algebra.CohenTower.evalPoly T)).primeCompl"
+  },
+  "Singularity.Algebra.CohenTower.subset_supS": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/CohenRingDirectLimit.lean",
+   "kind": "theorem",
+   "line": 562,
+   "type": "\u2200 {K : Type u} [inst : Field K] {p : \u2115} {c : Set (Singularity.Algebra.CohenTower.Obj p K)}\n  {i : Singularity.Algebra.CohenTower.Obj p K}, i \u2208 c \u2192 i.S \u2286 Singularity.Algebra.CohenTower.supS c"
+  },
+  "Singularity.Algebra.CohenTower.supJ": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/CohenRingDirectLimit.lean",
+   "kind": "def",
+   "line": 597,
+   "type": "{K : Type u} \u2192\n  [inst : Field K] \u2192\n    {p : \u2115} \u2192\n      (c : Set (Singularity.Algebra.CohenTower.Obj p K)) \u2192\n        IsChain (fun x1 x2 => x1 \u2264 x2) c \u2192\n          c.Nonempty \u2192 Ideal (Singularity.Algebra.CohenTower.Loc (Singularity.Algebra.CohenTower.supS c))"
+  },
+  "Singularity.Algebra.CohenTower.supS": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/CohenRingDirectLimit.lean",
+   "kind": "def",
+   "line": 559,
+   "type": "{K : Type u} \u2192 [inst : Field K] \u2192 {p : \u2115} \u2192 Set (Singularity.Algebra.CohenTower.Obj p K) \u2192 Set K"
+  },
+  "Singularity.Algebra.CohenTower.top": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/CohenRingDirectLimit.lean",
+   "kind": "def",
+   "line": 641,
+   "type": "{K : Type u} \u2192\n  [inst : Field K] \u2192\n    {p : \u2115} \u2192\n      (c : Set (Singularity.Algebra.CohenTower.Obj p K)) \u2192\n        IsChain (fun x1 x2 => x1 \u2264 x2) c \u2192 c.Nonempty \u2192 Singularity.Algebra.CohenTower.Obj p K"
   },
   "Singularity.Algebra.CuspLoc": {
    "axioms": [
@@ -1186,6 +1791,125 @@
    "kind": "theorem",
    "line": 261,
    "type": "\u2200 {k : Type u_1} {K : Type u_2} [inst : Field k] [inst_1 : Field K] [inst_2 : Algebra k K] {p : \u2115}\n  [hp : Fact (Nat.Prime p)] [CharP K p] [FiniteDimensional (\u21a5(Singularity.Algebra.pSubring k p)) K] {B : Finset K},\n  Singularity.Algebra.IsPIndependent k p B \u2192 \u2203 B', B \u2286 B' \u2227 Singularity.Algebra.IsPBasis k p B'"
+  },
+  "Singularity.Algebra.IsPUniformized": {
+   "axioms": [],
+   "file": "Singularity/Algebra/CohenRingDirectLimit.lean",
+   "kind": "inductive",
+   "line": 48,
+   "type": "\u2115 \u2192 (T : Type u_1) \u2192 [CommRing T] \u2192 Prop"
+  },
+  "Singularity.Algebra.IsPUniformized.charZero": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/CohenRingDirectLimit.lean",
+   "kind": "theorem",
+   "line": 257,
+   "type": "\u2200 {p : \u2115} [Fact (Nat.Prime p)] {A : Type u_1} {L : Type u_2} [inst : CommRing A] [inst_1 : Field L] [CharP L p],\n  Singularity.Algebra.IsPUniformized p A \u2192 \u2200 (ev : A \u2192+* L), (\u2200 (y : A), ev y \u2260 0 \u2192 IsUnit y) \u2192 CharZero A"
+  },
+  "Singularity.Algebra.IsPUniformized.exists_eq_pow_mul": {
+   "axioms": [],
+   "file": "Singularity/Algebra/CohenRingDirectLimit.lean",
+   "kind": "theorem",
+   "line": 51,
+   "type": "\u2200 {p : \u2115} {T : Type u_1} [inst : CommRing T],\n  Singularity.Algebra.IsPUniformized p T \u2192 \u2200 (x : T), x \u2260 0 \u2192 \u2203 n u, IsUnit u \u2227 x = \u2191p ^ n * u"
+  },
+  "Singularity.Algebra.IsPUniformized.injective": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/CohenRingDirectLimit.lean",
+   "kind": "theorem",
+   "line": 145,
+   "type": "\u2200 {p : \u2115} {A : Type u_2} [inst : CommRing A],\n  Singularity.Algebra.IsPUniformized p A \u2192\n    \u2200 {B : Type u_3} [inst_1 : CommRing B], (\u2200 (n : \u2115), \u2191p ^ n \u2260 0) \u2192 \u2200 (f : A \u2192+* B), Function.Injective \u21d1f"
+  },
+  "Singularity.Algebra.IsPUniformized.irreducible": {
+   "axioms": [
+    "propext"
+   ],
+   "file": "Singularity/Algebra/CohenRingDirectLimit.lean",
+   "kind": "theorem",
+   "line": 78,
+   "type": "\u2200 {p : \u2115} {T : Type u_1} [inst : CommRing T] [IsDomain T], Singularity.Algebra.IsPUniformized p T \u2192 Irreducible \u2191p"
+  },
+  "Singularity.Algebra.IsPUniformized.isDiscreteValuationRing": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/CohenRingDirectLimit.lean",
+   "kind": "theorem",
+   "line": 107,
+   "type": "\u2200 {p : \u2115} {T : Type u_1} [inst : CommRing T] [inst_1 : IsDomain T],\n  Singularity.Algebra.IsPUniformized p T \u2192 IsDiscreteValuationRing T"
+  },
+  "Singularity.Algebra.IsPUniformized.isDomain": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/CohenRingDirectLimit.lean",
+   "kind": "theorem",
+   "line": 65,
+   "type": "\u2200 {p : \u2115} {T : Type u_1} [inst : CommRing T], Singularity.Algebra.IsPUniformized p T \u2192 IsDomain T"
+  },
+  "Singularity.Algebra.IsPUniformized.isLocalHom": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/CohenRingDirectLimit.lean",
+   "kind": "theorem",
+   "line": 155,
+   "type": "\u2200 {p : \u2115} {A : Type u_2} [inst : CommRing A],\n  Singularity.Algebra.IsPUniformized p A \u2192\n    \u2200 {B : Type u_3} [inst_1 : CommRing B], \u00acIsUnit \u2191p \u2192 \u2200 (f : A \u2192+* B), IsLocalHom f"
+  },
+  "Singularity.Algebra.IsPUniformized.nontrivial": {
+   "axioms": [],
+   "file": "Singularity/Algebra/CohenRingDirectLimit.lean",
+   "kind": "theorem",
+   "line": 61,
+   "type": "\u2200 {p : \u2115} {T : Type u_1} [inst : CommRing T], Singularity.Algebra.IsPUniformized p T \u2192 Nontrivial T"
+  },
+  "Singularity.Algebra.IsPUniformized.not_isUnit": {
+   "axioms": [],
+   "file": "Singularity/Algebra/CohenRingDirectLimit.lean",
+   "kind": "theorem",
+   "line": 53,
+   "type": "\u2200 {p : \u2115} {T : Type u_1} [inst : CommRing T], Singularity.Algebra.IsPUniformized p T \u2192 \u00acIsUnit \u2191p"
+  },
+  "Singularity.Algebra.IsPUniformized.of_bijective": {
+   "axioms": [
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/CohenRingDirectLimit.lean",
+   "kind": "theorem",
+   "line": 139,
+   "type": "\u2200 {p : \u2115} {T : Type u_1} [inst : CommRing T] {A : Type u_2} [inst_1 : CommRing A],\n  Singularity.Algebra.IsPUniformized p A \u2192\n    \u2200 (f : A \u2192+* T), Function.Bijective \u21d1f \u2192 Singularity.Algebra.IsPUniformized p T"
+  },
+  "Singularity.Algebra.IsPUniformized.of_cover": {
+   "axioms": [
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/CohenRingDirectLimit.lean",
+   "kind": "theorem",
+   "line": 115,
+   "type": "\u2200 {p : \u2115} {T : Type u_1} [inst : CommRing T] {\u03b9 : Type u_2} {A : \u03b9 \u2192 Type u_3} [inst_1 : (i : \u03b9) \u2192 CommRing (A i)],\n  (\u2200 (i : \u03b9), Singularity.Algebra.IsPUniformized p (A i)) \u2192\n    \u2200 (e : (i : \u03b9) \u2192 A i \u2192+* T),\n      (\u2200 (i : \u03b9), Function.Injective \u21d1(e i)) \u2192 (\u2200 (x : T), \u2203 i y, (e i) y = x) \u2192 Singularity.Algebra.IsPUniformized p T"
+  },
+  "Singularity.Algebra.IsPUniformized.pow_ne_zero": {
+   "axioms": [],
+   "file": "Singularity/Algebra/CohenRingDirectLimit.lean",
+   "kind": "theorem",
+   "line": 55,
+   "type": "\u2200 {p : \u2115} {T : Type u_1} [inst : CommRing T], Singularity.Algebra.IsPUniformized p T \u2192 \u2200 (n : \u2115), \u2191p ^ n \u2260 0"
   },
   "Singularity.Algebra.IsQuasiExcellent": {
    "axioms": [
@@ -6224,6 +6948,17 @@
    "line": 85,
    "type": "\u2200 {R : Type u} [inst : CommRing R] [inst_1 : IsLocalRing R] [IsNoetherianRing R] {M : Type u_1}\n  [inst_3 : AddCommGroup M] [inst_4 : Module R M] [Module.Finite R M] {p : Ideal R},\n  IsAssociatedPrime p M \u2192\n    \u2200 {x : R},\n      x \u2208 IsLocalRing.maximalIdeal R \u2192 IsSMulRegular M x \u2192 \u2203 q, IsAssociatedPrime q (QuotSMulTop x M) \u2227 p \u2264 q \u2227 x \u2208 q"
   },
+  "Singularity.Algebra.exists_isCohenRing_of_charP": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/CohenRingDirectLimit.lean",
+   "kind": "theorem",
+   "line": 890,
+   "type": "\u2200 (p : \u2115) [Fact (Nat.Prime p)] (K : Type u) [inst : Field K] [CharP K p],\n  \u2203 C x,\n    \u2203 (x_1 : IsDomain C) (x_2 : IsDiscreteValuationRing C),\n      CharZero C \u2227\n        IsLocalRing.maximalIdeal C = Ideal.span {\u2191p} \u2227\n          IsAdicComplete (IsLocalRing.maximalIdeal C) C \u2227 Nonempty (IsLocalRing.ResidueField C \u2243+* K)"
+  },
   "Singularity.Algebra.exists_isCohenRing_of_closure_finset_eq_top": {
    "axioms": [
     "Classical.choice",
@@ -6322,6 +7057,17 @@
    "kind": "theorem",
    "line": 399,
    "type": "\u2200 (p : \u2115) {A : Type u} [inst : CommRing A] [inst_1 : IsDomain A] [inst_2 : IsDiscreteValuationRing A] [CharZero A]\n  {L : Type v} [inst_4 : Field L],\n  IsLocalRing.maximalIdeal A = Ideal.span {\u2191p} \u2192\n    \u2200 [inst_5 : Algebra (IsLocalRing.ResidueField A) L] (s : Finset L),\n      IntermediateField.adjoin (IsLocalRing.ResidueField A) \u2191s = \u22a4 \u2192\n        \u2203 B x,\n          \u2203 (x_1 : IsDomain B) (x_2 : IsDiscreteValuationRing B),\n            \u2203 x_3,\n              CharZero B \u2227\n                Function.Injective \u21d1(algebraMap A B) \u2227\n                  IsLocalHom (algebraMap A B) \u2227\n                    IsLocalRing.maximalIdeal B = Ideal.span {\u2191p} \u2227\n                      \u2203 e,\n                        \u2200 (x_4 : A),\n                          e ((IsLocalRing.residue B) ((algebraMap A B) x_4)) =\n                            (algebraMap (IsLocalRing.ResidueField A) L) ((IsLocalRing.residue A) x_4)"
+  },
+  "Singularity.Algebra.exists_isDiscreteValuationRing_residueField_ringEquiv": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/CohenRingDirectLimit.lean",
+   "kind": "theorem",
+   "line": 869,
+   "type": "\u2200 (p : \u2115) [Fact (Nat.Prime p)] (K : Type u) [inst : Field K] [CharP K p],\n  \u2203 B x,\n    \u2203 (x_1 : IsDomain B) (x_2 : IsDiscreteValuationRing B),\n      CharZero B \u2227 IsLocalRing.maximalIdeal B = Ideal.span {\u2191p} \u2227 Nonempty (IsLocalRing.ResidueField B \u2243+* K)"
   },
   "Singularity.Algebra.exists_isDiscreteValuationRing_residueField_simple": {
    "axioms": [
@@ -6631,6 +7377,17 @@
    "line": 203,
    "type": "\u2200 {R : Type u} [inst : CommRing R] [inst_1 : IsLocalRing R] [IsNoetherianRing R],\n  0 < ringKrullDim R \u2192\n    \u2203 x \u2208 IsLocalRing.maximalIdeal R, x \u2209 IsLocalRing.maximalIdeal R ^ 2 \u2227 \u2200 p \u2208 minimalPrimes R, x \u2209 p"
   },
+  "Singularity.Algebra.exists_mk'_eq_of_isLocalization": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/CohenRingDirectLimit.lean",
+   "kind": "theorem",
+   "line": 240,
+   "type": "\u2200 {R : Type u_1} [inst : CommRing R] (M : Submonoid R) {S : Type u_2} [inst_1 : CommRing S] [inst_2 : Algebra R S]\n  [inst_3 : IsLocalization M S] (z : S), \u2203 r s, IsLocalization.mk' S r s = z"
+  },
   "Singularity.Algebra.exists_mul_eq_one_of_maximal": {
    "axioms": [
     "Classical.choice",
@@ -6850,6 +7607,17 @@
    "kind": "theorem",
    "line": 522,
    "type": "\u2200 {R : Type u_1} [inst : CommRing R] [IsNoetherianRing R] [inst_2 : IsLocalRing R] (M : Type u_2)\n  [inst_3 : AddCommGroup M] [inst_4 : Module R M] [Module.Finite R M],\n  \u2203 s,\n    (Ideal.span \u2191s).radical = IsLocalRing.maximalIdeal R \u2227\n      \u2191s.card = ringKrullDim R \u2227\n        Singularity.Algebra.IsEventuallyPolynomial\n          (fun n => \u2191(Singularity.Algebra.hilbertSamuel (Ideal.span \u2191s) M n).toNat) (s.card + 1)"
+  },
+  "Singularity.Algebra.exists_residueField_map_eq_of_cover": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/CohenRingDirectLimit.lean",
+   "kind": "theorem",
+   "line": 231,
+   "type": "\u2200 {\u03b9 : Type u_1} {A : \u03b9 \u2192 Type u_2} [inst : (i : \u03b9) \u2192 CommRing (A i)] [inst_1 : \u2200 (i : \u03b9), IsLocalRing (A i)]\n  {T : Type u_3} [inst_2 : CommRing T] [inst_3 : IsLocalRing T] (e : (i : \u03b9) \u2192 A i \u2192+* T)\n  [inst_4 : \u2200 (i : \u03b9), IsLocalHom (e i)],\n  (\u2200 (x : T), \u2203 i y, (e i) y = x) \u2192\n    \u2200 (z : IsLocalRing.ResidueField T), \u2203 i y, (IsLocalRing.ResidueField.map (e i)) y = z"
   },
   "Singularity.Algebra.exists_residueField_tensor_quotient_ringEquiv": {
    "axioms": [
@@ -9055,6 +9823,17 @@
    "line": 51,
    "type": "\u2200 (R : Type u_1) [inst : CommRing R] (p : \u2115) [inst_1 : Fact (Nat.Prime p)] [inst_2 : CharP R p],\n  (frobenius R p).Flat \u2192 Function.Injective \u21d1(frobenius R p)"
   },
+  "Singularity.Algebra.injective_of_maximalIdeal_eq_span": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/CohenRingDirectLimit.lean",
+   "kind": "theorem",
+   "line": 223,
+   "type": "\u2200 (p : \u2115) {A : Type u_1} {B : Type u_2} [inst : CommRing A] [inst_1 : IsDomain A] [inst_2 : IsDiscreteValuationRing A]\n  [inst_3 : CommRing B] [inst_4 : IsDomain B] [inst_5 : IsDiscreteValuationRing B],\n  IsLocalRing.maximalIdeal A = Ideal.span {\u2191p} \u2192\n    IsLocalRing.maximalIdeal B = Ideal.span {\u2191p} \u2192 \u2200 (f : A \u2192+* B), Function.Injective \u21d1f"
+  },
   "Singularity.Algebra.injective_of_surjective_of_ringKrullDim_eq": {
    "axioms": [
     "Classical.choice",
@@ -9472,6 +10251,17 @@
    "line": 138,
    "type": "\u2200 {R : Type u_1} {K : Type u_2} {K' : Type u_3} [inst : CommRing R] [inst_1 : IsDomain R] [IsDiscreteValuationRing R]\n  [inst_3 : Field K] [inst_4 : Algebra R K] [IsFractionRing R K] [inst_6 : Field K'] [inst_7 : Algebra K K']\n  [inst_8 : Algebra R K'] [IsScalarTower R K K'] {n : \u2115},\n  0 < n \u2192\n    (\u2200 (y : K'), \u2203 x, (algebraMap K K') x = y ^ n) \u2192\n      \u2200 [Module.Finite R \u21a5(integralClosure R K')], IsDiscreteValuationRing \u21a5(integralClosure R K')"
   },
+  "Singularity.Algebra.isDiscreteValuationRing_of_cover": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/CohenRingDirectLimit.lean",
+   "kind": "theorem",
+   "line": 196,
+   "type": "\u2200 (p : \u2115) {\u03b9 : Type u_1} {A : \u03b9 \u2192 Type u_2} [inst : (i : \u03b9) \u2192 CommRing (A i)] [inst_1 : \u2200 (i : \u03b9), IsDomain (A i)]\n  [inst_2 : \u2200 (i : \u03b9), IsDiscreteValuationRing (A i)],\n  (\u2200 (i : \u03b9), IsLocalRing.maximalIdeal (A i) = Ideal.span {\u2191p}) \u2192\n    \u2200 {T : Type u_3} [inst_3 : CommRing T] (e : (i : \u03b9) \u2192 A i \u2192+* T),\n      (\u2200 (i : \u03b9), Function.Injective \u21d1(e i)) \u2192\n        (\u2200 (x : T), \u2203 i y, (e i) y = x) \u2192\n          \u2203 (x : IsDomain T) (x_1 : IsDiscreteValuationRing T), IsLocalRing.maximalIdeal T = Ideal.span {\u2191p}"
+  },
   "Singularity.Algebra.isDiscreteValuationRing_of_maximalIdeal_eq_span_of_not_isNilpotent": {
    "axioms": [
     "Classical.choice",
@@ -9482,6 +10272,17 @@
    "kind": "theorem",
    "line": 104,
    "type": "\u2200 {R : Type u_1} [inst : CommRing R] [IsNoetherianRing R] [inst_2 : IsLocalRing R] [inst_3 : IsDomain R] {t : R},\n  IsLocalRing.maximalIdeal R = Ideal.span {t} \u2192 \u00acIsNilpotent t \u2192 IsDiscreteValuationRing R"
+  },
+  "Singularity.Algebra.isDiscreteValuationRing_of_subrings": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/CohenRingDirectLimit.lean",
+   "kind": "theorem",
+   "line": 205,
+   "type": "\u2200 (p : \u2115) {T : Type u_1} [inst : CommRing T] {\u03b9 : Type u_2} (A : \u03b9 \u2192 Subring T) [inst_1 : \u2200 (i : \u03b9), IsDomain \u21a5(A i)]\n  [inst_2 : \u2200 (i : \u03b9), IsDiscreteValuationRing \u21a5(A i)],\n  (\u2200 (i : \u03b9), IsLocalRing.maximalIdeal \u21a5(A i) = Ideal.span {\u2191p}) \u2192\n    (\u2200 (x : T), \u2203 i, x \u2208 A i) \u2192\n      \u2203 (x : IsDomain T) (x_1 : IsDiscreteValuationRing T), IsLocalRing.maximalIdeal T = Ideal.span {\u2191p}"
   },
   "Singularity.Algebra.isDiscreteValuationRing_quadraticChart": {
    "axioms": [
@@ -10088,6 +10889,17 @@
    "line": 33,
    "type": "\u2200 (P : Type u) [inst : CommRing P] [IsRegularLocalRing P] (f : P) [IsLocalRing (P \u29f8 Ideal.span {f})],\n  IsLocalHom (algebraMap P (P \u29f8 Ideal.span {f}))"
   },
+  "Singularity.Algebra.isLocalHom_of_maximalIdeal_eq_span": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/CohenRingDirectLimit.lean",
+   "kind": "theorem",
+   "line": 215,
+   "type": "\u2200 (p : \u2115) {A : Type u_1} {B : Type u_2} [inst : CommRing A] [inst_1 : IsDomain A] [inst_2 : IsDiscreteValuationRing A]\n  [inst_3 : CommRing B] [inst_4 : IsDomain B] [inst_5 : IsDiscreteValuationRing B],\n  IsLocalRing.maximalIdeal A = Ideal.span {\u2191p} \u2192\n    IsLocalRing.maximalIdeal B = Ideal.span {\u2191p} \u2192 \u2200 (f : A \u2192+* B), IsLocalHom f"
+  },
   "Singularity.Algebra.isLocalHom_padicIntToComplete": {
    "axioms": [
     "Classical.choice",
@@ -10527,6 +11339,28 @@
    "kind": "theorem",
    "line": 159,
    "type": "\u2200 {k : Type u_1} {K : Type u_2} [inst : Field k] [inst_1 : Field K] [inst_2 : Algebra k K] {p : \u2115}\n  [inst_3 : Fact (Nat.Prime p)] (B : Finset K),\n  Singularity.Algebra.IsPIndependent k p B \u2194\n    Module.finrank \u21a5(Singularity.Algebra.pSubring k p)\n        \u21a5(IntermediateField.adjoin \u21a5(Singularity.Algebra.pSubring k p) \u2191B) =\n      p ^ B.card"
+  },
+  "Singularity.Algebra.isPUniformized_iff": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/CohenRingDirectLimit.lean",
+   "kind": "theorem",
+   "line": 177,
+   "type": "\u2200 {p : \u2115} {T : Type u_1} [inst : CommRing T],\n  Singularity.Algebra.IsPUniformized p T \u2194\n    \u2203 (x : IsDomain T) (x_1 : IsDiscreteValuationRing T), IsLocalRing.maximalIdeal T = Ideal.span {\u2191p}"
+  },
+  "Singularity.Algebra.isPUniformized_localization_ker": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/CohenRingDirectLimit.lean",
+   "kind": "theorem",
+   "line": 271,
+   "type": "\u2200 (p : \u2115) {D : Type u_1} {R : Type u_2} {L : Type u_3} [inst : CommRing D] [inst_1 : CommRing R] [IsNoetherianRing R]\n  [inst_3 : Algebra D R] [inst_4 : Field L] (g : R \u2192+* L) [inst_5 : (RingHom.ker g).IsPrime],\n  RingHom.ker g = Ideal.map (algebraMap D R) (Ideal.span {\u2191p}) \u2192\n    (\u2200 (r : R), \u2191p * r = 0 \u2192 r = 0) \u2192 Singularity.Algebra.IsPUniformized p (Localization.AtPrime (RingHom.ker g))"
   },
   "Singularity.Algebra.isPrime_map_quotient": {
    "axioms": [
@@ -11308,6 +12142,17 @@
    "kind": "theorem",
    "line": 109,
    "type": "\u2200 {R : Type u_1} [inst : CommRing R] [inst_1 : IsLocalRing R] (g : Polynomial R) {a\u2080 b : R},\n  IsUnit (Polynomial.eval a\u2080 (Polynomial.derivative g)) \u2192\n    b - a\u2080 \u2208 IsLocalRing.maximalIdeal R \u2192 IsUnit (Polynomial.eval b (Polynomial.derivative g))"
+  },
+  "Singularity.Algebra.isUnit_of_map_ne_zero_atPrime": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/CohenRingDirectLimit.lean",
+   "kind": "theorem",
+   "line": 304,
+   "type": "\u2200 {R : Type u_1} [inst : CommRing R] (P : Ideal R) [inst_1 : P.IsPrime] {L : Type u_2} [inst_2 : Field L]\n  (e : Localization.AtPrime P \u2192+* L),\n  (\u2200 x \u2208 P, e ((algebraMap R (Localization.AtPrime P)) x) = 0) \u2192 \u2200 {x : Localization.AtPrime P}, e x \u2260 0 \u2192 IsUnit x"
   },
   "Singularity.Algebra.isUnit_of_notMem_rootIdeal": {
    "axioms": [
@@ -14931,6 +15776,17 @@
    "kind": "theorem",
    "line": 153,
    "type": "\u2200 {R : Type u_1} [inst : CommRing R] [inst_1 : IsRegularLocalRing R] {K : Type u_2} [inst_2 : Field K]\n  [inst_3 : Algebra K R] [IsAdicComplete (IsLocalRing.maximalIdeal R) R],\n  (Function.Surjective fun k => (IsLocalRing.residue R) ((algebraMap K R) k)) \u2192\n    Nonempty (MvPowerSeries (Fin (Submodule.spanFinrank (IsLocalRing.maximalIdeal R))) K \u2243\u2090[K] R)"
+  },
+  "Singularity.Algebra.nonempty_residueField_ringEquiv_of_surjective": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/CohenRingDirectLimit.lean",
+   "kind": "theorem",
+   "line": 247,
+   "type": "\u2200 {A : Type u_1} {L : Type u_2} [inst : CommRing A] [inst_1 : IsLocalRing A] [inst_2 : Field L] (ev : A \u2192+* L),\n  (\u2200 (y : A), ev y \u2260 0 \u2192 IsUnit y) \u2192 Function.Surjective \u21d1ev \u2192 Nonempty (IsLocalRing.ResidueField A \u2243+* L)"
   },
   "Singularity.Algebra.nonempty_ringEquiv_mvPowerSeries_of_charP": {
    "axioms": [
@@ -28345,6 +29201,17 @@
    "line": 61,
    "type": "{R : Type u_1} \u2192 [inst : CommRing R] \u2192 R \u2192 Ideal R \u2192 Prop"
   },
+  "Singularity.HasFiniteDistance": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/TranscendenceDefectTwo.lean",
+   "kind": "def",
+   "line": 99,
+   "type": "{k : Type u_1} \u2192\n  {F : Type u_2} \u2192\n    [inst : Field k] \u2192\n      [inst_1 : Field F] \u2192 [inst_2 : Algebra k F] \u2192 ValuationSubring F \u2192 IntermediateField k F \u2192 F \u2192 Prop"
+  },
   "Singularity.HasLocalUniformization": {
    "axioms": [
     "Classical.choice",
@@ -28684,6 +29551,17 @@
    "line": 81,
    "type": "{k : Type u_1} \u2192 {K : Type u_2} \u2192 [inst : Field k] \u2192 [inst_1 : Field K] \u2192 [inst_2 : Algebra k K] \u2192 Subalgebra k K \u2192 Prop"
   },
+  "Singularity.IsAlgebraicApproximationType": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/TranscendenceDefectTwo.lean",
+   "kind": "def",
+   "line": 103,
+   "type": "{k : Type u_1} \u2192\n  {F : Type u_2} \u2192\n    [inst : Field k] \u2192\n      [inst_1 : Field F] \u2192 [inst_2 : Algebra k F] \u2192 ValuationSubring F \u2192 IntermediateField k F \u2192 F \u2192 Prop"
+  },
   "Singularity.IsAlteration": {
    "axioms": [
     "Classical.choice",
@@ -28958,6 +29836,17 @@
    "kind": "def",
    "line": 65,
    "type": "(k : Type u_1) \u2192\n  {K : Type u_2} \u2192 [inst : Field k] \u2192 [inst_1 : Field K] \u2192 [inst_2 : Algebra k K] \u2192 Set (Subalgebra k K) \u2192 Prop"
+  },
+  "Singularity.IsCompleteOverFirstLevel": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/TranscendenceDefectTwo.lean",
+   "kind": "def",
+   "line": 113,
+   "type": "(k : Type u_1) \u2192\n  {F : Type u_2} \u2192\n    [inst : Field k] \u2192 [inst_1 : Field F] \u2192 [Algebra k F] \u2192 ValuationSubring F \u2192 {m : \u2115} \u2192 (Fin m \u2192 F) \u2192 F \u2192 Prop"
   },
   "Singularity.IsConvexSubgroup": {
    "axioms": [
@@ -29374,6 +30263,28 @@
    "kind": "def",
    "line": 75,
    "type": "(k : Type u_1) \u2192 (K : Type u_2) \u2192 [inst : Field k] \u2192 [inst_1 : Field K] \u2192 [Algebra k K] \u2192 Prop"
+  },
+  "Singularity.IsImmediateOver": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/TranscendenceDefectTwo.lean",
+   "kind": "def",
+   "line": 94,
+   "type": "{k : Type u_1} \u2192\n  {F : Type u_2} \u2192\n    [inst : Field k] \u2192\n      [inst_1 : Field F] \u2192\n        [inst_2 : Algebra k F] \u2192 ValuationSubring F \u2192 IntermediateField k F \u2192 IntermediateField k F \u2192 Prop"
+  },
+  "Singularity.IsIndependentModP": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/TameCorankOne.lean",
+   "kind": "def",
+   "line": 82,
+   "type": "\u2115 \u2192 {\u03b9 : Type u_1} \u2192 [Fintype \u03b9] \u2192 {G : Type u_2} \u2192 [AddCommGroup G] \u2192 (\u03b9 \u2192 G) \u2192 Prop"
   },
   "Singularity.IsInseparableStep": {
    "axioms": [
@@ -30132,6 +31043,17 @@
    "line": 169,
    "type": "\u2200 {K : Type u_1} [inst : Field K] {V : ValuationSubring K} {c : \u2115 \u2192 K} {t : K},\n  Singularity.IsPseudoLimit V c t \u2192 Singularity.IsPseudoCauchySeq V c \u2192 StrictAnti fun n => V.valuation (t - c n)"
   },
+  "Singularity.IsRationalSecondLevel": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/TranscendenceDefectTwo.lean",
+   "kind": "def",
+   "line": 121,
+   "type": "(k : Type u_1) \u2192\n  {F : Type u_2} \u2192\n    [inst : Field k] \u2192 [inst_1 : Field F] \u2192 [Algebra k F] \u2192 ValuationSubring F \u2192 {m : \u2115} \u2192 (Fin m \u2192 F) \u2192 F \u2192 F \u2192 Prop"
+  },
   "Singularity.IsRationalSingularity": {
    "axioms": [
     "Classical.choice",
@@ -30461,6 +31383,17 @@
    "kind": "theorem",
    "line": 67,
    "type": "\u2200 {M : Type u_1} [inst : CommMonoid M] {u : M},\n  IsUnit u \u2192 \u2200 {p m : \u2115}, p.Coprime m \u2192 \u2203 v w, IsUnit v \u2227 IsUnit w \u2227 u = v ^ m * w ^ p"
+  },
+  "Singularity.IsValueIndependent": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/TranscendenceDefectTwo.lean",
+   "kind": "def",
+   "line": 90,
+   "type": "{F : Type u_2} \u2192 [inst : Field F] \u2192 ValuationSubring F \u2192 {m : \u2115} \u2192 (Fin m \u2192 F) \u2192 Prop"
   },
   "Singularity.IsVariety": {
    "axioms": [
@@ -34658,6 +35591,17 @@
    "line": 173,
    "type": "\u2115 \u2192 \u2115 \u2192 \u2115 \u2192 Prop"
   },
+  "Singularity.LocalUniformizationCompleteFirstLevel": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/TranscendenceDefectTwo.lean",
+   "kind": "def",
+   "line": 147,
+   "type": "\u2115 \u2192 Prop"
+  },
   "Singularity.LocalUniformizationDefectOneCell": {
    "axioms": [
     "Classical.choice",
@@ -34834,6 +35778,17 @@
    "line": 207,
    "type": "\u2200 {p n : \u2115}, Singularity.LocalUniformizationInDim p n \u2192 Singularity.LocalUniformizationRankOneInDim p n"
   },
+  "Singularity.LocalUniformizationTameCorankOne": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/TameCorankOne.lean",
+   "kind": "def",
+   "line": 137,
+   "type": "\u2115 \u2192 \u2115 \u2192 Prop"
+  },
   "Singularity.LocalUniformizationTrdegTwo": {
    "axioms": [
     "Classical.choice",
@@ -34844,6 +35799,17 @@
    "kind": "def",
    "line": 27,
    "type": "Prop"
+  },
+  "Singularity.LocalUniformizationWildCorankOne": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/TameCorankOne.lean",
+   "kind": "def",
+   "line": 159,
+   "type": "\u2115 \u2192 \u2115 \u2192 Prop"
   },
   "Singularity.LocalUniformizationZeroDimensionalInDim": {
    "axioms": [
@@ -43477,6 +44443,17 @@
    "line": 248,
    "type": "\u2115 \u2192 \u2115 \u2192 (k : Type v) \u2192 [Field k] \u2192 Prop"
   },
+  "Singularity.PropertyMCompleteFirstLevel": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/TranscendenceDefectTwo.lean",
+   "kind": "def",
+   "line": 137,
+   "type": "\u2115 \u2192 Prop"
+  },
   "Singularity.PropertyMPseudoLimitStep": {
    "axioms": [
     "Classical.choice",
@@ -43487,6 +44464,50 @@
    "kind": "def",
    "line": 182,
    "type": "Prop"
+  },
+  "Singularity.PropertyMSecondLevel": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/TranscendenceDefectTwo.lean",
+   "kind": "def",
+   "line": 157,
+   "type": "\u2115 \u2192 Prop"
+  },
+  "Singularity.PropertyMSecondLevelAlgebraic": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/TranscendenceDefectTwo.lean",
+   "kind": "def",
+   "line": 166,
+   "type": "\u2115 \u2192 Prop"
+  },
+  "Singularity.PropertyMSecondLevelTranscendental": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/TranscendenceDefectTwo.lean",
+   "kind": "def",
+   "line": 174,
+   "type": "\u2115 \u2192 Prop"
+  },
+  "Singularity.PropertyMTameCorankOne": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/TameCorankOne.lean",
+   "kind": "def",
+   "line": 149,
+   "type": "\u2115 \u2192 \u2115 \u2192 Prop"
   },
   "Singularity.PurelyInseparableEquation.le_ord_X_pow_add_iff": {
    "axioms": [
@@ -59708,6 +60729,17 @@
    "line": 94,
    "type": "\u2200 {A B : Type u} [inst : CommRing A] [IsDomain A] [inst_2 : CommRing B] [inst_3 : Algebra A B] [Algebra.FiniteType A B]\n  [Algebra.IsAlgebraic A B],\n  \u2203 a, a \u2260 0 \u2227 Module.Finite (Localization.Away a) (Localization (Algebra.algebraMapSubmonoid B (Submonoid.powers a)))"
   },
+  "Singularity.exists_ne_zero_valuation_le": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/KrasnerValuation.lean",
+   "kind": "theorem",
+   "line": 110,
+   "type": "\u2200 {L : Type u_2} {\u0393\u2080 : Type u_3} [inst : Field L] [inst_1 : LinearOrderedCommGroupWithZero \u0393\u2080] (v : Valuation L \u0393\u2080)\n  (x : L) (s : Finset L), x \u2209 s \u2192 \u2203 y, y \u2260 0 \u2227 \u2200 x' \u2208 s, v y \u2264 v (x - x')"
+  },
   "Singularity.exists_newton_step": {
    "axioms": [
     "Classical.choice",
@@ -64157,6 +65189,28 @@
    "line": 232,
    "type": "\u2200 {\u03c3 : Type u_1} {k : Type u_2} [inst : Field k] {m : \u2115} {q : MvPolynomial \u03c3 k},\n  \u2191m \u2264 Singularity.ord q \u2192 q.totalDegree \u2264 m \u2192 q.IsHomogeneous m"
   },
+  "Singularity.isIndependentModP_of_addSubgroup_of_coprime": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/TameCorankOne.lean",
+   "kind": "theorem",
+   "line": 117,
+   "type": "\u2200 {G : Type u_1} [inst : AddCommGroup G] {H : AddSubgroup G} {d p : \u2115},\n  (\u2200 (x : G), d \u2022 x \u2208 H) \u2192\n    d.Coprime p \u2192\n      \u2200 {\u03b9 : Type u_2} [inst_1 : Fintype \u03b9] {g : \u03b9 \u2192 \u21a5H},\n        Singularity.IsIndependentModP p g \u2192 Singularity.IsIndependentModP p fun i => \u2191(g i)"
+  },
+  "Singularity.isIndependentModP_of_linearEquiv": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/TameCorankOne.lean",
+   "kind": "theorem",
+   "line": 87,
+   "type": "\u2200 {G : Type u_1} [inst : AddCommGroup G] {r : \u2115} (e : G \u2243\u2097[\u2124] Fin r \u2192 \u2124) (p : \u2115),\n  Singularity.IsIndependentModP p fun i => e.symm (Pi.single i 1)"
+  },
   "Singularity.isIntegral_aeval_divX_iterate": {
    "axioms": [
     "Classical.choice",
@@ -65344,6 +66398,17 @@
    "kind": "theorem",
    "line": 162,
    "type": "\u2200 {\u03c3 : Type u_1} {k : Type u_2} [inst : Field k] [inst_1 : DecidableEq \u03c3] (S : Finset \u03c3) (i : \u03c3),\n  (Singularity.killVars S) (MvPolynomial.X i) = if i \u2208 S then 0 else MvPolynomial.X i"
+  },
+  "Singularity.krasner_of_valuation_invariant": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/KrasnerValuation.lean",
+   "kind": "theorem",
+   "line": 67,
+   "type": "\u2200 {K : Type u_1} {L : Type u_2} {\u0393\u2080 : Type u_3} [inst : Field K] [inst_1 : Field L] [inst_2 : Algebra K L]\n  [inst_3 : LinearOrderedCommGroupWithZero \u0393\u2080] [hN : Normal K L] (v : Valuation L \u0393\u2080),\n  (\u2200 (\u03c3 : Gal(L/K)) (z : L), v (\u03c3 z) = v z) \u2192\n    \u2200 {x y : L}, IsSeparable K x \u2192 (\u2200 (x' : L), IsConjRoot K x x' \u2192 x \u2260 x' \u2192 v (x - y) < v (x - x')) \u2192 x \u2208 K\u27eey\u27ef"
   },
   "Singularity.krullDimLE_zero_stalk": {
    "axioms": [
@@ -66849,6 +67914,17 @@
    "line": 115,
    "type": "\u2200 {p r : \u2115},\n  Singularity.LocalUniformizationDefectOneCell p r \u2192 Singularity.LocalUniformizationDefectOneFinitelyGenerated p r"
   },
+  "Singularity.localUniformizationDefectOneFinitelyGenerated_of_tameCorankOne": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/TameCorankOne.lean",
+   "kind": "theorem",
+   "line": 191,
+   "type": "\u2200 {p r : \u2115},\n  Singularity.LocalUniformizationTameCorankOne p r \u2192 Singularity.LocalUniformizationDefectOneFinitelyGenerated p r"
+  },
   "Singularity.localUniformizationFour_iff_zeroDimensional": {
    "axioms": [
     "Classical.choice",
@@ -66992,6 +68068,28 @@
    "line": 212,
    "type": "\u2200 {p n : \u2115},\n  Singularity.LocalUniformizationRankOneAlgebraicInDim p n \u2194\n    \u2200 (r s : \u2115), r + s = n \u2192 1 \u2264 r \u2192 Singularity.LocalUniformizationCell p r s"
   },
+  "Singularity.localUniformizationTameCorankOne_of_defectOneCell": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/TameCorankOne.lean",
+   "kind": "theorem",
+   "line": 177,
+   "type": "\u2200 {p r : \u2115}, Singularity.LocalUniformizationDefectOneCell p r \u2192 Singularity.LocalUniformizationTameCorankOne p r"
+  },
+  "Singularity.localUniformizationWildCorankOne_of_defectOneCell": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/TameCorankOne.lean",
+   "kind": "theorem",
+   "line": 184,
+   "type": "\u2200 {p r : \u2115}, Singularity.LocalUniformizationDefectOneCell p r \u2192 Singularity.LocalUniformizationWildCorankOne p r"
+  },
   "Singularity.localUniformization_abhyankar": {
    "axioms": [
     "Classical.choice",
@@ -67013,6 +68111,17 @@
    "kind": "def",
    "line": 128,
    "type": "Prop"
+  },
+  "Singularity.localUniformization_of_tame_of_wild": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/TameCorankOne.lean",
+   "kind": "theorem",
+   "line": 199,
+   "type": "\u2200 {p r : \u2115},\n  Singularity.LocalUniformizationTameCorankOne p r \u2192\n    Singularity.LocalUniformizationWildCorankOne p r \u2192\n      \u2200 (k K : Type u) [inst : Field k] [IsAlgClosed k] [CharP k p] [inst_3 : Field K] [inst_4 : Algebra k K],\n        Singularity.IsFunctionField k K \u2192\n          Algebra.trdeg k K = \u2191(r + 1) \u2192\n            \u2200 (V : ValuationSubring K) [inst_5 : Algebra k \u21a5V] [IsScalarTower k (\u21a5V) K],\n              ringKrullDim \u21a5V = 1 \u2192\n                Function.Surjective \u21d1(algebraMap k (IsLocalRing.ResidueField \u21a5V)) \u2192\n                  Singularity.rationalRank V = \u2191r \u2192 Singularity.HasLocalUniformization k V"
   },
   "Singularity.localUniformization_three": {
    "axioms": [
@@ -70356,6 +71465,17 @@
    "line": 118,
    "type": "\u2200 {K : Type u_1} {L : Type u_2} [inst : Field K] [inst_1 : Field L] [inst_2 : Algebra K L] (p : \u2115)\n  [inst_3 : ExpChar K p] [inst_4 : IsPurelyInseparable K L] (V : ValuationSubring K) (b : L),\n  b \u2208 Singularity.purelyInseparableExtension p V \u2194 \u2203 n, \u2203 y \u2208 V, (algebraMap K L) y = b ^ p ^ n"
   },
+  "Singularity.mem_range_of_valuation_invariant": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/KrasnerValuation.lean",
+   "kind": "theorem",
+   "line": 126,
+   "type": "\u2200 {K : Type u_1} {L : Type u_2} {\u0393\u2080 : Type u_3} [inst : Field K] [inst_1 : Field L] [inst_2 : Algebra K L]\n  [inst_3 : LinearOrderedCommGroupWithZero \u0393\u2080] [Normal K L] (v : Valuation L \u0393\u2080),\n  (\u2200 (\u03c3 : Gal(L/K)) (z : L), v (\u03c3 z) = v z) \u2192\n    \u2200 {x : L},\n      IsSeparable K x \u2192 (\u2200 (y : L), y \u2260 0 \u2192 \u2203 c, v (x - (algebraMap K L) c) < v y) \u2192 x \u2208 Set.range \u21d1(algebraMap K L)"
+  },
   "Singularity.mem_regularLocus_Spec_iff": {
    "axioms": [
     "Classical.choice",
@@ -72593,6 +73713,17 @@
    "kind": "theorem",
    "line": 32,
    "type": "\u2200 {K : Type u_1} [inst : Field K] {V : ValuationSubring K}, V \u2260 \u22a4 \u2192 \u00acIsField \u21a5V"
+  },
+  "Singularity.not_isIndependentModP_of_divisible": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/TameCorankOne.lean",
+   "kind": "theorem",
+   "line": 99,
+   "type": "\u2200 {p : \u2115},\n  2 \u2264 p \u2192\n    \u2200 {\u03b9 : Type u_1} [inst : Fintype \u03b9] [Nonempty \u03b9] {G : Type u_2} [inst_2 : AddCommGroup G],\n      (\u2200 (x : G), \u2203 y, x = p \u2022 y) \u2192 \u2200 (g : \u03b9 \u2192 G), \u00acSingularity.IsIndependentModP p g"
   },
   "Singularity.not_isPrincipal_map_logJacobian_centerChart_curveExample": {
    "axioms": [
@@ -75878,6 +77009,50 @@
    "kind": "theorem",
    "line": 605,
    "type": "\u2200 {\u03c3 : Type u_1} {k : Type u_2} [inst : CommRing k] [Nontrivial k] [inst_2 : Fintype \u03c3] {n : \u2115},\n  1 \u2264 n \u2192\n    \u2200 (G : MvPowerSeries \u03c3 k) (w : \u03c3 \u2192 \u211d),\n      Singularity.projWeights (Polynomial.X ^ n + Polynomial.C G) w =\n        {r | \u2203 \u03b1, (MvPowerSeries.coeff \u03b1) G \u2260 0 \u2227 r = Singularity.linWeight w (Singularity.expToReal \u03b1) / \u2191n}"
+  },
+  "Singularity.propertyMSecondLevelAlgebraic_of_secondLevel": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/TranscendenceDefectTwo.lean",
+   "kind": "theorem",
+   "line": 198,
+   "type": "\u2200 {p : \u2115}, Singularity.PropertyMSecondLevel p \u2192 Singularity.PropertyMSecondLevelAlgebraic p"
+  },
+  "Singularity.propertyMSecondLevelTranscendental_of_secondLevel": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/TranscendenceDefectTwo.lean",
+   "kind": "theorem",
+   "line": 204,
+   "type": "\u2200 {p : \u2115}, Singularity.PropertyMSecondLevel p \u2192 Singularity.PropertyMSecondLevelTranscendental p"
+  },
+  "Singularity.propertyMSecondLevel_iff_cases": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/TranscendenceDefectTwo.lean",
+   "kind": "theorem",
+   "line": 210,
+   "type": "\u2200 {p : \u2115},\n  Singularity.PropertyMSecondLevel p \u2194\n    Singularity.PropertyMSecondLevelAlgebraic p \u2227 Singularity.PropertyMSecondLevelTranscendental p"
+  },
+  "Singularity.propertyMSecondLevel_of_cases": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/TranscendenceDefectTwo.lean",
+   "kind": "theorem",
+   "line": 189,
+   "type": "\u2200 {p : \u2115},\n  Singularity.PropertyMSecondLevelAlgebraic p \u2192\n    Singularity.PropertyMSecondLevelTranscendental p \u2192 Singularity.PropertyMSecondLevel p"
   },
   "Singularity.pthNormalizer": {
    "axioms": [
