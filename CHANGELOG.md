@@ -4,6 +4,8 @@ Each release has a section. The newest release is first.
 
 ## Unreleased
 
+## 0.4.76 - 2026-11-30
+
 ### Changed
 
 - Pin the Lean record at commit 24d07bf of singularity-lean, the merge of tamnd/singularity-lean#441. The record has 7715 declarations. It adds the Cohen ring of each field of characteristic $p$, the proof of Krasner's lemma for a valuation that the automorphisms keep, and the statements of Target T2 and Target T3.
