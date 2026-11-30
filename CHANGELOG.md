@@ -4,6 +4,8 @@ Each release has a section. The newest release is first.
 
 ## Unreleased
 
+## 0.4.77 - 2026-11-30
+
 ### Changed
 
 - Pin the Lean record at commit 8e4a442 of singularity-lean, the merge of tamnd/singularity-lean#445. The record has 7757 declarations. It adds the proof that a Cohen-Macaulay ring is universally catenary.
