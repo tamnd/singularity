@@ -9,9 +9,6 @@ Each release has a section. The newest release is first.
 ### Changed
 
 - Pin the Lean record at commit 1687c78 of singularity-lean, the merge of tamnd/singularity-lean#429 (release 0.4.90). The record has 7557 declarations. It adds the proofs that a regular ring is universally catenary, that a Dedekind domain is universally catenary, that a field is excellent, and that a complete local ring with a perfect residue field is universally catenary.
-
-### Changed
-
 - The handbook page of the site links to edition 0.8.2 of the handbook.
 
 ## 0.4.73 - 2026-11-30
