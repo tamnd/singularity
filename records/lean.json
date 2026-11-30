@@ -4,7 +4,7 @@
   "record": "records/base-charzero.json"
  },
  "built": "2026-11-30",
- "commit": "aca72027d8e3b9e34937299b7940feb9087938e5",
+ "commit": "8e4a442daf6a48dcf106bfdbf6db7787ff08ab6c",
  "decls": {
   "Singularity.AffineLocalUniformizationInDim": {
    "axioms": [
@@ -966,6 +966,207 @@
    "kind": "theorem",
    "line": 308,
    "type": "\u2200 {R : Type u_1} [inst : CommRing R] [inst_1 : IsLocalRing R] {K : Subring R},\n  Singularity.Algebra.IsCoefficientField K \u2192 Function.Injective \u21d1((IsLocalRing.residue R).comp K.subtype)"
+  },
+  "Singularity.Algebra.IsCohenMacaulayLocalRing": {
+   "axioms": [],
+   "file": "Singularity/Algebra/CohenMacaulayRing.lean",
+   "kind": "inductive",
+   "line": 57,
+   "type": "(R : Type u) \u2192 [CommRing R] \u2192 Prop"
+  },
+  "Singularity.Algebra.IsCohenMacaulayLocalRing.depth_eq": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/CohenMacaulayRing.lean",
+   "kind": "theorem",
+   "line": 60,
+   "type": "\u2200 {R : Type u} {inst : CommRing R} [self : Singularity.Algebra.IsCohenMacaulayLocalRing R],\n  \u2191(IsLocalRing.depth \u21a7R) = ringKrullDim R"
+  },
+  "Singularity.Algebra.IsCohenMacaulayLocalRing.exists_isRegular": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/CohenMacaulayRing.lean",
+   "kind": "theorem",
+   "line": 85,
+   "type": "\u2200 {R : Type u} [inst : CommRing R] [inst_1 : Singularity.Algebra.IsCohenMacaulayLocalRing R],\n  \u2203 rs, RingTheory.Sequence.IsRegular R rs \u2227 (\u2200 r \u2208 rs, r \u2208 IsLocalRing.maximalIdeal R) \u2227 \u2191rs.length = ringKrullDim R"
+  },
+  "Singularity.Algebra.IsCohenMacaulayLocalRing.exists_isWeaklyRegular_of_le_height": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/CohenMacaulayRing.lean",
+   "kind": "theorem",
+   "line": 147,
+   "type": "\u2200 {R : Type u} [inst : CommRing R] [Singularity.Algebra.IsCohenMacaulayLocalRing R] (p : Ideal R) [p.IsPrime] (k : \u2115),\n  \u2191k \u2264 p.height \u2192 \u2203 rs, RingTheory.Sequence.IsWeaklyRegular R rs \u2227 (\u2200 r \u2208 rs, r \u2208 p) \u2227 rs.length = k"
+  },
+  "Singularity.Algebra.IsCohenMacaulayLocalRing.hasHeightDimFormula": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/CohenMacaulayRing.lean",
+   "kind": "theorem",
+   "line": 135,
+   "type": "\u2200 {R : Type u} [inst : CommRing R] [Singularity.Algebra.IsCohenMacaulayLocalRing R],\n  Singularity.Algebra.HasHeightDimFormula R"
+  },
+  "Singularity.Algebra.IsCohenMacaulayLocalRing.isCohenMacaulayRing": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/CohenMacaulayRing.lean",
+   "kind": "theorem",
+   "line": 236,
+   "type": "\u2200 {R : Type u} [inst : CommRing R] [Singularity.Algebra.IsCohenMacaulayLocalRing R],\n  Singularity.Algebra.IsCohenMacaulayRing R"
+  },
+  "Singularity.Algebra.IsCohenMacaulayLocalRing.localization": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/CohenMacaulayRing.lean",
+   "kind": "theorem",
+   "line": 218,
+   "type": "\u2200 {R : Type u} [inst : CommRing R] [Singularity.Algebra.IsCohenMacaulayLocalRing R] (p : Ideal R) [inst_2 : p.IsPrime],\n  Singularity.Algebra.IsCohenMacaulayLocalRing (Localization.AtPrime p)"
+  },
+  "Singularity.Algebra.IsCohenMacaulayLocalRing.of_isCohenMacaulayRing": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/CohenMacaulayRing.lean",
+   "kind": "theorem",
+   "line": 241,
+   "type": "\u2200 {R : Type u} [inst : CommRing R] [IsLocalRing R] [Singularity.Algebra.IsCohenMacaulayRing R],\n  Singularity.Algebra.IsCohenMacaulayLocalRing R"
+  },
+  "Singularity.Algebra.IsCohenMacaulayLocalRing.of_isWeaklyRegular": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/CohenMacaulayRing.lean",
+   "kind": "theorem",
+   "line": 73,
+   "type": "\u2200 {R : Type u} [inst : CommRing R] [inst_1 : IsLocalRing R] [IsNoetherianRing R] (rs : List R),\n  RingTheory.Sequence.IsWeaklyRegular R rs \u2192\n    (\u2200 r \u2208 rs, r \u2208 IsLocalRing.maximalIdeal R) \u2192\n      ringKrullDim R \u2264 \u2191rs.length \u2192 Singularity.Algebra.IsCohenMacaulayLocalRing R"
+  },
+  "Singularity.Algebra.IsCohenMacaulayLocalRing.of_ringEquiv": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/CohenMacaulayRing.lean",
+   "kind": "theorem",
+   "line": 111,
+   "type": "\u2200 {R : Type u} [inst : CommRing R] [Singularity.Algebra.IsCohenMacaulayLocalRing R] {R' : Type u} [inst_2 : CommRing R']\n  (e : R \u2243+* R'), Singularity.Algebra.IsCohenMacaulayLocalRing R'"
+  },
+  "Singularity.Algebra.IsCohenMacaulayLocalRing.toIsLocalRing": {
+   "axioms": [],
+   "file": "Singularity/Algebra/CohenMacaulayRing.lean",
+   "kind": "theorem",
+   "line": 58,
+   "type": "\u2200 {R : Type u} {inst : CommRing R} [self : Singularity.Algebra.IsCohenMacaulayLocalRing R], IsLocalRing R"
+  },
+  "Singularity.Algebra.IsCohenMacaulayLocalRing.toIsNoetherian": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/CohenMacaulayRing.lean",
+   "kind": "theorem",
+   "line": 58,
+   "type": "\u2200 {R : Type u} {inst : CommRing R} [self : Singularity.Algebra.IsCohenMacaulayLocalRing R], IsNoetherian R R"
+  },
+  "Singularity.Algebra.IsCohenMacaulayRing": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/CohenMacaulayRing.lean",
+   "kind": "inductive",
+   "line": 62,
+   "type": "(R : Type u) \u2192 [CommRing R] \u2192 Prop"
+  },
+  "Singularity.Algebra.IsCohenMacaulayRing.isCatenary": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/CohenMacaulayRing.lean",
+   "kind": "theorem",
+   "line": 140,
+   "type": "\u2200 (A : Type u) [inst : CommRing A] [Singularity.Algebra.IsCohenMacaulayRing A], Singularity.Algebra.IsCatenary A"
+  },
+  "Singularity.Algebra.IsCohenMacaulayRing.isCohenMacaulayLocalRing_localization": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/CohenMacaulayRing.lean",
+   "kind": "theorem",
+   "line": 64,
+   "type": "\u2200 {R : Type u} {inst : CommRing R} [self : Singularity.Algebra.IsCohenMacaulayRing R] (p : Ideal R)\n  [inst_1 : p.IsPrime], Singularity.Algebra.IsCohenMacaulayLocalRing (Localization.AtPrime p)"
+  },
+  "Singularity.Algebra.IsCohenMacaulayRing.isUniversallyCatenary": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/CohenMacaulayRing.lean",
+   "kind": "theorem",
+   "line": 499,
+   "type": "\u2200 (A : Type u) [inst : CommRing A] [Singularity.Algebra.IsCohenMacaulayRing A],\n  Singularity.Algebra.IsUniversallyCatenary A"
+  },
+  "Singularity.Algebra.IsCohenMacaulayRing.of_isMaximal": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/CohenMacaulayRing.lean",
+   "kind": "theorem",
+   "line": 250,
+   "type": "\u2200 {R : Type u} [inst : CommRing R] [IsNoetherianRing R],\n  (\u2200 (m : Ideal R) [inst_2 : m.IsMaximal], Singularity.Algebra.IsCohenMacaulayLocalRing (Localization.AtPrime m)) \u2192\n    Singularity.Algebra.IsCohenMacaulayRing R"
+  },
+  "Singularity.Algebra.IsCohenMacaulayRing.of_ringEquiv": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/CohenMacaulayRing.lean",
+   "kind": "theorem",
+   "line": 125,
+   "type": "\u2200 {R : Type u} [inst : CommRing R] [Singularity.Algebra.IsCohenMacaulayRing R] {R' : Type u} [inst_2 : CommRing R']\n  (e : R \u2243+* R'), Singularity.Algebra.IsCohenMacaulayRing R'"
+  },
+  "Singularity.Algebra.IsCohenMacaulayRing.toIsNoetherian": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/CohenMacaulayRing.lean",
+   "kind": "theorem",
+   "line": 63,
+   "type": "\u2200 {R : Type u} {inst : CommRing R} [self : Singularity.Algebra.IsCohenMacaulayRing R], IsNoetherian R R"
   },
   "Singularity.Algebra.IsDiffOp": {
    "axioms": [
@@ -2076,6 +2277,17 @@
    "line": 177,
    "type": "\u2200 {A : Type u} {N : Type v} [inst : CommRing A] [inst_1 : CommRing N] [inst_2 : Algebra A N] (I : Ideal A),\n  Singularity.Algebra.IsRegularAlgebra A N \u2192\n    Singularity.Algebra.IsRegularAlgebra (A \u29f8 I) (N \u29f8 Ideal.map (algebraMap A N) I)"
   },
+  "Singularity.Algebra.IsRegularLocalRing.isCohenMacaulayLocalRing": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/CohenMacaulayRing.lean",
+   "kind": "theorem",
+   "line": 99,
+   "type": "\u2200 {R : Type u} [inst : CommRing R] [IsRegularLocalRing R], Singularity.Algebra.IsCohenMacaulayLocalRing R"
+  },
   "Singularity.Algebra.IsRegularRing.isCatenary": {
    "axioms": [
     "Classical.choice",
@@ -2097,6 +2309,17 @@
    "kind": "theorem",
    "line": 206,
    "type": "(\u2200 (S : Type u) [inst : CommRing S] [IsRegularLocalRing S], Singularity.Algebra.HasHeightDimFormula S) \u2192\n  \u2200 (A : Type u) [inst : CommRing A] [IsRegularRing A], Singularity.Algebra.IsCatenary A"
+  },
+  "Singularity.Algebra.IsRegularRing.isCohenMacaulayRing": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/CohenMacaulayRing.lean",
+   "kind": "theorem",
+   "line": 104,
+   "type": "\u2200 {R : Type u} [inst : CommRing R] [IsRegularRing R], Singularity.Algebra.IsCohenMacaulayRing R"
   },
   "Singularity.Algebra.IsRegularRing.isUniversallyCatenary": {
    "axioms": [
@@ -6706,6 +6929,28 @@
    "line": 123,
    "type": "\u2200 {R : Type u_1} [inst : CommRing R] [inst_1 : IsLocalRing R] [IsAdicComplete (IsLocalRing.maximalIdeal R) R]\n  (g : Polynomial R) (a\u2080 : R),\n  Polynomial.eval a\u2080 g \u2208 IsLocalRing.maximalIdeal R \u2192\n    IsUnit (Polynomial.eval a\u2080 (Polynomial.derivative g)) \u2192\n      \u2203! a, Polynomial.eval a g = 0 \u2227 a - a\u2080 \u2208 IsLocalRing.maximalIdeal R"
   },
+  "Singularity.Algebra.exists_C_coeff_pow_mul_eq_zero": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/CohenMacaulayRing.lean",
+   "kind": "theorem",
+   "line": 283,
+   "type": "\u2200 {B : Type u_1} [inst : CommRing B] {f : Polynomial B} {n : \u2115},\n  f.natDegree \u2264 n \u2192\n    \u2200 (m : \u2115) (g : Polynomial B), g.natDegree \u2264 m \u2192 f * g = 0 \u2192 \u2203 N, Polynomial.C (f.coeff n) ^ N * g = 0"
+  },
+  "Singularity.Algebra.exists_C_coeff_pow_mul_mem_map_C": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/CohenMacaulayRing.lean",
+   "kind": "theorem",
+   "line": 310,
+   "type": "\u2200 {A : Type u_1} [inst : CommRing A] {I : Ideal A} {f g : Polynomial A} {n : \u2115},\n  f.natDegree \u2264 n \u2192 f * g \u2208 Ideal.map Polynomial.C I \u2192 \u2203 N, Polynomial.C (f.coeff n) ^ N * g \u2208 Ideal.map Polynomial.C I"
+  },
   "Singularity.Algebra.exists_algHom_residue_section_of_formallySmooth": {
    "axioms": [
     "Classical.choice",
@@ -7376,6 +7621,17 @@
    "kind": "theorem",
    "line": 203,
    "type": "\u2200 {R : Type u} [inst : CommRing R] [inst_1 : IsLocalRing R] [IsNoetherianRing R],\n  0 < ringKrullDim R \u2192\n    \u2203 x \u2208 IsLocalRing.maximalIdeal R, x \u2209 IsLocalRing.maximalIdeal R ^ 2 \u2227 \u2200 p \u2208 minimalPrimes R, x \u2209 p"
+  },
+  "Singularity.Algebra.exists_mem_natDegree_le_coeff_notMem": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/CohenMacaulayRing.lean",
+   "kind": "theorem",
+   "line": 325,
+   "type": "\u2200 {A : Type u_1} [inst : CommRing A] (p : Ideal A) (P : Ideal (Polynomial A)),\n  Ideal.map Polynomial.C p \u2264 P \u2192 P \u2260 Ideal.map Polynomial.C p \u2192 \u2203 f \u2208 P, \u2203 n, f.natDegree \u2264 n \u2227 f.coeff n \u2209 p"
   },
   "Singularity.Algebra.exists_mk'_eq_of_isLocalization": {
    "axioms": [
@@ -9187,6 +9443,28 @@
    "line": 101,
    "type": "\u2200 {A : Type u} [inst : CommRing A] [IsNoetherianRing A] {p q : PrimeSpectrum A},\n  p \u22d6 q \u2192\n    Singularity.Algebra.HasHeightDimFormula (Localization.AtPrime q.asIdeal) \u2192 q.asIdeal.height = p.asIdeal.height + 1"
   },
+  "Singularity.Algebra.height_le_height_add_one_of_liesOver_polynomial": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/CohenMacaulayRing.lean",
+   "kind": "theorem",
+   "line": 370,
+   "type": "\u2200 {A : Type u} [inst : CommRing A] [IsNoetherianRing A] (p : Ideal A) [p.IsPrime] (P : Ideal (Polynomial A)) [P.IsPrime]\n  [P.LiesOver p], P.height \u2264 p.height + 1"
+  },
+  "Singularity.Algebra.height_le_height_of_eq_map_algebraMap": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/CohenMacaulayRing.lean",
+   "kind": "theorem",
+   "line": 355,
+   "type": "\u2200 {A : Type u} [inst : CommRing A] [IsNoetherianRing A] (p : Ideal A) [p.IsPrime] (P : Ideal (Polynomial A)) [P.IsPrime]\n  [P.LiesOver p], P = Ideal.map (algebraMap A (Polynomial A)) p \u2192 P.height \u2264 p.height"
+  },
   "Singularity.Algebra.height_map_add_one_le_of_isSMulRegular": {
    "axioms": [
     "Classical.choice",
@@ -10211,6 +10489,39 @@
    "kind": "theorem",
    "line": 243,
    "type": "\u2200 (A : Type u) [inst : CommRing A] [Ring.KrullDimLE 1 A], Singularity.Algebra.IsCatenary A"
+  },
+  "Singularity.Algebra.isCohenMacaulayLocalRing_localization_polynomial": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/CohenMacaulayRing.lean",
+   "kind": "theorem",
+   "line": 401,
+   "type": "\u2200 {A : Type u} [inst : CommRing A] [IsNoetherianRing A] (p : Ideal A) [inst_2 : p.IsPrime]\n  [Singularity.Algebra.IsCohenMacaulayLocalRing (Localization.AtPrime p)] (P : Ideal (Polynomial A))\n  [inst_4 : P.IsPrime] [P.LiesOver p], Singularity.Algebra.IsCohenMacaulayLocalRing (Localization.AtPrime P)"
+  },
+  "Singularity.Algebra.isCohenMacaulayRing_mvPolynomial": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/CohenMacaulayRing.lean",
+   "kind": "theorem",
+   "line": 490,
+   "type": "\u2200 (A : Type u) [inst : CommRing A] [Singularity.Algebra.IsCohenMacaulayRing A] (n : \u2115),\n  Singularity.Algebra.IsCohenMacaulayRing (MvPolynomial (Fin n) A)"
+  },
+  "Singularity.Algebra.isCohenMacaulayRing_polynomial": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/CohenMacaulayRing.lean",
+   "kind": "theorem",
+   "line": 485,
+   "type": "\u2200 (A : Type u) [inst : CommRing A] [Singularity.Algebra.IsCohenMacaulayRing A],\n  Singularity.Algebra.IsCohenMacaulayRing (Polynomial A)"
   },
   "Singularity.Algebra.isDiffOp_mulLeft": {
    "axioms": [
@@ -71564,6 +71875,28 @@
    "line": 118,
    "type": "\u2200 {K : Type u_1} {L : Type u_2} [inst : Field K] [inst_1 : Field L] [inst_2 : Algebra K L] (p : \u2115)\n  [inst_3 : ExpChar K p] [inst_4 : IsPurelyInseparable K L] (V : ValuationSubring K) (b : L),\n  b \u2208 Singularity.purelyInseparableExtension p V \u2194 \u2203 n, \u2203 y \u2208 V, (algebraMap K L) y = b ^ p ^ n"
   },
+  "Singularity.mem_range_algebraMap_of_pow_expChar_eq": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/PerfectOfFinite.lean",
+   "kind": "theorem",
+   "line": 116,
+   "type": "\u2200 {K : Type u_1} {L : Type u_2} [inst : Field K] [inst_1 : Field L] [inst_2 : Algebra K L] (p : \u2115) [ExpChar K p]\n  [FiniteDimensional K L] [PerfectRing L p] {b : L} {a : K},\n  b ^ p = (algebraMap K L) a \u2192 b \u2208 Set.range \u21d1(algebraMap K L)"
+  },
+  "Singularity.mem_range_algebraMap_of_pow_pow_expChar_eq": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/PerfectOfFinite.lean",
+   "kind": "theorem",
+   "line": 126,
+   "type": "\u2200 {K : Type u_1} {L : Type u_2} [inst : Field K] [inst_1 : Field L] [inst_2 : Algebra K L] (p : \u2115) [ExpChar K p]\n  [FiniteDimensional K L] [PerfectRing L p] (n : \u2115) {b : L} {a : K},\n  b ^ p ^ n = (algebraMap K L) a \u2192 b \u2208 Set.range \u21d1(algebraMap K L)"
+  },
   "Singularity.mem_range_of_valuation_invariant": {
    "axioms": [
     "Classical.choice",
@@ -76129,6 +76462,28 @@
    "kind": "theorem",
    "line": 105,
    "type": "\u2200 {\u03c3 : Type u_1} {k : Type u_2} [inst : CommRing k] [DecidableEq \u03c3] (t : \u03c3 \u2192 k) (i : \u03c3) (h : MvPolynomial \u03c3 k),\n  (MvPolynomial.pderiv i) ((Singularity.translateBy t) h) = (Singularity.translateBy t) ((MvPolynomial.pderiv i) h)"
+  },
+  "Singularity.perfectField_of_finiteDimensional": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/PerfectOfFinite.lean",
+   "kind": "theorem",
+   "line": 106,
+   "type": "\u2200 (K : Type u_1) (L : Type u_2) [inst : Field K] [inst_1 : Field L] [inst_2 : Algebra K L] [FiniteDimensional K L]\n  [PerfectField L], PerfectField K"
+  },
+  "Singularity.perfectRing_of_finiteDimensional": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/PerfectOfFinite.lean",
+   "kind": "theorem",
+   "line": 56,
+   "type": "\u2200 (K : Type u_1) (L : Type u_2) [inst : Field K] [inst_1 : Field L] [inst_2 : Algebra K L] (p : \u2115) [ExpChar K p]\n  [FiniteDimensional K L] [PerfectRing L p], PerfectRing K p"
   },
   "Singularity.pivotDerivation": {
    "axioms": [
