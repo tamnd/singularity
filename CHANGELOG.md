@@ -4,6 +4,10 @@ Each release has a section. The newest release is first.
 
 ## Unreleased
 
+### Changed
+
+- The handbook page of the site links to edition 0.8.4 of the handbook.
+
 ## 0.4.75 - 2026-11-30
 
 ### Changed
