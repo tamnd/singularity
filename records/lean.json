@@ -4,7 +4,7 @@
   "record": "records/base-charzero.json"
  },
  "built": "2026-11-30",
- "commit": "8e4a442daf6a48dcf106bfdbf6db7787ff08ab6c",
+ "commit": "f630637069b95fb8e79d199e7f227ab0681038fb",
  "decls": {
   "Singularity.AffineLocalUniformizationInDim": {
    "axioms": [
@@ -6742,6 +6742,17 @@
    "line": 79,
    "type": "\u2200 {\u03c3 : Type u_1} {R : Type u_2} [inst : CommRing R] [inst_1 : Fintype \u03c3] (m : \u2115) (f : MvPowerSeries \u03c3 R),\n  (\u2200 (\u03b1 : \u03c3 \u2192\u2080 \u2115), (\u2200 (s : \u03c3), \u03b1 s \u2264 m) \u2192 (MvPowerSeries.coeff \u03b1) f = 0) \u2192\n    f = \u2211 s, MvPowerSeries.X s ^ (m + 1) * Singularity.Algebra.boxQuot m f s"
   },
+  "Singularity.Algebra.eq_zero_or_mem_span_of_forall_mul_pow_mem": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/KunzConverse.lean",
+   "kind": "theorem",
+   "line": 124,
+   "type": "\u2200 {R : Type u} [inst : CommRing R] {p : \u2115} [inst_1 : Fact (Nat.Prime p)] [inst_2 : CharP R p] [IsLocalRing R]\n  [IsNoetherianRing R],\n  (frobenius R p).Flat \u2192 \u2200 {a b c : R}, (\u2200 (e : \u2115), c * a ^ p ^ e \u2208 Ideal.span {b ^ p ^ e}) \u2192 c = 0 \u2228 a \u2208 Ideal.span {b}"
+  },
   "Singularity.Algebra.eval\u2090_adicCompletionPolyMap": {
    "axioms": [
     "Classical.choice",
@@ -7852,6 +7863,17 @@
    "kind": "theorem",
    "line": 136,
    "type": "\u2200 {A : Type u} [inst : CommRing A] [IsNoetherianRing A] (p : Ideal A) [inst_2 : p.IsPrime] (r : \u2115),\n  \u2200 I \u2264 p,\n    IsRegularLocalRing (Localization.AtPrime p \u29f8 Ideal.map (algebraMap A (Localization.AtPrime p)) I) \u2192\n      ringKrullDim (Localization.AtPrime p \u29f8 Ideal.map (algebraMap A (Localization.AtPrime p)) I) = \u2191r \u2192\n        \u2203 f \u2209 p,\n          \u2200 (q : Ideal A) [inst_3 : q.IsPrime],\n            p \u2264 q \u2192\n              f \u2209 q \u2192\n                IsRegularLocalRing (Localization.AtPrime q \u29f8 Ideal.map (algebraMap A (Localization.AtPrime q)) p) \u2192\n                  IsRegularLocalRing (Localization.AtPrime q \u29f8 Ideal.map (algebraMap A (Localization.AtPrime q)) I)"
+  },
+  "Singularity.Algebra.exists_of_flat_of_mul_add_mul_eq_zero": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/KunzConverse.lean",
+   "kind": "theorem",
+   "line": 54,
+   "type": "\u2200 {A : Type u_1} {B : Type u_2} [inst : CommRing A] [inst_1 : CommRing B] (f : A \u2192+* B),\n  f.Flat \u2192\n    \u2200 {a\u2081 a\u2082 : A} {y\u2081 y\u2082 : B},\n      f a\u2081 * y\u2081 + f a\u2082 * y\u2082 = 0 \u2192\n        \u2203 k u v z, y\u2081 = \u2211 j, f (u j) * z j \u2227 y\u2082 = \u2211 j, f (v j) * z j \u2227 \u2200 (j : Fin k), a\u2081 * u j + a\u2082 * v j = 0"
   },
   "Singularity.Algebra.exists_pow_eq_of_mem_pSubring": {
    "axioms": [
@@ -10683,6 +10705,17 @@
    "line": 380,
    "type": "\u2200 {R : Type u} [inst : CommRing R] [inst_1 : IsLocalRing R] [IsDomain R] {x : R},\n  x \u2260 0 \u2192 IsDomain \u21a5(Singularity.Algebra.blowupChart R x)"
   },
+  "Singularity.Algebra.isDomain_of_flat_frobenius": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/KunzConverse.lean",
+   "kind": "theorem",
+   "line": 139,
+   "type": "\u2200 {R : Type u} [inst : CommRing R] {p : \u2115} [inst_1 : Fact (Nat.Prime p)] [inst_2 : CharP R p] [IsLocalRing R]\n  [IsNoetherianRing R], (frobenius R p).Flat \u2192 IsDomain R"
+  },
   "Singularity.Algebra.isDomain_of_isDomain_adicCompletion": {
    "axioms": [
     "Classical.choice",
@@ -11166,6 +11199,17 @@
    "kind": "theorem",
    "line": 391,
    "type": "\u2200 {A : Type u_1} {B : Type u_2} [inst : CommRing A] [inst_1 : CommRing B] [inst_2 : Algebra A B] [IsDomain A]\n  [IsDomain B] [Module.FaithfullyFlat A B] [IsIntegrallyClosed B],\n  Function.Injective \u21d1(algebraMap A B) \u2192 IsIntegrallyClosed A"
+  },
+  "Singularity.Algebra.isIntegrallyClosed_of_flat_frobenius": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/KunzConverse.lean",
+   "kind": "theorem",
+   "line": 155,
+   "type": "\u2200 {R : Type u} [inst : CommRing R] {p : \u2115} [inst_1 : Fact (Nat.Prime p)] [inst_2 : CharP R p] [IsLocalRing R]\n  [IsNoetherianRing R] [IsDomain R], (frobenius R p).Flat \u2192 IsIntegrallyClosed R"
   },
   "Singularity.Algebra.isIntegrallyClosed_of_isIntegrallyClosed_adicCompletion": {
    "axioms": [
@@ -12091,6 +12135,17 @@
    "line": 103,
    "type": "\u2200 {A B : Type u} [inst : CommRing A] [inst_1 : CommRing B] [inst_2 : Algebra A B] [IsLocalRing A] [IsNoetherianRing A]\n  [IsRegularLocalRing B] [Module.Flat A B] [IsLocalHom (algebraMap A B)], IsRegularLocalRing A"
   },
+  "Singularity.Algebra.isRegularLocalRing_of_flat_frobenius_of_ringKrullDim_le_one": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/KunzConverse.lean",
+   "kind": "theorem",
+   "line": 183,
+   "type": "\u2200 {R : Type u} [inst : CommRing R] {p : \u2115} [inst_1 : Fact (Nat.Prime p)] [inst_2 : CharP R p] [IsLocalRing R]\n  [IsNoetherianRing R], (frobenius R p).Flat \u2192 ringKrullDim R \u2264 1 \u2192 IsRegularLocalRing R"
+  },
   "Singularity.Algebra.isRegularLocalRing_of_gluing": {
    "axioms": [
     "Classical.choice",
@@ -12310,6 +12365,17 @@
    "kind": "theorem",
    "line": 816,
    "type": "\u2200 (F : Type u_2) [inst : Field F] (p : \u2115) [Fact (Nat.Prime p)] [CharP F p] [PerfectRing F p],\n  IsRegularRing\n    (MvPolynomial (Fin 2) (RatFunc F) \u29f8\n      Ideal.span {MvPolynomial.X 1 ^ 2 - MvPolynomial.X 0 ^ p + MvPolynomial.C RatFunc.X})"
+  },
+  "Singularity.Algebra.isRegularRing_of_flat_frobenius_of_ringKrullDim_le_one": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/KunzConverse.lean",
+   "kind": "theorem",
+   "line": 198,
+   "type": "\u2200 {R : Type u} [inst : CommRing R] {p : \u2115} [inst_1 : Fact (Nat.Prime p)] [inst_2 : CharP R p] [IsNoetherianRing R],\n  (frobenius R p).Flat \u2192 ringKrullDim R \u2264 1 \u2192 IsRegularRing R"
   },
   "Singularity.Algebra.isRegularRing_of_isArtinianRing_of_isReduced": {
    "axioms": [
@@ -13683,6 +13749,17 @@
    "line": 261,
    "type": "\u2200 {S : Type u} [inst : CommRing S] [inst_1 : IsRegularLocalRing S] {f : S},\n  f \u2208 IsLocalRing.maximalIdeal S \u2192\n    f \u2209 IsLocalRing.maximalIdeal S ^ 2 \u2192\n      \u2200 (N : \u2115) {g : S}, f * g \u2208 IsLocalRing.maximalIdeal S ^ (N + 1) \u2192 g \u2208 IsLocalRing.maximalIdeal S ^ N"
   },
+  "Singularity.Algebra.mem_maximalIdeal_pow_of_mul_pow_mem": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/KunzConverse.lean",
+   "kind": "theorem",
+   "line": 97,
+   "type": "\u2200 {R : Type u} [inst : CommRing R] {p : \u2115} [inst_1 : Fact (Nat.Prime p)] [inst_2 : CharP R p] [inst_3 : IsLocalRing R],\n  (frobenius R p).Flat \u2192\n    \u2200 {a b : R},\n      a \u2209 Ideal.span {b} \u2192\n        \u2200 (e : \u2115) {c : R}, c * a ^ p ^ (e + 1) \u2208 Ideal.span {b ^ p ^ (e + 1)} \u2192 c \u2208 IsLocalRing.maximalIdeal R ^ (e + 1)"
+  },
   "Singularity.Algebra.mem_minimalPrimes_of_depth_eq": {
    "axioms": [
     "Classical.choice",
@@ -14065,6 +14142,17 @@
    "kind": "theorem",
    "line": 167,
    "type": "\u2200 {R : Type u} [inst : CommRing R] [inst_1 : IsRegularLocalRing R] {x : R} {y : Fin 1 \u2192 R}\n  (hd : ringKrullDim R = \u2191(1 + 1)) (hg : IsLocalRing.maximalIdeal R = Ideal.span (Set.range (Fin.cons x y)))\n  (h b : \u21a5(Singularity.Algebra.blowupChart R x)),\n  b \u2208 Ideal.span {(algebraMap R \u21a5(Singularity.Algebra.blowupChart R x)) x, h} \u2194\n    (Singularity.Algebra.quadraticChartResidue hd hg) b \u2208\n      Ideal.span {(Singularity.Algebra.quadraticChartResidue hd hg) h}"
+  },
+  "Singularity.Algebra.mem_span_pow_of_mul_pow_eq": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/KunzConverse.lean",
+   "kind": "theorem",
+   "line": 71,
+   "type": "\u2200 {R : Type u} [inst : CommRing R] {p : \u2115} [inst_1 : Fact (Nat.Prime p)] [inst_2 : CharP R p],\n  (frobenius R p).Flat \u2192\n    \u2200 {a b c d : R}, c * a ^ p = d * b ^ p \u2192 c \u2208 Ideal.span ((fun x => x ^ p) '' {r | r * a \u2208 Ideal.span {b}})"
   },
   "Singularity.Algebra.mem_sup_pow_of_mul_mem": {
    "axioms": [
@@ -18537,6 +18625,17 @@
    "kind": "theorem",
    "line": 132,
    "type": "\u2200 {k : Type u_1} {K : Type u_2} [inst : Field k] [inst_1 : Field K] [inst_2 : Algebra k K] {p : \u2115} [Fact (Nat.Prime p)]\n  (S : Finset K),\n  Submodule.span (\u21a5(Singularity.Algebra.pSubring k p)) (Set.range (Singularity.Algebra.pMonomial S)) =\n    Subalgebra.toSubmodule (Algebra.adjoin \u21a5(Singularity.Algebra.pSubring k p) \u2191S)"
+  },
+  "Singularity.Algebra.span_pow_image_le_pow_succ": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/KunzConverse.lean",
+   "kind": "theorem",
+   "line": 85,
+   "type": "\u2200 {R : Type u} [inst : CommRing R] {p : \u2115} [Fact (Nat.Prime p)] {S : Set R} {I : Ideal R} {k : \u2115},\n  1 \u2264 k \u2192 S \u2286 \u2191(I ^ k) \u2192 Ideal.span ((fun x => x ^ p) '' S) \u2264 I ^ (k + 1)"
   },
   "Singularity.Algebra.span_singleton_sup_pow_succ": {
    "axioms": [
