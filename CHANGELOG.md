@@ -4,6 +4,11 @@ Each release has a section. The newest release is first.
 
 ## Unreleased
 
+### Changed
+
+- The notes of the node SG0000003M now name the Lean proof of the transformation law at each point of the exceptional divisor of the chart with no translation, also at the points that are not $k$-rational.
+- The notes of the node SG0000003F now name the Lean proofs of $d^{\max} \in \{\rho, \rho + 1\}$ over the adapted changes of $k[x]$ and over the polynomial regular systems of parameters.
+
 ## 0.4.85 - 2026-12-02
 
 ### Changed
