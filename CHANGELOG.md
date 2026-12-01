@@ -4,6 +4,10 @@ Each release has a section. The newest release is first.
 
 ## Unreleased
 
+### Changed
+
+- Pin the Lean record at commit 233381b of tamnd/singularity-lean, the merge of tamnd/singularity-lean#484, with 8595 declarations. The main build is green again after the fixes in tamnd/singularity-lean#513 and tamnd/singularity-lean#519. The new declarations include the extension of a valuation to a p-th root, the bound e f <= n, the choice of the Abhyankar subfield, the equation z^p + g of a purely inseparable step, the length claims of Volume 4, Lemma 3.1.7, and the charts v and t2 of the blowup of a node.
+
 ## 0.4.81 - 2026-12-01
 
 ### Changed
