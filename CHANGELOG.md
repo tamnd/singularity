@@ -4,6 +4,10 @@ Each release has a section. The newest release is first.
 
 ## Unreleased
 
+### Changed
+
+- Pin the Lean record at commit d1a3138 of singularity-lean, the merge of tamnd/singularity-lean#471. The record has 8111 declarations. It adds the structure theorem of Cohen for every residue field of characteristic $p$, and the proof that each complete Noetherian local ring is universally catenary.
+
 ## 0.4.79 - 2026-12-01
 
 ### Changed

@@ -3,8 +3,8 @@
   "commit": "d371c44847463ddd4de1cc4b3208d95ef9ae4d0f",
   "record": "records/base-charzero.json"
  },
- "built": "2026-11-30",
- "commit": "4775c831576e692796ebad890ffe429352e2bb79",
+ "built": "2026-12-01",
+ "commit": "d1a313897c5a607e71621fd998b5cd8128386038",
  "decls": {
   "Singularity.AffineLocalUniformizationInDim": {
    "axioms": [
@@ -5433,6 +5433,17 @@
    "line": 120,
    "type": "\u2200 (R : Type u_1) [inst : CommRing R] [IsNoetherianRing R] [inst_2 : IsLocalRing R],\n  Function.Bijective \u21d1Algebra.TensorProduct.includeLeft"
   },
+  "Singularity.Algebra.bijective_ringHom_of_isCohenRing": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/CohenUniqueGeneral.lean",
+   "kind": "theorem",
+   "line": 87,
+   "type": "\u2200 (p : \u2115) {C : Type v} [inst : CommRing C] [inst_1 : IsDomain C] [inst_2 : IsDiscreteValuationRing C] {C' : Type w}\n  [inst_3 : CommRing C'] [inst_4 : IsDomain C'] [inst_5 : IsDiscreteValuationRing C']\n  [IsAdicComplete (IsLocalRing.maximalIdeal C) C],\n  IsLocalRing.maximalIdeal C = Ideal.span {\u2191p} \u2192\n    IsLocalRing.maximalIdeal C' = Ideal.span {\u2191p} \u2192\n      \u2200 (\u03c6 : C \u2192+* C') (\u03b9 : IsLocalRing.ResidueField C \u2192+* IsLocalRing.ResidueField C'),\n        Function.Surjective \u21d1\u03b9 \u2192\n          (\u2200 (x : C), (IsLocalRing.residue C') (\u03c6 x) = \u03b9 ((IsLocalRing.residue C) x)) \u2192 Function.Bijective \u21d1\u03c6"
+  },
   "Singularity.Algebra.bijective_ringHom_wittVector_of_isCohenRing": {
    "axioms": [
     "Classical.choice",
@@ -7270,6 +7281,17 @@
    "line": 85,
    "type": "\u2200 {R : Type u} [inst : CommRing R] [inst_1 : IsLocalRing R] [IsNoetherianRing R] {M : Type u_1}\n  [inst_3 : AddCommGroup M] [inst_4 : Module R M] [Module.Finite R M] {p : Ideal R},\n  IsAssociatedPrime p M \u2192\n    \u2200 {x : R},\n      x \u2208 IsLocalRing.maximalIdeal R \u2192 IsSMulRegular M x \u2192 \u2203 q, IsAssociatedPrime q (QuotSMulTop x M) \u2227 p \u2264 q \u2227 x \u2208 q"
   },
+  "Singularity.Algebra.exists_isCohenRing_isLocalHom": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/CohenMapExists.lean",
+   "kind": "theorem",
+   "line": 223,
+   "type": "\u2200 (p : \u2115) [hp : Fact (Nat.Prime p)] (R : Type u) [inst : CommRing R] [inst_1 : IsLocalRing R]\n  [IsAdicComplete (IsLocalRing.maximalIdeal R) R] [CharP (IsLocalRing.ResidueField R) p],\n  \u2203 C x,\n    \u2203 (x_1 : IsDomain C) (x_2 : IsDiscreteValuationRing C),\n      CharZero C \u2227\n        IsLocalRing.maximalIdeal C = Ideal.span {\u2191p} \u2227\n          IsAdicComplete (IsLocalRing.maximalIdeal C) C \u2227\n            \u2203 e \u03c6,\n              \u2203 (x_3 : IsLocalHom \u03c6),\n                (\u2200 (x_4 : C), (IsLocalRing.residue R) (\u03c6 x_4) = e ((IsLocalRing.residue C) x_4)) \u2227\n                  \u2200 (y : IsLocalRing.ResidueField C), (IsLocalRing.ResidueField.map \u03c6) y = e y"
+  },
   "Singularity.Algebra.exists_isCohenRing_of_charP": {
    "axioms": [
     "Classical.choice",
@@ -7324,6 +7346,28 @@
    "kind": "theorem",
    "line": 464,
    "type": "\u2200 (p : \u2115) [Fact (Nat.Prime p)] {k : Type u} [inst : Field k] [CharP k p] [PerfectRing k p] {K : Type v}\n  [inst_3 : Field K] [inst_4 : Algebra k K] (s : Finset K),\n  IntermediateField.adjoin k \u2191s = \u22a4 \u2192\n    \u2203 C x,\n      \u2203 (x_1 : IsDomain C) (x_2 : IsDiscreteValuationRing C),\n        CharZero C \u2227\n          IsLocalRing.maximalIdeal C = Ideal.span {\u2191p} \u2227\n            IsAdicComplete (IsLocalRing.maximalIdeal C) C \u2227 Nonempty (IsLocalRing.ResidueField C \u2243+* K)"
+  },
+  "Singularity.Algebra.exists_isCohenRing_ringEquiv_mvPowerSeries_of_natCast_notMem_sq": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/CohenRegularStructure.lean",
+   "kind": "theorem",
+   "line": 128,
+   "type": "\u2200 (p : \u2115) [Fact (Nat.Prime p)] (R : Type u) [inst : CommRing R] [inst_1 : IsRegularLocalRing R]\n  [IsAdicComplete (IsLocalRing.maximalIdeal R) R] [CharP (IsLocalRing.ResidueField R) p],\n  \u2191p \u2209 IsLocalRing.maximalIdeal R ^ 2 \u2192\n    \u2200 {d : \u2115},\n      ringKrullDim R = \u2191d \u2192\n        \u2203 C x,\n          \u2203 (x_1 : IsDomain C) (x_2 : IsDiscreteValuationRing C),\n            CharZero C \u2227\n              IsLocalRing.maximalIdeal C = Ideal.span {\u2191p} \u2227\n                IsAdicComplete (IsLocalRing.maximalIdeal C) C \u2227\n                  Nonempty (IsLocalRing.ResidueField C \u2243+* IsLocalRing.ResidueField R) \u2227\n                    Nonempty (MvPowerSeries (Fin (d - 1)) C \u2243+* R)"
+  },
+  "Singularity.Algebra.exists_isCohenRing_surjective_mvPowerSeries": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/CohenQuotientExists.lean",
+   "kind": "theorem",
+   "line": 42,
+   "type": "\u2200 (p : \u2115) [Fact (Nat.Prime p)] (R : Type u) [inst : CommRing R] [inst_1 : IsLocalRing R] [IsNoetherianRing R]\n  [IsAdicComplete (IsLocalRing.maximalIdeal R) R] [CharP (IsLocalRing.ResidueField R) p],\n  \u2203 C x,\n    \u2203 (x_1 : IsDomain C) (x_2 : IsDiscreteValuationRing C),\n      CharZero C \u2227\n        IsLocalRing.maximalIdeal C = Ideal.span {\u2191p} \u2227\n          IsAdicComplete (IsLocalRing.maximalIdeal C) C \u2227\n            Nonempty (IsLocalRing.ResidueField C \u2243+* IsLocalRing.ResidueField R) \u2227\n              \u2203 \u03c8,\n                \u2203 (_ : IsLocalHom \u03c8),\n                  \u2203 \u03c6,\n                    Function.Surjective \u21d1\u03c6 \u2227\n                      (\u2200 (i : Fin (Submodule.spanFinrank (IsLocalRing.maximalIdeal R))),\n                          \u03c6 (MvPowerSeries.X i) \u2208 IsLocalRing.maximalIdeal R) \u2227\n                        \u2200 (a : C), \u03c6 (MvPowerSeries.C a) = \u03c8 a"
   },
   "Singularity.Algebra.exists_isDiscreteValuationRing_adjoinRoot": {
    "axioms": [
@@ -7467,6 +7511,17 @@
    "kind": "theorem",
    "line": 439,
    "type": "\u2200 (p : \u2115) [inst : Fact (Nat.Prime p)] {R : Type u_1} [inst_1 : CommRing R] [inst_2 : IsLocalRing R]\n  [IsAdicComplete (IsLocalRing.maximalIdeal R) R] [CharP (IsLocalRing.ResidueField R) p], \u2203 \u03c6, IsLocalHom \u03c6"
+  },
+  "Singularity.Algebra.exists_isLocalHom_residue_of_maximalIdeal_eq_span": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/CohenMapExists.lean",
+   "kind": "theorem",
+   "line": 187,
+   "type": "\u2200 (p : \u2115) [hp : Fact (Nat.Prime p)] {C : Type u_1} [inst : CommRing C] [inst_1 : IsDomain C]\n  [inst_2 : IsDiscreteValuationRing C],\n  IsLocalRing.maximalIdeal C = Ideal.span {\u2191p} \u2192\n    \u2200 {R : Type u_2} [inst_3 : CommRing R] [inst_4 : IsLocalRing R] [IsAdicComplete (IsLocalRing.maximalIdeal R) R]\n      (\u03b9 : IsLocalRing.ResidueField C \u2192+* IsLocalRing.ResidueField R),\n      \u2203 \u03c6, IsLocalHom \u03c6 \u2227 \u2200 (x : C), (IsLocalRing.residue R) (\u03c6 x) = \u03b9 ((IsLocalRing.residue C) x)"
   },
   "Singularity.Algebra.exists_isLocalHom_wittVector": {
    "axioms": [
@@ -8018,6 +8073,17 @@
    "line": 62,
    "type": "\u2200 {A : Type u} {N : Type v} [inst : CommRing A] [inst_1 : CommRing N] [inst_2 : Algebra A N] (I : Ideal A)\n  (P : Ideal (A \u29f8 I)) [inst_3 : P.IsPrime],\n  \u2203 e,\n    \u2200 (c : (Ideal.comap (Ideal.Quotient.mk I) P).ResidueField) (n : N),\n      e (c \u2297\u209c[A] n) =\n        (Singularity.Algebra.residueFieldQuotientEquiv I P) c \u2297\u209c[A \u29f8 I]\n          (Ideal.Quotient.mk (Ideal.map (algebraMap A N) I)) n"
   },
+  "Singularity.Algebra.exists_ringEquiv_mvPowerSeries_of_isCohenRing_of_natCast_notMem_sq": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/CohenRegularStructure.lean",
+   "kind": "theorem",
+   "line": 45,
+   "type": "\u2200 (p : \u2115) [Fact (Nat.Prime p)] {R : Type u_1} [inst : CommRing R] [inst_1 : IsRegularLocalRing R]\n  [IsAdicComplete (IsLocalRing.maximalIdeal R) R] {C : Type u_2} [inst_3 : CommRing C] [inst_4 : IsDomain C]\n  [inst_5 : IsDiscreteValuationRing C] [IsAdicComplete (IsLocalRing.maximalIdeal C) C],\n  IsLocalRing.maximalIdeal C = Ideal.span {\u2191p} \u2192\n    \u2200 (e : IsLocalRing.ResidueField C \u2243+* IsLocalRing.ResidueField R),\n      \u2191p \u2209 IsLocalRing.maximalIdeal R ^ 2 \u2192\n        \u2200 {d : \u2115},\n          ringKrullDim R = \u2191d \u2192\n            \u2203 \u03c6, \u2200 (a : C), (IsLocalRing.residue R) (\u03c6 (MvPowerSeries.C a)) = e ((IsLocalRing.residue C) a)"
+  },
   "Singularity.Algebra.exists_ringEquiv_mvPowerSeries_wittVector_of_natCast_notMem_sq": {
    "axioms": [
     "Classical.choice",
@@ -8051,6 +8117,28 @@
    "line": 125,
    "type": "\u2200 (p : \u2115) [Fact (Nat.Prime p)] {k : Type u} [inst : Field k] [CharP k p] [PerfectRing k p] {C : Type v}\n  [inst_3 : CommRing C] [inst_4 : IsDomain C] [inst_5 : IsDiscreteValuationRing C]\n  [IsAdicComplete (IsLocalRing.maximalIdeal C) C] {C' : Type w} [inst_7 : CommRing C'] [inst_8 : IsDomain C']\n  [inst_9 : IsDiscreteValuationRing C'] [IsAdicComplete (IsLocalRing.maximalIdeal C') C'],\n  IsLocalRing.maximalIdeal C = Ideal.span {\u2191p} \u2192\n    IsLocalRing.maximalIdeal C' = Ideal.span {\u2191p} \u2192\n      \u2200 (e : IsLocalRing.ResidueField C \u2243+* k) (e' : IsLocalRing.ResidueField C' \u2243+* k),\n        \u2203 \u03c8, \u2200 (y : C), e' ((IsLocalRing.residue C') (\u03c8 y)) = e ((IsLocalRing.residue C) y)"
   },
+  "Singularity.Algebra.exists_ringEquiv_of_isCohenRing_of_charP": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/CohenUniqueGeneral.lean",
+   "kind": "theorem",
+   "line": 109,
+   "type": "\u2200 (p : \u2115) [Fact (Nat.Prime p)] {k : Type u} [inst : Field k] {C : Type v} [inst_1 : CommRing C] [inst_2 : IsDomain C]\n  [inst_3 : IsDiscreteValuationRing C] [IsAdicComplete (IsLocalRing.maximalIdeal C) C] {C' : Type w}\n  [inst_5 : CommRing C'] [inst_6 : IsDomain C'] [inst_7 : IsDiscreteValuationRing C']\n  [IsAdicComplete (IsLocalRing.maximalIdeal C') C'],\n  IsLocalRing.maximalIdeal C = Ideal.span {\u2191p} \u2192\n    IsLocalRing.maximalIdeal C' = Ideal.span {\u2191p} \u2192\n      \u2200 (e : IsLocalRing.ResidueField C \u2243+* k) (e' : IsLocalRing.ResidueField C' \u2243+* k),\n        \u2203 \u03c8, \u2200 (y : C), e' ((IsLocalRing.residue C') (\u03c8 y)) = e ((IsLocalRing.residue C) y)"
+  },
+  "Singularity.Algebra.exists_ringEquiv_quotient_mvPowerSeries_of_isCohenRing_of_natCast_mem_sq": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/CohenRegularStructure.lean",
+   "kind": "theorem",
+   "line": 144,
+   "type": "\u2200 (p : \u2115) [Fact (Nat.Prime p)] {R : Type u_1} [inst : CommRing R] [inst_1 : IsRegularLocalRing R]\n  [IsAdicComplete (IsLocalRing.maximalIdeal R) R] {C : Type u_2} [inst_3 : CommRing C] [inst_4 : IsDomain C]\n  [inst_5 : IsDiscreteValuationRing C],\n  IsLocalRing.maximalIdeal C = Ideal.span {\u2191p} \u2192\n    \u2200 (e : IsLocalRing.ResidueField C \u2243+* IsLocalRing.ResidueField R),\n      \u2191p \u2208 IsLocalRing.maximalIdeal R ^ 2 \u2192\n        \u2200 {d : \u2115},\n          ringKrullDim R = \u2191d \u2192\n            \u2203 g \u2208 IsLocalRing.maximalIdeal (MvPowerSeries (Fin d) C) ^ 2,\n              Nonempty (MvPowerSeries (Fin d) C \u29f8 Ideal.span {\u2191p - g} \u2243+* R)"
+  },
   "Singularity.Algebra.exists_ringEquiv_quotient_mvPowerSeries_wittVector_of_natCast_mem_sq": {
    "axioms": [
     "Classical.choice",
@@ -8072,6 +8160,28 @@
    "kind": "theorem",
    "line": 109,
    "type": "\u2200 (p : \u2115) [inst : Fact (Nat.Prime p)] {k : Type u} [inst_1 : Field k] [CharP k p] [PerfectRing k p] {C : Type v}\n  [inst_4 : CommRing C] [inst_5 : IsDomain C] [inst_6 : IsDiscreteValuationRing C]\n  [IsAdicComplete (IsLocalRing.maximalIdeal C) C],\n  IsLocalRing.maximalIdeal C = Ideal.span {\u2191p} \u2192\n    \u2200 (e : IsLocalRing.ResidueField C \u2243+* k), \u2203 \u03c8, \u2200 (x : WittVector p k), e ((IsLocalRing.residue C) (\u03c8 x)) = x.coeff 0"
+  },
+  "Singularity.Algebra.exists_ringHom_lift_of_isAdicComplete": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/CohenMapExists.lean",
+   "kind": "theorem",
+   "line": 151,
+   "type": "\u2200 (p : \u2115) [hp : Fact (Nat.Prime p)] {C : Type u_1} {k : Type u_2} [inst : CommRing C] [inst_1 : Field k] [CharP k p]\n  (\u03c1 : C \u2192+* k),\n  Function.Surjective \u21d1\u03c1 \u2192\n    (\u2200 (x : C), \u03c1 x = 0 \u2192 \u2203 c, x = \u2191p * c) \u2192\n      (\u2200 (x : C), \u2191p * x = 0 \u2192 x = 0) \u2192\n        \u2200 {S : Type u_3} [inst_3 : CommRing S] (I : Ideal S) [IsAdicComplete I S],\n          \u2191p \u2208 I \u2192 \u2200 (\u03c8 : C \u2192+* S \u29f8 I), \u2203 \u03c6, (Ideal.Quotient.mk I).comp \u03c6 = \u03c8"
+  },
+  "Singularity.Algebra.exists_ringHom_lift_of_sq_eq_zero": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/CohenMapExists.lean",
+   "kind": "theorem",
+   "line": 47,
+   "type": "\u2200 (p : \u2115) [hp : Fact (Nat.Prime p)] {C : Type u_1} {k : Type u_2} [inst : CommRing C] [inst_1 : Field k] [CharP k p]\n  (\u03c1 : C \u2192+* k),\n  Function.Surjective \u21d1\u03c1 \u2192\n    (\u2200 (x : C), \u03c1 x = 0 \u2192 \u2203 c, x = \u2191p * c) \u2192\n      (\u2200 (x : C), \u2191p * x = 0 \u2192 x = 0) \u2192\n        \u2200 {T : Type u_3} {U : Type u_4} [inst_3 : CommRing T] [inst_4 : CommRing U] (\u03c0 : T \u2192+* U),\n          Function.Surjective \u21d1\u03c0 \u2192\n            (\u2200 (x y : T), \u03c0 x = 0 \u2192 \u03c0 y = 0 \u2192 x * y = 0) \u2192\n              (\u2200 (x : T), \u03c0 x = 0 \u2192 \u2191p * x = 0) \u2192 \u2200 (\u03c8 : C \u2192+* U), \u2203 \u03c6, \u03c0.comp \u03c6 = \u03c8"
   },
   "Singularity.Algebra.exists_ringHom_residue_section_of_perfectRing": {
    "axioms": [
@@ -10277,6 +10387,17 @@
    "line": 51,
    "type": "\u2200 {A : Type u_1} [inst : CommRing A] [IsDomain A] {S : Type u_2} [inst_2 : CommRing S] {n : \u2115},\n  ringKrullDim A \u2264 \u2191n \u2192 ringKrullDim S = \u2191n \u2192 \u2200 (\u03c6 : A \u2192+* S), Function.Surjective \u21d1\u03c6 \u2192 Function.Injective \u21d1\u03c6"
   },
+  "Singularity.Algebra.injective_ringHom_of_maximalIdeal_eq_span": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/CohenUniqueGeneral.lean",
+   "kind": "theorem",
+   "line": 51,
+   "type": "\u2200 (p : \u2115) {C : Type v} [inst : CommRing C] [inst_1 : IsDomain C] [inst_2 : IsDiscreteValuationRing C] {C' : Type w}\n  [inst_3 : CommRing C'] [IsDomain C'],\n  IsLocalRing.maximalIdeal C = Ideal.span {\u2191p} \u2192 \u2191p \u2260 0 \u2192 \u2200 (\u03c6 : C \u2192+* C'), Function.Injective \u21d1\u03c6"
+  },
   "Singularity.Algebra.injective_ringHom_wittVector_of_natCast_ne_zero": {
    "axioms": [
     "Classical.choice",
@@ -12223,6 +12344,17 @@
    "line": 77,
    "type": "\u2200 (K : Type u_1) [inst : Field K] (n : \u2115), IsRegularLocalRing (MvPowerSeries (Fin n) K)"
   },
+  "Singularity.Algebra.isRegularLocalRing_mvPowerSeries_of_maximalIdeal_eq_span": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/CohenQuotientExists.lean",
+   "kind": "theorem",
+   "line": 75,
+   "type": "\u2200 {C : Type u_1} [inst : CommRing C] [inst_1 : IsDomain C] [inst_2 : IsDiscreteValuationRing C] {\u03c0 : C},\n  IsLocalRing.maximalIdeal C = Ideal.span {\u03c0} \u2192 \u2200 (n : \u2115), IsRegularLocalRing (MvPowerSeries (Fin n) C)"
+  },
   "Singularity.Algebra.isRegularLocalRing_mvPowerSeries_wittVector": {
    "axioms": [
     "Classical.choice",
@@ -12893,6 +13025,17 @@
    "kind": "theorem",
    "line": 43,
    "type": "\u2200 (D : Type u) [inst : CommRing D] [IsDedekindDomain D] (A : Type u) [inst_2 : CommRing A] [inst_3 : Algebra D A]\n  [Algebra.FiniteType D A], Singularity.Algebra.IsUniversallyCatenary A"
+  },
+  "Singularity.Algebra.isUniversallyCatenary_of_isAdicComplete": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/CohenQuotientExists.lean",
+   "kind": "theorem",
+   "line": 94,
+   "type": "\u2200 (R : Type u) [inst : CommRing R] [inst_1 : IsLocalRing R] [IsNoetherianRing R]\n  [IsAdicComplete (IsLocalRing.maximalIdeal R) R], Singularity.Algebra.IsUniversallyCatenary R"
   },
   "Singularity.Algebra.isUniversallyCatenary_of_isDedekindDomain": {
    "axioms": [
@@ -16484,6 +16627,17 @@
    "line": 84,
    "type": "\u2200 {R : Type u} [inst : CommRing R] [inst_1 : IsRegularLocalRing R] [IsAdicComplete (IsLocalRing.maximalIdeal R) R]\n  (p : \u2115) [Fact (Nat.Prime p)] [CharP R p] [PerfectRing (IsLocalRing.ResidueField R) p],\n  Nonempty (MvPowerSeries (Fin (Submodule.spanFinrank (IsLocalRing.maximalIdeal R))) (IsLocalRing.ResidueField R) \u2243+* R)"
   },
+  "Singularity.Algebra.nonempty_ringEquiv_of_isCohenRing_of_charP": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/CohenUniqueGeneral.lean",
+   "kind": "theorem",
+   "line": 123,
+   "type": "\u2200 (p : \u2115) [Fact (Nat.Prime p)] {k : Type u} [inst : Field k] {C : Type v} [inst_1 : CommRing C] [inst_2 : IsDomain C]\n  [inst_3 : IsDiscreteValuationRing C] [IsAdicComplete (IsLocalRing.maximalIdeal C) C] {C' : Type w}\n  [inst_5 : CommRing C'] [inst_6 : IsDomain C'] [inst_7 : IsDiscreteValuationRing C']\n  [IsAdicComplete (IsLocalRing.maximalIdeal C') C'],\n  IsLocalRing.maximalIdeal C = Ideal.span {\u2191p} \u2192\n    IsLocalRing.maximalIdeal C' = Ideal.span {\u2191p} \u2192\n      Nonempty (IsLocalRing.ResidueField C \u2243+* k) \u2192 Nonempty (IsLocalRing.ResidueField C' \u2243+* k) \u2192 Nonempty (C \u2243+* C')"
+  },
   "Singularity.Algebra.nonempty_ringEquiv_wittVector_of_isCohenRing": {
    "axioms": [
     "Classical.choice",
@@ -19050,6 +19204,17 @@
    "kind": "theorem",
    "line": 127,
    "type": "\u2200 {A : Type u_1} [inst : CommRing A] {\u03c3 : Type u_2} {R : Type u_3} [inst_1 : CommRing R] [inst_2 : IsLocalRing R]\n  [IsNoetherianRing R] {\u03c0 : A} [IsPrecomplete (Ideal.span {\u03c0}) A] (\u03c6 : MvPowerSeries \u03c3 A \u2192+* R),\n  \u03c6 (MvPowerSeries.C \u03c0) \u2208 IsLocalRing.maximalIdeal R \u2192\n    (\u2200 (r : R), \u2203 f t, r = \u03c6 f + \u03c6 (MvPowerSeries.C \u03c0) * t) \u2192 Function.Surjective \u21d1\u03c6"
+  },
+  "Singularity.Algebra.surjective_ringHom_of_isCohenRing": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/CohenUniqueGeneral.lean",
+   "kind": "theorem",
+   "line": 66,
+   "type": "\u2200 (p : \u2115) {C : Type v} [inst : CommRing C] [inst_1 : IsDomain C] [inst_2 : IsDiscreteValuationRing C] {C' : Type w}\n  [inst_3 : CommRing C'] [inst_4 : IsDomain C'] [inst_5 : IsDiscreteValuationRing C']\n  [IsAdicComplete (IsLocalRing.maximalIdeal C) C],\n  IsLocalRing.maximalIdeal C = Ideal.span {\u2191p} \u2192\n    IsLocalRing.maximalIdeal C' = Ideal.span {\u2191p} \u2192\n      \u2200 (\u03c6 : C \u2192+* C') (\u03b9 : IsLocalRing.ResidueField C \u2192+* IsLocalRing.ResidueField C'),\n        Function.Surjective \u21d1\u03b9 \u2192\n          (\u2200 (x : C), (IsLocalRing.residue C') (\u03c6 x) = \u03b9 ((IsLocalRing.residue C) x)) \u2192 Function.Surjective \u21d1\u03c6"
   },
   "Singularity.Algebra.surjective_ringHom_wittVector_of_isCohenRing": {
    "axioms": [
@@ -29939,6 +30104,2080 @@
    "kind": "theorem",
    "line": 1038,
    "type": "(Singularity.TwoRises.zData (Singularity.TwoRises.ptsOf Singularity.GermVRises.polyV) {0, 2}).\u03c9 = 13 / 10"
+  },
+  "Singularity.GermW5Rises.CheckN\u2084": {
+   "axioms": [
+    "propext"
+   ],
+   "file": "Singularity/Invariant/GermW5Rises.lean",
+   "kind": "def",
+   "line": 576,
+   "type": "\u2115 \u2192 Prop"
+  },
+  "Singularity.GermW5Rises.Poly": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/GermW5Rises.lean",
+   "kind": "def",
+   "line": 739,
+   "type": "Type"
+  },
+  "Singularity.GermW5Rises.Term": {
+   "axioms": [],
+   "file": "Singularity/Invariant/GermW5Rises.lean",
+   "kind": "inductive",
+   "line": 133,
+   "type": "Type"
+  },
+  "Singularity.GermW5Rises.Term.a": {
+   "axioms": [],
+   "file": "Singularity/Invariant/GermW5Rises.lean",
+   "kind": "def",
+   "line": 139,
+   "type": "Singularity.GermW5Rises.Term \u2192 \u2115"
+  },
+  "Singularity.GermW5Rises.Term.b": {
+   "axioms": [],
+   "file": "Singularity/Invariant/GermW5Rises.lean",
+   "kind": "def",
+   "line": 141,
+   "type": "Singularity.GermW5Rises.Term \u2192 \u2115"
+  },
+  "Singularity.GermW5Rises.Term.c": {
+   "axioms": [],
+   "file": "Singularity/Invariant/GermW5Rises.lean",
+   "kind": "def",
+   "line": 143,
+   "type": "Singularity.GermW5Rises.Term \u2192 \u2115"
+  },
+  "Singularity.GermW5Rises.Term.chartY\u2080": {
+   "axioms": [],
+   "file": "Singularity/Invariant/GermW5Rises.lean",
+   "kind": "def",
+   "line": 244,
+   "type": "Singularity.GermW5Rises.Term \u2192 Singularity.GermW5Rises.Term"
+  },
+  "Singularity.GermW5Rises.Term.chartY\u2082": {
+   "axioms": [],
+   "file": "Singularity/Invariant/GermW5Rises.lean",
+   "kind": "def",
+   "line": 248,
+   "type": "Singularity.GermW5Rises.Term \u2192 Singularity.GermW5Rises.Term"
+  },
+  "Singularity.GermW5Rises.Term.ctorIdx": {
+   "axioms": [],
+   "file": "Singularity/Invariant/GermW5Rises.lean",
+   "kind": "def",
+   "line": 0,
+   "type": "Singularity.GermW5Rises.Term \u2192 \u2115"
+  },
+  "Singularity.GermW5Rises.Term.divY\u2080": {
+   "axioms": [],
+   "file": "Singularity/Invariant/GermW5Rises.lean",
+   "kind": "def",
+   "line": 240,
+   "type": "Singularity.GermW5Rises.Term \u2192 Singularity.GermW5Rises.Term"
+  },
+  "Singularity.GermW5Rises.Term.eval": {
+   "axioms": [],
+   "file": "Singularity/Invariant/GermW5Rises.lean",
+   "kind": "def",
+   "line": 150,
+   "type": "{R : Type u_1} \u2192 [CommRing R] \u2192 Singularity.GermW5Rises.Term \u2192 R \u2192 R \u2192 R \u2192 R \u2192 R"
+  },
+  "Singularity.GermW5Rises.Term.eval_X": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/GermW5Rises.lean",
+   "kind": "theorem",
+   "line": 768,
+   "type": "\u2200 (m : Singularity.GermW5Rises.Term),\n  m.eval (MvPolynomial.X 0) (MvPolynomial.X 1) (MvPolynomial.X 2) (MvPolynomial.X 3) =\n    (MvPolynomial.monomial m.exp) \u2191m.n"
+  },
+  "Singularity.GermW5Rises.Term.eval_chartY\u2080": {
+   "axioms": [
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/GermW5Rises.lean",
+   "kind": "theorem",
+   "line": 288,
+   "type": "\u2200 {R : Type u_1} [inst : CommRing R] (m : Singularity.GermW5Rises.Term),\n  m.i \u2264 m.a + m.b + m.c \u2192\n    m.i \u2264 10 \u2192 \u2200 (y\u2080 y\u2081 y\u2082 z : R), m.eval y\u2080 (y\u2080 * y\u2081) (y\u2080 * y\u2082) (y\u2080 * z) = y\u2080 ^ 10 * m.chartY\u2080.eval y\u2080 y\u2081 y\u2082 z"
+  },
+  "Singularity.GermW5Rises.Term.eval_chartY\u2082": {
+   "axioms": [
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/GermW5Rises.lean",
+   "kind": "theorem",
+   "line": 300,
+   "type": "\u2200 {R : Type u_1} [inst : CommRing R] (m : Singularity.GermW5Rises.Term),\n  m.i \u2264 m.a + m.b + m.c \u2192\n    m.i \u2264 10 \u2192 \u2200 (y\u2080 y\u2081 y\u2082 z : R), m.eval (y\u2082 * y\u2080) (y\u2082 * y\u2081) y\u2082 (y\u2082 * z) = y\u2082 ^ 10 * m.chartY\u2082.eval y\u2080 y\u2081 y\u2082 z"
+  },
+  "Singularity.GermW5Rises.Term.eval_divY\u2080": {
+   "axioms": [
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/GermW5Rises.lean",
+   "kind": "theorem",
+   "line": 279,
+   "type": "\u2200 {R : Type u_1} [inst : CommRing R] (m : Singularity.GermW5Rises.Term),\n  m.i \u2264 m.a \u2192 m.i \u2264 10 \u2192 \u2200 (y\u2080 y\u2081 y\u2082 z : R), m.eval y\u2080 y\u2081 y\u2082 (y\u2080 * z) = y\u2080 ^ 10 * m.divY\u2080.eval y\u2080 y\u2081 y\u2082 z"
+  },
+  "Singularity.GermW5Rises.Term.eval_expandA": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/GermW5Rises.lean",
+   "kind": "theorem",
+   "line": 312,
+   "type": "\u2200 {R : Type u_1} [inst : CommRing R] (m : Singularity.GermW5Rises.Term) (lam : \u2115),\n  m.i \u2264 m.a + m.b + m.c \u2192\n    m.i \u2264 10 \u2192\n      \u2200 (y\u2080 y\u2081 y\u2082 z : R),\n        m.eval y\u2080 (y\u2080 * y\u2081) (y\u2080 * (\u2191lam + y\u2082)) (y\u2080 * z) =\n          y\u2080 ^ 10 * Singularity.GermW5Rises.sumTerms y\u2080 y\u2081 y\u2082 z (Singularity.GermW5Rises.Term.expandA lam m)"
+  },
+  "Singularity.GermW5Rises.Term.eval_translate": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/GermW5Rises.lean",
+   "kind": "theorem",
+   "line": 333,
+   "type": "\u2200 {R : Type u_1} [inst : CommRing R] (m : Singularity.GermW5Rises.Term) (s : \u2115) (y\u2080 y\u2081 y\u2082 Z : R),\n  m.eval y\u2080 y\u2081 y\u2082 (Z + \u2191s * y\u2080 * y\u2081) =\n    Singularity.GermW5Rises.sumTerms y\u2080 y\u2081 y\u2082 Z (Singularity.GermW5Rises.Term.translate s m)"
+  },
+  "Singularity.GermW5Rises.Term.exp": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/GermW5Rises.lean",
+   "kind": "def",
+   "line": 746,
+   "type": "Singularity.GermW5Rises.Term \u2192 Fin 4 \u2192\u2080 \u2115"
+  },
+  "Singularity.GermW5Rises.Term.exp_N\u2083": {
+   "axioms": [
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/GermW5Rises.lean",
+   "kind": "theorem",
+   "line": 1522,
+   "type": "\u2200 (m : Singularity.GermW5Rises.Term),\n  m.i \u2264 m.a \u2192\n    2 * m.i \u2264 m.a + m.b + m.c \u2192\n      6 * m.i \u2264 2 * (m.a + m.b + m.c) + 2 * m.b + m.c \u2192\n        m.divY\u2080.chartY\u2080.chartY\u2082.chartY\u2080 =\n          { i := m.i, a := 2 * (m.a + m.b + m.c) + 2 * m.b + m.c - 6 * m.i, b := m.b,\n            c := m.a + m.b + m.c + m.b + m.c - 3 * m.i, n := m.n }"
+  },
+  "Singularity.GermW5Rises.Term.exp_N\u2083_injective": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/GermW5Rises.lean",
+   "kind": "theorem",
+   "line": 1533,
+   "type": "\u2200 {m m' : Singularity.GermW5Rises.Term},\n  m.i = m'.i \u2192\n    m.i \u2264 m.a \u2192\n      2 * m.i \u2264 m.a + m.b + m.c \u2192\n        6 * m.i \u2264 2 * (m.a + m.b + m.c) + 2 * m.b + m.c \u2192\n          m'.i \u2264 m'.a \u2192\n            2 * m'.i \u2264 m'.a + m'.b + m'.c \u2192\n              6 * m'.i \u2264 2 * (m'.a + m'.b + m'.c) + 2 * m'.b + m'.c \u2192\n                m.divY\u2080.chartY\u2080.chartY\u2082.chartY\u2080.key = m'.divY\u2080.chartY\u2080.chartY\u2082.chartY\u2080.key \u2192 m.key = m'.key"
+  },
+  "Singularity.GermW5Rises.Term.exp_N\u2083_sum": {
+   "axioms": [
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/GermW5Rises.lean",
+   "kind": "theorem",
+   "line": 1544,
+   "type": "\u2200 (m : Singularity.GermW5Rises.Term),\n  m.i \u2264 m.a \u2192\n    2 * m.i \u2264 m.a + m.b + m.c \u2192\n      6 * m.i \u2264 2 * (m.a + m.b + m.c) + 2 * m.b + m.c \u2192\n        m.divY\u2080.chartY\u2080.chartY\u2082.chartY\u2080.wdot (1, 1, 1) + 9 * m.i = 3 * (m.a + m.b + m.c) + 4 * m.b + 2 * m.c"
+  },
+  "Singularity.GermW5Rises.Term.exp_apply_three": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/GermW5Rises.lean",
+   "kind": "theorem",
+   "line": 773,
+   "type": "\u2200 (m : Singularity.GermW5Rises.Term), m.exp 3 = 10 - m.i"
+  },
+  "Singularity.GermW5Rises.Term.expandA": {
+   "axioms": [
+    "propext"
+   ],
+   "file": "Singularity/Invariant/GermW5Rises.lean",
+   "kind": "def",
+   "line": 252,
+   "type": "\u2115 \u2192 Singularity.GermW5Rises.Term \u2192 List Singularity.GermW5Rises.Term"
+  },
+  "Singularity.GermW5Rises.Term.i": {
+   "axioms": [],
+   "file": "Singularity/Invariant/GermW5Rises.lean",
+   "kind": "def",
+   "line": 137,
+   "type": "Singularity.GermW5Rises.Term \u2192 \u2115"
+  },
+  "Singularity.GermW5Rises.Term.key": {
+   "axioms": [],
+   "file": "Singularity/Invariant/GermW5Rises.lean",
+   "kind": "def",
+   "line": 163,
+   "type": "Singularity.GermW5Rises.Term \u2192 \u2115 \u00d7 \u2115 \u00d7 \u2115 \u00d7 \u2115"
+  },
+  "Singularity.GermW5Rises.Term.key_eq_of_exp_eq": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/GermW5Rises.lean",
+   "kind": "theorem",
+   "line": 776,
+   "type": "\u2200 {m m' : Singularity.GermW5Rises.Term}, m.i \u2264 10 \u2192 m'.i \u2264 10 \u2192 m.exp = m'.exp \u2192 m.key = m'.key"
+  },
+  "Singularity.GermW5Rises.Term.live": {
+   "axioms": [],
+   "file": "Singularity/Invariant/GermW5Rises.lean",
+   "kind": "def",
+   "line": 167,
+   "type": "Singularity.GermW5Rises.Term \u2192 Bool"
+  },
+  "Singularity.GermW5Rises.Term.live_iff": {
+   "axioms": [
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/GermW5Rises.lean",
+   "kind": "theorem",
+   "line": 195,
+   "type": "\u2200 (m : Singularity.GermW5Rises.Term), m.live = true \u2194 \u2191m.n \u2260 0"
+  },
+  "Singularity.GermW5Rises.Term.mk.inj": {
+   "axioms": [],
+   "file": "Singularity/Invariant/GermW5Rises.lean",
+   "kind": "theorem",
+   "line": 0,
+   "type": "\u2200 {i a b c n i_1 a_1 b_1 c_1 n_1 : \u2115},\n  { i := i, a := a, b := b, c := c, n := n } = { i := i_1, a := a_1, b := b_1, c := c_1, n := n_1 } \u2192\n    i = i_1 \u2227 a = a_1 \u2227 b = b_1 \u2227 c = c_1 \u2227 n = n_1"
+  },
+  "Singularity.GermW5Rises.Term.mk.injEq": {
+   "axioms": [
+    "propext"
+   ],
+   "file": "Singularity/Invariant/GermW5Rises.lean",
+   "kind": "theorem",
+   "line": 0,
+   "type": "\u2200 (i a b c n i_1 a_1 b_1 c_1 n_1 : \u2115),\n  ({ i := i, a := a, b := b, c := c, n := n } = { i := i_1, a := a_1, b := b_1, c := c_1, n := n_1 }) =\n    (i = i_1 \u2227 a = a_1 \u2227 b = b_1 \u2227 c = c_1 \u2227 n = n_1)"
+  },
+  "Singularity.GermW5Rises.Term.mk.sizeOf_spec": {
+   "axioms": [],
+   "file": "Singularity/Invariant/GermW5Rises.lean",
+   "kind": "theorem",
+   "line": 0,
+   "type": "\u2200 (i a b c n : \u2115),\n  sizeOf { i := i, a := a, b := b, c := c, n := n } = 1 + sizeOf i + sizeOf a + sizeOf b + sizeOf c + sizeOf n"
+  },
+  "Singularity.GermW5Rises.Term.n": {
+   "axioms": [],
+   "file": "Singularity/Invariant/GermW5Rises.lean",
+   "kind": "def",
+   "line": 145,
+   "type": "Singularity.GermW5Rises.Term \u2192 \u2115"
+  },
+  "Singularity.GermW5Rises.Term.noConfusionType": {
+   "axioms": [],
+   "file": "Singularity/Invariant/GermW5Rises.lean",
+   "kind": "def",
+   "line": 0,
+   "type": "Sort u \u2192 Singularity.GermW5Rises.Term \u2192 Singularity.GermW5Rises.Term \u2192 Sort u"
+  },
+  "Singularity.GermW5Rises.Term.pt": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/GermW5Rises.lean",
+   "kind": "def",
+   "line": 751,
+   "type": "Singularity.GermW5Rises.Term \u2192 Singularity.SlopeData.Pt (Fin 3)"
+  },
+  "Singularity.GermW5Rises.Term.translate": {
+   "axioms": [
+    "propext"
+   ],
+   "file": "Singularity/Invariant/GermW5Rises.lean",
+   "kind": "def",
+   "line": 258,
+   "type": "\u2115 \u2192 Singularity.GermW5Rises.Term \u2192 List Singularity.GermW5Rises.Term"
+  },
+  "Singularity.GermW5Rises.Term.wdot": {
+   "axioms": [],
+   "file": "Singularity/Invariant/GermW5Rises.lean",
+   "kind": "def",
+   "line": 171,
+   "type": "Singularity.GermW5Rises.Term \u2192 \u2115 \u00d7 \u2115 \u00d7 \u2115 \u2192 \u2115"
+  },
+  "Singularity.GermW5Rises.addTerm": {
+   "axioms": [],
+   "file": "Singularity/Invariant/GermW5Rises.lean",
+   "kind": "def",
+   "line": 410,
+   "type": "Singularity.GermW5Rises.Term \u2192 List Singularity.GermW5Rises.Term \u2192 List Singularity.GermW5Rises.Term"
+  },
+  "Singularity.GermW5Rises.a\u2085_N\u2083": {
+   "axioms": [],
+   "file": "Singularity/Invariant/GermW5Rises.lean",
+   "kind": "theorem",
+   "line": 1509,
+   "type": "List.filter (fun m => m.i == 5) Singularity.GermW5Rises.termsN\u2083 =\n  [{ i := 5, a := 3, b := 5, c := 2, n := 3 }, { i := 5, a := 6, b := 5, c := 4, n := 2 },\n    { i := 5, a := 9, b := 5, c := 6, n := 3 }, { i := 5, a := 12, b := 5, c := 8, n := 2 }]"
+  },
+  "Singularity.GermW5Rises.branchData": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/GermW5Rises.lean",
+   "kind": "def",
+   "line": 1227,
+   "type": "\u2115 \u2192 \u2115 \u2192 Singularity.SlopeData.Data (Fin 3)"
+  },
+  "Singularity.GermW5Rises.branchData_two_rises": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/GermW5Rises.lean",
+   "kind": "theorem",
+   "line": 1251,
+   "type": "\u2200 {l : \u2115},\n  l \u2208 Singularity.GermW5Rises.lams \u2192\n    Singularity.SlopeData.IsRise (Singularity.GermW5Rises.branchData l) 0 \u2227\n      \u00acSingularity.SlopeData.IsRise (Singularity.GermW5Rises.branchData l) 1 \u2227\n        \u00acSingularity.SlopeData.IsRise (Singularity.GermW5Rises.branchData l) 2 \u2227\n          \u00acSingularity.SlopeData.IsRise (Singularity.GermW5Rises.branchData l) 3 \u2227\n            \u00acSingularity.SlopeData.IsRise (Singularity.GermW5Rises.branchData l) 4 \u2227\n              Singularity.SlopeData.IsRise (Singularity.GermW5Rises.branchData l) 5 \u2227\n                \u00acSingularity.SlopeData.IsRise (Singularity.GermW5Rises.branchData l) 6"
+  },
+  "Singularity.GermW5Rises.chartOK": {
+   "axioms": [],
+   "file": "Singularity/Invariant/GermW5Rises.lean",
+   "kind": "def",
+   "line": 275,
+   "type": "List Singularity.GermW5Rises.Term \u2192 Bool"
+  },
+  "Singularity.GermW5Rises.checkN\u2084": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/GermW5Rises.lean",
+   "kind": "theorem",
+   "line": 599,
+   "type": "\u2200 {l : \u2115}, l \u2208 Singularity.GermW5Rises.lams \u2192 Singularity.GermW5Rises.CheckN\u2084 l"
+  },
+  "Singularity.GermW5Rises.checkN\u2084_four": {
+   "axioms": [
+    "propext"
+   ],
+   "file": "Singularity/Invariant/GermW5Rises.lean",
+   "kind": "theorem",
+   "line": 597,
+   "type": "Singularity.GermW5Rises.CheckN\u2084 4"
+  },
+  "Singularity.GermW5Rises.checkN\u2084_one": {
+   "axioms": [
+    "propext"
+   ],
+   "file": "Singularity/Invariant/GermW5Rises.lean",
+   "kind": "theorem",
+   "line": 591,
+   "type": "Singularity.GermW5Rises.CheckN\u2084 1"
+  },
+  "Singularity.GermW5Rises.checkN\u2084_three": {
+   "axioms": [
+    "propext"
+   ],
+   "file": "Singularity/Invariant/GermW5Rises.lean",
+   "kind": "theorem",
+   "line": 595,
+   "type": "Singularity.GermW5Rises.CheckN\u2084 3"
+  },
+  "Singularity.GermW5Rises.checkN\u2084_two": {
+   "axioms": [
+    "propext"
+   ],
+   "file": "Singularity/Invariant/GermW5Rises.lean",
+   "kind": "theorem",
+   "line": 593,
+   "type": "Singularity.GermW5Rises.CheckN\u2084 2"
+  },
+  "Singularity.GermW5Rises.coeff_NAt_\u03b3": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/GermW5Rises.lean",
+   "kind": "theorem",
+   "line": 1437,
+   "type": "\u2200 {lam : \u2115},\n  lam \u2208 Singularity.GermW5Rises.lams \u2192\n    (Singularity.GermW5Rises.polyNAt lam).coeff { i := 10, a := 11, b := 11, c := 0, n := 0 }.exp =\n      \u2191lam ^ 7 * (1 + \u2191lam * -1)"
+  },
+  "Singularity.GermW5Rises.coeff_NAt_\u03b3_eq_zero_iff": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/GermW5Rises.lean",
+   "kind": "theorem",
+   "line": 1459,
+   "type": "\u2200 {lam : \u2115},\n  lam \u2208 Singularity.GermW5Rises.lams \u2192\n    ((Singularity.GermW5Rises.polyNAt lam).coeff { i := 10, a := 11, b := 11, c := 0, n := 0 }.exp = 0 \u2194 lam = 1)"
+  },
+  "Singularity.GermW5Rises.coeff_N_breaker": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/GermW5Rises.lean",
+   "kind": "theorem",
+   "line": 1379,
+   "type": "Singularity.GermW5Rises.polyN.coeff { i := 10, a := 30, b := 4, c := 0, n := 1 }.exp = 1"
+  },
+  "Singularity.GermW5Rises.coeff_N\u2082_breaker": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/GermW5Rises.lean",
+   "kind": "theorem",
+   "line": 1385,
+   "type": "Singularity.GermW5Rises.polyN\u2082.coeff { i := 10, a := 14, b := 4, c := 8, n := 1 }.exp = 1"
+  },
+  "Singularity.GermW5Rises.coeff_N\u2083_breaker": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/GermW5Rises.lean",
+   "kind": "theorem",
+   "line": 1391,
+   "type": "Singularity.GermW5Rises.polyN\u2083.coeff { i := 10, a := 16, b := 4, c := 8, n := 1 }.exp = 1"
+  },
+  "Singularity.GermW5Rises.coeff_sumTerms": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/GermW5Rises.lean",
+   "kind": "theorem",
+   "line": 924,
+   "type": "\u2200 (L : List Singularity.GermW5Rises.Term),\n  (\u2200 m \u2208 L, m.i \u2264 10) \u2192\n    Singularity.GermW5Rises.keysDistinct L = true \u2192\n      \u2200 m \u2208 L,\n        (Singularity.GermW5Rises.sumTerms (MvPolynomial.X 0) (MvPolynomial.X 1) (MvPolynomial.X 2) (MvPolynomial.X 3)\n                L).coeff\n            m.exp =\n          \u2191m.n"
+  },
+  "Singularity.GermW5Rises.coeff_toPoly": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/GermW5Rises.lean",
+   "kind": "theorem",
+   "line": 944,
+   "type": "\u2200 {L : List Singularity.GermW5Rises.Term},\n  Singularity.GermW5Rises.wellFormed L = true \u2192\n    \u2200 {m : Singularity.GermW5Rises.Term}, m \u2208 L \u2192 (Singularity.GermW5Rises.toPoly L).coeff m.exp = \u2191m.n"
+  },
+  "Singularity.GermW5Rises.coeff_toPoly_eq_zero": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/GermW5Rises.lean",
+   "kind": "theorem",
+   "line": 958,
+   "type": "\u2200 {L : List Singularity.GermW5Rises.Term},\n  Singularity.GermW5Rises.wellFormed L = true \u2192\n    \u2200 {m : Singularity.GermW5Rises.Term},\n      1 \u2264 m.i \u2227 m.i \u2264 10 \u2192\n        ((List.filter Singularity.GermW5Rises.Term.live L).all fun m' => m'.key != m.key) = true \u2192\n          (Singularity.GermW5Rises.toPoly L).coeff m.exp = 0"
+  },
+  "Singularity.GermW5Rises.decic_translate": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/GermW5Rises.lean",
+   "kind": "theorem",
+   "line": 1403,
+   "type": "\u2200 {R : Type u_1} [inst : CommRing R] [CharP R 5] (a\u2085 a\u2086 a\u2087 a\u2088 a\u2089 a\u2081\u2080 c Z : R),\n  (Z + c) ^ 10 + a\u2085 * (Z + c) ^ 5 + a\u2086 * (Z + c) ^ 4 + a\u2087 * (Z + c) ^ 3 + a\u2088 * (Z + c) ^ 2 + a\u2089 * (Z + c) + a\u2081\u2080 =\n    Z ^ 10 + (a\u2085 + 2 * c ^ 5) * Z ^ 5 + a\u2086 * Z ^ 4 + (a\u2087 + 4 * a\u2086 * c) * Z ^ 3 +\n          (a\u2088 + 3 * a\u2087 * c + a\u2086 * c ^ 2) * Z ^ 2 +\n        (a\u2089 + 2 * a\u2088 * c + 3 * a\u2087 * c ^ 2 + 4 * a\u2086 * c ^ 3) * Z +\n      (a\u2081\u2080 + a\u2089 * c + a\u2088 * c ^ 2 + a\u2087 * c ^ 3 + a\u2086 * c ^ 4 + a\u2085 * c ^ 5 + c ^ 10)"
+  },
+  "Singularity.GermW5Rises.delta\u2081\u2082_N\u2082": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/GermW5Rises.lean",
+   "kind": "theorem",
+   "line": 1369,
+   "type": "Singularity.SlopeData.phi (Singularity.GermW5Rises.ptsOf Singularity.GermW5Rises.polyN\u2082)\n    (Singularity.TwoRises.toW (0, 1, 1)) =\n  6 / 5"
+  },
+  "Singularity.GermW5Rises.delta\u2081\u2082_N\u2083": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/GermW5Rises.lean",
+   "kind": "theorem",
+   "line": 1374,
+   "type": "Singularity.SlopeData.phi (Singularity.GermW5Rises.ptsOf Singularity.GermW5Rises.polyN\u2083)\n    (Singularity.TwoRises.toW (0, 1, 1)) =\n  6 / 5"
+  },
+  "Singularity.GermW5Rises.divOK": {
+   "axioms": [],
+   "file": "Singularity/Invariant/GermW5Rises.lean",
+   "kind": "def",
+   "line": 271,
+   "type": "List Singularity.GermW5Rises.Term \u2192 Bool"
+  },
+  "Singularity.GermW5Rises.evalTerms": {
+   "axioms": [],
+   "file": "Singularity/Invariant/GermW5Rises.lean",
+   "kind": "def",
+   "line": 159,
+   "type": "{R : Type u_1} \u2192 [CommRing R] \u2192 List Singularity.GermW5Rises.Term \u2192 R \u2192 R \u2192 R \u2192 R \u2192 R"
+  },
+  "Singularity.GermW5Rises.evalTerms_chartY\u2080": {
+   "axioms": [
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/GermW5Rises.lean",
+   "kind": "theorem",
+   "line": 361,
+   "type": "\u2200 {R : Type u_1} [inst : CommRing R] {L : List Singularity.GermW5Rises.Term},\n  Singularity.GermW5Rises.chartOK L = true \u2192\n    \u2200 (y\u2080 y\u2081 y\u2082 z : R),\n      Singularity.GermW5Rises.evalTerms L y\u2080 (y\u2080 * y\u2081) (y\u2080 * y\u2082) (y\u2080 * z) =\n        y\u2080 ^ 10 * Singularity.GermW5Rises.evalTerms (List.map Singularity.GermW5Rises.Term.chartY\u2080 L) y\u2080 y\u2081 y\u2082 z"
+  },
+  "Singularity.GermW5Rises.evalTerms_chartY\u2082": {
+   "axioms": [
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/GermW5Rises.lean",
+   "kind": "theorem",
+   "line": 370,
+   "type": "\u2200 {R : Type u_1} [inst : CommRing R] {L : List Singularity.GermW5Rises.Term},\n  Singularity.GermW5Rises.chartOK L = true \u2192\n    \u2200 (y\u2080 y\u2081 y\u2082 z : R),\n      Singularity.GermW5Rises.evalTerms L (y\u2082 * y\u2080) (y\u2082 * y\u2081) y\u2082 (y\u2082 * z) =\n        y\u2082 ^ 10 * Singularity.GermW5Rises.evalTerms (List.map Singularity.GermW5Rises.Term.chartY\u2082 L) y\u2080 y\u2081 y\u2082 z"
+  },
+  "Singularity.GermW5Rises.evalTerms_divY\u2080": {
+   "axioms": [
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/GermW5Rises.lean",
+   "kind": "theorem",
+   "line": 353,
+   "type": "\u2200 {R : Type u_1} [inst : CommRing R] {L : List Singularity.GermW5Rises.Term},\n  Singularity.GermW5Rises.divOK L = true \u2192\n    \u2200 (y\u2080 y\u2081 y\u2082 z : R),\n      Singularity.GermW5Rises.evalTerms L y\u2080 y\u2081 y\u2082 (y\u2080 * z) =\n        y\u2080 ^ 10 * Singularity.GermW5Rises.evalTerms (List.map Singularity.GermW5Rises.Term.divY\u2080 L) y\u2080 y\u2081 y\u2082 z"
+  },
+  "Singularity.GermW5Rises.evalTerms_expandA": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/GermW5Rises.lean",
+   "kind": "theorem",
+   "line": 379,
+   "type": "\u2200 {R : Type u_1} [inst : CommRing R] {L : List Singularity.GermW5Rises.Term},\n  Singularity.GermW5Rises.chartOK L = true \u2192\n    \u2200 (lam : \u2115) (y\u2080 y\u2081 y\u2082 z : R),\n      Singularity.GermW5Rises.evalTerms L y\u2080 (y\u2080 * y\u2081) (y\u2080 * (\u2191lam + y\u2082)) (y\u2080 * z) =\n        y\u2080 ^ 10 *\n          Singularity.GermW5Rises.evalTerms (List.flatMap (Singularity.GermW5Rises.Term.expandA lam) L) y\u2080 y\u2081 y\u2082 z"
+  },
+  "Singularity.GermW5Rises.evalTerms_normalize": {
+   "axioms": [
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/GermW5Rises.lean",
+   "kind": "theorem",
+   "line": 472,
+   "type": "\u2200 {R : Type u_1} [inst : CommRing R] [CharP R 5] (L : List Singularity.GermW5Rises.Term) (y\u2080 y\u2081 y\u2082 z : R),\n  Singularity.GermW5Rises.evalTerms (Singularity.GermW5Rises.normalize L) y\u2080 y\u2081 y\u2082 z =\n    Singularity.GermW5Rises.evalTerms L y\u2080 y\u2081 y\u2082 z"
+  },
+  "Singularity.GermW5Rises.evalTerms_shadow": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/GermW5Rises.lean",
+   "kind": "theorem",
+   "line": 1281,
+   "type": "\u2200 {R : Type u_1} [inst : CommRing R] (L : List Singularity.GermW5Rises.Term) (y\u2080 y\u2081 y\u2082 z : R),\n  Singularity.GermW5Rises.evalTerms L y\u2080 y\u2081 0 z =\n    Singularity.GermW5Rises.evalTerms (Singularity.GermW5Rises.shadowTerms L) y\u2080 y\u2081 y\u2082 z"
+  },
+  "Singularity.GermW5Rises.evalTerms_translateList": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/GermW5Rises.lean",
+   "kind": "theorem",
+   "line": 388,
+   "type": "\u2200 {R : Type u_1} [inst : CommRing R] (s : \u2115) (L : List Singularity.GermW5Rises.Term) (y\u2080 y\u2081 y\u2082 Z : R),\n  Singularity.GermW5Rises.evalTerms L y\u2080 y\u2081 y\u2082 (Z + \u2191s * y\u2080 * y\u2081) =\n    Singularity.GermW5Rises.evalTerms (Singularity.GermW5Rises.translateList s L) y\u2080 y\u2081 y\u2082 Z"
+  },
+  "Singularity.GermW5Rises.fReturn": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/GermW5Rises.lean",
+   "kind": "theorem",
+   "line": 1472,
+   "type": "\u2200 {R : Type u_1} [inst : CommRing R] {p : \u2115} [hp : Fact (Nat.Prime p)] [CharP R p] (c lam s u\u2080 u\u2081 u\u2082 w : R),\n  s ^ p = -(c * lam ^ (p - 1)) \u2192\n    (u\u2080 ^ 8 * u\u2082 ^ 4 * (w + s * u\u2081)) ^ p +\n        c * (u\u2080 ^ 2 * u\u2082) * (u\u2080 ^ 6 * u\u2081 * u\u2082 ^ 3) ^ p * (u\u2080 ^ 2 * u\u2082 * (lam + u\u2080 ^ 3 * u\u2082 ^ 2)) ^ (p - 1) =\n      (u\u2080 ^ 8 * u\u2082 ^ 4) ^ p *\n        (w ^ p + c * u\u2081 ^ p * \u2211 r \u2208 Finset.Ico 1 p, (u\u2080 ^ 3 * u\u2082 ^ 2) ^ r * lam ^ (p - 1 - r) * \u2191((p - 1).choose r))"
+  },
+  "Singularity.GermW5Rises.fReturn_slope_int_iff": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/GermW5Rises.lean",
+   "kind": "theorem",
+   "line": 1495,
+   "type": "\u2200 {p : \u2115}, Nat.Prime p \u2192 ((\u2203 r, 1 \u2264 r \u2227 r \u2264 p - 1 \u2227 p \u2223 3 * r + p + 2 * r) \u2194 p = 5)"
+  },
+  "Singularity.GermW5Rises.five_eq_zero": {
+   "axioms": [
+    "propext"
+   ],
+   "file": "Singularity/Invariant/GermW5Rises.lean",
+   "kind": "theorem",
+   "line": 421,
+   "type": "\u2200 {R : Type u_1} [inst : CommRing R] [CharP R 5], 5 = 0"
+  },
+  "Singularity.GermW5Rises.gamma_eq_zero_iff": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/GermW5Rises.lean",
+   "kind": "theorem",
+   "line": 1417,
+   "type": "\u2200 {K : Type u_1} [inst : Field K] [CharP K 5] {lam s : K},\n  lam \u2260 0 \u2192 s ^ 5 = -lam ^ 4 \u2192 (lam ^ 7 * (1 + lam * s) = 0 \u2194 lam ^ 9 = 1)"
+  },
+  "Singularity.GermW5Rises.germF": {
+   "axioms": [],
+   "file": "Singularity/Invariant/GermW5Rises.lean",
+   "kind": "def",
+   "line": 611,
+   "type": "{R : Type u_1} \u2192 [CommRing R] \u2192 R \u2192 R \u2192 R \u2192 R"
+  },
+  "Singularity.GermW5Rises.germN": {
+   "axioms": [],
+   "file": "Singularity/Invariant/GermW5Rises.lean",
+   "kind": "def",
+   "line": 624,
+   "type": "{R : Type u_1} \u2192 [CommRing R] \u2192 R \u2192 R \u2192 R \u2192 R \u2192 R"
+  },
+  "Singularity.GermW5Rises.germN_divisorial": {
+   "axioms": [
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/GermW5Rises.lean",
+   "kind": "theorem",
+   "line": 655,
+   "type": "\u2200 {R : Type u_1} [inst : CommRing R] (y\u2080 y\u2081 y\u2082 z : R),\n  Singularity.GermW5Rises.germN y\u2080 y\u2081 y\u2082 (y\u2080 * z) = y\u2080 ^ 10 * Singularity.GermW5Rises.germN\u2080 y\u2080 y\u2081 y\u2082 z"
+  },
+  "Singularity.GermW5Rises.germNz": {
+   "axioms": [],
+   "file": "Singularity/Invariant/GermW5Rises.lean",
+   "kind": "def",
+   "line": 620,
+   "type": "{R : Type u_1} \u2192 [CommRing R] \u2192 R \u2192 R \u2192 R \u2192 R \u2192 R"
+  },
+  "Singularity.GermW5Rises.germN\u2080": {
+   "axioms": [],
+   "file": "Singularity/Invariant/GermW5Rises.lean",
+   "kind": "def",
+   "line": 627,
+   "type": "{R : Type u_1} \u2192 [CommRing R] \u2192 R \u2192 R \u2192 R \u2192 R \u2192 R"
+  },
+  "Singularity.GermW5Rises.germN\u2080_chart": {
+   "axioms": [
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/GermW5Rises.lean",
+   "kind": "theorem",
+   "line": 661,
+   "type": "\u2200 {R : Type u_1} [inst : CommRing R] (y\u2080 y\u2081 y\u2082 z : R),\n  Singularity.GermW5Rises.germN\u2080 y\u2080 (y\u2080 * y\u2081) (y\u2080 * y\u2082) (y\u2080 * z) = y\u2080 ^ 10 * Singularity.GermW5Rises.germN\u2081 y\u2080 y\u2081 y\u2082 z"
+  },
+  "Singularity.GermW5Rises.germN\u2081": {
+   "axioms": [],
+   "file": "Singularity/Invariant/GermW5Rises.lean",
+   "kind": "def",
+   "line": 630,
+   "type": "{R : Type u_1} \u2192 [CommRing R] \u2192 R \u2192 R \u2192 R \u2192 R \u2192 R"
+  },
+  "Singularity.GermW5Rises.germN\u2081_chart": {
+   "axioms": [
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/GermW5Rises.lean",
+   "kind": "theorem",
+   "line": 666,
+   "type": "\u2200 {R : Type u_1} [inst : CommRing R] (y\u2080 y\u2081 y\u2082 z : R),\n  Singularity.GermW5Rises.germN\u2081 (y\u2082 * y\u2080) (y\u2082 * y\u2081) y\u2082 (y\u2082 * z) = y\u2082 ^ 10 * Singularity.GermW5Rises.germN\u2082 y\u2080 y\u2081 y\u2082 z"
+  },
+  "Singularity.GermW5Rises.germN\u2082": {
+   "axioms": [],
+   "file": "Singularity/Invariant/GermW5Rises.lean",
+   "kind": "def",
+   "line": 633,
+   "type": "{R : Type u_1} \u2192 [CommRing R] \u2192 R \u2192 R \u2192 R \u2192 R \u2192 R"
+  },
+  "Singularity.GermW5Rises.germN\u2082_chart": {
+   "axioms": [
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/GermW5Rises.lean",
+   "kind": "theorem",
+   "line": 671,
+   "type": "\u2200 {R : Type u_1} [inst : CommRing R] (y\u2080 y\u2081 y\u2082 z : R),\n  Singularity.GermW5Rises.germN\u2082 y\u2080 (y\u2080 * y\u2081) (y\u2080 * y\u2082) (y\u2080 * z) = y\u2080 ^ 10 * Singularity.GermW5Rises.germN\u2083 y\u2080 y\u2081 y\u2082 z"
+  },
+  "Singularity.GermW5Rises.germN\u2083": {
+   "axioms": [],
+   "file": "Singularity/Invariant/GermW5Rises.lean",
+   "kind": "def",
+   "line": 636,
+   "type": "{R : Type u_1} \u2192 [CommRing R] \u2192 R \u2192 R \u2192 R \u2192 R \u2192 R"
+  },
+  "Singularity.GermW5Rises.germN\u2083_chart_N\u2084": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/GermW5Rises.lean",
+   "kind": "theorem",
+   "line": 724,
+   "type": "\u2200 {R : Type u_1} [inst : CommRing R] [CharP R 5] (l : \u2115) (y\u2080 y\u2081 y\u2082 Z : R),\n  Singularity.GermW5Rises.germN\u2083 y\u2080 (y\u2080 * y\u2081) (y\u2080 * (\u2191l + y\u2082)) (y\u2080 * (Z + \u2191l ^ 2 * y\u2080 * y\u2081)) =\n    y\u2080 ^ 10 * Singularity.GermW5Rises.germN\u2084 l y\u2080 y\u2081 y\u2082 Z"
+  },
+  "Singularity.GermW5Rises.germN\u2083_chart_N\u2084z": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/GermW5Rises.lean",
+   "kind": "theorem",
+   "line": 719,
+   "type": "\u2200 {R : Type u_1} [inst : CommRing R] [CharP R 5] (l : \u2115) (y\u2080 y\u2081 y\u2082 z : R),\n  Singularity.GermW5Rises.germN\u2083 y\u2080 (y\u2080 * y\u2081) (y\u2080 * (\u2191l + y\u2082)) (y\u2080 * z) =\n    y\u2080 ^ 10 * Singularity.GermW5Rises.germN\u2084z l y\u2080 y\u2081 y\u2082 z"
+  },
+  "Singularity.GermW5Rises.germN\u2084": {
+   "axioms": [
+    "propext"
+   ],
+   "file": "Singularity/Invariant/GermW5Rises.lean",
+   "kind": "def",
+   "line": 643,
+   "type": "{R : Type u_1} \u2192 [CommRing R] \u2192 \u2115 \u2192 R \u2192 R \u2192 R \u2192 R \u2192 R"
+  },
+  "Singularity.GermW5Rises.germN\u2084_divisorial": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/GermW5Rises.lean",
+   "kind": "theorem",
+   "line": 676,
+   "type": "\u2200 {R : Type u_1} [inst : CommRing R] {l : \u2115},\n  l \u2208 Singularity.GermW5Rises.lams \u2192\n    \u2200 (y\u2080 y\u2081 y\u2082 z : R),\n      Singularity.GermW5Rises.germN\u2084 l y\u2080 y\u2081 y\u2082 (y\u2080 * z) = y\u2080 ^ 10 * Singularity.GermW5Rises.germN\u2085 l y\u2080 y\u2081 y\u2082 z"
+  },
+  "Singularity.GermW5Rises.germN\u2084z": {
+   "axioms": [
+    "propext"
+   ],
+   "file": "Singularity/Invariant/GermW5Rises.lean",
+   "kind": "def",
+   "line": 639,
+   "type": "{R : Type u_1} \u2192 [CommRing R] \u2192 \u2115 \u2192 R \u2192 R \u2192 R \u2192 R \u2192 R"
+  },
+  "Singularity.GermW5Rises.germN\u2085": {
+   "axioms": [
+    "propext"
+   ],
+   "file": "Singularity/Invariant/GermW5Rises.lean",
+   "kind": "def",
+   "line": 646,
+   "type": "{R : Type u_1} \u2192 [CommRing R] \u2192 \u2115 \u2192 R \u2192 R \u2192 R \u2192 R \u2192 R"
+  },
+  "Singularity.GermW5Rises.germW\u2085": {
+   "axioms": [],
+   "file": "Singularity/Invariant/GermW5Rises.lean",
+   "kind": "def",
+   "line": 615,
+   "type": "{R : Type u_1} \u2192 [CommRing R] \u2192 R \u2192 R \u2192 R \u2192 R \u2192 R"
+  },
+  "Singularity.GermW5Rises.germW\u2085_chart_N": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/GermW5Rises.lean",
+   "kind": "theorem",
+   "line": 711,
+   "type": "\u2200 {R : Type u_1} [inst : CommRing R] [CharP R 5] (y\u2080 y\u2081 y\u2082 Z : R),\n  Singularity.GermW5Rises.germW\u2085 y\u2080 (y\u2080 * y\u2081) (y\u2080 * (1 + y\u2082)) (y\u2080 * (Z - y\u2080 * y\u2081)) =\n    y\u2080 ^ 10 * Singularity.GermW5Rises.germN y\u2080 y\u2081 y\u2082 Z"
+  },
+  "Singularity.GermW5Rises.germW\u2085_chart_NAt": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/GermW5Rises.lean",
+   "kind": "theorem",
+   "line": 695,
+   "type": "\u2200 {R : Type u_1} [inst : CommRing R] [CharP R 5] (lam : \u2115) (y\u2080 y\u2081 y\u2082 Z : R),\n  Singularity.GermW5Rises.germW\u2085 y\u2080 (y\u2080 * y\u2081) (y\u2080 * (\u2191lam + y\u2082)) (y\u2080 * (Z - y\u2080 * y\u2081)) =\n    y\u2080 ^ 10 * Singularity.GermW5Rises.evalTerms (Singularity.GermW5Rises.termsNAt lam) y\u2080 y\u2081 y\u2082 Z"
+  },
+  "Singularity.GermW5Rises.germW\u2085_chart_Nz": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/GermW5Rises.lean",
+   "kind": "theorem",
+   "line": 704,
+   "type": "\u2200 {R : Type u_1} [inst : CommRing R] [CharP R 5] (y\u2080 y\u2081 y\u2082 z : R),\n  Singularity.GermW5Rises.germW\u2085 y\u2080 (y\u2080 * y\u2081) (y\u2080 * (1 + y\u2082)) (y\u2080 * z) =\n    y\u2080 ^ 10 * Singularity.GermW5Rises.germNz y\u2080 y\u2081 y\u2082 z"
+  },
+  "Singularity.GermW5Rises.germW\u2085_chart_NzAt": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/GermW5Rises.lean",
+   "kind": "theorem",
+   "line": 689,
+   "type": "\u2200 {R : Type u_1} [inst : CommRing R] [CharP R 5] (lam : \u2115) (y\u2080 y\u2081 y\u2082 z : R),\n  Singularity.GermW5Rises.germW\u2085 y\u2080 (y\u2080 * y\u2081) (y\u2080 * (\u2191lam + y\u2082)) (y\u2080 * z) =\n    y\u2080 ^ 10 * Singularity.GermW5Rises.evalTerms (Singularity.GermW5Rises.termsNzAt lam) y\u2080 y\u2081 y\u2082 z"
+  },
+  "Singularity.GermW5Rises.germW\u2085_eq_terms\u03be\u2080": {
+   "axioms": [
+    "propext"
+   ],
+   "file": "Singularity/Invariant/GermW5Rises.lean",
+   "kind": "theorem",
+   "line": 649,
+   "type": "\u2200 {R : Type u_1} [inst : CommRing R] (x\u2080 x\u2081 x\u2082 z : R),\n  Singularity.GermW5Rises.germW\u2085 x\u2080 x\u2081 x\u2082 z =\n    Singularity.GermW5Rises.evalTerms Singularity.GermW5Rises.terms\u03be\u2080 x\u2080 x\u2081 x\u2082 z"
+  },
+  "Singularity.GermW5Rises.insertTerm": {
+   "axioms": [],
+   "file": "Singularity/Invariant/GermW5Rises.lean",
+   "kind": "def",
+   "line": 401,
+   "type": "Singularity.GermW5Rises.Term \u2192 List Singularity.GermW5Rises.Term \u2192 List Singularity.GermW5Rises.Term"
+  },
+  "Singularity.GermW5Rises.insertTerm.eq_def": {
+   "axioms": [],
+   "file": "Singularity/Invariant/GermW5Rises.lean",
+   "kind": "theorem",
+   "line": 0,
+   "type": "\u2200 (m : Singularity.GermW5Rises.Term) (x : List Singularity.GermW5Rises.Term),\n  Singularity.GermW5Rises.insertTerm m x =\n    match x with\n    | [] => [{ i := m.i, a := m.a, b := m.b, c := m.c, n := m.n % 5 }]\n    | m' :: L =>\n      if m'.key = m.key then\n        if (m'.n + m.n) % 5 = 0 then L else { i := m'.i, a := m'.a, b := m'.b, c := m'.c, n := (m'.n + m.n) % 5 } :: L\n      else m' :: Singularity.GermW5Rises.insertTerm m L"
+  },
+  "Singularity.GermW5Rises.instDecidableEqTerm": {
+   "axioms": [],
+   "file": "Singularity/Invariant/GermW5Rises.lean",
+   "kind": "def",
+   "line": 146,
+   "type": "DecidableEq Singularity.GermW5Rises.Term"
+  },
+  "Singularity.GermW5Rises.instDecidableEqTerm.decEq": {
+   "axioms": [],
+   "file": "Singularity/Invariant/GermW5Rises.lean",
+   "kind": "def",
+   "line": 146,
+   "type": "(x x_1 : Singularity.GermW5Rises.Term) \u2192 Decidable (x = x_1)"
+  },
+  "Singularity.GermW5Rises.keysDistinct": {
+   "axioms": [],
+   "file": "Singularity/Invariant/GermW5Rises.lean",
+   "kind": "def",
+   "line": 175,
+   "type": "List Singularity.GermW5Rises.Term \u2192 Bool"
+  },
+  "Singularity.GermW5Rises.keysDistinct.eq_def": {
+   "axioms": [],
+   "file": "Singularity/Invariant/GermW5Rises.lean",
+   "kind": "theorem",
+   "line": 0,
+   "type": "\u2200 (x : List Singularity.GermW5Rises.Term),\n  Singularity.GermW5Rises.keysDistinct x =\n    match x with\n    | [] => true\n    | m :: L => (L.all fun m' => m.key != m'.key) && Singularity.GermW5Rises.keysDistinct L"
+  },
+  "Singularity.GermW5Rises.lams": {
+   "axioms": [
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/GermW5Rises.lean",
+   "kind": "def",
+   "line": 552,
+   "type": "Finset \u2115"
+  },
+  "Singularity.GermW5Rises.leadTranslate": {
+   "axioms": [
+    "propext"
+   ],
+   "file": "Singularity/Invariant/GermW5Rises.lean",
+   "kind": "def",
+   "line": 263,
+   "type": "\u2115 \u2192 List Singularity.GermW5Rises.Term"
+  },
+  "Singularity.GermW5Rises.level": {
+   "axioms": [],
+   "file": "Singularity/Invariant/GermW5Rises.lean",
+   "kind": "def",
+   "line": 190,
+   "type": "List Singularity.GermW5Rises.Term \u2192 \u2115 \u2192 \u2115 \u2192 List Singularity.GermW5Rises.Term"
+  },
+  "Singularity.GermW5Rises.mem_lams": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/GermW5Rises.lean",
+   "kind": "theorem",
+   "line": 555,
+   "type": "\u2200 {l : \u2115}, l \u2208 Singularity.GermW5Rises.lams \u2194 l = 1 \u2228 l = 2 \u2228 l = 3 \u2228 l = 4"
+  },
+  "Singularity.GermW5Rises.natCast_mod_five": {
+   "axioms": [
+    "propext"
+   ],
+   "file": "Singularity/Invariant/GermW5Rises.lean",
+   "kind": "theorem",
+   "line": 424,
+   "type": "\u2200 {R : Type u_1} [inst : CommRing R] [CharP R 5] (x : \u2115), \u2191(x % 5) = \u2191x"
+  },
+  "Singularity.GermW5Rises.normalize": {
+   "axioms": [],
+   "file": "Singularity/Invariant/GermW5Rises.lean",
+   "kind": "def",
+   "line": 414,
+   "type": "List Singularity.GermW5Rises.Term \u2192 List Singularity.GermW5Rises.Term"
+  },
+  "Singularity.GermW5Rises.phiCheck": {
+   "axioms": [],
+   "file": "Singularity/Invariant/GermW5Rises.lean",
+   "kind": "def",
+   "line": 184,
+   "type": "List Singularity.GermW5Rises.Term \u2192 \u2115 \u00d7 \u2115 \u00d7 \u2115 \u2192 \u2115 \u2192 \u2115 \u2192 Bool"
+  },
+  "Singularity.GermW5Rises.phi_Nz": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/GermW5Rises.lean",
+   "kind": "theorem",
+   "line": 1054,
+   "type": "Singularity.SlopeData.phi (Singularity.GermW5Rises.ptsOf Singularity.GermW5Rises.polyNz) 1 = 2"
+  },
+  "Singularity.GermW5Rises.phi_N\u2084z": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/GermW5Rises.lean",
+   "kind": "theorem",
+   "line": 1071,
+   "type": "\u2200 {l : \u2115},\n  l \u2208 Singularity.GermW5Rises.lams \u2192\n    Singularity.SlopeData.phi (Singularity.GermW5Rises.ptsOf (Singularity.GermW5Rises.polyN\u2084z l)) 1 = 2"
+  },
+  "Singularity.GermW5Rises.phi_suppOf": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/GermW5Rises.lean",
+   "kind": "theorem",
+   "line": 875,
+   "type": "\u2200 {L : List Singularity.GermW5Rises.Term},\n  Singularity.GermW5Rises.wellFormed L = true \u2192\n    \u2200 {w : \u2115 \u00d7 \u2115 \u00d7 \u2115} {p q : \u2115} {t : \u211d},\n      Singularity.GermW5Rises.phiCheck L w p q = true \u2192\n        \u2191p / \u2191q = t \u2192 Singularity.SlopeData.phi (Singularity.GermW5Rises.suppOf L) (Singularity.TwoRises.toW w) = t"
+  },
+  "Singularity.GermW5Rises.polyN": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/GermW5Rises.lean",
+   "kind": "def",
+   "line": 987,
+   "type": "Singularity.GermW5Rises.Poly"
+  },
+  "Singularity.GermW5Rises.polyNAt": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/GermW5Rises.lean",
+   "kind": "def",
+   "line": 1433,
+   "type": "\u2115 \u2192 Singularity.GermW5Rises.Poly"
+  },
+  "Singularity.GermW5Rises.polyNz": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/GermW5Rises.lean",
+   "kind": "def",
+   "line": 983,
+   "type": "Singularity.GermW5Rises.Poly"
+  },
+  "Singularity.GermW5Rises.polyN\u2080": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/GermW5Rises.lean",
+   "kind": "def",
+   "line": 990,
+   "type": "Singularity.GermW5Rises.Poly"
+  },
+  "Singularity.GermW5Rises.polyN\u2081": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/GermW5Rises.lean",
+   "kind": "def",
+   "line": 993,
+   "type": "Singularity.GermW5Rises.Poly"
+  },
+  "Singularity.GermW5Rises.polyN\u2082": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/GermW5Rises.lean",
+   "kind": "def",
+   "line": 996,
+   "type": "Singularity.GermW5Rises.Poly"
+  },
+  "Singularity.GermW5Rises.polyN\u2083": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/GermW5Rises.lean",
+   "kind": "def",
+   "line": 999,
+   "type": "Singularity.GermW5Rises.Poly"
+  },
+  "Singularity.GermW5Rises.polyN\u2084": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/GermW5Rises.lean",
+   "kind": "def",
+   "line": 1006,
+   "type": "\u2115 \u2192 Singularity.GermW5Rises.Poly"
+  },
+  "Singularity.GermW5Rises.polyN\u2084z": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/GermW5Rises.lean",
+   "kind": "def",
+   "line": 1002,
+   "type": "\u2115 \u2192 Singularity.GermW5Rises.Poly"
+  },
+  "Singularity.GermW5Rises.polyN\u2085": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/GermW5Rises.lean",
+   "kind": "def",
+   "line": 1009,
+   "type": "\u2115 \u2192 Singularity.GermW5Rises.Poly"
+  },
+  "Singularity.GermW5Rises.polyW\u2085": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/GermW5Rises.lean",
+   "kind": "def",
+   "line": 980,
+   "type": "Singularity.GermW5Rises.Poly"
+  },
+  "Singularity.GermW5Rises.polyW\u2085_eq": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/GermW5Rises.lean",
+   "kind": "theorem",
+   "line": 1012,
+   "type": "Singularity.GermW5Rises.polyW\u2085 = Singularity.GermW5Rises.toPoly Singularity.GermW5Rises.terms\u03be\u2080"
+  },
+  "Singularity.GermW5Rises.pow_nine_eq_one_iff": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/GermW5Rises.lean",
+   "kind": "theorem",
+   "line": 1428,
+   "type": "\u2200 (lam : ZMod 5), lam ^ 9 = 1 \u2194 lam = 1"
+  },
+  "Singularity.GermW5Rises.pow_ten_translate": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/GermW5Rises.lean",
+   "kind": "theorem",
+   "line": 344,
+   "type": "\u2200 {R : Type u_1} [inst : CommRing R] (s : \u2115) (y\u2080 y\u2081 y\u2082 Z : R),\n  (Z + \u2191s * y\u2080 * y\u2081) ^ 10 =\n    Z ^ 10 + Singularity.GermW5Rises.sumTerms y\u2080 y\u2081 y\u2082 Z (Singularity.GermW5Rises.leadTranslate s)"
+  },
+  "Singularity.GermW5Rises.ptOfExp": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/GermW5Rises.lean",
+   "kind": "def",
+   "line": 755,
+   "type": "(Fin 4 \u2192\u2080 \u2115) \u2192 Singularity.SlopeData.Pt (Fin 3)"
+  },
+  "Singularity.GermW5Rises.ptOfExp_exp": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/GermW5Rises.lean",
+   "kind": "theorem",
+   "line": 837,
+   "type": "\u2200 {m : Singularity.GermW5Rises.Term}, m.i \u2264 10 \u2192 Singularity.GermW5Rises.ptOfExp m.exp = m.pt"
+  },
+  "Singularity.GermW5Rises.ptsOf": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/GermW5Rises.lean",
+   "kind": "def",
+   "line": 759,
+   "type": "Singularity.GermW5Rises.Poly \u2192 Finset (Singularity.SlopeData.Pt (Fin 3))"
+  },
+  "Singularity.GermW5Rises.ptsOf_polyN": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/GermW5Rises.lean",
+   "kind": "theorem",
+   "line": 1022,
+   "type": "Singularity.GermW5Rises.ptsOf Singularity.GermW5Rises.polyN =\n  Singularity.GermW5Rises.suppOf Singularity.GermW5Rises.termsN"
+  },
+  "Singularity.GermW5Rises.ptsOf_polyNz": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/GermW5Rises.lean",
+   "kind": "theorem",
+   "line": 1019,
+   "type": "Singularity.GermW5Rises.ptsOf Singularity.GermW5Rises.polyNz =\n  Singularity.GermW5Rises.suppOf Singularity.GermW5Rises.termsNz"
+  },
+  "Singularity.GermW5Rises.ptsOf_polyN\u2080": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/GermW5Rises.lean",
+   "kind": "theorem",
+   "line": 1025,
+   "type": "Singularity.GermW5Rises.ptsOf Singularity.GermW5Rises.polyN\u2080 =\n  Singularity.GermW5Rises.suppOf Singularity.GermW5Rises.termsN\u2080"
+  },
+  "Singularity.GermW5Rises.ptsOf_polyN\u2081": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/GermW5Rises.lean",
+   "kind": "theorem",
+   "line": 1028,
+   "type": "Singularity.GermW5Rises.ptsOf Singularity.GermW5Rises.polyN\u2081 =\n  Singularity.GermW5Rises.suppOf Singularity.GermW5Rises.termsN\u2081"
+  },
+  "Singularity.GermW5Rises.ptsOf_polyN\u2082": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/GermW5Rises.lean",
+   "kind": "theorem",
+   "line": 1031,
+   "type": "Singularity.GermW5Rises.ptsOf Singularity.GermW5Rises.polyN\u2082 =\n  Singularity.GermW5Rises.suppOf Singularity.GermW5Rises.termsN\u2082"
+  },
+  "Singularity.GermW5Rises.ptsOf_polyN\u2083": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/GermW5Rises.lean",
+   "kind": "theorem",
+   "line": 1034,
+   "type": "Singularity.GermW5Rises.ptsOf Singularity.GermW5Rises.polyN\u2083 =\n  Singularity.GermW5Rises.suppOf Singularity.GermW5Rises.termsN\u2083"
+  },
+  "Singularity.GermW5Rises.ptsOf_polyN\u2084": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/GermW5Rises.lean",
+   "kind": "theorem",
+   "line": 1040,
+   "type": "\u2200 {l : \u2115},\n  l \u2208 Singularity.GermW5Rises.lams \u2192\n    Singularity.GermW5Rises.ptsOf (Singularity.GermW5Rises.polyN\u2084 l) =\n      Singularity.GermW5Rises.suppOf (Singularity.GermW5Rises.termsN\u2084 l)"
+  },
+  "Singularity.GermW5Rises.ptsOf_polyN\u2084z": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/GermW5Rises.lean",
+   "kind": "theorem",
+   "line": 1037,
+   "type": "\u2200 {l : \u2115},\n  l \u2208 Singularity.GermW5Rises.lams \u2192\n    Singularity.GermW5Rises.ptsOf (Singularity.GermW5Rises.polyN\u2084z l) =\n      Singularity.GermW5Rises.suppOf (Singularity.GermW5Rises.termsN\u2084z l)"
+  },
+  "Singularity.GermW5Rises.ptsOf_polyN\u2085": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/GermW5Rises.lean",
+   "kind": "theorem",
+   "line": 1043,
+   "type": "\u2200 {l : \u2115},\n  l \u2208 Singularity.GermW5Rises.lams \u2192\n    Singularity.GermW5Rises.ptsOf (Singularity.GermW5Rises.polyN\u2085 l) =\n      Singularity.GermW5Rises.suppOf (Singularity.GermW5Rises.termsN\u2085 l)"
+  },
+  "Singularity.GermW5Rises.ptsOf_polyW\u2085": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/GermW5Rises.lean",
+   "kind": "theorem",
+   "line": 1015,
+   "type": "Singularity.GermW5Rises.ptsOf Singularity.GermW5Rises.polyW\u2085 =\n  Singularity.GermW5Rises.suppOf Singularity.GermW5Rises.terms\u03be\u2080"
+  },
+  "Singularity.GermW5Rises.ptsOf_toPoly": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/GermW5Rises.lean",
+   "kind": "theorem",
+   "line": 844,
+   "type": "\u2200 {L : List Singularity.GermW5Rises.Term},\n  Singularity.GermW5Rises.wellFormed L = true \u2192\n    Singularity.GermW5Rises.ptsOf (Singularity.GermW5Rises.toPoly L) = Singularity.GermW5Rises.suppOf L"
+  },
+  "Singularity.GermW5Rises.rise_N\u2083_N\u2084": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/GermW5Rises.lean",
+   "kind": "theorem",
+   "line": 1244,
+   "type": "\u2200 {l : \u2115},\n  l \u2208 Singularity.GermW5Rises.lams \u2192\n    (Singularity.TwoRises.zData (Singularity.GermW5Rises.ptsOf Singularity.GermW5Rises.polyN\u2083) {0, 2}).\u03c9 <\n      (Singularity.TwoRises.zData (Singularity.GermW5Rises.ptsOf (Singularity.GermW5Rises.polyN\u2084 l)) {0}).\u03c9"
+  },
+  "Singularity.GermW5Rises.rise_N\u2083_N\u2084_eq": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/GermW5Rises.lean",
+   "kind": "theorem",
+   "line": 1356,
+   "type": "\u2200 {l : \u2115},\n  l \u2208 Singularity.GermW5Rises.lams \u2192\n    (Singularity.TwoRises.zData (Singularity.GermW5Rises.ptsOf (Singularity.GermW5Rises.polyN\u2084 l)) {0}).\u03b4 -\n        Singularity.GermVRises.tau\n          (Singularity.TwoRises.zData (Singularity.GermW5Rises.ptsOf Singularity.GermW5Rises.polyN\u2083) {0, 2})\n          (Singularity.TwoRises.zData (Singularity.GermW5Rises.ptsOf (Singularity.GermW5Rises.polyN\u2084 l)) {0}) =\n      2 / 15"
+  },
+  "Singularity.GermW5Rises.rise_N\u2083_of_isPrepared": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/GermW5Rises.lean",
+   "kind": "theorem",
+   "line": 1572,
+   "type": "\u2200 {l : \u2115},\n  l \u2208 Singularity.GermW5Rises.lams \u2192\n    \u2200 {\u0393 : Type u_1} {\u0393' : Type u_2} {supp : \u0393 \u2192 Finset (Singularity.SlopeData.Pt (Fin 3))}\n      {supp' : \u0393' \u2192 Finset (Singularity.SlopeData.Pt (Fin 3))} {z : \u0393} {z' : \u0393'},\n      Singularity.SlopeData.IsPrepared supp Singularity.TwoRises.dataWeights z \u2192\n        Singularity.SlopeData.IsPrepared supp' Singularity.TwoRises.dataWeights z' \u2192\n          supp z = Singularity.GermW5Rises.ptsOf Singularity.GermW5Rises.polyN\u2083 \u2192\n            supp' z' = Singularity.GermW5Rises.ptsOf (Singularity.GermW5Rises.polyN\u2084 l) \u2192\n              (Singularity.SlopeData.dataOf supp {0, 2}).\u03c9 < (Singularity.SlopeData.dataOf supp' {0}).\u03c9"
+  },
+  "Singularity.GermW5Rises.rise_\u03be\u2080_N": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/GermW5Rises.lean",
+   "kind": "theorem",
+   "line": 1239,
+   "type": "(Singularity.TwoRises.zData (Singularity.GermW5Rises.ptsOf Singularity.GermW5Rises.polyW\u2085) {0, 2}).\u03c9 <\n  (Singularity.TwoRises.zData (Singularity.GermW5Rises.ptsOf Singularity.GermW5Rises.polyN) {0}).\u03c9"
+  },
+  "Singularity.GermW5Rises.rise_\u03be\u2080_N_eq": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/GermW5Rises.lean",
+   "kind": "theorem",
+   "line": 1349,
+   "type": "(Singularity.TwoRises.zData (Singularity.GermW5Rises.ptsOf Singularity.GermW5Rises.polyN) {0}).\u03b4 -\n    Singularity.GermVRises.tau\n      (Singularity.TwoRises.zData (Singularity.GermW5Rises.ptsOf Singularity.GermW5Rises.polyW\u2085) {0, 2})\n      (Singularity.TwoRises.zData (Singularity.GermW5Rises.ptsOf Singularity.GermW5Rises.polyN) {0}) =\n  1 / 90"
+  },
+  "Singularity.GermW5Rises.rise_\u03be\u2080_of_isPrepared": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/GermW5Rises.lean",
+   "kind": "theorem",
+   "line": 1562,
+   "type": "\u2200 {\u0393 : Type u_1} {\u0393' : Type u_2} {supp : \u0393 \u2192 Finset (Singularity.SlopeData.Pt (Fin 3))}\n  {supp' : \u0393' \u2192 Finset (Singularity.SlopeData.Pt (Fin 3))} {z : \u0393} {z' : \u0393'},\n  Singularity.SlopeData.IsPrepared supp Singularity.TwoRises.dataWeights z \u2192\n    Singularity.SlopeData.IsPrepared supp' Singularity.TwoRises.dataWeights z' \u2192\n      supp z = Singularity.GermW5Rises.ptsOf Singularity.GermW5Rises.polyW\u2085 \u2192\n        supp' z' = Singularity.GermW5Rises.ptsOf Singularity.GermW5Rises.polyN \u2192\n          (Singularity.SlopeData.dataOf supp {0, 2}).\u03c9 < (Singularity.SlopeData.dataOf supp' {0}).\u03c9"
+  },
+  "Singularity.GermW5Rises.shadowN": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/GermW5Rises.lean",
+   "kind": "def",
+   "line": 1288,
+   "type": "Singularity.GermW5Rises.Poly"
+  },
+  "Singularity.GermW5Rises.shadowN_eq": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/GermW5Rises.lean",
+   "kind": "theorem",
+   "line": 1294,
+   "type": "Singularity.GermW5Rises.shadowN =\n  Singularity.GermW5Rises.toPoly (Singularity.GermW5Rises.shadowTerms Singularity.GermW5Rises.termsN)"
+  },
+  "Singularity.GermW5Rises.shadowN\u2084": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/GermW5Rises.lean",
+   "kind": "def",
+   "line": 1291,
+   "type": "\u2115 \u2192 Singularity.GermW5Rises.Poly"
+  },
+  "Singularity.GermW5Rises.shadowN\u2084_eq": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/GermW5Rises.lean",
+   "kind": "theorem",
+   "line": 1297,
+   "type": "\u2200 (l : \u2115),\n  Singularity.GermW5Rises.shadowN\u2084 l =\n    Singularity.GermW5Rises.toPoly (Singularity.GermW5Rises.shadowTerms (Singularity.GermW5Rises.termsN\u2084 l))"
+  },
+  "Singularity.GermW5Rises.shadowTerms": {
+   "axioms": [],
+   "file": "Singularity/Invariant/GermW5Rises.lean",
+   "kind": "def",
+   "line": 572,
+   "type": "List Singularity.GermW5Rises.Term \u2192 List Singularity.GermW5Rises.Term"
+  },
+  "Singularity.GermW5Rises.sigma_N": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/GermW5Rises.lean",
+   "kind": "theorem",
+   "line": 1303,
+   "type": "Singularity.SlopeData.phi (Singularity.GermW5Rises.ptsOf Singularity.GermW5Rises.shadowN) 1 = 20 / 9"
+  },
+  "Singularity.GermW5Rises.sigma_N\u2084": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/GermW5Rises.lean",
+   "kind": "theorem",
+   "line": 1308,
+   "type": "\u2200 {l : \u2115},\n  l \u2208 Singularity.GermW5Rises.lams \u2192\n    Singularity.SlopeData.phi (Singularity.GermW5Rises.ptsOf (Singularity.GermW5Rises.shadowN\u2084 l)) 1 = 11 / 5"
+  },
+  "Singularity.GermW5Rises.slope_pt": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/GermW5Rises.lean",
+   "kind": "theorem",
+   "line": 869,
+   "type": "\u2200 (w : \u2115 \u00d7 \u2115 \u00d7 \u2115) (m : Singularity.GermW5Rises.Term),\n  Singularity.SlopeData.slope (Singularity.TwoRises.toW w) m.pt = \u2191(m.wdot w) / \u2191m.i"
+  },
+  "Singularity.GermW5Rises.sumTerms": {
+   "axioms": [],
+   "file": "Singularity/Invariant/GermW5Rises.lean",
+   "kind": "def",
+   "line": 154,
+   "type": "{R : Type u_1} \u2192 [CommRing R] \u2192 R \u2192 R \u2192 R \u2192 R \u2192 List Singularity.GermW5Rises.Term \u2192 R"
+  },
+  "Singularity.GermW5Rises.sumTerms.eq_def": {
+   "axioms": [],
+   "file": "Singularity/Invariant/GermW5Rises.lean",
+   "kind": "theorem",
+   "line": 0,
+   "type": "\u2200 {R : Type u_1} [inst : CommRing R] (y\u2080 y\u2081 y\u2082 z : R) (x : List Singularity.GermW5Rises.Term),\n  Singularity.GermW5Rises.sumTerms y\u2080 y\u2081 y\u2082 z x =\n    match x with\n    | [] => 0\n    | m :: L => m.eval y\u2080 y\u2081 y\u2082 z + Singularity.GermW5Rises.sumTerms y\u2080 y\u2081 y\u2082 z L"
+  },
+  "Singularity.GermW5Rises.sumTerms_addTerm": {
+   "axioms": [
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/GermW5Rises.lean",
+   "kind": "theorem",
+   "line": 457,
+   "type": "\u2200 {R : Type u_1} [inst : CommRing R] [CharP R 5] (m : Singularity.GermW5Rises.Term)\n  (L : List Singularity.GermW5Rises.Term) (y\u2080 y\u2081 y\u2082 z : R),\n  Singularity.GermW5Rises.sumTerms y\u2080 y\u2081 y\u2082 z (Singularity.GermW5Rises.addTerm m L) =\n    m.eval y\u2080 y\u2081 y\u2082 z + Singularity.GermW5Rises.sumTerms y\u2080 y\u2081 y\u2082 z L"
+  },
+  "Singularity.GermW5Rises.sumTerms_append": {
+   "axioms": [
+    "propext"
+   ],
+   "file": "Singularity/Invariant/GermW5Rises.lean",
+   "kind": "theorem",
+   "line": 207,
+   "type": "\u2200 {R : Type u_1} [inst : CommRing R] (y\u2080 y\u2081 y\u2082 z : R) (L L' : List Singularity.GermW5Rises.Term),\n  Singularity.GermW5Rises.sumTerms y\u2080 y\u2081 y\u2082 z (L ++ L') =\n    Singularity.GermW5Rises.sumTerms y\u2080 y\u2081 y\u2082 z L + Singularity.GermW5Rises.sumTerms y\u2080 y\u2081 y\u2082 z L'"
+  },
+  "Singularity.GermW5Rises.sumTerms_flatMap": {
+   "axioms": [
+    "propext"
+   ],
+   "file": "Singularity/Invariant/GermW5Rises.lean",
+   "kind": "theorem",
+   "line": 231,
+   "type": "\u2200 {R : Type u_1} [inst : CommRing R] {Y\u2080 Y\u2081 Y\u2082 Z y\u2080 y\u2081 y\u2082 z u : R}\n  (g : Singularity.GermW5Rises.Term \u2192 List Singularity.GermW5Rises.Term) (L : List Singularity.GermW5Rises.Term),\n  (\u2200 m \u2208 L, m.eval Y\u2080 Y\u2081 Y\u2082 Z = u * Singularity.GermW5Rises.sumTerms y\u2080 y\u2081 y\u2082 z (g m)) \u2192\n    Singularity.GermW5Rises.sumTerms Y\u2080 Y\u2081 Y\u2082 Z L = u * Singularity.GermW5Rises.sumTerms y\u2080 y\u2081 y\u2082 z (List.flatMap g L)"
+  },
+  "Singularity.GermW5Rises.sumTerms_insertTerm": {
+   "axioms": [
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/GermW5Rises.lean",
+   "kind": "theorem",
+   "line": 430,
+   "type": "\u2200 {R : Type u_1} [inst : CommRing R] [CharP R 5] (m : Singularity.GermW5Rises.Term) (y\u2080 y\u2081 y\u2082 z : R)\n  (L : List Singularity.GermW5Rises.Term),\n  Singularity.GermW5Rises.sumTerms y\u2080 y\u2081 y\u2082 z (Singularity.GermW5Rises.insertTerm m L) =\n    m.eval y\u2080 y\u2081 y\u2082 z + Singularity.GermW5Rises.sumTerms y\u2080 y\u2081 y\u2082 z L"
+  },
+  "Singularity.GermW5Rises.sumTerms_map": {
+   "axioms": [
+    "propext"
+   ],
+   "file": "Singularity/Invariant/GermW5Rises.lean",
+   "kind": "theorem",
+   "line": 222,
+   "type": "\u2200 {R : Type u_1} [inst : CommRing R] {Y\u2080 Y\u2081 Y\u2082 Z y\u2080 y\u2081 y\u2082 z u : R}\n  (g : Singularity.GermW5Rises.Term \u2192 Singularity.GermW5Rises.Term) (L : List Singularity.GermW5Rises.Term),\n  (\u2200 m \u2208 L, m.eval Y\u2080 Y\u2081 Y\u2082 Z = u * (g m).eval y\u2080 y\u2081 y\u2082 z) \u2192\n    Singularity.GermW5Rises.sumTerms Y\u2080 Y\u2081 Y\u2082 Z L = u * Singularity.GermW5Rises.sumTerms y\u2080 y\u2081 y\u2082 z (List.map g L)"
+  },
+  "Singularity.GermW5Rises.sumTerms_normalize": {
+   "axioms": [
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/GermW5Rises.lean",
+   "kind": "theorem",
+   "line": 465,
+   "type": "\u2200 {R : Type u_1} [inst : CommRing R] [CharP R 5] (y\u2080 y\u2081 y\u2082 z : R) (L : List Singularity.GermW5Rises.Term),\n  Singularity.GermW5Rises.sumTerms y\u2080 y\u2081 y\u2082 z (Singularity.GermW5Rises.normalize L) =\n    Singularity.GermW5Rises.sumTerms y\u2080 y\u2081 y\u2082 z L"
+  },
+  "Singularity.GermW5Rises.sumTerms_range": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/GermW5Rises.lean",
+   "kind": "theorem",
+   "line": 213,
+   "type": "\u2200 {R : Type u_1} [inst : CommRing R] (y\u2080 y\u2081 y\u2082 z : R) (f : \u2115 \u2192 Singularity.GermW5Rises.Term) (k : \u2115),\n  Singularity.GermW5Rises.sumTerms y\u2080 y\u2081 y\u2082 z (List.map f (List.range k)) = \u2211 r \u2208 Finset.range k, (f r).eval y\u2080 y\u2081 y\u2082 z"
+  },
+  "Singularity.GermW5Rises.sumTerms_shadow": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/GermW5Rises.lean",
+   "kind": "theorem",
+   "line": 1269,
+   "type": "\u2200 {R : Type u_1} [inst : CommRing R] (y\u2080 y\u2081 y\u2082 z : R) (L : List Singularity.GermW5Rises.Term),\n  Singularity.GermW5Rises.sumTerms y\u2080 y\u2081 0 z L =\n    Singularity.GermW5Rises.sumTerms y\u2080 y\u2081 y\u2082 z (Singularity.GermW5Rises.shadowTerms L)"
+  },
+  "Singularity.GermW5Rises.suppOf": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/GermW5Rises.lean",
+   "kind": "def",
+   "line": 764,
+   "type": "List Singularity.GermW5Rises.Term \u2192 Finset (Singularity.SlopeData.Pt (Fin 3))"
+  },
+  "Singularity.GermW5Rises.support_monomial_add": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/GermW5Rises.lean",
+   "kind": "theorem",
+   "line": 786,
+   "type": "\u2200 {e : Fin 4 \u2192\u2080 \u2115} {c : ZMod 5} {p : Singularity.GermW5Rises.Poly},\n  e \u2209 MvPolynomial.support p \u2192\n    ((MvPolynomial.monomial e) c + p).support =\n      if c = 0 then MvPolynomial.support p else insert e (MvPolynomial.support p)"
+  },
+  "Singularity.GermW5Rises.support_sumTerms": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/GermW5Rises.lean",
+   "kind": "theorem",
+   "line": 795,
+   "type": "\u2200 (L : List Singularity.GermW5Rises.Term),\n  (\u2200 m \u2208 L, m.i \u2264 10) \u2192\n    Singularity.GermW5Rises.keysDistinct L = true \u2192\n      (Singularity.GermW5Rises.sumTerms (MvPolynomial.X 0) (MvPolynomial.X 1) (MvPolynomial.X 2) (MvPolynomial.X 3)\n            L).support =\n        (List.map Singularity.GermW5Rises.Term.exp (List.filter Singularity.GermW5Rises.Term.live L)).toFinset"
+  },
+  "Singularity.GermW5Rises.support_toPoly": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/GermW5Rises.lean",
+   "kind": "theorem",
+   "line": 816,
+   "type": "\u2200 {L : List Singularity.GermW5Rises.Term},\n  Singularity.GermW5Rises.wellFormed L = true \u2192\n    MvPolynomial.support (Singularity.GermW5Rises.toPoly L) =\n      insert (fun\u2080 | 3 => 10)\n        (List.map Singularity.GermW5Rises.Term.exp (List.filter Singularity.GermW5Rises.Term.live L)).toFinset"
+  },
+  "Singularity.GermW5Rises.tau_N\u2080_N\u2081": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/GermW5Rises.lean",
+   "kind": "theorem",
+   "line": 1321,
+   "type": "Singularity.GermVRises.tau\n    (Singularity.TwoRises.zData (Singularity.GermW5Rises.ptsOf Singularity.GermW5Rises.polyN\u2080) {0})\n    (Singularity.TwoRises.zData (Singularity.GermW5Rises.ptsOf Singularity.GermW5Rises.polyN\u2081) {0}) =\n  7 / 5"
+  },
+  "Singularity.GermW5Rises.tau_N\u2081_N\u2082": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/GermW5Rises.lean",
+   "kind": "theorem",
+   "line": 1327,
+   "type": "Singularity.GermVRises.tau\n    (Singularity.TwoRises.zData (Singularity.GermW5Rises.ptsOf Singularity.GermW5Rises.polyN\u2081) {0})\n    (Singularity.TwoRises.zData (Singularity.GermW5Rises.ptsOf Singularity.GermW5Rises.polyN\u2082) {0, 2}) =\n  5 / 3"
+  },
+  "Singularity.GermW5Rises.tau_N\u2082_N\u2083": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/GermW5Rises.lean",
+   "kind": "theorem",
+   "line": 1334,
+   "type": "Singularity.GermVRises.tau\n      (Singularity.TwoRises.zData (Singularity.GermW5Rises.ptsOf Singularity.GermW5Rises.polyN\u2082) {0, 2})\n      (Singularity.TwoRises.zData (Singularity.GermW5Rises.ptsOf Singularity.GermW5Rises.polyN\u2083) {0, 2}) =\n    2 \u2227\n  (Singularity.TwoRises.zData (Singularity.GermW5Rises.ptsOf Singularity.GermW5Rises.polyN\u2083) {0, 2}).\u03b4 = 2"
+  },
+  "Singularity.GermW5Rises.tau_N\u2083_N\u2084": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/GermW5Rises.lean",
+   "kind": "theorem",
+   "line": 1343,
+   "type": "\u2200 {l : \u2115},\n  l \u2208 Singularity.GermW5Rises.lams \u2192\n    Singularity.GermVRises.tau\n        (Singularity.TwoRises.zData (Singularity.GermW5Rises.ptsOf Singularity.GermW5Rises.polyN\u2083) {0, 2})\n        (Singularity.TwoRises.zData (Singularity.GermW5Rises.ptsOf (Singularity.GermW5Rises.polyN\u2084 l)) {0}) =\n      31 / 15"
+  },
+  "Singularity.GermW5Rises.tau_\u03be\u2080_N": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/GermW5Rises.lean",
+   "kind": "theorem",
+   "line": 1315,
+   "type": "Singularity.GermVRises.tau\n    (Singularity.TwoRises.zData (Singularity.GermW5Rises.ptsOf Singularity.GermW5Rises.polyW\u2085) {0, 2})\n    (Singularity.TwoRises.zData (Singularity.GermW5Rises.ptsOf Singularity.GermW5Rises.polyN) {0}) =\n  197 / 90"
+  },
+  "Singularity.GermW5Rises.termsN": {
+   "axioms": [],
+   "file": "Singularity/Invariant/GermW5Rises.lean",
+   "kind": "def",
+   "line": 508,
+   "type": "List Singularity.GermW5Rises.Term"
+  },
+  "Singularity.GermW5Rises.termsNAt": {
+   "axioms": [
+    "propext"
+   ],
+   "file": "Singularity/Invariant/GermW5Rises.lean",
+   "kind": "def",
+   "line": 492,
+   "type": "\u2115 \u2192 List Singularity.GermW5Rises.Term"
+  },
+  "Singularity.GermW5Rises.termsNAt_one": {
+   "axioms": [
+    "propext"
+   ],
+   "file": "Singularity/Invariant/GermW5Rises.lean",
+   "kind": "theorem",
+   "line": 523,
+   "type": "Singularity.GermW5Rises.termsNAt 1 = Singularity.GermW5Rises.termsN"
+  },
+  "Singularity.GermW5Rises.termsNz": {
+   "axioms": [],
+   "file": "Singularity/Invariant/GermW5Rises.lean",
+   "kind": "def",
+   "line": 497,
+   "type": "List Singularity.GermW5Rises.Term"
+  },
+  "Singularity.GermW5Rises.termsNzAt": {
+   "axioms": [
+    "propext"
+   ],
+   "file": "Singularity/Invariant/GermW5Rises.lean",
+   "kind": "def",
+   "line": 487,
+   "type": "\u2115 \u2192 List Singularity.GermW5Rises.Term"
+  },
+  "Singularity.GermW5Rises.termsNzAt_one": {
+   "axioms": [
+    "propext"
+   ],
+   "file": "Singularity/Invariant/GermW5Rises.lean",
+   "kind": "theorem",
+   "line": 520,
+   "type": "Singularity.GermW5Rises.termsNzAt 1 = Singularity.GermW5Rises.termsNz"
+  },
+  "Singularity.GermW5Rises.termsN\u2080": {
+   "axioms": [],
+   "file": "Singularity/Invariant/GermW5Rises.lean",
+   "kind": "def",
+   "line": 527,
+   "type": "List Singularity.GermW5Rises.Term"
+  },
+  "Singularity.GermW5Rises.termsN\u2081": {
+   "axioms": [],
+   "file": "Singularity/Invariant/GermW5Rises.lean",
+   "kind": "def",
+   "line": 530,
+   "type": "List Singularity.GermW5Rises.Term"
+  },
+  "Singularity.GermW5Rises.termsN\u2082": {
+   "axioms": [],
+   "file": "Singularity/Invariant/GermW5Rises.lean",
+   "kind": "def",
+   "line": 533,
+   "type": "List Singularity.GermW5Rises.Term"
+  },
+  "Singularity.GermW5Rises.termsN\u2083": {
+   "axioms": [],
+   "file": "Singularity/Invariant/GermW5Rises.lean",
+   "kind": "def",
+   "line": 536,
+   "type": "List Singularity.GermW5Rises.Term"
+  },
+  "Singularity.GermW5Rises.termsN\u2084": {
+   "axioms": [
+    "propext"
+   ],
+   "file": "Singularity/Invariant/GermW5Rises.lean",
+   "kind": "def",
+   "line": 544,
+   "type": "\u2115 \u2192 List Singularity.GermW5Rises.Term"
+  },
+  "Singularity.GermW5Rises.termsN\u2084z": {
+   "axioms": [
+    "propext"
+   ],
+   "file": "Singularity/Invariant/GermW5Rises.lean",
+   "kind": "def",
+   "line": 539,
+   "type": "\u2115 \u2192 List Singularity.GermW5Rises.Term"
+  },
+  "Singularity.GermW5Rises.termsN\u2085": {
+   "axioms": [
+    "propext"
+   ],
+   "file": "Singularity/Invariant/GermW5Rises.lean",
+   "kind": "def",
+   "line": 549,
+   "type": "\u2115 \u2192 List Singularity.GermW5Rises.Term"
+  },
+  "Singularity.GermW5Rises.terms\u03be\u2080": {
+   "axioms": [],
+   "file": "Singularity/Invariant/GermW5Rises.lean",
+   "kind": "def",
+   "line": 483,
+   "type": "List Singularity.GermW5Rises.Term"
+  },
+  "Singularity.GermW5Rises.toPoly": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/GermW5Rises.lean",
+   "kind": "def",
+   "line": 742,
+   "type": "List Singularity.GermW5Rises.Term \u2192 Singularity.GermW5Rises.Poly"
+  },
+  "Singularity.GermW5Rises.translateList": {
+   "axioms": [
+    "propext"
+   ],
+   "file": "Singularity/Invariant/GermW5Rises.lean",
+   "kind": "def",
+   "line": 267,
+   "type": "\u2115 \u2192 List Singularity.GermW5Rises.Term \u2192 List Singularity.GermW5Rises.Term"
+  },
+  "Singularity.GermW5Rises.vertex_Nz": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/GermW5Rises.lean",
+   "kind": "theorem",
+   "line": 1060,
+   "type": "\u2200 {R : Type u_1} [inst : CommRing R] [CharP R 5] (y\u2080 y\u2081 y\u2082 z : R),\n  Singularity.GermW5Rises.evalTerms (Singularity.GermW5Rises.level Singularity.GermW5Rises.termsNz 2 1) y\u2080 y\u2081 y\u2082 z =\n    (z + y\u2080 * y\u2081) ^ 10"
+  },
+  "Singularity.GermW5Rises.vertex_N\u2084z": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/GermW5Rises.lean",
+   "kind": "theorem",
+   "line": 1077,
+   "type": "\u2200 {R : Type u_1} [inst : CommRing R] [CharP R 5] {l : \u2115},\n  l \u2208 Singularity.GermW5Rises.lams \u2192\n    \u2200 (y\u2080 y\u2081 y\u2082 z : R),\n      Singularity.GermW5Rises.evalTerms (Singularity.GermW5Rises.level (Singularity.GermW5Rises.termsN\u2084z l) 2 1) y\u2080 y\u2081\n          y\u2082 z =\n        (z - \u2191l ^ 2 * y\u2080 * y\u2081) ^ 10"
+  },
+  "Singularity.GermW5Rises.wellFormed": {
+   "axioms": [],
+   "file": "Singularity/Invariant/GermW5Rises.lean",
+   "kind": "def",
+   "line": 180,
+   "type": "List Singularity.GermW5Rises.Term \u2192 Bool"
+  },
+  "Singularity.GermW5Rises.wellFormed_shadowN": {
+   "axioms": [],
+   "file": "Singularity/Invariant/GermW5Rises.lean",
+   "kind": "theorem",
+   "line": 1300,
+   "type": "Singularity.GermW5Rises.wellFormed (Singularity.GermW5Rises.shadowTerms Singularity.GermW5Rises.termsN) = true"
+  },
+  "Singularity.GermW5Rises.wellFormed_termsN": {
+   "axioms": [],
+   "file": "Singularity/Invariant/GermW5Rises.lean",
+   "kind": "theorem",
+   "line": 562,
+   "type": "Singularity.GermW5Rises.wellFormed Singularity.GermW5Rises.termsN = true"
+  },
+  "Singularity.GermW5Rises.wellFormed_termsNz": {
+   "axioms": [],
+   "file": "Singularity/Invariant/GermW5Rises.lean",
+   "kind": "theorem",
+   "line": 560,
+   "type": "Singularity.GermW5Rises.wellFormed Singularity.GermW5Rises.termsNz = true"
+  },
+  "Singularity.GermW5Rises.wellFormed_termsN\u2080": {
+   "axioms": [],
+   "file": "Singularity/Invariant/GermW5Rises.lean",
+   "kind": "theorem",
+   "line": 564,
+   "type": "Singularity.GermW5Rises.wellFormed Singularity.GermW5Rises.termsN\u2080 = true"
+  },
+  "Singularity.GermW5Rises.wellFormed_termsN\u2081": {
+   "axioms": [],
+   "file": "Singularity/Invariant/GermW5Rises.lean",
+   "kind": "theorem",
+   "line": 566,
+   "type": "Singularity.GermW5Rises.wellFormed Singularity.GermW5Rises.termsN\u2081 = true"
+  },
+  "Singularity.GermW5Rises.wellFormed_termsN\u2082": {
+   "axioms": [],
+   "file": "Singularity/Invariant/GermW5Rises.lean",
+   "kind": "theorem",
+   "line": 568,
+   "type": "Singularity.GermW5Rises.wellFormed Singularity.GermW5Rises.termsN\u2082 = true"
+  },
+  "Singularity.GermW5Rises.wellFormed_termsN\u2083": {
+   "axioms": [],
+   "file": "Singularity/Invariant/GermW5Rises.lean",
+   "kind": "theorem",
+   "line": 570,
+   "type": "Singularity.GermW5Rises.wellFormed Singularity.GermW5Rises.termsN\u2083 = true"
+  },
+  "Singularity.GermW5Rises.wellFormed_terms\u03be\u2080": {
+   "axioms": [],
+   "file": "Singularity/Invariant/GermW5Rises.lean",
+   "kind": "theorem",
+   "line": 558,
+   "type": "Singularity.GermW5Rises.wellFormed Singularity.GermW5Rises.terms\u03be\u2080 = true"
+  },
+  "Singularity.GermW5Rises.zData_N": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/GermW5Rises.lean",
+   "kind": "theorem",
+   "line": 1114,
+   "type": "Singularity.TwoRises.zData (Singularity.GermW5Rises.ptsOf Singularity.GermW5Rises.polyN) {0} =\n  { \u03b4 := 11 / 5, \u03bc := ![1, 0, 0], E := {0} }"
+  },
+  "Singularity.GermW5Rises.zData_N\u2080": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/GermW5Rises.lean",
+   "kind": "theorem",
+   "line": 1122,
+   "type": "Singularity.TwoRises.zData (Singularity.GermW5Rises.ptsOf Singularity.GermW5Rises.polyN\u2080) {0} =\n  { \u03b4 := 6 / 5, \u03bc := ![0, 0, 0], E := {0} }"
+  },
+  "Singularity.GermW5Rises.zData_N\u2080_eq_divStep": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/GermW5Rises.lean",
+   "kind": "theorem",
+   "line": 1171,
+   "type": "Singularity.TwoRises.zData (Singularity.GermW5Rises.ptsOf Singularity.GermW5Rises.polyN\u2080) {0} =\n  (Singularity.TwoRises.zData (Singularity.GermW5Rises.ptsOf Singularity.GermW5Rises.polyN) {0}).divStep 0"
+  },
+  "Singularity.GermW5Rises.zData_N\u2081": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/GermW5Rises.lean",
+   "kind": "theorem",
+   "line": 1130,
+   "type": "Singularity.TwoRises.zData (Singularity.GermW5Rises.ptsOf Singularity.GermW5Rises.polyN\u2081) {0} =\n  { \u03b4 := 4 / 3, \u03bc := ![1 / 5, 0, 0], E := {0} }"
+  },
+  "Singularity.GermW5Rises.zData_N\u2082": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/GermW5Rises.lean",
+   "kind": "theorem",
+   "line": 1138,
+   "type": "Singularity.TwoRises.zData (Singularity.GermW5Rises.ptsOf Singularity.GermW5Rises.polyN\u2082) {0, 2} =\n  { \u03b4 := 8 / 5, \u03bc := ![1 / 5, 0, 1 / 3], E := {0, 2} }"
+  },
+  "Singularity.GermW5Rises.zData_N\u2083": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/GermW5Rises.lean",
+   "kind": "theorem",
+   "line": 1146,
+   "type": "Singularity.TwoRises.zData (Singularity.GermW5Rises.ptsOf Singularity.GermW5Rises.polyN\u2083) {0, 2} =\n  { \u03b4 := 2, \u03bc := ![3 / 5, 0, 1 / 3], E := {0, 2} }"
+  },
+  "Singularity.GermW5Rises.zData_N\u2084": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/GermW5Rises.lean",
+   "kind": "theorem",
+   "line": 1154,
+   "type": "\u2200 {l : \u2115},\n  l \u2208 Singularity.GermW5Rises.lams \u2192\n    Singularity.TwoRises.zData (Singularity.GermW5Rises.ptsOf (Singularity.GermW5Rises.polyN\u2084 l)) {0} =\n      { \u03b4 := 11 / 5, \u03bc := ![1, 0, 0], E := {0} }"
+  },
+  "Singularity.GermW5Rises.zData_N\u2085": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/GermW5Rises.lean",
+   "kind": "theorem",
+   "line": 1163,
+   "type": "\u2200 {l : \u2115},\n  l \u2208 Singularity.GermW5Rises.lams \u2192\n    Singularity.TwoRises.zData (Singularity.GermW5Rises.ptsOf (Singularity.GermW5Rises.polyN\u2085 l)) {0} =\n      { \u03b4 := 6 / 5, \u03bc := ![0, 0, 0], E := {0} }"
+  },
+  "Singularity.GermW5Rises.zData_N\u2085_eq_divStep": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/GermW5Rises.lean",
+   "kind": "theorem",
+   "line": 1180,
+   "type": "\u2200 {l : \u2115},\n  l \u2208 Singularity.GermW5Rises.lams \u2192\n    Singularity.TwoRises.zData (Singularity.GermW5Rises.ptsOf (Singularity.GermW5Rises.polyN\u2085 l)) {0} =\n      (Singularity.TwoRises.zData (Singularity.GermW5Rises.ptsOf (Singularity.GermW5Rises.polyN\u2084 l)) {0}).divStep 0"
+  },
+  "Singularity.GermW5Rises.zData_suppOf": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/GermW5Rises.lean",
+   "kind": "theorem",
+   "line": 904,
+   "type": "\u2200 {L : List Singularity.GermW5Rises.Term},\n  Singularity.GermW5Rises.wellFormed L = true \u2192\n    \u2200 (E : Finset (Fin 3)) {p q p\u2080 q\u2080 p\u2081 q\u2081 p\u2082 q\u2082 : \u2115} {\u03b4 \u03bc\u2080 \u03bc\u2081 \u03bc\u2082 : \u211d},\n      Singularity.GermW5Rises.phiCheck L (1, 1, 1) p q = true \u2192\n        \u2191p / \u2191q = \u03b4 \u2192\n          Singularity.GermW5Rises.phiCheck L (1, 0, 0) p\u2080 q\u2080 = true \u2192\n            \u2191p\u2080 / \u2191q\u2080 = \u03bc\u2080 \u2192\n              Singularity.GermW5Rises.phiCheck L (0, 1, 0) p\u2081 q\u2081 = true \u2192\n                \u2191p\u2081 / \u2191q\u2081 = \u03bc\u2081 \u2192\n                  Singularity.GermW5Rises.phiCheck L (0, 0, 1) p\u2082 q\u2082 = true \u2192\n                    \u2191p\u2082 / \u2191q\u2082 = \u03bc\u2082 \u2192\n                      Singularity.TwoRises.zData (Singularity.GermW5Rises.suppOf L) E =\n                        { \u03b4 := \u03b4, \u03bc := ![\u03bc\u2080, \u03bc\u2081, \u03bc\u2082], E := E }"
+  },
+  "Singularity.GermW5Rises.zData_\u03be\u2080": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/GermW5Rises.lean",
+   "kind": "theorem",
+   "line": 1106,
+   "type": "Singularity.TwoRises.zData (Singularity.GermW5Rises.ptsOf Singularity.GermW5Rises.polyW\u2085) {0, 2} =\n  { \u03b4 := 2, \u03bc := ![1 / 9, 0, 7 / 10], E := {0, 2} }"
+  },
+  "Singularity.GermW5Rises.\u03c9_N": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/GermW5Rises.lean",
+   "kind": "theorem",
+   "line": 1194,
+   "type": "(Singularity.TwoRises.zData (Singularity.GermW5Rises.ptsOf Singularity.GermW5Rises.polyN) {0}).\u03c9 = 6 / 5"
+  },
+  "Singularity.GermW5Rises.\u03c9_N\u2080": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/GermW5Rises.lean",
+   "kind": "theorem",
+   "line": 1199,
+   "type": "(Singularity.TwoRises.zData (Singularity.GermW5Rises.ptsOf Singularity.GermW5Rises.polyN\u2080) {0}).\u03c9 = 6 / 5"
+  },
+  "Singularity.GermW5Rises.\u03c9_N\u2081": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/GermW5Rises.lean",
+   "kind": "theorem",
+   "line": 1203,
+   "type": "(Singularity.TwoRises.zData (Singularity.GermW5Rises.ptsOf Singularity.GermW5Rises.polyN\u2081) {0}).\u03c9 = 17 / 15"
+  },
+  "Singularity.GermW5Rises.\u03c9_N\u2082": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/GermW5Rises.lean",
+   "kind": "theorem",
+   "line": 1208,
+   "type": "(Singularity.TwoRises.zData (Singularity.GermW5Rises.ptsOf Singularity.GermW5Rises.polyN\u2082) {0, 2}).\u03c9 = 16 / 15"
+  },
+  "Singularity.GermW5Rises.\u03c9_N\u2083": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/GermW5Rises.lean",
+   "kind": "theorem",
+   "line": 1213,
+   "type": "(Singularity.TwoRises.zData (Singularity.GermW5Rises.ptsOf Singularity.GermW5Rises.polyN\u2083) {0, 2}).\u03c9 = 16 / 15"
+  },
+  "Singularity.GermW5Rises.\u03c9_N\u2084": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/GermW5Rises.lean",
+   "kind": "theorem",
+   "line": 1218,
+   "type": "\u2200 {l : \u2115},\n  l \u2208 Singularity.GermW5Rises.lams \u2192\n    (Singularity.TwoRises.zData (Singularity.GermW5Rises.ptsOf (Singularity.GermW5Rises.polyN\u2084 l)) {0}).\u03c9 = 6 / 5"
+  },
+  "Singularity.GermW5Rises.\u03c9_N\u2085": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/GermW5Rises.lean",
+   "kind": "theorem",
+   "line": 1223,
+   "type": "\u2200 {l : \u2115},\n  l \u2208 Singularity.GermW5Rises.lams \u2192\n    (Singularity.TwoRises.zData (Singularity.GermW5Rises.ptsOf (Singularity.GermW5Rises.polyN\u2085 l)) {0}).\u03c9 = 6 / 5"
+  },
+  "Singularity.GermW5Rises.\u03c9_\u03be\u2080": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Invariant/GermW5Rises.lean",
+   "kind": "theorem",
+   "line": 1189,
+   "type": "(Singularity.TwoRises.zData (Singularity.GermW5Rises.ptsOf Singularity.GermW5Rises.polyW\u2085) {0, 2}).\u03c9 = 107 / 90"
   },
   "Singularity.HasBestPthPowerApproximation": {
    "axioms": [
@@ -50185,6 +52424,111 @@
    "line": 73,
    "type": "\u2200 {K : Type u_1} [inst : Field K] {L : Type u_2} [inst_1 : Field L] [inst_2 : Algebra K L] (A : ValuationSubring K),\n  \u2203 B, B.comap (algebraMap K L) = A"
   },
+  "Singularity.ValuedNorm": {
+   "axioms": [
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/NormCosets.lean",
+   "kind": "inductive",
+   "line": 53,
+   "type": "{K : Type u_1} \u2192\n  {\u0393\u2080 : Type u_2} \u2192\n    {V : Type u_3} \u2192\n      [inst : Field K] \u2192\n        [inst_1 : LinearOrderedCommGroupWithZero \u0393\u2080] \u2192\n          [inst_2 : AddCommGroup V] \u2192 [Module K V] \u2192 Valuation K \u0393\u2080 \u2192 (V \u2192 \u0393\u2080) \u2192 Prop"
+  },
+  "Singularity.ValuedNorm.eq_zero": {
+   "axioms": [
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/NormCosets.lean",
+   "kind": "theorem",
+   "line": 59,
+   "type": "\u2200 {K : Type u_1} {\u0393\u2080 : Type u_2} {V : Type u_3} [inst : Field K] [inst_1 : LinearOrderedCommGroupWithZero \u0393\u2080]\n  [inst_2 : AddCommGroup V] [inst_3 : Module K V] {v : Valuation K \u0393\u2080} {N : V \u2192 \u0393\u2080},\n  Singularity.ValuedNorm v N \u2192 \u2200 (x : V), N x = 0 \u2192 x = 0"
+  },
+  "Singularity.ValuedNorm.map_add_eq_max": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/NormCosets.lean",
+   "kind": "theorem",
+   "line": 85,
+   "type": "\u2200 {K : Type u_1} {\u0393\u2080 : Type u_2} {V : Type u_3} [inst : Field K] [inst_1 : LinearOrderedCommGroupWithZero \u0393\u2080]\n  [inst_2 : AddCommGroup V] [inst_3 : Module K V] {v : Valuation K \u0393\u2080} {N : V \u2192 \u0393\u2080},\n  Singularity.ValuedNorm v N \u2192 \u2200 {x y : V}, N x \u2260 N y \u2192 N (x + y) = max (N x) (N y)"
+  },
+  "Singularity.ValuedNorm.map_add_eq_of_lt_left": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/NormCosets.lean",
+   "kind": "theorem",
+   "line": 74,
+   "type": "\u2200 {K : Type u_1} {\u0393\u2080 : Type u_2} {V : Type u_3} [inst : Field K] [inst_1 : LinearOrderedCommGroupWithZero \u0393\u2080]\n  [inst_2 : AddCommGroup V] [inst_3 : Module K V] {v : Valuation K \u0393\u2080} {N : V \u2192 \u0393\u2080},\n  Singularity.ValuedNorm v N \u2192 \u2200 {x y : V}, N y < N x \u2192 N (x + y) = N x"
+  },
+  "Singularity.ValuedNorm.map_add_le": {
+   "axioms": [
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/NormCosets.lean",
+   "kind": "theorem",
+   "line": 63,
+   "type": "\u2200 {K : Type u_1} {\u0393\u2080 : Type u_2} {V : Type u_3} [inst : Field K] [inst_1 : LinearOrderedCommGroupWithZero \u0393\u2080]\n  [inst_2 : AddCommGroup V] [inst_3 : Module K V] {v : Valuation K \u0393\u2080} {N : V \u2192 \u0393\u2080},\n  Singularity.ValuedNorm v N \u2192 \u2200 (x y : V), N (x + y) \u2264 max (N x) (N y)"
+  },
+  "Singularity.ValuedNorm.map_neg": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/NormCosets.lean",
+   "kind": "theorem",
+   "line": 70,
+   "type": "\u2200 {K : Type u_1} {\u0393\u2080 : Type u_2} {V : Type u_3} [inst : Field K] [inst_1 : LinearOrderedCommGroupWithZero \u0393\u2080]\n  [inst_2 : AddCommGroup V] [inst_3 : Module K V] {v : Valuation K \u0393\u2080} {N : V \u2192 \u0393\u2080},\n  Singularity.ValuedNorm v N \u2192 \u2200 (x : V), N (-x) = N x"
+  },
+  "Singularity.ValuedNorm.map_smul": {
+   "axioms": [
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/NormCosets.lean",
+   "kind": "theorem",
+   "line": 61,
+   "type": "\u2200 {K : Type u_1} {\u0393\u2080 : Type u_2} {V : Type u_3} [inst : Field K] [inst_1 : LinearOrderedCommGroupWithZero \u0393\u2080]\n  [inst_2 : AddCommGroup V] [inst_3 : Module K V] {v : Valuation K \u0393\u2080} {N : V \u2192 \u0393\u2080},\n  Singularity.ValuedNorm v N \u2192 \u2200 (a : K) (x : V), N (a \u2022 x) = v a * N x"
+  },
+  "Singularity.ValuedNorm.map_sum_le": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/NormCosets.lean",
+   "kind": "theorem",
+   "line": 92,
+   "type": "\u2200 {K : Type u_1} {\u0393\u2080 : Type u_2} {V : Type u_3} {\u03b9 : Type u_4} [inst : Field K]\n  [inst_1 : LinearOrderedCommGroupWithZero \u0393\u2080] [inst_2 : AddCommGroup V] [inst_3 : Module K V] {v : Valuation K \u0393\u2080}\n  {N : V \u2192 \u0393\u2080},\n  Singularity.ValuedNorm v N \u2192 \u2200 {s : Finset \u03b9} {f : \u03b9 \u2192 V} {b : \u0393\u2080}, (\u2200 i \u2208 s, N (f i) \u2264 b) \u2192 N (\u2211 i \u2208 s, f i) \u2264 b"
+  },
+  "Singularity.ValuedNorm.map_sum_lt": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/NormCosets.lean",
+   "kind": "theorem",
+   "line": 102,
+   "type": "\u2200 {K : Type u_1} {\u0393\u2080 : Type u_2} {V : Type u_3} {\u03b9 : Type u_4} [inst : Field K]\n  [inst_1 : LinearOrderedCommGroupWithZero \u0393\u2080] [inst_2 : AddCommGroup V] [inst_3 : Module K V] {v : Valuation K \u0393\u2080}\n  {N : V \u2192 \u0393\u2080},\n  Singularity.ValuedNorm v N \u2192\n    \u2200 {s : Finset \u03b9} {f : \u03b9 \u2192 V} {b : \u0393\u2080}, b \u2260 0 \u2192 (\u2200 i \u2208 s, N (f i) < b) \u2192 N (\u2211 i \u2208 s, f i) < b"
+  },
+  "Singularity.ValuedNorm.map_zero": {
+   "axioms": [
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/NormCosets.lean",
+   "kind": "theorem",
+   "line": 57,
+   "type": "\u2200 {K : Type u_1} {\u0393\u2080 : Type u_2} {V : Type u_3} [inst : Field K] [inst_1 : LinearOrderedCommGroupWithZero \u0393\u2080]\n  [inst_2 : AddCommGroup V] [inst_3 : Module K V] {v : Valuation K \u0393\u2080} {N : V \u2192 \u0393\u2080},\n  Singularity.ValuedNorm v N \u2192 N 0 = 0"
+  },
   "Singularity.VeryWeakPrincipalizationFour": {
    "axioms": [
     "Classical.choice",
@@ -52722,6 +55066,17 @@
    "line": 77,
    "type": "\u2200 (p : \u2115) [hp : Fact (Nat.Prime p)] {E : Type u_2} [inst : Field E] [CharP E p] [inst_2 : DecidableEq E] (\u03b8 : E),\n  (Finset.image (fun n => \u03b8 + \u2191n) (Finset.range p)).card = p"
   },
+  "Singularity.card_le_finrank_of_norm_cosets": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/NormCosets.lean",
+   "kind": "theorem",
+   "line": 184,
+   "type": "\u2200 {K : Type u_1} {\u0393\u2080 : Type u_2} {V : Type u_3} {\u03b9 : Type u_4} [inst : Field K]\n  [inst_1 : LinearOrderedCommGroupWithZero \u0393\u2080] [inst_2 : AddCommGroup V] [inst_3 : Module K V] {v : Valuation K \u0393\u2080}\n  {N : V \u2192 \u0393\u2080} [FiniteDimensional K V] [inst_5 : Fintype \u03b9],\n  Singularity.ValuedNorm v N \u2192\n    \u2200 {x : \u03b9 \u2192 V},\n      (\u2200 (i : \u03b9), x i \u2260 0) \u2192\n        (\u2200 (i j : \u03b9), i \u2260 j \u2192 \u2200 (c : K), c \u2260 0 \u2192 N (x i) \u2260 v c * N (x j)) \u2192 Fintype.card \u03b9 \u2264 Module.finrank K V"
+  },
   "Singularity.card_roots_one_add_X_pow_four": {
    "axioms": [
     "Classical.choice",
@@ -54999,6 +57354,28 @@
    "line": 138,
    "type": "\u2200 {\u03c3 : Type u_1} {k : Type u_2} [inst : Field k] (\u0394 : Finset \u03c3) (g : MvPolynomial \u03c3 k),\n  g.coeff (Singularity.divisorExponent \u0394 g) = MvPolynomial.constantCoeff (Singularity.residualFactor \u0394 g)"
   },
+  "Singularity.coeff_eq_div_of_sum": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/DerivationCoefficients.lean",
+   "kind": "theorem",
+   "line": 63,
+   "type": "\u2200 {k : Type u_1} {K : Type u_2} {\u03b9 : Type u_3} [inst : CommRing k] [inst_1 : Field K] [inst_2 : Algebra k K]\n  [inst_3 : Fintype \u03b9] [inst_4 : DecidableEq \u03b9] (D : \u03b9 \u2192 Derivation k K K) {y u : \u03b9 \u2192 K},\n  (\u2200 (i l : \u03b9), (D i) (y l) = if i = l then u l else 0) \u2192\n    (\u2200 (l : \u03b9), u l \u2260 0) \u2192\n      \u2200 {E : K \u2192 K} {c : \u03b9 \u2192 K}, (\u2200 (a : K), E a = \u2211 l, c l * (D l) a) \u2192 \u2200 (j : \u03b9), c j = E (y j) / u j"
+  },
+  "Singularity.coeff_eq_of_sum": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/DerivationCoefficients.lean",
+   "kind": "theorem",
+   "line": 55,
+   "type": "\u2200 {k : Type u_1} {K : Type u_2} {\u03b9 : Type u_3} [inst : CommRing k] [inst_1 : Field K] [inst_2 : Algebra k K]\n  [inst_3 : Fintype \u03b9] [inst_4 : DecidableEq \u03b9] (D : \u03b9 \u2192 Derivation k K K) {y u : \u03b9 \u2192 K},\n  (\u2200 (i l : \u03b9), (D i) (y l) = if i = l then u l else 0) \u2192\n    \u2200 {E : K \u2192 K} {c : \u03b9 \u2192 K}, (\u2200 (a : K), E a = \u2211 l, c l * (D l) a) \u2192 \u2200 (j : \u03b9), c j * u j = E (y j)"
+  },
   "Singularity.coeff_eq_zero_of_lt_ord": {
    "axioms": [
     "Classical.choice",
@@ -55546,6 +57923,17 @@
    "kind": "theorem",
    "line": 482,
    "type": "\u2200 {k : Type u_1} {R : Type u_2} [inst : CommRing k] [inst_1 : CommRing R] [inst_2 : Algebra k R] {p : \u2115}\n  [Fact (Nat.Prime p)] [inst_4 : CharP R p] (i : ZMod p) (f : Module.End k R),\n  Commute ((ZMod.castHom \u22ef (Module.End k R)) i) f"
+  },
+  "Singularity.commute_of_sum": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/DerivationCoefficients.lean",
+   "kind": "theorem",
+   "line": 126,
+   "type": "\u2200 {k : Type u_1} {K : Type u_2} {\u03b9 : Type u_3} [inst : CommRing k] [inst_1 : Field K] [inst_2 : Algebra k K]\n  [inst_3 : Fintype \u03b9] [inst_4 : DecidableEq \u03b9] (D : \u03b9 \u2192 Derivation k K K) {y : \u03b9 \u2192 K},\n  (\u2200 (i l : \u03b9), (D i) (y l) = if i = l then y l else 0) \u2192\n    (\u2200 (l : \u03b9), y l \u2260 0) \u2192\n      \u2200 (i j : \u03b9) {c : \u03b9 \u2192 K},\n        (\u2200 (a : K), (D i) ((D j) a) - (D j) ((D i) a) = \u2211 l, c l * (D l) a) \u2192\n          \u2200 (a : K), (D i) ((D j) a) = (D j) ((D i) a)"
   },
   "Singularity.completeFamily": {
    "axioms": [
@@ -57155,6 +59543,15 @@
    "line": 86,
    "type": "Singularity.deJongAlteration \u2194\n  \u2200 (k : Type u) [inst : Field k] (X : AlgebraicGeometry.Scheme) (f : X \u27f6 AlgebraicGeometry.Spec \u21a7k)\n    [Singularity.IsVariety X f] [AlgebraicGeometry.IsIntegral X] (Z : Set \u21a5X),\n    IsClosed Z \u2192 Z \u2260 Set.univ \u2192 Singularity.DeJongSolution k X f Z"
   },
+  "Singularity.defect_exponent_eq_zero": {
+   "axioms": [
+    "propext"
+   ],
+   "file": "Singularity/Algebra/SmallDegreeDerivative.lean",
+   "kind": "theorem",
+   "line": 95,
+   "type": "\u2200 {p e j n : \u2115}, 0 < e \u2192 e * p ^ j \u2264 n \u2192 n < p \u2192 j = 0"
+  },
   "Singularity.degree_eq_add_degree_erase": {
    "axioms": [
     "Classical.choice",
@@ -57982,6 +60379,28 @@
    "line": 289,
    "type": "\u2200 {R : Type u_1} [inst : CommRing R] (a : R) {n : \u2115},\n  \u2191n = 0 \u2192 Polynomial.derivative (Polynomial.C a - Polynomial.X ^ n) = 0"
   },
+  "Singularity.derivative_eq_zero_natDegree_lt": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/SmallDegreeDerivative.lean",
+   "kind": "theorem",
+   "line": 56,
+   "type": "\u2200 {K : Type u_1} [inst : Field K] (p : \u2115) [CharP K p] {A : Polynomial K},\n  Polynomial.derivative A = 0 \u2192 A.natDegree < p \u2192 A.natDegree = 0"
+  },
+  "Singularity.derivative_eq_zero_of_dvd_derivative": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/SmallDegreeDerivative.lean",
+   "kind": "theorem",
+   "line": 76,
+   "type": "\u2200 {K : Type u_1} [inst : Field K] {A : Polynomial K}, A \u2223 Polynomial.derivative A \u2192 Polynomial.derivative A = 0"
+  },
   "Singularity.derivative_one_add_X_pow_succ": {
    "axioms": [
     "Classical.choice",
@@ -58590,6 +61009,38 @@
    "line": 40,
    "type": "\u2200 {R : Type u_1} [inst : CommRing R] (z x\u2081 y\u2081 : R),\n  z ^ 2 + (z * x\u2081) ^ 3 + (z * y\u2081) ^ 4 = z ^ 2 * (1 + z * x\u2081 ^ 3 + z ^ 2 * y\u2081 ^ 4)"
   },
+  "Singularity.eigenproj": {
+   "axioms": [
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/ToralEigenprojections.lean",
+   "kind": "def",
+   "line": 55,
+   "type": "{A : Type u_1} \u2192 [inst : CommRing A] \u2192 {p : \u2115} \u2192 [CharP A p] \u2192 A \u2192 ZMod p \u2192 A"
+  },
+  "Singularity.eigenproj_mul_eigenproj_of_ne": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/ToralEigenprojections.lean",
+   "kind": "theorem",
+   "line": 84,
+   "type": "\u2200 {A : Type u_1} [inst : CommRing A] {p : \u2115} [Fact (Nat.Prime p)] [inst_2 : CharP A p] {x : A},\n  x ^ p = x \u2192 \u2200 {i j : ZMod p}, i \u2260 j \u2192 Singularity.eigenproj x i * Singularity.eigenproj x j = 0"
+  },
+  "Singularity.eigenproj_mul_self": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/ToralEigenprojections.lean",
+   "kind": "theorem",
+   "line": 74,
+   "type": "\u2200 {A : Type u_1} [inst : CommRing A] {p : \u2115} [Fact (Nat.Prime p)] [inst_2 : CharP A p] {x : A},\n  x ^ p = x \u2192 \u2200 (i : ZMod p), Singularity.eigenproj x i * Singularity.eigenproj x i = Singularity.eigenproj x i"
+  },
   "Singularity.eq_C_eval_add_sum_hasseDeriv": {
    "axioms": [
     "Classical.choice",
@@ -58600,6 +61051,17 @@
    "kind": "theorem",
    "line": 177,
    "type": "\u2200 {R : Type u_1} [inst : CommRing R] (f : Polynomial R) (c : R),\n  f =\n    Polynomial.C (Polynomial.eval c f) +\n      \u2211 k \u2208 Finset.Icc 1 f.natDegree,\n        Polynomial.C (Polynomial.eval c ((Polynomial.hasseDeriv k) f)) * (Polynomial.X - Polynomial.C c) ^ k"
+  },
+  "Singularity.eq_C_of_derivative_eq_zero_of_natDegree_lt": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/SmallDegreeDerivative.lean",
+   "kind": "theorem",
+   "line": 71,
+   "type": "\u2200 {K : Type u_1} [inst : Field K] (p : \u2115) [CharP K p] {A : Polynomial K},\n  Polynomial.derivative A = 0 \u2192 A.natDegree < p \u2192 A = Polynomial.C (A.coeff 0)"
   },
   "Singularity.eq_centerIdeal_of_ofPrime_le": {
    "axioms": [
@@ -58740,6 +61202,17 @@
    "line": 61,
    "type": "\u2200 {K : Type u_1} [inst : Field K] {\u0393\u2080 : Type uV} [inst_1 : LinearOrderedCommGroupWithZero \u0393\u2080]\n  {\u03bd w : Valuation (Polynomial K) \u0393\u2080} {D : WithBot \u2115},\n  (\u2200 (f : Polynomial K), f.degree < D \u2192 w f = \u03bd f) \u2192 \u2200 {a : Polynomial K}, a \u2260 0 \u2192 a.degree < D \u2192 \u03bd a = 0 \u2192 w = \u03bd"
   },
+  "Singularity.eq_of_norm_smul_eq": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/NormCosets.lean",
+   "kind": "theorem",
+   "line": 131,
+   "type": "\u2200 {K : Type u_1} {\u0393\u2080 : Type u_2} {V : Type u_3} {\u03b9 : Type u_4} [inst : Field K]\n  [inst_1 : LinearOrderedCommGroupWithZero \u0393\u2080] [inst_2 : AddCommGroup V] [inst_3 : Module K V] {v : Valuation K \u0393\u2080}\n  {N : V \u2192 \u0393\u2080},\n  Singularity.ValuedNorm v N \u2192\n    \u2200 {x : \u03b9 \u2192 V},\n      (\u2200 (i j : \u03b9), i \u2260 j \u2192 \u2200 (c : K), c \u2260 0 \u2192 N (x i) \u2260 v c * N (x j)) \u2192\n        \u2200 {a : \u03b9 \u2192 K} {i j : \u03b9}, N (a i \u2022 x i) = N (a j \u2022 x j) \u2192 N (a i \u2022 x i) \u2260 0 \u2192 i = j"
+  },
   "Singularity.eq_of_ofPrime_le": {
    "axioms": [
     "Classical.choice",
@@ -58805,6 +61278,17 @@
    "kind": "theorem",
    "line": 209,
    "type": "\u2200 {n : \u2115} {R : Type u_1} [inst : CommRing R] {Q : Fin n \u2192 Polynomial R} {e : Fin n \u2192 \u2115},\n  (\u2200 (l : Fin n), (Q l).Monic) \u2192\n    (\u2200 (l : Fin n), (Q l).natDegree = Singularity.mixedRadixWeight e l) \u2192\n      \u2200 {c c' : (Fin n \u2192 \u2115) \u2192 R},\n        \u2211 \u03b1 \u2208 Fintype.piFinset fun l => Finset.range (e l), Polynomial.C (c \u03b1) * \u220f l, Q l ^ \u03b1 l =\n            \u2211 \u03b1 \u2208 Fintype.piFinset fun l => Finset.range (e l), Polynomial.C (c' \u03b1) * \u220f l, Q l ^ \u03b1 l \u2192\n          \u2200 \u03b1 \u2208 Fintype.piFinset fun l => Finset.range (e l), c \u03b1 = c' \u03b1"
+  },
+  "Singularity.eq_of_sum_of_apply_eq": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/DerivationCoefficients.lean",
+   "kind": "theorem",
+   "line": 81,
+   "type": "\u2200 {k : Type u_1} {K : Type u_2} {\u03b9 : Type u_3} [inst : CommRing k] [inst_1 : Field K] [inst_2 : Algebra k K]\n  [inst_3 : Fintype \u03b9] [inst_4 : DecidableEq \u03b9] (D : \u03b9 \u2192 Derivation k K K) {y u : \u03b9 \u2192 K},\n  (\u2200 (i l : \u03b9), (D i) (y l) = if i = l then u l else 0) \u2192\n    (\u2200 (l : \u03b9), u l \u2260 0) \u2192\n      \u2200 {E E' : K \u2192 K} {c c' : \u03b9 \u2192 K},\n        (\u2200 (a : K), E a = \u2211 l, c l * (D l) a) \u2192\n          (\u2200 (a : K), E' a = \u2211 l, c' l * (D l) a) \u2192 (\u2200 (j : \u03b9), E (y j) = E' (y j)) \u2192 \u2200 (a : K), E a = E' a"
   },
   "Singularity.eq_of_valuation_mul_prod_eq": {
    "axioms": [
@@ -58949,6 +61433,17 @@
    "line": 278,
    "type": "\u2200 {\u03c3 : Type u_1} {R : Type u_2} [inst : CommRing R] {m : \u2115},\n  IsUnit \u2191m \u2192\n    \u2200 {a : \u2115 \u2192 MvPolynomial \u03c3 R},\n      a (m - 1) = 0 \u2192\n        \u2200 (b : Option \u03c3 \u2192 R),\n          \u2191m \u2264\n              Singularity.ord\n                ((MvPolynomial.aeval fun o => MvPolynomial.X o + MvPolynomial.C (b o)) (Singularity.zMonic m a)) \u2192\n            b none = 0"
   },
+  "Singularity.eq_zero_of_norm_sum_smul_eq_zero": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/NormCosets.lean",
+   "kind": "theorem",
+   "line": 170,
+   "type": "\u2200 {K : Type u_1} {\u0393\u2080 : Type u_2} {V : Type u_3} {\u03b9 : Type u_4} [inst : Field K]\n  [inst_1 : LinearOrderedCommGroupWithZero \u0393\u2080] [inst_2 : AddCommGroup V] [inst_3 : Module K V] {v : Valuation K \u0393\u2080}\n  {N : V \u2192 \u0393\u2080},\n  Singularity.ValuedNorm v N \u2192\n    \u2200 {x : \u03b9 \u2192 V},\n      (\u2200 (i : \u03b9), x i \u2260 0) \u2192\n        (\u2200 (i j : \u03b9), i \u2260 j \u2192 \u2200 (c : K), c \u2260 0 \u2192 N (x i) \u2260 v c * N (x j)) \u2192\n          \u2200 {s : Finset \u03b9} {a : \u03b9 \u2192 K}, \u2211 i \u2208 s, a i \u2022 x i = 0 \u2192 \u2200 {i : \u03b9}, i \u2208 s \u2192 a i = 0"
+  },
   "Singularity.eq_zero_of_sum_commonWeightSpace": {
    "axioms": [
     "Classical.choice",
@@ -58992,6 +61487,17 @@
    "kind": "theorem",
    "line": 197,
    "type": "\u2200 {F : Type u_1} {\u0393\u2080 : Type u_2} {\u03b9 : Type u_3} [inst : Field F] [inst_1 : LinearOrderedCommGroupWithZero \u0393\u2080]\n  (v : Valuation F \u0393\u2080) [inst_2 : Fintype \u03b9] {p : \u2115} [Fact (Nat.Prime p)] (t a : \u03b9 \u2192 F),\n  (\u2200 (e e' : \u03b9), e \u2260 e' \u2192 \u2200 (x y : F), x \u2260 0 \u2192 y \u2260 0 \u2192 v (t e) * v x ^ p \u2260 v (t e') * v y ^ p) \u2192\n    (\u2200 (e : \u03b9), t e \u2260 0) \u2192 \u2211 e, t e * a e ^ p = 0 \u2192 \u2200 (e : \u03b9), a e = 0"
+  },
+  "Singularity.eq_zero_of_sum_of_apply_eq_zero": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/DerivationCoefficients.lean",
+   "kind": "theorem",
+   "line": 69,
+   "type": "\u2200 {k : Type u_1} {K : Type u_2} {\u03b9 : Type u_3} [inst : CommRing k] [inst_1 : Field K] [inst_2 : Algebra k K]\n  [inst_3 : Fintype \u03b9] [inst_4 : DecidableEq \u03b9] (D : \u03b9 \u2192 Derivation k K K) {y u : \u03b9 \u2192 K},\n  (\u2200 (i l : \u03b9), (D i) (y l) = if i = l then u l else 0) \u2192\n    (\u2200 (l : \u03b9), u l \u2260 0) \u2192\n      \u2200 {E : K \u2192 K} {c : \u03b9 \u2192 K}, (\u2200 (a : K), E a = \u2211 l, c l * (D l) a) \u2192 (\u2200 (j : \u03b9), E (y j) = 0) \u2192 \u2200 (a : K), E a = 0"
   },
   "Singularity.eq_zero_of_sum_pow_mul_eq_zero": {
    "axioms": [
@@ -61599,6 +64105,50 @@
    "line": 109,
    "type": "\u2200 {K : Type u_1} {\u0393\u2080 : Type u_2} [inst : Field K] [inst_1 : LinearOrderedCommGroupWithZero \u0393\u2080] (u : Valuation K \u0393\u2080)\n  (g : Polynomial K),\n  1 \u2264 g.natDegree \u2192\n    \u2200 (h : K) {\u03b3 S : \u0393\u2080},\n      u (Polynomial.eval h ((Polynomial.hasseDeriv 1) g)) \u2260 0 \u2192\n        u (Polynomial.eval h g) = u (Polynomial.eval h ((Polynomial.hasseDeriv 1) g)) * \u03b3 \u2192\n          (\u2200 k \u2208 Finset.Icc 2 g.natDegree, u (Polynomial.eval h ((Polynomial.hasseDeriv k) g)) * \u03b3 ^ k \u2264 S) \u2192\n            \u2203 \u03b5, u \u03b5 = \u03b3 \u2227 u (Polynomial.eval (h + \u03b5) g) \u2264 S"
   },
+  "Singularity.exists_norm_add_smul_eq_of_forall_exists_lt": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/NormDimensionTwo.lean",
+   "kind": "theorem",
+   "line": 115,
+   "type": "\u2200 {K : Type u_1} {\u0393\u2080 : Type u_2} {V : Type u_3} [inst : Field K] [inst_1 : LinearOrderedCommGroupWithZero \u0393\u2080]\n  [inst_2 : AddCommGroup V] [inst_3 : Module K V] {v : Valuation K \u0393\u2080} {N : V \u2192 \u0393\u2080},\n  Singularity.ValuedNorm v N \u2192\n    \u2200 {e\u2081 e\u2082 : V},\n      (\u2200 (f : K), \u2203 f', N (e\u2081 + f' \u2022 e\u2082) < N (e\u2081 + f \u2022 e\u2082)) \u2192 \u2200 (f : K), \u2203 c, c \u2260 0 \u2227 N (e\u2081 + f \u2022 e\u2082) = v c * N e\u2082"
+  },
+  "Singularity.exists_norm_smul_add_smul_eq_of_forall_exists_lt": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/NormDimensionTwo.lean",
+   "kind": "theorem",
+   "line": 135,
+   "type": "\u2200 {K : Type u_1} {\u0393\u2080 : Type u_2} {V : Type u_3} [inst : Field K] [inst_1 : LinearOrderedCommGroupWithZero \u0393\u2080]\n  [inst_2 : AddCommGroup V] [inst_3 : Module K V] {v : Valuation K \u0393\u2080} {N : V \u2192 \u0393\u2080},\n  Singularity.ValuedNorm v N \u2192\n    \u2200 {e\u2081 e\u2082 : V},\n      (\u2200 (f : K), \u2203 f', N (e\u2081 + f' \u2022 e\u2082) < N (e\u2081 + f \u2022 e\u2082)) \u2192\n        \u2200 {a b : K}, a \u2260 0 \u2228 b \u2260 0 \u2192 \u2203 c, c \u2260 0 \u2227 N (a \u2022 e\u2081 + b \u2022 e\u2082) = v c * N e\u2082"
+  },
+  "Singularity.exists_norm_smul_add_smul_eq_of_forall_le": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/NormDimensionTwo.lean",
+   "kind": "theorem",
+   "line": 108,
+   "type": "\u2200 {K : Type u_1} {\u0393\u2080 : Type u_2} {V : Type u_3} [inst : Field K] [inst_1 : LinearOrderedCommGroupWithZero \u0393\u2080]\n  [inst_2 : AddCommGroup V] [inst_3 : Module K V] {v : Valuation K \u0393\u2080} {N : V \u2192 \u0393\u2080},\n  Singularity.ValuedNorm v N \u2192\n    \u2200 {e\u2081 e\u2082 : V} {f\u2080 : K},\n      (\u2200 (f : K), N (e\u2081 + f\u2080 \u2022 e\u2082) \u2264 N (e\u2081 + f \u2022 e\u2082)) \u2192\n        \u2200 {a b : K},\n          a \u2260 0 \u2228 b \u2260 0 \u2192\n            \u2203 c,\n              c \u2260 0 \u2227\n                (N (a \u2022 (e\u2081 + f\u2080 \u2022 e\u2082) + b \u2022 e\u2082) = v c * N (e\u2081 + f\u2080 \u2022 e\u2082) \u2228\n                  N (a \u2022 (e\u2081 + f\u2080 \u2022 e\u2082) + b \u2022 e\u2082) = v c * N e\u2082)"
+  },
+  "Singularity.exists_norm_smul_add_smul_eq_of_le_add_smul": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/NormDimensionTwo.lean",
+   "kind": "theorem",
+   "line": 80,
+   "type": "\u2200 {K : Type u_1} {\u0393\u2080 : Type u_2} {V : Type u_3} [inst : Field K] [inst_1 : LinearOrderedCommGroupWithZero \u0393\u2080]\n  [inst_2 : AddCommGroup V] [inst_3 : Module K V] {v : Valuation K \u0393\u2080} {N : V \u2192 \u0393\u2080},\n  Singularity.ValuedNorm v N \u2192\n    \u2200 {x y : V},\n      (\u2200 (f : K), N x \u2264 N (x + f \u2022 y)) \u2192\n        \u2200 {a b : K}, a \u2260 0 \u2228 b \u2260 0 \u2192 \u2203 c, c \u2260 0 \u2227 (N (a \u2022 x + b \u2022 y) = v c * N x \u2228 N (a \u2022 x + b \u2022 y) = v c * N y)"
+  },
   "Singularity.exists_normalForm_adjoin_eq": {
    "axioms": [
     "Classical.choice",
@@ -61753,6 +64303,39 @@
    "line": 101,
    "type": "\u2200 {\u03c3 : Type u_1} {k : Type u_2} [inst : Field k] [inst_1 : DecidableEq \u03c3] {j : \u03c3} {t : \u03c3 \u2192 k} {m : \u2115}\n  {f : MvPolynomial \u03c3 k}, \u2191m \u2264 Singularity.ord f \u2192 \u2203 f', (Singularity.pointChart j t) f = MvPolynomial.X j ^ m * f'"
   },
+  "Singularity.exists_polynomial_not_dvd_order_sub_pow": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/PthPowerTruncation.lean",
+   "kind": "theorem",
+   "line": 106,
+   "type": "\u2200 {k : Type u_1} [inst : Field k] (p : \u2115) [Fact (Nat.Prime p)] [CharP k p] [PerfectField k] (g : PowerSeries k),\n  (\u2200 (e : \u2115), \u00acp \u2223 e \u2192 (PowerSeries.coeff e) g = 0) \u2228 \u2203 h n, (g - \u2191h ^ p).order = \u2191n \u2227 \u00acp \u2223 n"
+  },
+  "Singularity.exists_polynomial_order_sub_pow_eq": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/PthPowerTruncation.lean",
+   "kind": "theorem",
+   "line": 80,
+   "type": "\u2200 {k : Type u_1} [inst : Field k] (p : \u2115) [Fact (Nat.Prime p)] [CharP k p] [PerfectField k] {g : PowerSeries k}\n  {e\u2080 : \u2115},\n  (PowerSeries.coeff e\u2080) g \u2260 0 \u2192\n    (\u2200 e < e\u2080, (PowerSeries.coeff e) g \u2260 0 \u2192 p \u2223 e) \u2192\n      \u2203 h, (g - \u2191h ^ p).order = \u2191e\u2080 \u2227 (PowerSeries.constantCoeff g = 0 \u2192 h.coeff 0 = 0)"
+  },
+  "Singularity.exists_polynomial_pow_eq_of_coeff_eq_zero": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/PthPowerTruncation.lean",
+   "kind": "theorem",
+   "line": 60,
+   "type": "\u2200 {k : Type u_1} [inst : Field k] (p : \u2115) [Fact (Nat.Prime p)] [CharP k p] [PerfectField k] {G : Polynomial k},\n  (\u2200 (n : \u2115), \u00acp \u2223 n \u2192 G.coeff n = 0) \u2192 \u2203 h, h ^ p = G \u2227 (G.coeff 0 = 0 \u2192 h.coeff 0 = 0)"
+  },
   "Singularity.exists_pow_dominant_index_window": {
    "axioms": [
     "Classical.choice",
@@ -61774,6 +64357,17 @@
    "kind": "theorem",
    "line": 133,
    "type": "\u2200 {E : Type u_1} {E' : Type u_2} [inst : Field E] [inst_1 : Field E'] [inst_2 : Algebra E E'] {k : Type u_3}\n  [inst_3 : CommRing k] [inst_4 : Algebra k E] {p : \u2115},\n  p \u2260 0 \u2192\n    \u2200 (A : Subalgebra k E) [IsFractionRing (\u21a5A) E] {\u03b8 : E'},\n      \u03b8 \u2209 Set.range \u21d1(algebraMap E E') \u2192\n        \u2200 {y : E},\n          (algebraMap E E') y = \u03b8 ^ p \u2192 \u2203 \u03b8' \u2209 Set.range \u21d1(algebraMap E E'), \u2203 f \u2208 A, (algebraMap E E') f = \u03b8' ^ p"
+  },
+  "Singularity.exists_pow_eq_of_coeff_eq_zero": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/PthPowerTruncation.lean",
+   "kind": "theorem",
+   "line": 127,
+   "type": "\u2200 {k : Type u_1} [inst : Field k] (p : \u2115) [Fact (Nat.Prime p)] [CharP k p] [PerfectField k] {g : PowerSeries k},\n  (\u2200 (e : \u2115), \u00acp \u2223 e \u2192 (PowerSeries.coeff e) g = 0) \u2192 \u2203 h, h ^ p = g"
   },
   "Singularity.exists_pow_eq_of_eq_add": {
    "axioms": [
@@ -67071,6 +69665,17 @@
    "line": 243,
    "type": "\u2200 {\u03c3 : Type u_1} {R : Type u_2} [inst : CommSemiring R] (w : \u03c3 \u2192 \u2115) (f : MvPolynomial \u03c3 R),\n  MvPolynomial.IsWeightedHomogeneous w (Singularity.initialForm w f) (Singularity.weightedOrd w f).toNat"
   },
+  "Singularity.iterate_apply_log": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/DerivationCoefficients.lean",
+   "kind": "theorem",
+   "line": 93,
+   "type": "\u2200 {k : Type u_1} {K : Type u_2} {\u03b9 : Type u_3} [inst : CommRing k] [inst_1 : Field K] [inst_2 : Algebra k K] [Fintype \u03b9]\n  [inst_4 : DecidableEq \u03b9] (D : \u03b9 \u2192 Derivation k K K) {y : \u03b9 \u2192 K},\n  (\u2200 (i l : \u03b9), (D i) (y l) = if i = l then y l else 0) \u2192\n    \u2200 (i l : \u03b9) {n : \u2115}, 1 \u2264 n \u2192 (\u2191(D i) ^ n) (y l) = if i = l then y l else 0"
+  },
   "Singularity.iterate_divByMonic_eq_zero": {
    "axioms": [
     "Classical.choice",
@@ -67994,6 +70599,16 @@
    "line": 206,
    "type": "\u2200 {R : Type u_1} [inst : CommRing R] (t : R) (B : Ideal R), B \u2264 Singularity.nonmonoPart t B"
   },
+  "Singularity.le_norm_add_smul_of_forall_le": {
+   "axioms": [
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/NormDimensionTwo.lean",
+   "kind": "theorem",
+   "line": 95,
+   "type": "\u2200 {K : Type u_1} {\u0393\u2080 : Type u_2} {V : Type u_3} [inst : Field K] [inst_1 : LinearOrderedCommGroupWithZero \u0393\u2080]\n  [inst_2 : AddCommGroup V] [inst_3 : Module K V] {N : V \u2192 \u0393\u2080} {e\u2081 e\u2082 : V} {f\u2080 : K},\n  (\u2200 (f : K), N (e\u2081 + f\u2080 \u2022 e\u2082) \u2264 N (e\u2081 + f \u2022 e\u2082)) \u2192 \u2200 (f : K), N (e\u2081 + f\u2080 \u2022 e\u2082) \u2264 N (e\u2081 + f\u2080 \u2022 e\u2082 + f \u2022 e\u2082)"
+  },
   "Singularity.le_of_add_one_le_add_one": {
    "axioms": [
     "Classical.choice",
@@ -68662,6 +71277,17 @@
    "kind": "theorem",
    "line": 40,
    "type": "\u2200 {k : Type u_1} {K : Type u_2} [inst : Field k] [inst_1 : Field K] [inst_2 : Algebra k K] (V : ValuationSubring K)\n  {E : IntermediateField k K} {F : Type u_3} [inst_3 : Field F] [inst_4 : Algebra F (IsLocalRing.ResidueField \u21a5V)],\n  (\u2200 (c : \u21a5E) (hc : \u2191c \u2208 V), \u2203 f, (algebraMap F (IsLocalRing.ResidueField \u21a5V)) f = (IsLocalRing.residue \u21a5V) \u27e8\u2191c, hc\u27e9) \u2192\n    \u2200 {m : Type u_4} [Fintype m] {z : m \u2192 \u21a5V},\n      (LinearIndependent F fun i => (IsLocalRing.residue \u21a5V) (z i)) \u2192 LinearIndependent \u21a5E fun i => \u2191(z i)"
+  },
+  "Singularity.linearIndependent_of_norm_cosets": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/NormCosets.lean",
+   "kind": "theorem",
+   "line": 178,
+   "type": "\u2200 {K : Type u_1} {\u0393\u2080 : Type u_2} {V : Type u_3} {\u03b9 : Type u_4} [inst : Field K]\n  [inst_1 : LinearOrderedCommGroupWithZero \u0393\u2080] [inst_2 : AddCommGroup V] [inst_3 : Module K V] {v : Valuation K \u0393\u2080}\n  {N : V \u2192 \u0393\u2080},\n  Singularity.ValuedNorm v N \u2192\n    \u2200 {x : \u03b9 \u2192 V},\n      (\u2200 (i : \u03b9), x i \u2260 0) \u2192 (\u2200 (i j : \u03b9), i \u2260 j \u2192 \u2200 (c : K), c \u2260 0 \u2192 N (x i) \u2260 v c * N (x j)) \u2192 LinearIndependent K x"
   },
   "Singularity.linearIndependent_of_residue": {
    "axioms": [
@@ -73739,6 +76365,17 @@
    "line": 127,
    "type": "\u2200 {k : Type u_1} {R : Type u_2} {\u03b9 : Type u_3} [inst : CommRing k] [inst_1 : CommRing R] [inst_2 : Algebra k R]\n  [inst_3 : DecidableEq \u03b9] {D : \u03b9 \u2192 Derivation k R R} {x : \u03b9 \u2192 R} [inst_4 : Fintype \u03b9],\n  (\u2200 (i j : \u03b9), (D i) (x j) = if i = j then 1 else 0) \u2192\n    \u2200 (u : R\u02e3) (a : \u03b9 \u2192 \u2115) (i : \u03b9),\n      x i * (D i) (\u2191u * \u220f j, x j ^ a j) = (\u2191u * \u220f j, x j ^ a j) * (\u2191(a i) + x i * (D i) \u2191u * \u2191u\u207b\u00b9)"
   },
+  "Singularity.mul_eigenproj": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/ToralEigenprojections.lean",
+   "kind": "theorem",
+   "line": 68,
+   "type": "\u2200 {A : Type u_1} [inst : CommRing A] {p : \u2115} [Fact (Nat.Prime p)] [inst_2 : CharP A p] {x : A},\n  x ^ p = x \u2192 \u2200 (i : ZMod p), x * Singularity.eigenproj x i = (ZMod.castHom \u22ef A) i * Singularity.eigenproj x i"
+  },
   "Singularity.mul_eq_mul_of_first_integral": {
    "axioms": [
     "Classical.choice",
@@ -74027,6 +76664,17 @@
    "kind": "theorem",
    "line": 68,
    "type": "\u2200 {K : Type u_1} [inst : Field K] {\u0393\u2080 : Type u_2} [inst_1 : LinearOrderedCommGroupWithZero \u0393\u2080]\n  {\u03bc \u03bd : Valuation (Polynomial K) \u0393\u2080} {\u03c6 \u03c8 : Polynomial K},\n  \u03bd \u03c6 < \u03bc \u03c6 \u2192\n    (\u2200 (f : Polynomial K), f.degree < \u03c6.degree \u2192 \u03bd f = \u03bc f) \u2192\n      \u03bd \u03c8 < \u03bc \u03c8 \u2192 (\u2200 (f : Polynomial K), f.degree < \u03c8.degree \u2192 \u03bd f = \u03bc f) \u2192 \u03c8.natDegree = \u03c6.natDegree"
+  },
+  "Singularity.natDegree_eq_zero_of_wronskian_eq_zero": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/SmallDegreeDerivative.lean",
+   "kind": "theorem",
+   "line": 85,
+   "type": "\u2200 {K : Type u_1} [inst : Field K] (p : \u2115) [CharP K p] {A B : Polynomial K},\n  IsCoprime A B \u2192\n    A.natDegree < p \u2192\n      B.natDegree < p \u2192 Polynomial.derivative A * B = A * Polynomial.derivative B \u2192 A.natDegree = 0 \u2227 B.natDegree = 0"
   },
   "Singularity.natDegree_le_of_map_lt_augmentedValuationFun": {
    "axioms": [
@@ -74579,6 +77227,61 @@
    "kind": "theorem",
    "line": 187,
    "type": "\u2200 {R : Type u_1} [inst : CommRing R] [IsDomain R] {t : R},\n  t \u2260 0 \u2192\n    \u2200 {B : Ideal R},\n      Singularity.HasDivOrd t B \u2192\n        \u2200 (g : \u2115), Singularity.nonmonoPart t (Ideal.span {t ^ g} * B) = Singularity.nonmonoPart t B"
+  },
+  "Singularity.norm_smul_add_smul_eq_max": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/NormDimensionTwo.lean",
+   "kind": "theorem",
+   "line": 102,
+   "type": "\u2200 {K : Type u_1} {\u0393\u2080 : Type u_2} {V : Type u_3} [inst : Field K] [inst_1 : LinearOrderedCommGroupWithZero \u0393\u2080]\n  [inst_2 : AddCommGroup V] [inst_3 : Module K V] {v : Valuation K \u0393\u2080} {N : V \u2192 \u0393\u2080},\n  Singularity.ValuedNorm v N \u2192\n    \u2200 {e\u2081 e\u2082 : V} {f\u2080 : K},\n      (\u2200 (f : K), N (e\u2081 + f\u2080 \u2022 e\u2082) \u2264 N (e\u2081 + f \u2022 e\u2082)) \u2192\n        \u2200 (a b : K), N (a \u2022 (e\u2081 + f\u2080 \u2022 e\u2082) + b \u2022 e\u2082) = max (v a * N (e\u2081 + f\u2080 \u2022 e\u2082)) (v b * N e\u2082)"
+  },
+  "Singularity.norm_smul_add_smul_eq_max_of_le_add_smul": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/NormDimensionTwo.lean",
+   "kind": "theorem",
+   "line": 55,
+   "type": "\u2200 {K : Type u_1} {\u0393\u2080 : Type u_2} {V : Type u_3} [inst : Field K] [inst_1 : LinearOrderedCommGroupWithZero \u0393\u2080]\n  [inst_2 : AddCommGroup V] [inst_3 : Module K V] {v : Valuation K \u0393\u2080} {N : V \u2192 \u0393\u2080},\n  Singularity.ValuedNorm v N \u2192\n    \u2200 {x y : V}, (\u2200 (f : K), N x \u2264 N (x + f \u2022 y)) \u2192 \u2200 (a b : K), N (a \u2022 x + b \u2022 y) = max (v a * N x) (v b * N y)"
+  },
+  "Singularity.norm_sum_eq_sup'": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/NormCosets.lean",
+   "kind": "theorem",
+   "line": 114,
+   "type": "\u2200 {K : Type u_1} {\u0393\u2080 : Type u_2} {V : Type u_3} {\u03b9 : Type u_4} [inst : Field K]\n  [inst_1 : LinearOrderedCommGroupWithZero \u0393\u2080] [inst_2 : AddCommGroup V] [inst_3 : Module K V] {v : Valuation K \u0393\u2080}\n  {N : V \u2192 \u0393\u2080},\n  Singularity.ValuedNorm v N \u2192\n    \u2200 {s : Finset \u03b9} (hs : s.Nonempty) {f : \u03b9 \u2192 V},\n      (\u2200 i \u2208 s, \u2200 j \u2208 s, N (f i) = N (f j) \u2192 N (f i) \u2260 0 \u2192 i = j) \u2192 N (\u2211 i \u2208 s, f i) = s.sup' hs fun i => N (f i)"
+  },
+  "Singularity.norm_sum_smul_eq_sup'": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/NormCosets.lean",
+   "kind": "theorem",
+   "line": 151,
+   "type": "\u2200 {K : Type u_1} {\u0393\u2080 : Type u_2} {V : Type u_3} {\u03b9 : Type u_4} [inst : Field K]\n  [inst_1 : LinearOrderedCommGroupWithZero \u0393\u2080] [inst_2 : AddCommGroup V] [inst_3 : Module K V] {v : Valuation K \u0393\u2080}\n  {N : V \u2192 \u0393\u2080},\n  Singularity.ValuedNorm v N \u2192\n    \u2200 {x : \u03b9 \u2192 V},\n      (\u2200 (i j : \u03b9), i \u2260 j \u2192 \u2200 (c : K), c \u2260 0 \u2192 N (x i) \u2260 v c * N (x j)) \u2192\n        \u2200 {s : Finset \u03b9} (hs : s.Nonempty) (a : \u03b9 \u2192 K), N (\u2211 i \u2208 s, a i \u2022 x i) = s.sup' hs fun i => v (a i) * N (x i)"
+  },
+  "Singularity.norm_sum_smul_ne_zero": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/NormCosets.lean",
+   "kind": "theorem",
+   "line": 160,
+   "type": "\u2200 {K : Type u_1} {\u0393\u2080 : Type u_2} {V : Type u_3} {\u03b9 : Type u_4} [inst : Field K]\n  [inst_1 : LinearOrderedCommGroupWithZero \u0393\u2080] [inst_2 : AddCommGroup V] [inst_3 : Module K V] {v : Valuation K \u0393\u2080}\n  {N : V \u2192 \u0393\u2080},\n  Singularity.ValuedNorm v N \u2192\n    \u2200 {x : \u03b9 \u2192 V},\n      (\u2200 (i : \u03b9), x i \u2260 0) \u2192\n        (\u2200 (i j : \u03b9), i \u2260 j \u2192 \u2200 (c : K), c \u2260 0 \u2192 N (x i) \u2260 v c * N (x j)) \u2192\n          \u2200 {s : Finset \u03b9} (a : \u03b9 \u2192 K) {i : \u03b9}, i \u2208 s \u2192 a i \u2260 0 \u2192 N (\u2211 i \u2208 s, a i \u2022 x i) \u2260 0"
   },
   "Singularity.notMem_charPolyhedron_of_isSolvable": {
    "axioms": [
@@ -77634,6 +80337,17 @@
    "line": 170,
    "type": "\u2200 {\u0393 : Type u_2} [inst : LinearOrderedCommGroupWithZero \u0393] {a : \u0393}, 1 < a \u2192 \u2200 (m n : \u2115), a ^ m / a ^ n \u2264 1 \u2194 m \u2264 n"
   },
+  "Singularity.pow_eq_self_of_sum": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/DerivationCoefficients.lean",
+   "kind": "theorem",
+   "line": 109,
+   "type": "\u2200 {k : Type u_1} {K : Type u_2} {\u03b9 : Type u_3} [inst : CommRing k] [inst_1 : Field K] [inst_2 : Algebra k K]\n  [inst_3 : Fintype \u03b9] [inst_4 : DecidableEq \u03b9] (D : \u03b9 \u2192 Derivation k K K) {y : \u03b9 \u2192 K},\n  (\u2200 (i l : \u03b9), (D i) (y l) = if i = l then y l else 0) \u2192\n    (\u2200 (l : \u03b9), y l \u2260 0) \u2192\n      \u2200 {p : \u2115},\n        1 \u2264 p \u2192\n          \u2200 (i : \u03b9) {c : \u03b9 \u2192 K}, (\u2200 (a : K), (\u2191(D i) ^ p) a = \u2211 l, c l * (D l) a) \u2192 \u2200 (a : K), (\u2191(D i) ^ p) a = (D i) a"
+  },
   "Singularity.pow_eq_zero_of_isClean": {
    "axioms": [
     "Classical.choice",
@@ -77644,6 +80358,17 @@
    "kind": "theorem",
    "line": 189,
    "type": "\u2200 {\u03c3 : Type u_1} {k : Type u_2} [inst : CommSemiring k] (p : \u2115) [ExpChar k p] (e : \u2115) {F h : MvPolynomial \u03c3 k},\n  Singularity.IsClean (p ^ e) F \u2192 Singularity.IsClean (p ^ e) (F + h ^ p ^ e) \u2192 h ^ p ^ e = 0"
+  },
+  "Singularity.pow_eq_zero_of_sum": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/DerivationCoefficients.lean",
+   "kind": "theorem",
+   "line": 138,
+   "type": "\u2200 {k : Type u_1} {K : Type u_2} {\u03b9 : Type u_3} [inst : CommRing k] [inst_1 : Field K] [inst_2 : Algebra k K]\n  [inst_3 : Fintype \u03b9] [inst_4 : DecidableEq \u03b9] (D : \u03b9 \u2192 Derivation k K K) {y u : \u03b9 \u2192 K},\n  (\u2200 (i l : \u03b9), (D i) (y l) = if i = l then u l else 0) \u2192\n    (\u2200 (l : \u03b9), u l \u2260 0) \u2192\n      \u2200 (D\u2080 : Derivation k K K) {t : K},\n        D\u2080 t = 1 \u2192\n          (\u2200 (l : \u03b9), D\u2080 (y l) = 0) \u2192\n            (\u2200 (i : \u03b9), (D i) t = 0) \u2192\n              \u2200 {p : \u2115},\n                2 \u2264 p \u2192\n                  \u2200 {c\u2080 : K} {c : \u03b9 \u2192 K},\n                    (\u2200 (a : K), (\u2191D\u2080 ^ p) a = c\u2080 * D\u2080 a + \u2211 l, c l * (D l) a) \u2192 \u2200 (a : K), (\u2191D\u2080 ^ p) a = 0"
   },
   "Singularity.pow_le_tuningIdeal": {
    "axioms": [
@@ -80719,6 +83444,17 @@
    "line": 570,
    "type": "\u2200 {k : Type u_1} {R : Type u_2} [inst : CommRing k] [inst_1 : CommRing R] [inst_2 : Algebra k R] {p : \u2115}\n  [inst_3 : Fact (Nat.Prime p)] [inst_4 : CharP R p] (\u03b4 : Derivation k R R) {j : ZMod p} {g : R},\n  g \u2208 Singularity.weightSpace \u03b4 j \u2192 \u2200 (i : ZMod p), (\u2191\u03b4 - (ZMod.castHom \u22ef (Module.End k R)) i) g = (j - i).cast * g"
   },
+  "Singularity.sub_castHom_mul_eigenproj": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/ToralEigenprojections.lean",
+   "kind": "theorem",
+   "line": 59,
+   "type": "\u2200 {A : Type u_1} [inst : CommRing A] {p : \u2115} [Fact (Nat.Prime p)] [inst_2 : CharP A p] {x : A},\n  x ^ p = x \u2192 \u2200 (i : ZMod p), (x - (ZMod.castHom \u22ef A) i) * Singularity.eigenproj x i = 0"
+  },
   "Singularity.sub_castHom_mul_gradingProj": {
    "axioms": [
     "Classical.choice",
@@ -80957,6 +83693,17 @@
    "kind": "theorem",
    "line": 573,
    "type": "\u2200 {\u03c3 : Type u_1} {k : Type u_2} [inst : CommRing k] [inst_1 : Fintype \u03c3] [inst_2 : DecidableEq \u03c3]\n  {f : Polynomial (MvPowerSeries \u03c3 k)},\n  (Singularity.projPolyhedron f).Nonempty \u2192\n    \u2200 (E : Finset \u03c3), \u2211 j \u2208 E, Singularity.divisorDelta f j \u2264 Singularity.polyDelta (fun x => 1) f"
+  },
+  "Singularity.sum_eigenproj": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/ToralEigenprojections.lean",
+   "kind": "theorem",
+   "line": 102,
+   "type": "\u2200 {A : Type u_1} [inst : CommRing A] {p : \u2115} [inst_1 : Fact (Nat.Prime p)] [inst_2 : CharP A p] (x : A),\n  \u2211 i, Singularity.eigenproj x i = 1"
   },
   "Singularity.sum_erase_lt_of_minimal": {
    "axioms": [
@@ -82872,6 +85619,72 @@
    "kind": "theorem",
    "line": 239,
    "type": "\u2200 {n : \u2115} {R : Type u_1} [inst : CommRing R] {\u0393\u2080 : Type u_2} [inst_1 : LinearOrderedCommGroupWithZero \u0393\u2080]\n  (v : Valuation (Polynomial R) \u0393\u2080) (H : Subgroup \u0393\u2080\u02e3),\n  (\u2200 (a : R), Singularity.ZeroOrMem H (v (Polynomial.C a))) \u2192\n    \u2200 {Q : Fin n \u2192 Polynomial R} {\u03b3 : Fin n \u2192 \u0393\u2080\u02e3},\n      (\u2200 (l : Fin n), v (Q l) = \u2191(\u03b3 l)) \u2192\n        \u2200 {e : Fin n \u2192 \u2115},\n          (\u2200 (l : Fin n) (j : \u2115), 0 < j \u2192 j < e l \u2192 \u03b3 l ^ j \u2209 Singularity.mixedRadixGroup H \u03b3 l) \u2192\n            \u2200 {f : Polynomial R} {c : (Fin n \u2192 \u2115) \u2192 R},\n              f = \u2211 \u03b1 \u2208 Fintype.piFinset fun l => Finset.range (e l), Polynomial.C (c \u03b1) * \u220f l, Q l ^ \u03b1 l \u2192\n                v f =\n                  (Fintype.piFinset fun l => Finset.range (e l)).sup fun \u03b1 => v (Polynomial.C (c \u03b1)) * \u220f l, \u2191(\u03b3 l) ^ \u03b1 l"
+  },
+  "Singularity.valuation_eval_derivative_X_sub_C_mul_mul_le": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/DerivativeValueBound.lean",
+   "kind": "theorem",
+   "line": 53,
+   "type": "\u2200 {L : Type u_1} {\u0393\u2080 : Type u_2} [inst : Field L] [inst_1 : LinearOrderedCommGroupWithZero \u0393\u2080] {v : Valuation L \u0393\u2080}\n  {u : L} {r : \u0393\u2080} {h : Polynomial L} {\u03b8 : L},\n  v (Polynomial.eval u (Polynomial.derivative h)) * r \u2264 v (Polynomial.eval u h) \u2192\n    r \u2264 v (u - \u03b8) \u2192\n      v (Polynomial.eval u (Polynomial.derivative ((Polynomial.X - Polynomial.C \u03b8) * h))) * r \u2264\n        v (Polynomial.eval u ((Polynomial.X - Polynomial.C \u03b8) * h))"
+  },
+  "Singularity.valuation_eval_derivative_X_sub_C_mul_mul_lt": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/DerivativeValueBound.lean",
+   "kind": "theorem",
+   "line": 100,
+   "type": "\u2200 {L : Type u_1} {\u0393\u2080 : Type u_2} [inst : Field L] [inst_1 : LinearOrderedCommGroupWithZero \u0393\u2080] {v : Valuation L \u0393\u2080}\n  {u : L} {r : \u0393\u2080} {h : Polynomial L} {\u03b8 : L},\n  v (Polynomial.eval u (Polynomial.derivative h)) * r < v (Polynomial.eval u h) \u2192\n    r < v (u - \u03b8) \u2192\n      v (Polynomial.eval u (Polynomial.derivative ((Polynomial.X - Polynomial.C \u03b8) * h))) * r <\n        v (Polynomial.eval u ((Polynomial.X - Polynomial.C \u03b8) * h))"
+  },
+  "Singularity.valuation_eval_derivative_mul_le_of_splits": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/DerivativeValueBound.lean",
+   "kind": "theorem",
+   "line": 91,
+   "type": "\u2200 {L : Type u_1} {\u0393\u2080 : Type u_2} [inst : Field L] [inst_1 : LinearOrderedCommGroupWithZero \u0393\u2080] {v : Valuation L \u0393\u2080}\n  {u : L} {r : \u0393\u2080} {g : Polynomial L},\n  g.Splits \u2192\n    (\u2200 (\u03b8 : L), g.IsRoot \u03b8 \u2192 r \u2264 v (u - \u03b8)) \u2192\n      v (Polynomial.eval u (Polynomial.derivative g)) * r \u2264 v (Polynomial.eval u g)"
+  },
+  "Singularity.valuation_eval_derivative_mul_lt_of_splits": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/DerivativeValueBound.lean",
+   "kind": "theorem",
+   "line": 140,
+   "type": "\u2200 {L : Type u_1} {\u0393\u2080 : Type u_2} [inst : Field L] [inst_1 : LinearOrderedCommGroupWithZero \u0393\u2080] {v : Valuation L \u0393\u2080}\n  {u : L} {r : \u0393\u2080} {g : Polynomial L},\n  g.Splits \u2192\n    g \u2260 0 \u2192\n      (\u2200 (\u03b8 : L), g.IsRoot \u03b8 \u2192 r < v (u - \u03b8)) \u2192\n        v (Polynomial.eval u (Polynomial.derivative g)) * r < v (Polynomial.eval u g)"
+  },
+  "Singularity.valuation_eval_derivative_multiset_prod_mul_le": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/DerivativeValueBound.lean",
+   "kind": "theorem",
+   "line": 73,
+   "type": "\u2200 {L : Type u_1} {\u0393\u2080 : Type u_2} [inst : Field L] [inst_1 : LinearOrderedCommGroupWithZero \u0393\u2080] {v : Valuation L \u0393\u2080}\n  {u : L} {r : \u0393\u2080} (s : Multiset L),\n  (\u2200 \u03b8 \u2208 s, r \u2264 v (u - \u03b8)) \u2192\n    v (Polynomial.eval u (Polynomial.derivative (Multiset.map (fun a => Polynomial.X - Polynomial.C a) s).prod)) * r \u2264\n      v (Polynomial.eval u (Multiset.map (fun a => Polynomial.X - Polynomial.C a) s).prod)"
+  },
+  "Singularity.valuation_eval_derivative_multiset_prod_mul_lt": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/DerivativeValueBound.lean",
+   "kind": "theorem",
+   "line": 122,
+   "type": "\u2200 {L : Type u_1} {\u0393\u2080 : Type u_2} [inst : Field L] [inst_1 : LinearOrderedCommGroupWithZero \u0393\u2080] {v : Valuation L \u0393\u2080}\n  {u : L} {r : \u0393\u2080} (s : Multiset L),\n  (\u2200 \u03b8 \u2208 s, r < v (u - \u03b8)) \u2192\n    v (Polynomial.eval u (Polynomial.derivative (Multiset.map (fun a => Polynomial.X - Polynomial.C a) s).prod)) * r <\n      v (Polynomial.eval u (Multiset.map (fun a => Polynomial.X - Polynomial.C a) s).prod)"
   },
   "Singularity.valuation_eval_eq_of_constant_dominant": {
    "axioms": [
