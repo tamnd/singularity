@@ -6,6 +6,7 @@ Each release has a section. The newest release is first.
 
 ### Changed
 
+- The notes of the node SG0000000P now name the Lean proof of the structure theorem of Cohen in mixed characteristic.
 - Pin the Lean record at commit d1a3138 of singularity-lean, the merge of tamnd/singularity-lean#471. The record has 8111 declarations. It adds the structure theorem of Cohen for every residue field of characteristic $p$, and the proof that each complete Noetherian local ring is universally catenary.
 
 ## 0.4.79 - 2026-12-01
