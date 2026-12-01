@@ -4,6 +4,8 @@ Each release has a section. The newest release is first.
 
 ## Unreleased
 
+## 0.4.80 - 2026-12-01
+
 ### Changed
 
 - The notes of the node SG0000000P now name the Lean proof of the structure theorem of Cohen in mixed characteristic.
