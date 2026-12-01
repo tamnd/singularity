@@ -4,6 +4,10 @@ Each release has a section. The newest release is first.
 
 ## Unreleased
 
+### Changed
+
+- Pin the Lean record at commit 7a6bf73 of tamnd/singularity-lean, the merge of tamnd/singularity-lean#475, with 8146 declarations. The new declarations include the proof that the Hasse derivatives are differential operators (Volume 1, Lemma 6.3.4).
+
 ## 0.4.80 - 2026-12-01
 
 ### Changed
