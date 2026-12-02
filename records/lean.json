@@ -4,7 +4,7 @@
   "record": "records/base-charzero.json"
  },
  "built": "2026-12-02",
- "commit": "3e01114873efc87448b6168b12288f4f7a4b08ca",
+ "commit": "c971af010eaba36eac38b050dcab0ac17ea46e92",
  "decls": {
   "Singularity.AddSubgroup.inf_map_nsmul_of_coprime_relIndex": {
    "axioms": [
@@ -21407,6 +21407,252 @@
    "line": 255,
    "type": "{\u03c3 : Type u_1} \u2192 (k : Type u_2) \u2192 [Field k] \u2192 (\u03c3 \u2192 k) \u2192 Type (max u_2 u_1)"
   },
+  "Singularity.CoherentMonomials.IsMonomialSection": {
+   "axioms": [
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/T2CoherentMonomials.lean",
+   "kind": "inductive",
+   "line": 59,
+   "type": "{K : Type u_1} \u2192\n  {\u0393\u2080 : Type u_2} \u2192\n    [inst : Field K] \u2192\n      [inst_1 : LinearOrderedCommGroupWithZero \u0393\u2080] \u2192\n        Valuation K \u0393\u2080 \u2192 AddSubgroup (Additive \u0393\u2080\u02e3) \u2192 (Additive \u0393\u2080\u02e3 \u2192 K) \u2192 Prop"
+  },
+  "Singularity.CoherentMonomials.IsMonomialSection.eqOn_of_valuation_div_sub_lt": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/T2CoherentMonomials.lean",
+   "kind": "theorem",
+   "line": 482,
+   "type": "\u2200 {K : Type u_1} [inst : Field K] (A : ValuationSubring K) {p : \u2115} [CharP (IsLocalRing.ResidueField \u21a5A) p],\n  p \u2260 1 \u2192\n    \u2200 {G \u039b : AddSubgroup (Additive A.ValueGroup\u02e3)} {f f' : Additive A.ValueGroup\u02e3 \u2192 K},\n      Singularity.PrimeToPDenominators p \u039b G \u2192\n        Singularity.CoherentMonomials.IsMonomialSection A.valuation G f \u2192\n          Singularity.CoherentMonomials.IsMonomialSection A.valuation G f' \u2192\n            (\u2200 a \u2208 \u039b, f a = f' a) \u2192\n              \u2200 {a : Additive A.ValueGroup\u02e3}, a \u2208 G \u2192 A.valuation (f a / f' a - 1) < 1 \u2192 f a = f' a"
+  },
+  "Singularity.CoherentMonomials.IsMonomialSection.exists_extend_sup_zmultiples": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/T2CoherentMonomials.lean",
+   "kind": "theorem",
+   "line": 105,
+   "type": "\u2200 {K : Type u_1} {\u0393\u2080 : Type u_2} [inst : Field K] [inst_1 : LinearOrderedCommGroupWithZero \u0393\u2080] {v : Valuation K \u0393\u2080}\n  {H : AddSubgroup (Additive \u0393\u2080\u02e3)} {f : Additive \u0393\u2080\u02e3 \u2192 K},\n  Singularity.CoherentMonomials.IsMonomialSection v H f \u2192\n    \u2200 {g : Additive \u0393\u2080\u02e3},\n      (\u2203 z, v z = \u2191(Additive.toMul g)) \u2192\n        \u2200 {N : \u2115},\n          0 < N \u2192\n            N \u2022 g \u2208 H \u2192\n              (\u2200 (d : \u2115), d \u2223 N \u2192 \u2200 (u : K), v u = 1 \u2192 \u2203 c, c ^ d = u) \u2192\n                \u2203 f',\n                  Singularity.CoherentMonomials.IsMonomialSection v (H \u2294 AddSubgroup.zmultiples g) f' \u2227\n                    \u2200 a \u2208 H, f' a = f a"
+  },
+  "Singularity.CoherentMonomials.IsMonomialSection.exists_pow_div_eq_one": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/T2CoherentMonomials.lean",
+   "kind": "theorem",
+   "line": 460,
+   "type": "\u2200 {K : Type u_1} {\u0393\u2080 : Type u_2} [inst : Field K] [inst_1 : LinearOrderedCommGroupWithZero \u0393\u2080] {v : Valuation K \u0393\u2080}\n  {G : AddSubgroup (Additive \u0393\u2080\u02e3)} {f f' : Additive \u0393\u2080\u02e3 \u2192 K} {p : \u2115} {\u039b : AddSubgroup (Additive \u0393\u2080\u02e3)},\n  Singularity.PrimeToPDenominators p \u039b G \u2192\n    Singularity.CoherentMonomials.IsMonomialSection v G f \u2192\n      Singularity.CoherentMonomials.IsMonomialSection v G f' \u2192\n        (\u2200 a \u2208 \u039b, f a = f' a) \u2192 \u2200 {a : Additive \u0393\u2080\u02e3}, a \u2208 G \u2192 \u2203 N, N.Coprime p \u2227 (f a / f' a) ^ N = 1"
+  },
+  "Singularity.CoherentMonomials.IsMonomialSection.map_add": {
+   "axioms": [
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/T2CoherentMonomials.lean",
+   "kind": "theorem",
+   "line": 61,
+   "type": "\u2200 {K : Type u_1} {\u0393\u2080 : Type u_2} [inst : Field K] [inst_1 : LinearOrderedCommGroupWithZero \u0393\u2080] {v : Valuation K \u0393\u2080}\n  {H : AddSubgroup (Additive \u0393\u2080\u02e3)} {f : Additive \u0393\u2080\u02e3 \u2192 K},\n  Singularity.CoherentMonomials.IsMonomialSection v H f \u2192 \u2200 a \u2208 H, \u2200 b \u2208 H, f (a + b) = f a * f b"
+  },
+  "Singularity.CoherentMonomials.IsMonomialSection.map_neg": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/T2CoherentMonomials.lean",
+   "kind": "theorem",
+   "line": 87,
+   "type": "\u2200 {K : Type u_1} {\u0393\u2080 : Type u_2} [inst : Field K] [inst_1 : LinearOrderedCommGroupWithZero \u0393\u2080] {v : Valuation K \u0393\u2080}\n  {H : AddSubgroup (Additive \u0393\u2080\u02e3)} {f : Additive \u0393\u2080\u02e3 \u2192 K},\n  Singularity.CoherentMonomials.IsMonomialSection v H f \u2192 \u2200 {a : Additive \u0393\u2080\u02e3}, a \u2208 H \u2192 f (-a) = (f a)\u207b\u00b9"
+  },
+  "Singularity.CoherentMonomials.IsMonomialSection.map_nsmul": {
+   "axioms": [
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/T2CoherentMonomials.lean",
+   "kind": "theorem",
+   "line": 81,
+   "type": "\u2200 {K : Type u_1} {\u0393\u2080 : Type u_2} [inst : Field K] [inst_1 : LinearOrderedCommGroupWithZero \u0393\u2080] {v : Valuation K \u0393\u2080}\n  {H : AddSubgroup (Additive \u0393\u2080\u02e3)} {f : Additive \u0393\u2080\u02e3 \u2192 K},\n  Singularity.CoherentMonomials.IsMonomialSection v H f \u2192 \u2200 {a : Additive \u0393\u2080\u02e3}, a \u2208 H \u2192 \u2200 (n : \u2115), f (n \u2022 a) = f a ^ n"
+  },
+  "Singularity.CoherentMonomials.IsMonomialSection.map_zero": {
+   "axioms": [
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/T2CoherentMonomials.lean",
+   "kind": "theorem",
+   "line": 76,
+   "type": "\u2200 {K : Type u_1} {\u0393\u2080 : Type u_2} [inst : Field K] [inst_1 : LinearOrderedCommGroupWithZero \u0393\u2080] {v : Valuation K \u0393\u2080}\n  {H : AddSubgroup (Additive \u0393\u2080\u02e3)} {f : Additive \u0393\u2080\u02e3 \u2192 K},\n  Singularity.CoherentMonomials.IsMonomialSection v H f \u2192 f 0 = 1"
+  },
+  "Singularity.CoherentMonomials.IsMonomialSection.map_zsmul": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/T2CoherentMonomials.lean",
+   "kind": "theorem",
+   "line": 93,
+   "type": "\u2200 {K : Type u_1} {\u0393\u2080 : Type u_2} [inst : Field K] [inst_1 : LinearOrderedCommGroupWithZero \u0393\u2080] {v : Valuation K \u0393\u2080}\n  {H : AddSubgroup (Additive \u0393\u2080\u02e3)} {f : Additive \u0393\u2080\u02e3 \u2192 K},\n  Singularity.CoherentMonomials.IsMonomialSection v H f \u2192 \u2200 {a : Additive \u0393\u2080\u02e3}, a \u2208 H \u2192 \u2200 (j : \u2124), f (j \u2022 a) = f a ^ j"
+  },
+  "Singularity.CoherentMonomials.IsMonomialSection.mono": {
+   "axioms": [
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/T2CoherentMonomials.lean",
+   "kind": "theorem",
+   "line": 100,
+   "type": "\u2200 {K : Type u_1} {\u0393\u2080 : Type u_2} [inst : Field K] [inst_1 : LinearOrderedCommGroupWithZero \u0393\u2080] {v : Valuation K \u0393\u2080}\n  {H : AddSubgroup (Additive \u0393\u2080\u02e3)} {f : Additive \u0393\u2080\u02e3 \u2192 K},\n  Singularity.CoherentMonomials.IsMonomialSection v H f \u2192\n    \u2200 {H' : AddSubgroup (Additive \u0393\u2080\u02e3)}, H' \u2264 H \u2192 Singularity.CoherentMonomials.IsMonomialSection v H' f"
+  },
+  "Singularity.CoherentMonomials.IsMonomialSection.mul": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/T2CoherentMonomials.lean",
+   "kind": "theorem",
+   "line": 475,
+   "type": "\u2200 {K : Type u_1} {\u0393\u2080 : Type u_2} [inst : Field K] [inst_1 : LinearOrderedCommGroupWithZero \u0393\u2080] {v : Valuation K \u0393\u2080}\n  {G : AddSubgroup (Additive \u0393\u2080\u02e3)} {f : Additive \u0393\u2080\u02e3 \u2192 K},\n  Singularity.CoherentMonomials.IsMonomialSection v G f \u2192\n    \u2200 {\u03c7 : Additive \u0393\u2080\u02e3 \u2192 K},\n      (\u2200 a \u2208 G, \u2200 b \u2208 G, \u03c7 (a + b) = \u03c7 a * \u03c7 b) \u2192\n        (\u2200 a \u2208 G, v (\u03c7 a) = 1) \u2192 Singularity.CoherentMonomials.IsMonomialSection v G fun a => f a * \u03c7 a"
+  },
+  "Singularity.CoherentMonomials.IsMonomialSection.ne_zero": {
+   "axioms": [
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/T2CoherentMonomials.lean",
+   "kind": "theorem",
+   "line": 70,
+   "type": "\u2200 {K : Type u_1} {\u0393\u2080 : Type u_2} [inst : Field K] [inst_1 : LinearOrderedCommGroupWithZero \u0393\u2080] {v : Valuation K \u0393\u2080}\n  {H : AddSubgroup (Additive \u0393\u2080\u02e3)} {f : Additive \u0393\u2080\u02e3 \u2192 K},\n  Singularity.CoherentMonomials.IsMonomialSection v H f \u2192 \u2200 {a : Additive \u0393\u2080\u02e3}, a \u2208 H \u2192 f a \u2260 0"
+  },
+  "Singularity.CoherentMonomials.IsMonomialSection.valuation_div_eq_one": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/T2CoherentMonomials.lean",
+   "kind": "theorem",
+   "line": 470,
+   "type": "\u2200 {K : Type u_1} {\u0393\u2080 : Type u_2} [inst : Field K] [inst_1 : LinearOrderedCommGroupWithZero \u0393\u2080] {v : Valuation K \u0393\u2080}\n  {G : AddSubgroup (Additive \u0393\u2080\u02e3)} {f f' : Additive \u0393\u2080\u02e3 \u2192 K},\n  Singularity.CoherentMonomials.IsMonomialSection v G f \u2192\n    Singularity.CoherentMonomials.IsMonomialSection v G f' \u2192 \u2200 {a : Additive \u0393\u2080\u02e3}, a \u2208 G \u2192 v (f a / f' a) = 1"
+  },
+  "Singularity.CoherentMonomials.IsMonomialSection.valuation_eq": {
+   "axioms": [
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/T2CoherentMonomials.lean",
+   "kind": "theorem",
+   "line": 62,
+   "type": "\u2200 {K : Type u_1} {\u0393\u2080 : Type u_2} [inst : Field K] [inst_1 : LinearOrderedCommGroupWithZero \u0393\u2080] {v : Valuation K \u0393\u2080}\n  {H : AddSubgroup (Additive \u0393\u2080\u02e3)} {f : Additive \u0393\u2080\u02e3 \u2192 K},\n  Singularity.CoherentMonomials.IsMonomialSection v H f \u2192 \u2200 a \u2208 H, v (f a) = \u2191(Additive.toMul a)"
+  },
+  "Singularity.CoherentMonomials.eq_one_of_pow_eq_one_of_valuation_sub_lt": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/T2CoherentMonomials.lean",
+   "kind": "theorem",
+   "line": 401,
+   "type": "\u2200 {K : Type u_1} [inst : Field K] (A : ValuationSubring K) {d : \u2115},\n  IsUnit \u2191d \u2192 \u2200 {\u03b6 : K}, \u03b6 ^ d = 1 \u2192 A.valuation (\u03b6 - 1) < 1 \u2192 \u03b6 = 1"
+  },
+  "Singularity.CoherentMonomials.exists_isMonomialSection": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/T2CoherentMonomials.lean",
+   "kind": "theorem",
+   "line": 337,
+   "type": "\u2200 {K : Type u_1} {\u0393\u2080 : Type u_2} [inst : Field K] [inst_1 : LinearOrderedCommGroupWithZero \u0393\u2080] {v : Valuation K \u0393\u2080}\n  {p : \u2115},\n  p \u2260 1 \u2192\n    \u2200 {\u03b9 : Type u_3} [inst_2 : Fintype \u03b9] {\u03b3 : \u03b9 \u2192 Additive \u0393\u2080\u02e3} {G : AddSubgroup (Additive \u0393\u2080\u02e3)},\n      Singularity.IsUnionBasePair p \u03b3 G \u2192\n        \u2200 {x : \u03b9 \u2192 K},\n          (\u2200 (i : \u03b9), v (x i) = \u2191(Additive.toMul (\u03b3 i))) \u2192\n            (\u2200 a \u2208 G, \u2203 z, v z = \u2191(Additive.toMul a)) \u2192\n              (\u2200 (d : \u2115), d.Coprime p \u2192 \u2200 (u : K), v u = 1 \u2192 \u2203 c, c ^ d = u) \u2192\n                \u2203 f, Singularity.CoherentMonomials.IsMonomialSection v G f \u2227 \u2200 (i : \u03b9), f (\u03b3 i) = x i"
+  },
+  "Singularity.CoherentMonomials.exists_isMonomialSection_lattice": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/T2CoherentMonomials.lean",
+   "kind": "theorem",
+   "line": 293,
+   "type": "\u2200 {K : Type u_1} {\u0393\u2080 : Type u_2} [inst : Field K] [inst_1 : LinearOrderedCommGroupWithZero \u0393\u2080] {v : Valuation K \u0393\u2080}\n  {\u03b9 : Type u_3} [Fintype \u03b9] {\u03b3 : \u03b9 \u2192 Additive \u0393\u2080\u02e3},\n  LinearIndependent \u2124 \u03b3 \u2192\n    \u2200 {x : \u03b9 \u2192 K},\n      (\u2200 (i : \u03b9), v (x i) = \u2191(Additive.toMul (\u03b3 i))) \u2192\n        \u2203 f\u2080,\n          Singularity.CoherentMonomials.IsMonomialSection v (Singularity.UnionBase.lattice \u03b3) f\u2080 \u2227\n            \u2200 (i : \u03b9), f\u2080 (\u03b3 i) = x i"
+  },
+  "Singularity.CoherentMonomials.exists_isMonomialSection_of_primeToP": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/T2CoherentMonomials.lean",
+   "kind": "theorem",
+   "line": 203,
+   "type": "\u2200 {K : Type u_1} {\u0393\u2080 : Type u_2} [inst : Field K] [inst_1 : LinearOrderedCommGroupWithZero \u0393\u2080] {v : Valuation K \u0393\u2080}\n  {p : \u2115},\n  p \u2260 1 \u2192\n    \u2200 {\u039b G : AddSubgroup (Additive \u0393\u2080\u02e3)},\n      \u039b \u2264 G \u2192\n        Singularity.PrimeToPDenominators p \u039b G \u2192\n          \u2200 {f\u2080 : Additive \u0393\u2080\u02e3 \u2192 K},\n            Singularity.CoherentMonomials.IsMonomialSection v \u039b f\u2080 \u2192\n              (\u2200 a \u2208 G, \u2203 z, v z = \u2191(Additive.toMul a)) \u2192\n                (\u2200 (d : \u2115), d.Coprime p \u2192 \u2200 (u : K), v u = 1 \u2192 \u2203 c, c ^ d = u) \u2192\n                  \u2203 f, Singularity.CoherentMonomials.IsMonomialSection v G f \u2227 \u2200 a \u2208 \u039b, f a = f\u2080 a"
+  },
+  "Singularity.CoherentMonomials.exists_monoidHom_of_isIndependentModP": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/T2CoherentMonomials.lean",
+   "kind": "theorem",
+   "line": 390,
+   "type": "\u2200 {K : Type u_1} [inst : Field K] (A : ValuationSubring K) [HenselianLocalRing \u21a5A]\n  [IsSepClosed (IsLocalRing.ResidueField \u21a5A)] {p r : \u2115},\n  Nat.Prime p \u2192\n    \u2200 [CharP (IsLocalRing.ResidueField \u21a5A) p],\n      Singularity.rationalRank A = \u2191r \u2192\n        \u2200 {g : Fin r \u2192 Additive A.ValueGroup\u02e3},\n          Singularity.IsIndependentModP p g \u2192\n            \u2200 {x : Fin r \u2192 K},\n              (\u2200 (i : Fin r), A.valuation (x i) = \u2191(Additive.toMul (g i))) \u2192\n                \u2203 \u03c6, (\u2200 (g : A.ValueGroup\u02e3), A.valuation \u2191(\u03c6 g) = \u2191g) \u2227 \u2200 (i : Fin r), \u2191(\u03c6 (Additive.toMul (g i))) = x i"
+  },
+  "Singularity.CoherentMonomials.exists_monoidHom_valueGroup": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/T2CoherentMonomials.lean",
+   "kind": "theorem",
+   "line": 370,
+   "type": "\u2200 {K : Type u_1} [inst : Field K] (A : ValuationSubring K) [HenselianLocalRing \u21a5A]\n  [IsSepClosed (IsLocalRing.ResidueField \u21a5A)] {p : \u2115} [CharP (IsLocalRing.ResidueField \u21a5A) p],\n  p \u2260 1 \u2192\n    \u2200 {\u03b9 : Type u_3} [inst_4 : Fintype \u03b9] {\u03b3 : \u03b9 \u2192 Additive A.ValueGroup\u02e3},\n      Singularity.IsUnionBasePair p \u03b3 \u22a4 \u2192\n        \u2200 {x : \u03b9 \u2192 K},\n          (\u2200 (i : \u03b9), A.valuation (x i) = \u2191(Additive.toMul (\u03b3 i))) \u2192\n            \u2203 \u03c6, (\u2200 (g : A.ValueGroup\u02e3), A.valuation \u2191(\u03c6 g) = \u2191g) \u2227 \u2200 (i : \u03b9), \u2191(\u03c6 (Additive.toMul (\u03b3 i))) = x i"
+  },
+  "Singularity.CoherentMonomials.exists_pow_eq_of_valuation_eq_one": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/T2CoherentMonomials.lean",
+   "kind": "theorem",
+   "line": 362,
+   "type": "\u2200 {K : Type u_1} [inst : Field K] (A : ValuationSubring K) [HenselianLocalRing \u21a5A]\n  [IsSepClosed (IsLocalRing.ResidueField \u21a5A)] {p : \u2115} [CharP (IsLocalRing.ResidueField \u21a5A) p],\n  p \u2260 1 \u2192 \u2200 {d : \u2115}, d.Coprime p \u2192 \u2200 {u : K}, A.valuation u = 1 \u2192 \u2203 c, c ^ d = u"
+  },
+  "Singularity.CoherentMonomials.isUnit_natCast_of_coprime": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/T2CoherentMonomials.lean",
+   "kind": "theorem",
+   "line": 354,
+   "type": "\u2200 {K : Type u_1} [inst : Field K] (A : ValuationSubring K) {p : \u2115} [CharP (IsLocalRing.ResidueField \u21a5A) p] {d : \u2115},\n  d.Coprime p \u2192 p \u2260 1 \u2192 IsUnit \u2191d"
+  },
+  "Singularity.CoherentMonomials.mem_range_of_pow_eq_of_valuation_eq": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/T2CoherentMonomials.lean",
+   "kind": "theorem",
+   "line": 416,
+   "type": "\u2200 {K : Type u_1} [inst : Field K] (A : ValuationSubring K) [HenselianLocalRing \u21a5A]\n  [IsSepClosed (IsLocalRing.ResidueField \u21a5A)] {\u03a9 : Type u_3} [inst_3 : Field \u03a9] [inst_4 : Algebra K \u03a9] {d : \u2115},\n  IsUnit \u2191d \u2192\n    \u2200 {y : \u03a9} {a z : K},\n      z \u2260 0 \u2192 y ^ d = (algebraMap K \u03a9) a \u2192 A.valuation a = A.valuation z ^ d \u2192 y \u2208 (algebraMap K \u03a9).range"
+  },
   "Singularity.Components.eq_of_mem_of_isDomain": {
    "axioms": [
     "Classical.choice",
@@ -36501,6 +36747,17 @@
    "line": 70,
    "type": "{K : Type u_1} \u2192\n  {L : Type u_2} \u2192\n    {\u0393\u2080 : Type u_3} \u2192\n      [inst : Field K] \u2192\n        [inst_1 : Field L] \u2192\n          [Algebra K L] \u2192 [inst_3 : LinearOrderedCommGroupWithZero \u0393\u2080] \u2192 Valuation K \u0393\u2080 \u2192 Valuation L \u0393\u2080 \u2192 Prop"
   },
+  "Singularity.ImmediateOver.exists_dominant_index_of_bestApprox": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/T2DistanceKernel.lean",
+   "kind": "theorem",
+   "line": 165,
+   "type": "\u2200 {K : Type u_1} {F : Type u_2} [inst : Field K] [inst_1 : Field F] [inst_2 : Algebra K F] {W : ValuationSubring F}\n  {v : Valuation K W.ValueGroup} {t : F},\n  Singularity.ImmediateOver v W.valuation \u2192\n    t \u2209 Set.range \u21d1(algebraMap K F) \u2192\n      \u2200 [MulArchimedean W.ValueGroup] {\u03a9 : Type u_3} {\u0393\u2081 : Type u_4} [inst_4 : Field \u03a9] [inst_5 : Algebra K \u03a9]\n        [IsAlgClosed \u03a9] [inst_7 : LinearOrderedCommGroupWithZero \u0393\u2081] (u : Valuation \u03a9 \u0393\u2081),\n        v.IsEquiv (Valuation.comap (algebraMap K \u03a9) u) \u2192\n          (\u2200 (\u03b1 : \u03a9), IsAlgebraic K \u03b1 \u2192 \u2203 b, \u2200 (a : K), u (\u03b1 - (algebraMap K \u03a9) b) \u2264 u (\u03b1 - (algebraMap K \u03a9) a)) \u2192\n            \u2200 (f : Polynomial K),\n              0 < f.natDegree \u2192\n                \u2203 a\u2080,\n                  \u2203 k \u2208 Finset.Icc 1 f.natDegree,\n                    W.valuation ((Polynomial.aeval t) ((Polynomial.hasseDeriv k) f)) \u2260 0 \u2227\n                      \u2200 (a : K),\n                        W.valuation (t - (algebraMap K F) a) < W.valuation (t - (algebraMap K F) a\u2080) \u2192\n                          (\u2200 j \u2208 Finset.Icc 1 f.natDegree,\n                              j \u2260 k \u2192\n                                W.valuation ((Polynomial.aeval t) ((Polynomial.hasseDeriv j) f)) *\n                                    W.valuation (t - (algebraMap K F) a) ^ j <\n                                  W.valuation ((Polynomial.aeval t) ((Polynomial.hasseDeriv k) f)) *\n                                    W.valuation (t - (algebraMap K F) a) ^ k) \u2227\n                            W.valuation ((Polynomial.aeval t) f - (algebraMap K F) (Polynomial.eval a f)) =\n                                W.valuation ((Polynomial.aeval t) ((Polynomial.hasseDeriv k) f)) *\n                                  W.valuation (t - (algebraMap K F) a) ^ k \u2227\n                              Singularity.taylorMax W t f (W.valuation (t - (algebraMap K F) a)) =\n                                W.valuation ((Polynomial.aeval t) ((Polynomial.hasseDeriv k) f)) *\n                                  W.valuation (t - (algebraMap K F) a) ^ k"
+  },
   "Singularity.ImmediateOver.exists_isGLB_iff": {
    "axioms": [
     "Classical.choice",
@@ -36611,6 +36868,17 @@
    "line": 152,
    "type": "\u2200 {K : Type u_1} {F : Type u_2} {\u0393\u2080 : Type u_3} [inst : Field K] [inst_1 : Field F] [inst_2 : Algebra K F]\n  [inst_3 : LinearOrderedCommGroupWithZero \u0393\u2080] {v : Valuation K \u0393\u2080} {w : Valuation F \u0393\u2080},\n  Singularity.ImmediateOver v w \u2192\n    \u2200 {t : F},\n      t \u2209 Set.range \u21d1(algebraMap K F) \u2192 \u2200 (a : K), \u2203 a', w (t - (algebraMap K F) a') < w (t - (algebraMap K F) a)"
   },
+  "Singularity.ImmediateOver.exists_valuation_sub_lt_iff_taylorMax": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/T2DistanceKernel.lean",
+   "kind": "theorem",
+   "line": 150,
+   "type": "\u2200 {K : Type u_1} {F : Type u_2} [inst : Field K] [inst_1 : Field F] [inst_2 : Algebra K F] {W : ValuationSubring F}\n  {v : Valuation K W.ValueGroup} {t : F},\n  Singularity.ImmediateOver v W.valuation \u2192\n    t \u2209 Set.range \u21d1(algebraMap K F) \u2192\n      \u2200 [MulArchimedean W.ValueGroup] {\u03a9 : Type u_3} {\u0393\u2081 : Type u_4} [inst_4 : Field \u03a9] [inst_5 : Algebra K \u03a9]\n        [IsAlgClosed \u03a9] [inst_7 : LinearOrderedCommGroupWithZero \u0393\u2081] (u : Valuation \u03a9 \u0393\u2081),\n        v.IsEquiv (Valuation.comap (algebraMap K \u03a9) u) \u2192\n          (\u2200 (\u03b1 : \u03a9), IsAlgebraic K \u03b1 \u2192 \u2203 b, \u2200 (a : K), u (\u03b1 - (algebraMap K \u03a9) b) \u2264 u (\u03b1 - (algebraMap K \u03a9) a)) \u2192\n            \u2200 (f : Polynomial K),\n              0 < f.natDegree \u2192\n                \u2200 (r : W.ValueGroup),\n                  (\u2203 b, W.valuation ((Polynomial.aeval t) f - (algebraMap K F) b) < r) \u2194\n                    \u2203 a, Singularity.taylorMax W t f (W.valuation (t - (algebraMap K F) a)) < r"
+  },
   "Singularity.ImmediateOver.exists_valuation_sub_lt_of_forall_ne": {
    "axioms": [
     "Classical.choice",
@@ -36632,6 +36900,17 @@
    "kind": "theorem",
    "line": 77,
    "type": "\u2200 {K : Type u_1} {L : Type u_2} {\u0393\u2080 : Type u_3} [inst : Field K] [inst_1 : Field L] [inst_2 : Algebra K L]\n  [inst_3 : LinearOrderedCommGroupWithZero \u0393\u2080] {v : Valuation K \u0393\u2080} {w : Valuation L \u0393\u2080},\n  Singularity.ImmediateOver v w \u2192 \u2200 (y : L), w y = 1 \u2192 \u2203 c, w (y - (algebraMap K L) c) < 1"
+  },
+  "Singularity.ImmediateOver.exists_valuation_sub_lt_valuation_sub_of_bestApprox": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/T2DistanceKernel.lean",
+   "kind": "theorem",
+   "line": 158,
+   "type": "\u2200 {K : Type u_1} {F : Type u_2} [inst : Field K] [inst_1 : Field F] [inst_2 : Algebra K F] {W : ValuationSubring F}\n  {v : Valuation K W.ValueGroup} {t : F},\n  Singularity.ImmediateOver v W.valuation \u2192\n    t \u2209 Set.range \u21d1(algebraMap K F) \u2192\n      \u2200 [MulArchimedean W.ValueGroup] {\u03a9 : Type u_3} {\u0393\u2081 : Type u_4} [inst_4 : Field \u03a9] [inst_5 : Algebra K \u03a9]\n        [IsAlgClosed \u03a9] [inst_7 : LinearOrderedCommGroupWithZero \u0393\u2081] (u : Valuation \u03a9 \u0393\u2081),\n        v.IsEquiv (Valuation.comap (algebraMap K \u03a9) u) \u2192\n          (\u2200 (\u03b1 : \u03a9), IsAlgebraic K \u03b1 \u2192 \u2203 b, \u2200 (a : K), u (\u03b1 - (algebraMap K \u03a9) b) \u2264 u (\u03b1 - (algebraMap K \u03a9) a)) \u2192\n            \u2200 (f : Polynomial K),\n              0 < f.natDegree \u2192\n                \u2200 (b : K),\n                  \u2203 b',\n                    W.valuation ((Polynomial.aeval t) f - (algebraMap K F) b') <\n                      W.valuation ((Polynomial.aeval t) f - (algebraMap K F) b)"
   },
   "Singularity.ImmediateOver.isGLB_iff": {
    "axioms": [
@@ -39608,6 +39887,28 @@
    "line": 362,
    "type": "\u2200 {K : Type u_1} {F : Type u_2} [inst : Field K] [inst_1 : Field F] [inst_2 : Algebra K F] {W : ValuationSubring F}\n  {t : F} {c : \u2115 \u2192 K},\n  Singularity.IsTranscendentalPseudoLimit W c t \u2192\n    \u2200 (f : Polynomial K),\n      0 < f.natDegree \u2192\n        \u2200 (r : W.ValueGroup),\n          (\u2203 b, W.valuation ((Polynomial.aeval t) f - (algebraMap K F) b) < r) \u2194\n            \u2203 a, Singularity.taylorMax W t f (W.valuation (t - (algebraMap K F) a)) < r"
   },
+  "Singularity.IsTranscendentalPseudoLimit.exists_valuation_sub_lt_iff_artinSchreier": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/T2DistanceKernel.lean",
+   "kind": "theorem",
+   "line": 281,
+   "type": "\u2200 {K : Type u_1} {F : Type u_2} [inst : Field K] [inst_1 : Field F] [inst_2 : Algebra K F] {p : \u2115} [Fact (Nat.Prime p)]\n  [CharP F p] {W : ValuationSubring F} {c : \u2115 \u2192 K} {\u03b8 g : F},\n  Singularity.IsTranscendentalPseudoLimit W c \u03b8 \u2192\n    \u03b8 ^ p - \u03b8 = g \u2192\n      (\u2200 (b : K), 1 < W.valuation (\u03b8 - (algebraMap K F) b)) \u2192\n        (\u2200 (a : K), \u2203 \u03b1, \u03b1 ^ p - \u03b1 = (algebraMap K F) a) \u2192\n          \u2200 (s : W.ValueGroup),\n            (\u2203 a, W.valuation (g - (algebraMap K F) a) < s) \u2194 \u2203 b, W.valuation (\u03b8 - (algebraMap K F) b) ^ p < s"
+  },
+  "Singularity.IsTranscendentalPseudoLimit.exists_valuation_sub_lt_of_isAlgebraic": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/T2DistanceKernel.lean",
+   "kind": "theorem",
+   "line": 107,
+   "type": "\u2200 {K : Type u_1} {F : Type u_2} [inst : Field K] [inst_1 : Field F] [inst_2 : Algebra K F] {W : ValuationSubring F}\n  {t : F} {c : \u2115 \u2192 K},\n  Singularity.IsTranscendentalPseudoLimit W c t \u2192\n    \u2200 {\u03b1 : F}, IsAlgebraic K \u03b1 \u2192 \u2203 n, W.valuation (t - (algebraMap K F) (c n)) < W.valuation (t - \u03b1)"
+  },
   "Singularity.IsTranscendentalPseudoLimit.exists_valuation_sub_lt_of_isGLB": {
    "axioms": [
     "Classical.choice",
@@ -39640,6 +39941,17 @@
    "kind": "theorem",
    "line": 381,
    "type": "\u2200 {K : Type u_1} {F : Type u_2} [inst : Field K] [inst_1 : Field F] [inst_2 : Algebra K F] {W : ValuationSubring F}\n  {t : F} {c : \u2115 \u2192 K},\n  Singularity.IsTranscendentalPseudoLimit W c t \u2192\n    \u2200 (f : Polynomial K),\n      0 < f.natDegree \u2192\n        \u2200 (b : K),\n          \u2203 b',\n            W.valuation ((Polynomial.aeval t) f - (algebraMap K F) b') <\n              W.valuation ((Polynomial.aeval t) f - (algebraMap K F) b)"
+  },
+  "Singularity.IsTranscendentalPseudoLimit.exists_valuation_sub_lt_valuation_sub_of_isAlgebraic": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/T2DistanceKernel.lean",
+   "kind": "theorem",
+   "line": 124,
+   "type": "\u2200 {K : Type u_1} {F : Type u_2} [inst : Field K] [inst_1 : Field F] [inst_2 : Algebra K F] {W : ValuationSubring F}\n  {t : F} {c : \u2115 \u2192 K},\n  Singularity.IsTranscendentalPseudoLimit W c t \u2192\n    \u2200 {\u03b1 : F}, IsAlgebraic K \u03b1 \u2192 \u2203 b, W.valuation (t - (algebraMap K F) b) < W.valuation (t - \u03b1)"
   },
   "Singularity.IsTranscendentalPseudoLimit.one_le_endpointWeight_of_isGLB": {
    "axioms": [
@@ -39783,6 +40095,226 @@
    "kind": "def",
    "line": 156,
    "type": "{E : Type u_2} \u2192\n  {F : Type u_3} \u2192 [inst : Field E] \u2192 [inst_1 : Field F] \u2192 [Algebra E F] \u2192 ValuationSubring F \u2192 (\u2115 \u2192 E) \u2192 Prop"
+  },
+  "Singularity.IsUnionBasePair": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/T2UnionBase.lean",
+   "kind": "inductive",
+   "line": 226,
+   "type": "{M : Type u_1} \u2192 [inst : AddCommGroup M] \u2192 {\u03b9 : Type u_2} \u2192 [Fintype \u03b9] \u2192 \u2115 \u2192 (\u03b9 \u2192 M) \u2192 AddSubgroup M \u2192 Prop"
+  },
+  "Singularity.IsUnionBasePair.bijective_quotientPowNsmulMap": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/T2UnionBase.lean",
+   "kind": "theorem",
+   "line": 307,
+   "type": "\u2200 {M : Type u_1} [inst : AddCommGroup M] {\u03b9 : Type u_2} [inst_1 : Fintype \u03b9] {p : \u2115} {\u03b3 : \u03b9 \u2192 M} {G : AddSubgroup M}\n  (h : Singularity.IsUnionBasePair p \u03b3 G) (E : \u2115), Function.Bijective \u21d1(Singularity.quotientPowNsmulMap p E \u22ef)"
+  },
+  "Singularity.IsUnionBasePair.card_quotient_pow": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/T2UnionBase.lean",
+   "kind": "theorem",
+   "line": 312,
+   "type": "\u2200 {M : Type u_1} [inst : AddCommGroup M] {\u03b9 : Type u_2} [inst_1 : Fintype \u03b9] {p : \u2115} {\u03b3 : \u03b9 \u2192 M} {G : AddSubgroup M},\n  Singularity.IsUnionBasePair p \u03b3 G \u2192\n    p \u2260 0 \u2192 \u2200 (E : \u2115), Nat.card (\u21a5G \u29f8 (nsmulAddMonoidHom (p ^ E)).range) = p ^ (E * Fintype.card \u03b9)"
+  },
+  "Singularity.IsUnionBasePair.comap_nsmul": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/T2UnionBase.lean",
+   "kind": "theorem",
+   "line": 461,
+   "type": "\u2200 {\u03b9 : Type u_2} [inst : Fintype \u03b9] {p : \u2115} {M : Type u_3} [inst_1 : AddCommGroup M] [inst_2 : Module \u211a M]\n  {G : AddSubgroup M} {\u03b3 : \u03b9 \u2192 M},\n  Singularity.IsUnionBasePair p \u03b3 G \u2192\n    \u2200 {n : \u2115}, n \u2260 0 \u2192 Singularity.IsUnionBasePair p (fun i => (\u2191n)\u207b\u00b9 \u2022 \u03b3 i) (AddSubgroup.comap (nsmulAddMonoidHom n) G)"
+  },
+  "Singularity.IsUnionBasePair.comap_pow_eq_sup": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/T2UnionBase.lean",
+   "kind": "theorem",
+   "line": 336,
+   "type": "\u2200 {M : Type u_1} [inst : AddCommGroup M] {\u03b9 : Type u_2} [inst_1 : Fintype \u03b9] {p : \u2115} {\u03b3 : \u03b9 \u2192 M} {G : AddSubgroup M},\n  Singularity.IsUnionBasePair p \u03b3 G \u2192\n    \u2200 (E : \u2115),\n      AddSubgroup.comap (nsmulAddMonoidHom (p ^ E)) G =\n        AddSubgroup.comap (nsmulAddMonoidHom (p ^ E)) (Singularity.UnionBase.lattice \u03b3) \u2294 G"
+  },
+  "Singularity.IsUnionBasePair.comap_pow_inf_eq": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/T2UnionBase.lean",
+   "kind": "theorem",
+   "line": 354,
+   "type": "\u2200 {M : Type u_1} [inst : AddCommGroup M] {\u03b9 : Type u_2} [inst_1 : Fintype \u03b9] {p : \u2115} {\u03b3 : \u03b9 \u2192 M} {G : AddSubgroup M},\n  Singularity.IsUnionBasePair p \u03b3 G \u2192\n    \u2200 (E : \u2115),\n      AddSubgroup.comap (nsmulAddMonoidHom (p ^ E)) (Singularity.UnionBase.lattice \u03b3) \u2293 G =\n        Singularity.UnionBase.lattice \u03b3"
+  },
+  "Singularity.IsUnionBasePair.eq_of_pow_nsmul_eq": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/T2UnionBase.lean",
+   "kind": "theorem",
+   "line": 427,
+   "type": "\u2200 {M : Type u_1} [inst : AddCommGroup M] {p : \u2115} {G : AddSubgroup M} [HasUniqueDiv M],\n  Nat.Prime p \u2192\n    \u2200 {n n' : \u2115} {\u03b4 \u03b4' : M},\n      \u03b4 \u2208 G \u2192\n        \u03b4' \u2208 G \u2192\n          \u03b4 \u2209 AddSubgroup.map (nsmulAddMonoidHom p) G \u2192\n            \u03b4' \u2209 AddSubgroup.map (nsmulAddMonoidHom p) G \u2192 p ^ n \u2022 \u03b4 = p ^ n' \u2022 \u03b4' \u2192 n = n' \u2227 \u03b4 = \u03b4'"
+  },
+  "Singularity.IsUnionBasePair.eq_sup_pow": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/T2UnionBase.lean",
+   "kind": "theorem",
+   "line": 297,
+   "type": "\u2200 {M : Type u_1} [inst : AddCommGroup M] {\u03b9 : Type u_2} [inst_1 : Fintype \u03b9] {p : \u2115} {\u03b3 : \u03b9 \u2192 M} {G : AddSubgroup M},\n  Singularity.IsUnionBasePair p \u03b3 G \u2192\n    \u2200 (E : \u2115), G = Singularity.UnionBase.lattice \u03b3 \u2294 AddSubgroup.map (nsmulAddMonoidHom (p ^ E)) G"
+  },
+  "Singularity.IsUnionBasePair.eq_zero_of_forall_mem_pow": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/T2UnionBase.lean",
+   "kind": "theorem",
+   "line": 385,
+   "type": "\u2200 {M : Type u_1} [inst : AddCommGroup M] {\u03b9 : Type u_2} [inst_1 : Fintype \u03b9] {p : \u2115} {\u03b3 : \u03b9 \u2192 M} {G : AddSubgroup M}\n  [HasUniqueDiv M],\n  Singularity.IsUnionBasePair p \u03b3 G \u2192\n    Nat.Prime p \u2192 \u2200 {x : M}, (\u2200 (n : \u2115), x \u2208 AddSubgroup.map (nsmulAddMonoidHom (p ^ n)) G) \u2192 x = 0"
+  },
+  "Singularity.IsUnionBasePair.eq_zero_of_forall_mem_pow_lattice": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/T2UnionBase.lean",
+   "kind": "theorem",
+   "line": 360,
+   "type": "\u2200 {M : Type u_1} [inst : AddCommGroup M] {\u03b9 : Type u_2} [inst_1 : Fintype \u03b9] {p : \u2115} {\u03b3 : \u03b9 \u2192 M} {G : AddSubgroup M},\n  Singularity.IsUnionBasePair p \u03b3 G \u2192\n    2 \u2264 p \u2192\n      \u2200 {x : M}, (\u2200 (n : \u2115), x \u2208 AddSubgroup.map (nsmulAddMonoidHom (p ^ n)) (Singularity.UnionBase.lattice \u03b3)) \u2192 x = 0"
+  },
+  "Singularity.IsUnionBasePair.exists_eq_pow_nsmul": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/T2UnionBase.lean",
+   "kind": "theorem",
+   "line": 401,
+   "type": "\u2200 {M : Type u_1} [inst : AddCommGroup M] {\u03b9 : Type u_2} [inst_1 : Fintype \u03b9] {p : \u2115} {\u03b3 : \u03b9 \u2192 M} {G : AddSubgroup M}\n  [HasUniqueDiv M],\n  Singularity.IsUnionBasePair p \u03b3 G \u2192\n    Nat.Prime p \u2192 \u2200 {\u03b5 : M}, \u03b5 \u2208 G \u2192 \u03b5 \u2260 0 \u2192 \u2203 n, \u2203 \u03b4 \u2208 G, \u03b4 \u2209 AddSubgroup.map (nsmulAddMonoidHom p) G \u2227 \u03b5 = p ^ n \u2022 \u03b4"
+  },
+  "Singularity.IsUnionBasePair.inf_pow_eq": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/T2UnionBase.lean",
+   "kind": "theorem",
+   "line": 302,
+   "type": "\u2200 {M : Type u_1} [inst : AddCommGroup M] {\u03b9 : Type u_2} [inst_1 : Fintype \u03b9] {p : \u2115} {\u03b3 : \u03b9 \u2192 M} {G : AddSubgroup M},\n  Singularity.IsUnionBasePair p \u03b3 G \u2192\n    \u2200 (E : \u2115),\n      Singularity.UnionBase.lattice \u03b3 \u2293 AddSubgroup.map (nsmulAddMonoidHom (p ^ E)) G =\n        AddSubgroup.map (nsmulAddMonoidHom (p ^ E)) (Singularity.UnionBase.lattice \u03b3)"
+  },
+  "Singularity.IsUnionBasePair.inf_pow_eq_of_le": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/T2UnionBase.lean",
+   "kind": "theorem",
+   "line": 330,
+   "type": "\u2200 {M : Type u_1} [inst : AddCommGroup M] {\u03b9 : Type u_2} [inst_1 : Fintype \u03b9] {p : \u2115} {\u03b3 : \u03b9 \u2192 M} {G : AddSubgroup M},\n  Singularity.IsUnionBasePair p \u03b3 G \u2192\n    \u2200 {G\u2081 : AddSubgroup M},\n      Singularity.UnionBase.lattice \u03b3 \u2264 G\u2081 \u2192\n        G\u2081 \u2264 G \u2192\n          \u2200 (E : \u2115), G\u2081 \u2293 AddSubgroup.map (nsmulAddMonoidHom (p ^ E)) G = AddSubgroup.map (nsmulAddMonoidHom (p ^ E)) G\u2081"
+  },
+  "Singularity.IsUnionBasePair.lattice_le": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/T2UnionBase.lean",
+   "kind": "theorem",
+   "line": 293,
+   "type": "\u2200 {M : Type u_1} [inst : AddCommGroup M] {\u03b9 : Type u_2} [inst_1 : Fintype \u03b9] {p : \u2115} {\u03b3 : \u03b9 \u2192 M} {G : AddSubgroup M},\n  Singularity.IsUnionBasePair p \u03b3 G \u2192 Singularity.UnionBase.lattice \u03b3 \u2264 G"
+  },
+  "Singularity.IsUnionBasePair.linearIndependent": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/T2UnionBase.lean",
+   "kind": "theorem",
+   "line": 229,
+   "type": "\u2200 {M : Type u_1} [inst : AddCommGroup M] {\u03b9 : Type u_2} [inst_1 : Fintype \u03b9] {p : \u2115} {\u03b3 : \u03b9 \u2192 M} {G : AddSubgroup M},\n  Singularity.IsUnionBasePair p \u03b3 G \u2192 LinearIndependent \u2124 \u03b3"
+  },
+  "Singularity.IsUnionBasePair.mem": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/T2UnionBase.lean",
+   "kind": "theorem",
+   "line": 230,
+   "type": "\u2200 {M : Type u_1} [inst : AddCommGroup M] {\u03b9 : Type u_2} [inst_1 : Fintype \u03b9] {p : \u2115} {\u03b3 : \u03b9 \u2192 M} {G : AddSubgroup M},\n  Singularity.IsUnionBasePair p \u03b3 G \u2192 \u2200 (i : \u03b9), \u03b3 i \u2208 G"
+  },
+  "Singularity.IsUnionBasePair.of_le": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/T2UnionBase.lean",
+   "kind": "theorem",
+   "line": 319,
+   "type": "\u2200 {M : Type u_1} [inst : AddCommGroup M] {\u03b9 : Type u_2} [inst_1 : Fintype \u03b9] {p : \u2115} {\u03b3 : \u03b9 \u2192 M} {G : AddSubgroup M},\n  Singularity.IsUnionBasePair p \u03b3 G \u2192\n    \u2200 {G\u2081 : AddSubgroup M}, Singularity.UnionBase.lattice \u03b3 \u2264 G\u2081 \u2192 G\u2081 \u2264 G \u2192 Singularity.IsUnionBasePair p \u03b3 G\u2081"
+  },
+  "Singularity.IsUnionBasePair.primeToP": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/T2UnionBase.lean",
+   "kind": "theorem",
+   "line": 231,
+   "type": "\u2200 {M : Type u_1} [inst : AddCommGroup M] {\u03b9 : Type u_2} [inst_1 : Fintype \u03b9] {p : \u2115} {\u03b3 : \u03b9 \u2192 M} {G : AddSubgroup M},\n  Singularity.IsUnionBasePair p \u03b3 G \u2192 Singularity.PrimeToPDenominators p (Singularity.UnionBase.lattice \u03b3) G"
+  },
+  "Singularity.IsUnionBasePair.primeToP_of_le": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/T2UnionBase.lean",
+   "kind": "theorem",
+   "line": 324,
+   "type": "\u2200 {M : Type u_1} [inst : AddCommGroup M] {\u03b9 : Type u_2} [inst_1 : Fintype \u03b9] {p : \u2115} {\u03b3 : \u03b9 \u2192 M} {G : AddSubgroup M},\n  Singularity.IsUnionBasePair p \u03b3 G \u2192\n    \u2200 {G\u2081 : AddSubgroup M}, Singularity.UnionBase.lattice \u03b3 \u2264 G\u2081 \u2192 Singularity.PrimeToPDenominators p G\u2081 G"
+  },
+  "Singularity.IsUnionBasePair.sup_zmultiples": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/T2UnionBase.lean",
+   "kind": "theorem",
+   "line": 449,
+   "type": "\u2200 {M : Type u_1} [inst : AddCommGroup M] {\u03b9 : Type u_2} [inst_1 : Fintype \u03b9] {p : \u2115} {\u03b3 : \u03b9 \u2192 M} {G : AddSubgroup M},\n  Singularity.IsUnionBasePair p \u03b3 G \u2192\n    \u2200 {lam : M} {d : \u2115}, d.Coprime p \u2192 d \u2022 lam \u2208 G \u2192 Singularity.IsUnionBasePair p \u03b3 (G \u2294 AddSubgroup.zmultiples lam)"
   },
   "Singularity.IsUniqueMinimizer": {
    "axioms": [
@@ -58581,6 +59113,292 @@
    "line": 330,
    "type": "\u2200 {\u03a9 : Type u_1} [inst : Field \u03a9] {W : ValuationSubring \u03a9} {r : \u2115} {z : Fin r \u2192 \u03a9},\n  Singularity.T1DescentAssembly.HasFreeValues W z \u2192\n    (\u2200 (i : Fin r), z i \u2260 0) \u2192\n      \u2200 {q : \u2115},\n        q \u2260 0 \u2192\n          \u2200 {y : Fin r \u2192 \u03a9},\n            (\u2200 (i : Fin r), y i ^ q = z i) \u2192\n              \u2200 {c c' : \u03a9} {m m' : Fin r \u2192 \u2124},\n                W.valuation c = W.valuation (Singularity.laurentMonomial z m) \u2192\n                  W.valuation c' = W.valuation (Singularity.laurentMonomial z m') \u2192\n                    \u2200 {a b : Fin r \u2192 Fin q},\n                      a \u2260 b \u2192 W.valuation (c * \u220f i, y i ^ \u2191(a i)) \u2260 W.valuation (c' * \u220f i, y i ^ \u2191(b i))"
   },
+  "Singularity.T1DominanceInputs.algebraicIndependent_of_hasFreeValues": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/T1DominanceInputs.lean",
+   "kind": "theorem",
+   "line": 85,
+   "type": "\u2200 {k : Type u_1} {\u03a9 : Type u_2} [inst : Field k] [inst_1 : Field \u03a9] [inst_2 : Algebra k \u03a9] {W : ValuationSubring \u03a9}\n  {r : \u2115},\n  (\u2200 (c : k), c \u2260 0 \u2192 W.valuation ((algebraMap k \u03a9) c) = 1) \u2192\n    \u2200 {y : Fin r \u2192 \u03a9},\n      (\u2200 (i : Fin r), y i \u2260 0) \u2192 Singularity.T1DescentAssembly.HasFreeValues W y \u2192 AlgebraicIndependent k y"
+  },
+  "Singularity.T1DominanceInputs.algebraicIndependent_of_isCoordinate": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/T1DominanceInputs.lean",
+   "kind": "theorem",
+   "line": 80,
+   "type": "\u2200 {k : Type u_1} {\u03a9 : Type u_2} [inst : Field k] [inst_1 : Field \u03a9] [inst_2 : Algebra k \u03a9] {W : ValuationSubring \u03a9}\n  {r : \u2115} {z : Fin r \u2192 \u03a9} {L : IntermediateField k \u03a9} {\u03b8\u2080 : \u03a9},\n  Singularity.T1DescentAssembly.IsCoordinate k W z L \u03b8\u2080 \u2192 AlgebraicIndependent k z"
+  },
+  "Singularity.T1DominanceInputs.archimedeanValues_holds": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/T1DominanceInputs.lean",
+   "kind": "theorem",
+   "line": 66,
+   "type": "\u2200 (p r : \u2115), Singularity.T1DominanceAtValue.ArchimedeanValues p r"
+  },
+  "Singularity.T1DominanceInputs.baseValues_holds": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/T1DominanceInputs.lean",
+   "kind": "theorem",
+   "line": 161,
+   "type": "\u2200 (p r : \u2115), Singularity.T1DominanceAtValue.BaseValues p r"
+  },
+  "Singularity.T1DominanceInputs.dominanceAtValue_of_tieValue": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/T1DominanceInputs.lean",
+   "kind": "theorem",
+   "line": 380,
+   "type": "\u2200 {p r : \u2115}, Singularity.T1DominanceAtValue.TieValue p r \u2192 Singularity.T1DefectStep.DominanceAtValue p r"
+  },
+  "Singularity.T1DominanceInputs.exists_valuation_div_sub_aeval_lt_one": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/T1DominanceInputs.lean",
+   "kind": "theorem",
+   "line": 259,
+   "type": "\u2200 {\u03a9 : Type u_1} [inst : Field \u03a9] {W : ValuationSubring \u03a9} [MulArchimedean W.ValueGroup] {B : Type u_2}\n  [inst_2 : Field B] [inst_3 : Algebra B \u03a9] (\u03b8\u2080 : \u03a9) (P Q : Polynomial B) (d : B),\n  W.valuation ((algebraMap B \u03a9) d - (Polynomial.aeval \u03b8\u2080) Q) < W.valuation ((algebraMap B \u03a9) d) \u2192\n    \u2203 g, W.valuation ((Polynomial.aeval \u03b8\u2080) P / (Polynomial.aeval \u03b8\u2080) Q - (Polynomial.aeval \u03b8\u2080) g) < 1"
+  },
+  "Singularity.T1DominanceInputs.exists_valuation_eq_laurentMonomial_of_mem_adjoin": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/T1DominanceInputs.lean",
+   "kind": "theorem",
+   "line": 98,
+   "type": "\u2200 {k : Type u_1} {\u03a9 : Type u_2} [inst : Field k] [inst_1 : Field \u03a9] [inst_2 : Algebra k \u03a9] {W : ValuationSubring \u03a9}\n  {r : \u2115},\n  (\u2200 (c : k), c \u2260 0 \u2192 W.valuation ((algebraMap k \u03a9) c) = 1) \u2192\n    \u2200 {z : Fin r \u2192 \u03a9},\n      (\u2200 (i : Fin r), z i \u2260 0) \u2192\n        Singularity.T1DescentAssembly.HasFreeValues W z \u2192\n          \u2200 {c : \u03a9},\n            c \u2208 IntermediateField.adjoin k (Set.range z) \u2192\n              c \u2260 0 \u2192 \u2203 m, W.valuation c = W.valuation (Singularity.laurentMonomial z m)"
+  },
+  "Singularity.T1DominanceInputs.henselization_adjoin_eq_sup": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/T1DominanceInputs.lean",
+   "kind": "theorem",
+   "line": 115,
+   "type": "\u2200 {k : Type u_1} {\u03a9 : Type u_2} [inst : Field k] [inst_1 : Field \u03a9] [inst_2 : Algebra k \u03a9] {W : ValuationSubring \u03a9}\n  {r : \u2115} [IsAlgClosed \u03a9] {z y : Fin r \u2192 \u03a9} {q : \u2115},\n  0 < q \u2192\n    (\u2200 (i : Fin r), y i ^ q = z i) \u2192\n      Singularity.henselization W.valuation (IntermediateField.adjoin k (Set.range y)) =\n        Singularity.henselization W.valuation (IntermediateField.adjoin k (Set.range z)) \u2294\n          IntermediateField.adjoin k (Set.range y)"
+  },
+  "Singularity.T1DominanceInputs.isTranscendentalPseudoLimit_of_comap": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/T1DominanceInputs.lean",
+   "kind": "theorem",
+   "line": 183,
+   "type": "\u2200 {\u03a9 : Type u_1} [inst : Field \u03a9] {W : ValuationSubring \u03a9} {K : Type u_2} {M : Type u_3} [inst_1 : Field K]\n  [inst_2 : Field M] [inst_3 : Algebra K M] [inst_4 : Algebra M \u03a9] [inst_5 : Algebra K \u03a9] [IsScalarTower K M \u03a9]\n  {c : \u2115 \u2192 K} {t : M},\n  Singularity.IsTranscendentalPseudoLimit (W.comap (algebraMap M \u03a9)) c t \u2192\n    Singularity.IsTranscendentalPseudoLimit W c ((algebraMap M \u03a9) t)"
+  },
+  "Singularity.T1DominanceInputs.mulArchimedean_of_units": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/T1DominanceInputs.lean",
+   "kind": "theorem",
+   "line": 53,
+   "type": "\u2200 {G : Type u_1} [inst : LinearOrderedCommGroupWithZero G] [MulArchimedean G\u02e3], MulArchimedean G"
+  },
+  "Singularity.T1DominanceInputs.polynomialRepresentative_holds": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/T1DominanceInputs.lean",
+   "kind": "theorem",
+   "line": 307,
+   "type": "\u2200 (p r : \u2115), Singularity.T1DominanceAtValue.PolynomialRepresentative p r"
+  },
+  "Singularity.T1DominanceInputs.rootFieldMaximal_holds": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/T1DominanceInputs.lean",
+   "kind": "theorem",
+   "line": 146,
+   "type": "\u2200 (p r : \u2115), Singularity.T1DominanceAtValue.RootFieldMaximal p r"
+  },
+  "Singularity.T1DominanceInputs.transcendentalLimit_holds": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/T1DominanceInputs.lean",
+   "kind": "theorem",
+   "line": 202,
+   "type": "\u2200 (p r : \u2115), Singularity.T1DominanceAtValue.TranscendentalLimit p r"
+  },
+  "Singularity.T1DominanceOffValue.BaseAlgebraicallyMaximal": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/T1DominanceOffValue.lean",
+   "kind": "def",
+   "line": 408,
+   "type": "\u2115 \u2192 \u2115 \u2192 Prop"
+  },
+  "Singularity.T1DominanceOffValue.CaseOneDichotomy": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/T1DominanceOffValue.lean",
+   "kind": "def",
+   "line": 416,
+   "type": "\u2115 \u2192 \u2115 \u2192 Prop"
+  },
+  "Singularity.T1DominanceOffValue.CaseTwoOffValue": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/T1DominanceOffValue.lean",
+   "kind": "def",
+   "line": 441,
+   "type": "\u2115 \u2192 \u2115 \u2192 Prop"
+  },
+  "Singularity.T1DominanceOffValue.aeval_mem_of_isCoordinate": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/T1DominanceOffValue.lean",
+   "kind": "theorem",
+   "line": 154,
+   "type": "\u2200 {k : Type u_1} {\u03a9 : Type u_2} [inst : Field k] [inst_1 : Field \u03a9] [IsAlgClosed \u03a9] [inst_3 : Algebra k \u03a9]\n  {W : ValuationSubring \u03a9} {n : \u2115} {z : Fin n \u2192 \u03a9} {L : IntermediateField k \u03a9} {\u03b8\u2080 : \u03a9},\n  Singularity.T1DescentAssembly.IsCoordinate k W z L \u03b8\u2080 \u2192\n    \u2200 (q : Polynomial \u21a5(Singularity.henselization W.valuation (IntermediateField.adjoin k (Set.range z)))),\n      (Polynomial.aeval \u03b8\u2080) q \u2208 L"
+  },
+  "Singularity.T1DominanceOffValue.dominanceOffValue_of_cases": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/T1DominanceOffValue.lean",
+   "kind": "theorem",
+   "line": 470,
+   "type": "\u2200 {p r : \u2115},\n  Singularity.T1DominanceOffValue.BaseAlgebraicallyMaximal p r \u2192\n    Singularity.T1DominanceOffValue.CaseOneDichotomy p r \u2192\n      Singularity.T1DominanceOffValue.CaseTwoOffValue p r \u2192 Singularity.T1DefectStep.DominanceOffValue p r"
+  },
+  "Singularity.T1DominanceOffValue.exists_dominant_of_caseOne": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/T1DominanceOffValue.lean",
+   "kind": "theorem",
+   "line": 335,
+   "type": "\u2200 {k : Type u_1} {\u03a9 : Type u_2} [inst : Field k] [inst_1 : Field \u03a9] [IsAlgClosed \u03a9] [inst_3 : Algebra k \u03a9]\n  {W : ValuationSubring \u03a9} {n : \u2115} {z : Fin n \u2192 \u03a9} {L : IntermediateField k \u03a9} {\u03b8\u2080 \u03b8 : \u03a9} {p : \u2115} [CharP k p],\n  Singularity.IsAlgebraicallyMaximalIn\n      (\u21a5(Singularity.henselization W.valuation (IntermediateField.adjoin k (Set.range z)))) W.valuation \u2192\n    Singularity.T1DescentAssembly.IsCoordinate k W z L \u03b8\u2080 \u2192\n      Singularity.T1DescentAssembly.IsDefectStep p k W L \u03b8 \u2192\n        (\u2200 y\u2080 \u2208 Singularity.henselization W.valuation (IntermediateField.adjoin k (Set.range z)),\n            y\u2080 \u2260 0 \u2192\n              \u00acIsGLB\n                  (Set.range fun b =>\n                    W.valuation\n                      (\u03b8\u2080 -\n                        (algebraMap\n                            (\u21a5(Singularity.henselization W.valuation (IntermediateField.adjoin k (Set.range z)))) \u03a9)\n                          b))\n                  (W.valuation y\u2080)) \u2192\n          (\u2200 (\u03d6 : \u03a9),\n              \u03d6 \u2260 0 \u2192\n                IsGLB\n                    (Set.range fun b =>\n                      W.valuation\n                        (\u03b8\u2080 -\n                          (algebraMap\n                              (\u21a5(Singularity.henselization W.valuation (IntermediateField.adjoin k (Set.range z)))) \u03a9)\n                            b))\n                    (W.valuation \u03d6) \u2192\n                  \u2200 c \u2208 L,\n                    \u2200\n                      (g :\n                        Polynomial \u21a5(Singularity.henselization W.valuation (IntermediateField.adjoin k (Set.range z)))),\n                      (Polynomial.aeval \u03b8\u2080) g = (\u03b8 - c) ^ p - (\u03b8 - c) \u2192\n                        (\u2200 j \u2208 Finset.Icc 1 g.natDegree,\n                            W.valuation ((Polynomial.aeval \u03b8\u2080) ((Polynomial.hasseDeriv j) g)) * W.valuation \u03d6 ^ j \u2264 1) \u2192\n                          W.valuation ((Polynomial.aeval \u03b8\u2080) ((Polynomial.hasseDeriv 1) g)) * W.valuation \u03d6 < 1 \u2192\n                            (\u2203 j \u2208 Finset.Icc 2 g.natDegree,\n                                W.valuation ((Polynomial.aeval \u03b8\u2080) ((Polynomial.hasseDeriv j) g)) * W.valuation \u03d6 ^ j =\n                                  1) \u2192\n                              False) \u2192\n            (\u2203 c \u2208 L,\n                \u2203 g,\n                  (Polynomial.aeval \u03b8\u2080) g = (\u03b8 - c) ^ p - (\u03b8 - c) \u2227\n                    (((Polynomial.aeval \u03b8\u2080) ((Polynomial.hasseDeriv 1) g) \u2260 0 \u2227\n                        \u2203 a,\n                          \u2200 j \u2208 Finset.Icc 2 g.natDegree,\n                            W.valuation ((Polynomial.aeval \u03b8\u2080) ((Polynomial.hasseDeriv j) g)) *\n                                W.valuation (\u03b8\u2080 - \u2191a) ^ (j - 1) <\n                              W.valuation ((Polynomial.aeval \u03b8\u2080) ((Polynomial.hasseDeriv 1) g))) \u2228\n                      \u2200 (x : W.ValueGroup),\n                        1 < x \u2192\n                          \u2203 a,\n                            \u2200 j \u2208 Finset.Icc 1 g.natDegree,\n                              W.valuation ((Polynomial.aeval \u03b8\u2080) ((Polynomial.hasseDeriv j) g)) *\n                                  W.valuation\n                                      (\u03b8\u2080 -\n                                        (algebraMap\n                                            (\u21a5(Singularity.henselization W.valuation\n                                                (IntermediateField.adjoin k (Set.range z))))\n                                            \u03a9)\n                                          a) ^\n                                    j <\n                                x)) \u2192\n              \u2203 c \u2208 L,\n                \u2203 g,\n                  (Polynomial.aeval \u03b8\u2080) g = (\u03b8 - c) ^ p - (\u03b8 - c) \u2227\n                    (Polynomial.aeval \u03b8\u2080) ((Polynomial.hasseDeriv 1) g) \u2260 0 \u2227\n                      \u2203 a,\n                        \u2200 j \u2208 Finset.Icc 2 g.natDegree,\n                          W.valuation ((Polynomial.aeval \u03b8\u2080) ((Polynomial.hasseDeriv j) g)) *\n                              W.valuation (\u03b8\u2080 - \u2191a) ^ (j - 1) <\n                            W.valuation ((Polynomial.aeval \u03b8\u2080) ((Polynomial.hasseDeriv 1) g))"
+  },
+  "Singularity.T1DominanceOffValue.exists_dominant_of_not_isGLB": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/T1DominanceOffValue.lean",
+   "kind": "theorem",
+   "line": 375,
+   "type": "\u2200 {k : Type u_1} {\u03a9 : Type u_2} [inst : Field k] [inst_1 : Field \u03a9] [IsAlgClosed \u03a9] [inst_3 : Algebra k \u03a9]\n  {W : ValuationSubring \u03a9} {n : \u2115} {z : Fin n \u2192 \u03a9} {L : IntermediateField k \u03a9} {\u03b8\u2080 \u03b8 : \u03a9} {p : \u2115} [CharP k p],\n  Singularity.IsAlgebraicallyMaximalIn\n      (\u21a5(Singularity.henselization W.valuation (IntermediateField.adjoin k (Set.range z)))) W.valuation \u2192\n    Singularity.T1DescentAssembly.IsCoordinate k W z L \u03b8\u2080 \u2192\n      Singularity.T1DescentAssembly.IsDefectStep p k W L \u03b8 \u2192\n        (\u2200 (\u2113 : W.ValueGroup),\n            \u00acIsGLB\n                (Set.range fun b =>\n                  W.valuation\n                    (\u03b8\u2080 -\n                      (algebraMap (\u21a5(Singularity.henselization W.valuation (IntermediateField.adjoin k (Set.range z))))\n                          \u03a9)\n                        b))\n                \u2113) \u2192\n          (\u2203 c \u2208 L,\n              \u2203 g,\n                (Polynomial.aeval \u03b8\u2080) g = (\u03b8 - c) ^ p - (\u03b8 - c) \u2227\n                  (((Polynomial.aeval \u03b8\u2080) ((Polynomial.hasseDeriv 1) g) \u2260 0 \u2227\n                      \u2203 a,\n                        \u2200 j \u2208 Finset.Icc 2 g.natDegree,\n                          W.valuation ((Polynomial.aeval \u03b8\u2080) ((Polynomial.hasseDeriv j) g)) *\n                              W.valuation (\u03b8\u2080 - \u2191a) ^ (j - 1) <\n                            W.valuation ((Polynomial.aeval \u03b8\u2080) ((Polynomial.hasseDeriv 1) g))) \u2228\n                    \u2200 (x : W.ValueGroup),\n                      1 < x \u2192\n                        \u2203 a,\n                          \u2200 j \u2208 Finset.Icc 1 g.natDegree,\n                            W.valuation ((Polynomial.aeval \u03b8\u2080) ((Polynomial.hasseDeriv j) g)) *\n                                W.valuation\n                                    (\u03b8\u2080 -\n                                      (algebraMap\n                                          (\u21a5(Singularity.henselization W.valuation\n                                              (IntermediateField.adjoin k (Set.range z))))\n                                          \u03a9)\n                                        a) ^\n                                  j <\n                              x)) \u2192\n            \u2203 c \u2208 L,\n              \u2203 g,\n                (Polynomial.aeval \u03b8\u2080) g = (\u03b8 - c) ^ p - (\u03b8 - c) \u2227\n                  (Polynomial.aeval \u03b8\u2080) ((Polynomial.hasseDeriv 1) g) \u2260 0 \u2227\n                    \u2203 a,\n                      \u2200 j \u2208 Finset.Icc 2 g.natDegree,\n                        W.valuation ((Polynomial.aeval \u03b8\u2080) ((Polynomial.hasseDeriv j) g)) *\n                            W.valuation (\u03b8\u2080 - \u2191a) ^ (j - 1) <\n                          W.valuation ((Polynomial.aeval \u03b8\u2080) ((Polynomial.hasseDeriv 1) g))"
+  },
+  "Singularity.T1DominanceOffValue.exists_forall_lt_one": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/T1DominanceOffValue.lean",
+   "kind": "theorem",
+   "line": 92,
+   "type": "\u2200 {K : Type u_1} {\u03a9 : Type u_2} {\u0393\u2080 : Type u_3} [inst : Field K] [inst_1 : Field \u03a9] [inst_2 : Algebra K \u03a9]\n  [inst_3 : LinearOrderedCommGroupWithZero \u0393\u2080] (w : Valuation \u03a9 \u0393\u2080) {t : \u03a9} (g : Polynomial K) {s : Finset \u2115},\n  (\u2200 j \u2208 s, \u2203 a, w ((Polynomial.aeval t) ((Polynomial.hasseDeriv j) g)) * w (t - (algebraMap K \u03a9) a) ^ j < 1) \u2192\n    \u2203 a, \u2200 j \u2208 s, w ((Polynomial.aeval t) ((Polynomial.hasseDeriv j) g)) * w (t - (algebraMap K \u03a9) a) ^ j < 1"
+  },
+  "Singularity.T1DominanceOffValue.false_of_forall_lt": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/T1DominanceOffValue.lean",
+   "kind": "theorem",
+   "line": 237,
+   "type": "\u2200 {k : Type u_1} {\u03a9 : Type u_2} [inst : Field k] [inst_1 : Field \u03a9] [IsAlgClosed \u03a9] [inst_3 : Algebra k \u03a9]\n  {W : ValuationSubring \u03a9} {n : \u2115} {z : Fin n \u2192 \u03a9} {L : IntermediateField k \u03a9} {\u03b8\u2080 \u03b8 : \u03a9} {p : \u2115} [CharP k p],\n  Singularity.IsAlgebraicallyMaximalIn\n      (\u21a5(Singularity.henselization W.valuation (IntermediateField.adjoin k (Set.range z)))) W.valuation \u2192\n    Singularity.T1DescentAssembly.IsCoordinate k W z L \u03b8\u2080 \u2192\n      Singularity.T1DescentAssembly.IsDefectStep p k W L \u03b8 \u2192\n        (\u2200 y\u2080 \u2208 Singularity.henselization W.valuation (IntermediateField.adjoin k (Set.range z)),\n            y\u2080 \u2260 0 \u2192\n              \u00acIsGLB\n                  (Set.range fun b =>\n                    W.valuation\n                      (\u03b8\u2080 -\n                        (algebraMap\n                            (\u21a5(Singularity.henselization W.valuation (IntermediateField.adjoin k (Set.range z)))) \u03a9)\n                          b))\n                  (W.valuation y\u2080)) \u2192\n          (\u2200 (\u03d6 : \u03a9),\n              \u03d6 \u2260 0 \u2192\n                IsGLB\n                    (Set.range fun b =>\n                      W.valuation\n                        (\u03b8\u2080 -\n                          (algebraMap\n                              (\u21a5(Singularity.henselization W.valuation (IntermediateField.adjoin k (Set.range z)))) \u03a9)\n                            b))\n                    (W.valuation \u03d6) \u2192\n                  \u2200 c \u2208 L,\n                    \u2200\n                      (g :\n                        Polynomial \u21a5(Singularity.henselization W.valuation (IntermediateField.adjoin k (Set.range z)))),\n                      (Polynomial.aeval \u03b8\u2080) g = (\u03b8 - c) ^ p - (\u03b8 - c) \u2192\n                        (\u2200 j \u2208 Finset.Icc 1 g.natDegree,\n                            W.valuation ((Polynomial.aeval \u03b8\u2080) ((Polynomial.hasseDeriv j) g)) * W.valuation \u03d6 ^ j \u2264 1) \u2192\n                          W.valuation ((Polynomial.aeval \u03b8\u2080) ((Polynomial.hasseDeriv 1) g)) * W.valuation \u03d6 < 1 \u2192\n                            (\u2203 j \u2208 Finset.Icc 2 g.natDegree,\n                                W.valuation ((Polynomial.aeval \u03b8\u2080) ((Polynomial.hasseDeriv j) g)) * W.valuation \u03d6 ^ j =\n                                  1) \u2192\n                              False) \u2192\n            \u2200 {c : \u03a9},\n              c \u2208 L \u2192\n                \u2200 {g : Polynomial \u21a5(Singularity.henselization W.valuation (IntermediateField.adjoin k (Set.range z)))},\n                  (Polynomial.aeval \u03b8\u2080) g = (\u03b8 - c) ^ p - (\u03b8 - c) \u2192\n                    (\u2200 (x : W.ValueGroup),\n                        1 < x \u2192\n                          \u2203 a,\n                            \u2200 j \u2208 Finset.Icc 1 g.natDegree,\n                              W.valuation ((Polynomial.aeval \u03b8\u2080) ((Polynomial.hasseDeriv j) g)) *\n                                  W.valuation\n                                      (\u03b8\u2080 -\n                                        (algebraMap\n                                            (\u21a5(Singularity.henselization W.valuation\n                                                (IntermediateField.adjoin k (Set.range z))))\n                                            \u03a9)\n                                          a) ^\n                                    j <\n                                x) \u2192\n                      False"
+  },
+  "Singularity.T1DominanceOffValue.isGLB_of_forall_one_le": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/T1DominanceOffValue.lean",
+   "kind": "theorem",
+   "line": 104,
+   "type": "\u2200 {K : Type u_1} {\u03a9 : Type u_2} {\u0393\u2080 : Type u_3} [inst : Field K] [inst_1 : Field \u03a9] [inst_2 : Algebra K \u03a9]\n  [inst_3 : LinearOrderedCommGroupWithZero \u0393\u2080] (w : Valuation \u03a9 \u0393\u2080) {t : \u03a9} {j : \u2115},\n  j \u2260 0 \u2192\n    \u2200 {\u03b2 : \u0393\u2080} {\u03d6 : \u03a9},\n      w \u03d6 ^ j * \u03b2 = 1 \u2192\n        (\u2200 (a : K), 1 \u2264 \u03b2 * w (t - (algebraMap K \u03a9) a) ^ j) \u2192\n          (\u2200 (x : \u0393\u2080), 1 < x \u2192 \u2203 a, \u03b2 * w (t - (algebraMap K \u03a9) a) ^ j < x) \u2192\n            IsGLB (Set.range fun a => w (t - (algebraMap K \u03a9) a)) (w \u03d6)"
+  },
+  "Singularity.T1DominanceOffValue.mul_pow_le_one_of_isGLB": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/T1DominanceOffValue.lean",
+   "kind": "theorem",
+   "line": 137,
+   "type": "\u2200 {K : Type u_1} {\u03a9 : Type u_2} {\u0393\u2080 : Type u_3} [inst : Field K] [inst_1 : Field \u03a9] [inst_2 : Algebra K \u03a9]\n  [inst_3 : LinearOrderedCommGroupWithZero \u0393\u2080] (w : Valuation \u03a9 \u0393\u2080) {t : \u03a9} {\u2113 : \u0393\u2080},\n  IsGLB (Set.range fun a => w (t - (algebraMap K \u03a9) a)) \u2113 \u2192\n    \u2200 {\u03b2 : \u0393\u2080} {j : \u2115}, (\u2200 (x : \u0393\u2080), 1 < x \u2192 \u2203 a, \u03b2 * w (t - (algebraMap K \u03a9) a) ^ j < x) \u2192 \u03b2 * \u2113 ^ j \u2264 1"
+  },
+  "Singularity.T1DominanceOffValue.one_le_valuation_sub_of_isAlgebraicallyMaximalIn": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/T1DominanceOffValue.lean",
+   "kind": "theorem",
+   "line": 162,
+   "type": "\u2200 {k : Type u_1} {\u03a9 : Type u_2} [inst : Field k] [inst_1 : Field \u03a9] [IsAlgClosed \u03a9] [inst_3 : Algebra k \u03a9]\n  {W : ValuationSubring \u03a9} {n : \u2115} {z : Fin n \u2192 \u03a9} {L : IntermediateField k \u03a9} {\u03b8\u2080 \u03b8 : \u03a9} {p : \u2115} [CharP k p],\n  Singularity.IsAlgebraicallyMaximalIn\n      (\u21a5(Singularity.henselization W.valuation (IntermediateField.adjoin k (Set.range z)))) W.valuation \u2192\n    Singularity.T1DescentAssembly.IsCoordinate k W z L \u03b8\u2080 \u2192\n      Singularity.T1DescentAssembly.IsDefectStep p k W L \u03b8 \u2192\n        \u2200 {c : \u03a9},\n          c \u2208 L \u2192\n            \u2200 (b : \u21a5(Singularity.henselization W.valuation (IntermediateField.adjoin k (Set.range z)))),\n              1 \u2264\n                W.valuation\n                  ((\u03b8 - c) ^ p - (\u03b8 - c) -\n                    (algebraMap (\u21a5(Singularity.henselization W.valuation (IntermediateField.adjoin k (Set.range z)))) \u03a9)\n                      b)"
+  },
+  "Singularity.T1DominanceOffValue.valuation_aeval_sub_lt_one": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/T1DominanceOffValue.lean",
+   "kind": "theorem",
+   "line": 77,
+   "type": "\u2200 {K : Type u_1} {\u03a9 : Type u_2} {\u0393\u2080 : Type u_3} [inst : Field K] [inst_1 : Field \u03a9] [inst_2 : Algebra K \u03a9]\n  [inst_3 : LinearOrderedCommGroupWithZero \u0393\u2080] (w : Valuation \u03a9 \u0393\u2080) {t : \u03a9} (g : Polynomial K) {a : K},\n  (\u2200 j \u2208 Finset.Icc 1 g.natDegree,\n      w ((Polynomial.aeval t) ((Polynomial.hasseDeriv j) g)) * w (t - (algebraMap K \u03a9) a) ^ j < 1) \u2192\n    w ((Polynomial.aeval t) g - (algebraMap K \u03a9) (Polynomial.eval a g)) < 1"
+  },
   "Singularity.T1EtaleLift.aeval_mem": {
    "axioms": [
     "Classical.choice",
@@ -61894,6 +62712,158 @@
    "kind": "theorem",
    "line": 1213,
    "type": "(Singularity.TwoRises.zData (Singularity.TwoRises.ptsOf Singularity.TwoRises.polyW) {0, 2}).\u03c9 = 13 / 10"
+  },
+  "Singularity.UnionBase.exists_nsmul_mem_lattice": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/T2UnionBase.lean",
+   "kind": "theorem",
+   "line": 156,
+   "type": "\u2200 {M : Type u_1} [inst : AddCommGroup M] {\u03b9 : Type u_2} [inst_1 : Fintype \u03b9] {\u03b3 : \u03b9 \u2192 M},\n  LinearIndependent \u2124 \u03b3 \u2192\n    Module.rank \u2124 M \u2264 \u2191(Fintype.card \u03b9) \u2192 \u2200 (a : M), \u2203 n, n \u2260 0 \u2227 n \u2022 a \u2208 Singularity.UnionBase.lattice \u03b3"
+  },
+  "Singularity.UnionBase.isIndependentModP_of_primeToPDenominators": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/T2UnionBase.lean",
+   "kind": "theorem",
+   "line": 203,
+   "type": "\u2200 {M : Type u_1} [inst : AddCommGroup M] {\u03b9 : Type u_2} [inst_1 : Fintype \u03b9] {p : \u2115} {\u03b3 : \u03b9 \u2192 M},\n  LinearIndependent \u2124 \u03b3 \u2192\n    Singularity.PrimeToPDenominators p (Singularity.UnionBase.lattice \u03b3) \u22a4 \u2192 Singularity.IsIndependentModP p \u03b3"
+  },
+  "Singularity.UnionBase.isUnionBasePair_of_valueGroup": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/T2UnionBase.lean",
+   "kind": "theorem",
+   "line": 245,
+   "type": "\u2200 {K : Type u_3} [inst : Field K] (V : ValuationSubring K) {p r : \u2115},\n  Nat.Prime p \u2192\n    Singularity.rationalRank V = \u2191r \u2192\n      \u2200 {g : Fin r \u2192 Additive V.ValueGroup\u02e3}, Singularity.IsIndependentModP p g \u2192 Singularity.IsUnionBasePair p g \u22a4"
+  },
+  "Singularity.UnionBase.isUnionBasePair_top_iff": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/T2UnionBase.lean",
+   "kind": "theorem",
+   "line": 237,
+   "type": "\u2200 {M : Type u_1} [inst : AddCommGroup M] {\u03b9 : Type u_2} [inst_1 : Fintype \u03b9] [HasUniqueDiv M] {p : \u2115},\n  Nat.Prime p \u2192\n    \u2200 {\u03b3 : \u03b9 \u2192 M},\n      Module.rank \u2124 M \u2264 \u2191(Fintype.card \u03b9) \u2192 (Singularity.IsUnionBasePair p \u03b3 \u22a4 \u2194 Singularity.IsIndependentModP p \u03b3)"
+  },
+  "Singularity.UnionBase.lattice": {
+   "axioms": [
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/T2UnionBase.lean",
+   "kind": "def",
+   "line": 80,
+   "type": "{M : Type u_1} \u2192 [inst : AddCommGroup M] \u2192 {\u03b9 : Type u_2} \u2192 (\u03b9 \u2192 M) \u2192 AddSubgroup M"
+  },
+  "Singularity.UnionBase.lattice_le": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/T2UnionBase.lean",
+   "kind": "theorem",
+   "line": 92,
+   "type": "\u2200 {M : Type u_1} [inst : AddCommGroup M] {\u03b9 : Type u_2} [Fintype \u03b9] {\u03b3 : \u03b9 \u2192 M} {H : AddSubgroup M},\n  (\u2200 (i : \u03b9), \u03b3 i \u2208 H) \u2192 Singularity.UnionBase.lattice \u03b3 \u2264 H"
+  },
+  "Singularity.UnionBase.linearIndependent_of_isIndependentModP": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/T2UnionBase.lean",
+   "kind": "theorem",
+   "line": 143,
+   "type": "\u2200 {M : Type u_1} [inst : AddCommGroup M] {\u03b9 : Type u_2} [inst_1 : Fintype \u03b9] [HasUniqueDiv M] {p : \u2115} {\u03b3 : \u03b9 \u2192 M},\n  2 \u2264 p \u2192 Singularity.IsIndependentModP p \u03b3 \u2192 LinearIndependent \u2124 \u03b3"
+  },
+  "Singularity.UnionBase.mem_lattice": {
+   "axioms": [
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/T2UnionBase.lean",
+   "kind": "theorem",
+   "line": 89,
+   "type": "\u2200 {M : Type u_1} [inst : AddCommGroup M] {\u03b9 : Type u_2} (\u03b3 : \u03b9 \u2192 M) (i : \u03b9), \u03b3 i \u2208 Singularity.UnionBase.lattice \u03b3"
+  },
+  "Singularity.UnionBase.mem_lattice_iff": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/T2UnionBase.lean",
+   "kind": "theorem",
+   "line": 84,
+   "type": "\u2200 {M : Type u_1} [inst : AddCommGroup M] {\u03b9 : Type u_2} [inst_1 : Fintype \u03b9] {\u03b3 : \u03b9 \u2192 M} {a : M},\n  a \u2208 Singularity.UnionBase.lattice \u03b3 \u2194 \u2203 c, \u2211 i, c i \u2022 \u03b3 i = a"
+  },
+  "Singularity.UnionBase.mem_lattice_of_nsmul_mem": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/T2UnionBase.lean",
+   "kind": "theorem",
+   "line": 102,
+   "type": "\u2200 {M : Type u_1} [inst : AddCommGroup M] {\u03b9 : Type u_2} [inst_1 : Fintype \u03b9] [HasUniqueDiv M] {p : \u2115} {\u03b3 : \u03b9 \u2192 M},\n  p \u2260 0 \u2192\n    Singularity.IsIndependentModP p \u03b3 \u2192\n      \u2200 {a : M}, p \u2022 a \u2208 Singularity.UnionBase.lattice \u03b3 \u2192 a \u2208 Singularity.UnionBase.lattice \u03b3"
+  },
+  "Singularity.UnionBase.mem_lattice_of_pow_nsmul_mem": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/T2UnionBase.lean",
+   "kind": "theorem",
+   "line": 115,
+   "type": "\u2200 {M : Type u_1} [inst : AddCommGroup M] {\u03b9 : Type u_2} [inst_1 : Fintype \u03b9] [HasUniqueDiv M] {p : \u2115} {\u03b3 : \u03b9 \u2192 M},\n  p \u2260 0 \u2192\n    Singularity.IsIndependentModP p \u03b3 \u2192\n      \u2200 (e : \u2115) {a : M}, p ^ e \u2022 a \u2208 Singularity.UnionBase.lattice \u03b3 \u2192 a \u2208 Singularity.UnionBase.lattice \u03b3"
+  },
+  "Singularity.UnionBase.nat_card_quotient_nsmul_of_addEquiv": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/T2UnionBase.lean",
+   "kind": "theorem",
+   "line": 252,
+   "type": "\u2200 {\u03b9 : Type u_2} [inst : Fintype \u03b9] {L : Type u_3} [inst_1 : AddCommGroup L] (e : L \u2243+ (\u03b9 \u2192 \u2124)) {q : \u2115},\n  q \u2260 0 \u2192 Nat.card (L \u29f8 (nsmulAddMonoidHom q).range) = q ^ Fintype.card \u03b9"
+  },
+  "Singularity.UnionBase.pow_dvd_of_sum_eq_zero": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/T2UnionBase.lean",
+   "kind": "theorem",
+   "line": 125,
+   "type": "\u2200 {M : Type u_1} [inst : AddCommGroup M] {\u03b9 : Type u_2} [inst_1 : Fintype \u03b9] [HasUniqueDiv M] {p : \u2115} {\u03b3 : \u03b9 \u2192 M},\n  p \u2260 0 \u2192 Singularity.IsIndependentModP p \u03b3 \u2192 \u2200 (n : \u2115) (c : \u03b9 \u2192 \u2124), \u2211 i, c i \u2022 \u03b3 i = 0 \u2192 \u2200 (i : \u03b9), \u2191p ^ n \u2223 c i"
+  },
+  "Singularity.UnionBase.primeToPDenominators_of_isIndependentModP": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/T2UnionBase.lean",
+   "kind": "theorem",
+   "line": 189,
+   "type": "\u2200 {M : Type u_1} [inst : AddCommGroup M] {\u03b9 : Type u_2} [inst_1 : Fintype \u03b9] [HasUniqueDiv M] {p : \u2115} {\u03b3 : \u03b9 \u2192 M},\n  Nat.Prime p \u2192\n    Singularity.IsIndependentModP p \u03b3 \u2192\n      Module.rank \u2124 M \u2264 \u2191(Fintype.card \u03b9) \u2192 Singularity.PrimeToPDenominators p (Singularity.UnionBase.lattice \u03b3) \u22a4"
   },
   "Singularity.Valuation.exists_hasExtension": {
    "axioms": [
@@ -76076,6 +77046,17 @@
    "line": 211,
    "type": "\u2200 {\u03c3 : Type u_1} {k : Type u_2} [inst : Fintype \u03c3] [inst_1 : DecidableEq \u03c3] [inst_2 : Field k] (j : \u03c3) (t : \u03c3 \u2192 k)\n  {m : \u2115} {g : MvPowerSeries \u03c3 k},\n  g.order = \u2191m \u2192\n    \u2203 d, Finsupp.degree d \u2264 m \u2227 (MvPowerSeries.coeff (d + fun\u2080 | j => m)) ((Singularity.seriesPointChart j t) g) \u2260 0"
   },
+  "Singularity.exists_coeff_seriesPointTransform_extension_not_dvd": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/InseparableStepPointExtension.lean",
+   "kind": "theorem",
+   "line": 175,
+   "type": "\u2200 {\u03c3 : Type u_1} {k : Type u_2} {K : Type u_3} [inst : Fintype \u03c3] [inst_1 : DecidableEq \u03c3] [inst_2 : Field k]\n  [inst_3 : Field K] [inst_4 : Algebra k K] (p : \u2115) [ExpChar k p] (e : \u2115) (j : \u03c3) (t : \u03c3 \u2192 K) {m : \u2115}\n  {g : MvPowerSeries \u03c3 k},\n  Singularity.IsSeriesClean (p ^ e) g \u2192\n    g.order = \u2191m \u2192\n      p ^ e \u2264 m \u2192\n        \u2203 d,\n          Finsupp.degree d \u2264 2 * m - p ^ e \u2227\n            (\u00ac\u2200 (i : \u03c3), p ^ e \u2223 d i) \u2227\n              (MvPowerSeries.coeff d)\n                  (Singularity.seriesPointTransform (p ^ e) j t ((MvPowerSeries.map (algebraMap k K)) g)) \u2260\n                0"
+  },
   "Singularity.exists_coeff_seriesPointTransform_not_dvd": {
    "axioms": [
     "Classical.choice",
@@ -77219,6 +78200,17 @@
    "kind": "theorem",
    "line": 285,
    "type": "\u2200 {\u03c3 : Type u_1} {k : Type u_2} [inst : Fintype \u03c3] [inst_1 : DecidableEq \u03c3] [inst_2 : Field k] (p : \u2115) [ExpChar k p]\n  [PerfectRing k p] (e : \u2115) (j : \u03c3) (t : \u03c3 \u2192 k) {m : \u2115} {g : MvPowerSeries \u03c3 k},\n  Singularity.IsSeriesClean (p ^ e) g \u2192\n    g.order = \u2191m \u2192\n      p ^ e \u2264 m \u2192\n        \u2203 \u03c6,\n          Singularity.IsSeriesClean (p ^ e) (Singularity.seriesPointTransform (p ^ e) j t g + \u03c6 ^ p ^ e) \u2227\n            (Singularity.seriesPointTransform (p ^ e) j t g + \u03c6 ^ p ^ e).order \u2264 \u2191(2 * m - p ^ e)"
+  },
+  "Singularity.exists_isSeriesClean_seriesPointTransform_extension_add_pow": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/InseparableStepPointExtension.lean",
+   "kind": "theorem",
+   "line": 202,
+   "type": "\u2200 {\u03c3 : Type u_1} {k : Type u_2} {K : Type u_3} [inst : Fintype \u03c3] [inst_1 : DecidableEq \u03c3] [inst_2 : Field k]\n  [inst_3 : Field K] [inst_4 : Algebra k K] (p : \u2115) [ExpChar k p] [PerfectRing k p] [Algebra.IsAlgebraic k K] (e : \u2115)\n  (j : \u03c3) (t : \u03c3 \u2192 K) {m : \u2115} {g : MvPowerSeries \u03c3 k},\n  Singularity.IsSeriesClean (p ^ e) g \u2192\n    g.order = \u2191m \u2192\n      p ^ e \u2264 m \u2192\n        \u2203 \u03c6,\n          Singularity.IsSeriesClean (p ^ e)\n              (Singularity.seriesPointTransform (p ^ e) j t ((MvPowerSeries.map (algebraMap k K)) g) + \u03c6 ^ p ^ e) \u2227\n            (Singularity.seriesPointTransform (p ^ e) j t ((MvPowerSeries.map (algebraMap k K)) g) + \u03c6 ^ p ^ e).order \u2264\n              \u2191(2 * m - p ^ e)"
   },
   "Singularity.exists_isSingularPoint_purelyInseparable_iff": {
    "axioms": [
@@ -78986,6 +79978,17 @@
    "line": 170,
    "type": "\u2200 {k : Type u_1} {R : Type u_2} [inst : CommRing k] [inst_1 : CommRing R] [inst_2 : Algebra k R] (\u03b4 : Derivation k R R)\n  (p : \u2115) [Fact (Nat.Prime p)] [CharP R p],\n  \u2191\u03b4 ^ p = 0 \u2192\n    \u2200 {y : R},\n      \u03b4 y = 1 \u2192\n        \u2200 (S : Submodule k R),\n          (\u2200 b \u2208 S, \u03b4 b \u2208 S) \u2192\n            (\u2200 b \u2208 S, y * b \u2208 S) \u2192\n              \u2200 {a : R}, a \u2208 S \u2192 \u2203 b, (\u2200 (i : \u2115), b i \u2208 S \u2227 \u03b4 (b i) = 0) \u2227 a = \u2211 i \u2208 Finset.range p, y ^ i * b i"
   },
+  "Singularity.exists_taylor_seriesPointTransform_extension_isSeriesClean": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/InseparableStepPointExtension.lean",
+   "kind": "theorem",
+   "line": 221,
+   "type": "\u2200 {\u03c3 : Type u_1} {k : Type u_2} {K : Type u_3} [inst : Fintype \u03c3] [inst_1 : DecidableEq \u03c3] [inst_2 : Field k]\n  [inst_3 : Field K] [inst_4 : Algebra k K] (p : \u2115) [Fact (Nat.Prime p)] [CharP k p] [PerfectRing k p]\n  [Algebra.IsAlgebraic k K] (j : \u03c3) (t : \u03c3 \u2192 K) {m : \u2115} {g : MvPowerSeries \u03c3 k},\n  Singularity.IsSeriesClean p g \u2192\n    g.order = \u2191m \u2192\n      p \u2264 m \u2192\n        \u2203 \u03c6,\n          (Polynomial.taylor \u03c6)\n                (Polynomial.X ^ p +\n                  Polynomial.C (Singularity.seriesPointTransform p j t ((MvPowerSeries.map (algebraMap k K)) g))) =\n              Polynomial.X ^ p +\n                Polynomial.C (Singularity.seriesPointTransform p j t ((MvPowerSeries.map (algebraMap k K)) g) + \u03c6 ^ p) \u2227\n            Singularity.IsSeriesClean p\n                (Singularity.seriesPointTransform p j t ((MvPowerSeries.map (algebraMap k K)) g) + \u03c6 ^ p) \u2227\n              (Singularity.seriesPointTransform p j t ((MvPowerSeries.map (algebraMap k K)) g) + \u03c6 ^ p).order \u2264\n                \u2191(2 * m - p)"
+  },
   "Singularity.exists_taylor_seriesPointTransform_isSeriesClean": {
    "axioms": [
     "Classical.choice",
@@ -79393,6 +80396,17 @@
    "line": 526,
    "type": "\u2200 {N : Type u_1} {\u03a9 : Type u_2} [inst : Field N] [inst_1 : Field \u03a9] [inst_2 : Algebra N \u03a9] {\u0393\u2080 : Type u_3}\n  [inst_3 : LinearOrderedCommGroupWithZero \u0393\u2080] (N' : IntermediateField N \u03a9) (w : Valuation \u03a9 \u0393\u2080) {m q : \u2115}\n  (x y : Fin m \u2192 \u03a9),\n  (\u2200 (i : Fin m), y i \u2208 N') \u2192\n    (\u2200 (i : Fin m), y i ^ q = x i) \u2192 \u2200 {b : \u03a9} (e : Fin m \u2192 \u2124), w b = \u220f i, w (x i) ^ e i \u2192 \u2203 y' \u2208 N', w y' ^ q = w b"
   },
+  "Singularity.exists_valuation_pow_lt_of_artinSchreier": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/T2DistanceKernel.lean",
+   "kind": "theorem",
+   "line": 208,
+   "type": "\u2200 {K : Type u_1} {F : Type u_2} {\u0393\u2080 : Type u_3} [inst : Field K] [inst_1 : Field F] [inst_2 : Algebra K F]\n  [inst_3 : LinearOrderedCommGroupWithZero \u0393\u2080] {p : \u2115} [Fact (Nat.Prime p)] [CharP F p] (w : Valuation F \u0393\u2080) {\u03b8 g : F},\n  \u03b8 ^ p - \u03b8 = g \u2192\n    (\u2200 (b : K), 1 < w (\u03b8 - (algebraMap K F) b)) \u2192\n      (\u2200 (a : K), \u2203 \u03b1, \u03b1 ^ p - \u03b1 = (algebraMap K F) a) \u2192\n        (\u2200 (\u03b1 : F), IsAlgebraic K \u03b1 \u2192 \u2203 b, w (\u03b8 - (algebraMap K F) b) < w (\u03b8 - \u03b1)) \u2192\n          \u2200 (a : K), \u2203 b, w (\u03b8 - (algebraMap K F) b) ^ p < w (g - (algebraMap K F) a)"
+  },
   "Singularity.exists_valuation_pow_lt_of_comap_eq": {
    "axioms": [
     "Classical.choice",
@@ -79437,6 +80451,17 @@
    "line": 116,
    "type": "\u2200 {K : Type u_1} {\u0393\u2080 : Type u_2} [inst : Field K] [inst_1 : LinearOrderedCommGroupWithZero \u0393\u2080] (v : Valuation K \u0393\u2080)\n  {p : \u2115} [Fact (Nat.Prime p)] [CharP K p] {L : Type u_3} [inst_4 : Field L] [inst_5 : Algebra K L]\n  (w : Valuation L \u0393\u2080),\n  (\u2200 (x : K), w ((algebraMap K L) x) = v x) \u2192\n    \u2200 {f : K} {\u03b8 : L},\n      \u03b8 ^ p = (algebraMap K L) f \u2192\n        (\u00ac\u2203 h, \u2200 (h' : K), v (f - h ^ p) \u2264 v (f - h' ^ p)) \u2192\n          \u2200 (h : K), \u2203 h', w (\u03b8 - (algebraMap K L) h') < w (\u03b8 - (algebraMap K L) h)"
   },
+  "Singularity.exists_valuation_sub_artinSchreier_lt": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/T2DistanceKernel.lean",
+   "kind": "theorem",
+   "line": 247,
+   "type": "\u2200 {K : Type u_1} {F : Type u_2} {\u0393\u2080 : Type u_3} [inst : Field K] [inst_1 : Field F] [inst_2 : Algebra K F]\n  [inst_3 : LinearOrderedCommGroupWithZero \u0393\u2080] {p : \u2115} [Fact (Nat.Prime p)] [CharP F p] (w : Valuation F \u0393\u2080) {\u03b8 g : F},\n  \u03b8 ^ p - \u03b8 = g \u2192\n    (\u2200 (b : K), 1 < w (\u03b8 - (algebraMap K F) b)) \u2192\n      (\u2200 (a : K), \u2203 \u03b1, \u03b1 ^ p - \u03b1 = (algebraMap K F) a) \u2192\n        (\u2200 (\u03b1 : F), IsAlgebraic K \u03b1 \u2192 \u2203 b, w (\u03b8 - (algebraMap K F) b) < w (\u03b8 - \u03b1)) \u2192\n          \u2200 (a : K), \u2203 b, w (g - (algebraMap K F) (b ^ p - b)) < w (g - (algebraMap K F) a)"
+  },
   "Singularity.exists_valuation_sub_eq": {
    "axioms": [
     "Classical.choice",
@@ -79459,6 +80484,28 @@
    "line": 246,
    "type": "\u2200 {K : Type u_1} {L : Type u_2} [inst : Field K] [inst_1 : Field L] [inst_2 : Algebra K L] {W : ValuationSubring L}\n  {F : IntermediateField K L},\n  Singularity.ImmediateOver (Valuation.comap (algebraMap K L) W.valuation)\n      (Valuation.comap (algebraMap (\u21a5F) L) W.valuation) \u2192\n    \u2200 {t : L},\n      t \u2208 F \u2192\n        \u2200 {y : L},\n          y \u2260 0 \u2192\n            \u2200 {d : \u2115},\n              0 < d \u2192\n                \u2200 {c\u2080 : K},\n                  y ^ d = (algebraMap K L) c\u2080 \u2192\n                    (\u2200 (i : \u2115), 0 < i \u2192 i < d \u2192 \u2200 (b : K), W.valuation y ^ i \u2260 W.valuation ((algebraMap K L) b)) \u2192\n                      \u2200 {z : L}, z \u2208 K\u27eey\u27ef \u2192 \u2203 a, W.valuation (t - (algebraMap K L) a) \u2264 W.valuation (t - z)"
   },
+  "Singularity.exists_valuation_sub_lt_iff_artinSchreier": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/T2DistanceKernel.lean",
+   "kind": "theorem",
+   "line": 224,
+   "type": "\u2200 {K : Type u_1} {F : Type u_2} {\u0393\u2080 : Type u_3} [inst : Field K] [inst_1 : Field F] [inst_2 : Algebra K F]\n  [inst_3 : LinearOrderedCommGroupWithZero \u0393\u2080] {p : \u2115} [Fact (Nat.Prime p)] [CharP F p] (w : Valuation F \u0393\u2080) {\u03b8 g : F},\n  \u03b8 ^ p - \u03b8 = g \u2192\n    (\u2200 (b : K), 1 < w (\u03b8 - (algebraMap K F) b)) \u2192\n      (\u2200 (a : K), \u2203 \u03b1, \u03b1 ^ p - \u03b1 = (algebraMap K F) a) \u2192\n        (\u2200 (\u03b1 : F), IsAlgebraic K \u03b1 \u2192 \u2203 b, w (\u03b8 - (algebraMap K F) b) < w (\u03b8 - \u03b1)) \u2192\n          \u2200 (s : \u0393\u2080), (\u2203 a, w (g - (algebraMap K F) a) < s) \u2194 \u2203 b, w (\u03b8 - (algebraMap K F) b) ^ p < s"
+  },
+  "Singularity.exists_valuation_sub_lt_iff_artinSchreier_of_bestApprox": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/T2DistanceKernel.lean",
+   "kind": "theorem",
+   "line": 265,
+   "type": "\u2200 {K : Type u_1} {F : Type u_2} {\u0393\u2080 : Type u_3} [inst : Field K] [inst_1 : Field F] [inst_2 : Algebra K F]\n  [inst_3 : LinearOrderedCommGroupWithZero \u0393\u2080] {p : \u2115} [Fact (Nat.Prime p)] [CharP F p] {N : Type u_4}\n  [inst_6 : Field N] [inst_7 : Algebra K N] [inst_8 : Algebra N F] [IsScalarTower K N F] (w : Valuation F \u0393\u2080) {\u03b8 : F}\n  {g : N},\n  \u03b8 ^ p - \u03b8 = (algebraMap N F) g \u2192\n    (\u2200 (u : N), w ((algebraMap N F) u) \u2264 1 \u2192 \u2203 r, r ^ p - r = u) \u2192\n      (\u2200 (c : N), \u03b8 \u2260 (algebraMap N F) c) \u2192\n        (\u2200 (b : K), \u2203 b', w (\u03b8 - (algebraMap K F) b') < w (\u03b8 - (algebraMap K F) b)) \u2192\n          (\u2200 (\u03b1 : F), IsAlgebraic K \u03b1 \u2192 \u2203 b\u2080, \u2200 (b : K), w (\u03b1 - (algebraMap K F) b\u2080) \u2264 w (\u03b1 - (algebraMap K F) b)) \u2192\n            (\u2200 (a : K), \u2203 \u03b1, \u03b1 ^ p - \u03b1 = (algebraMap K F) a) \u2192\n              \u2200 (s : \u0393\u2080),\n                (\u2203 a, w ((algebraMap N F) g - (algebraMap K F) a) < s) \u2194 \u2203 b, w (\u03b8 - (algebraMap K F) b) ^ p < s"
+  },
   "Singularity.exists_valuation_sub_lt_iff_mul": {
    "axioms": [
     "Classical.choice",
@@ -79480,6 +80527,28 @@
    "kind": "theorem",
    "line": 235,
    "type": "\u2200 {K : Type u_1} {E : Type u_2} {\u03b9 : Type u_3} [inst : Field K] [inst_1 : Field E] [inst_2 : Algebra K E]\n  [inst_3 : Fintype \u03b9] {\u0393\u2080 : Type u_4} [inst_4 : LinearOrderedCommGroupWithZero \u0393\u2080] (w : Valuation E \u0393\u2080) [DecidableEq \u03b9]\n  {F : Type u_5} [inst_6 : Field F] [inst_7 : Algebra K F] [inst_8 : Algebra F E] [IsScalarTower K F E] {n : \u2115}\n  [NeZero n] (y : \u03b9 \u2192 E),\n  (\u2200 (a a' : \u03b9 \u2192 Fin n),\n      a \u2260 a' \u2192\n        \u2200 (c : F),\n          c \u2260 0 \u2192 w (Singularity.kummerMonomial y a) \u2260 w ((algebraMap F E) c) * w (Singularity.kummerMonomial y a')) \u2192\n    \u2200 (u : F) (r : \u0393\u2080),\n      (\u2203 z \u2208 Submodule.span K (Set.range (Singularity.kummerMonomial y)), w ((algebraMap F E) u - z) < r) \u2194\n        \u2203 c, w ((algebraMap F E) (u - (algebraMap K F) c)) < r"
+  },
+  "Singularity.exists_valuation_sub_lt_of_forall_le": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/T2DistanceKernel.lean",
+   "kind": "theorem",
+   "line": 60,
+   "type": "\u2200 {K : Type u_1} {F : Type u_2} {\u0393\u2080 : Type u_3} [inst : Field K] [inst_1 : Field F] [inst_2 : Algebra K F]\n  [inst_3 : LinearOrderedCommGroupWithZero \u0393\u2080] (w : Valuation F \u0393\u2080) {t \u03b1 : F},\n  (\u2200 (b : K), \u2203 b', w (t - (algebraMap K F) b') < w (t - (algebraMap K F) b)) \u2192\n    \u2200 {b\u2080 : K},\n      (\u2200 (b : K), w (\u03b1 - (algebraMap K F) b\u2080) \u2264 w (\u03b1 - (algebraMap K F) b)) \u2192\n        \u2203 b, w (t - (algebraMap K F) b) < w (t - \u03b1)"
+  },
+  "Singularity.exists_valuation_sub_lt_of_isAlgebraic_of_bestApprox": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/T2DistanceKernel.lean",
+   "kind": "theorem",
+   "line": 79,
+   "type": "\u2200 {K : Type u_1} {F : Type u_2} {\u0393\u2080 : Type u_3} [inst : Field K] [inst_1 : Field F] [inst_2 : Algebra K F]\n  [inst_3 : LinearOrderedCommGroupWithZero \u0393\u2080] (w : Valuation F \u0393\u2080) {t : F},\n  (\u2200 (b : K), \u2203 b', w (t - (algebraMap K F) b') < w (t - (algebraMap K F) b)) \u2192\n    (\u2200 (\u03b1 : F), IsAlgebraic K \u03b1 \u2192 \u2203 b\u2080, \u2200 (b : K), w (\u03b1 - (algebraMap K F) b\u2080) \u2264 w (\u03b1 - (algebraMap K F) b)) \u2192\n      \u2200 {\u03b1 : F}, IsAlgebraic K \u03b1 \u2192 \u2203 b, w (t - (algebraMap K F) b) < w (t - \u03b1)"
   },
   "Singularity.exists_valuation_sub_lt_of_mem_henselization": {
    "axioms": [
@@ -84744,6 +85813,17 @@
    "line": 142,
    "type": "\u2200 (A : Type u_1) (B : Type u_2) (K : Type u_3) (L : Type u_4) [inst : CommRing A] [IsDomain A] [inst_2 : CommRing B]\n  [inst_3 : Algebra A B] [inst_4 : Field K] [inst_5 : Field L] [inst_6 : Algebra A K] [IsFractionRing A K]\n  [inst_8 : Algebra B L] [inst_9 : Algebra K L] [inst_10 : Algebra A L] [IsScalarTower A K L] [IsScalarTower A B L],\n  Function.Injective \u21d1(algebraMap B L) \u2192 \u2200 [Algebra.IsAlgebraic K L], Algebra.IsAlgebraic A B"
   },
+  "Singularity.isAlgebraic_of_pow_sub_self_eq": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/T2DistanceKernel.lean",
+   "kind": "theorem",
+   "line": 189,
+   "type": "\u2200 {K : Type u_1} {F : Type u_2} [inst : Field K] [inst_1 : Field F] [inst_2 : Algebra K F] {p : \u2115} [Fact (Nat.Prime p)]\n  {\u03b1 : F} {a : K}, \u03b1 ^ p - \u03b1 = (algebraMap K F) a \u2192 IsAlgebraic K \u03b1"
+  },
   "Singularity.isAlgebraic_range_residueAdjoinHom": {
    "axioms": [
     "Classical.choice",
@@ -86554,6 +87634,17 @@
    "kind": "theorem",
    "line": 79,
    "type": "\u2200 {\u03c3 : Type u_1} {k : Type u_2} [inst : CommRing k] {q : \u2115} {g : MvPowerSeries \u03c3 k},\n  Singularity.IsSeriesClean q g \u2194 Singularity.seriesCleanPart q g = g"
+  },
+  "Singularity.isSeriesClean_map_iff": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/InseparableStepPointExtension.lean",
+   "kind": "theorem",
+   "line": 64,
+   "type": "\u2200 {\u03c3 : Type u_1} {R : Type u_2} {S : Type u_3} [inst : CommRing R] [inst_1 : CommRing S] {f : R \u2192+* S},\n  Function.Injective \u21d1f \u2192\n    \u2200 {q : \u2115} {g : MvPowerSeries \u03c3 R},\n      Singularity.IsSeriesClean q ((MvPowerSeries.map f) g) \u2194 Singularity.IsSeriesClean q g"
   },
   "Singularity.isSeriesClean_seriesCleanPart": {
    "axioms": [
@@ -92240,6 +93331,17 @@
    "line": 83,
    "type": "\u2200 {\u03c3 : Type u_1} {k : Type u_2} [inst : Field k] {\u03c6 : MvPolynomial \u03c3 k \u2192\u2090[k] MvPolynomial \u03c3 k},\n  (\u2200 (i : \u03c3), MvPolynomial.constantCoeff (\u03c6 (MvPolynomial.X i)) = 0) \u2192\n    \u2200 {f : MvPolynomial \u03c3 k}, f \u2208 MvPolynomial.idealOfVars \u03c3 k \u2192 \u03c6 f \u2208 MvPolynomial.idealOfVars \u03c3 k"
   },
+  "Singularity.map_mem_maximalIdeal_pow": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/InseparableStepPointExtension.lean",
+   "kind": "theorem",
+   "line": 92,
+   "type": "\u2200 {R : Type u_2} {S : Type u_3} [inst : CommRing R] [inst_1 : CommRing S] [inst_2 : IsLocalRing R]\n  [inst_3 : IsLocalRing S] (f : R \u2192+* S) [IsLocalHom f] {a : R} {r : \u2115},\n  a \u2208 IsLocalRing.maximalIdeal R ^ r \u2192 f a \u2208 IsLocalRing.maximalIdeal S ^ r"
+  },
   "Singularity.map_mem_pow_idealOfVars": {
    "axioms": [
     "Classical.choice",
@@ -92250,6 +93352,17 @@
    "kind": "theorem",
    "line": 89,
    "type": "\u2200 {\u03c3 : Type u_1} {k : Type u_2} [inst : Field k] {\u03c6 : MvPolynomial \u03c3 k \u2192\u2090[k] MvPolynomial \u03c3 k},\n  (\u2200 (i : \u03c3), MvPolynomial.constantCoeff (\u03c6 (MvPolynomial.X i)) = 0) \u2192\n    \u2200 {n : \u2115} {f : MvPolynomial \u03c3 k}, f \u2208 MvPolynomial.idealOfVars \u03c3 k ^ n \u2192 \u03c6 f \u2208 MvPolynomial.idealOfVars \u03c3 k ^ n"
+  },
+  "Singularity.map_mem_pow_of_map_le": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/InseparableStepPointExtension.lean",
+   "kind": "theorem",
+   "line": 85,
+   "type": "\u2200 {R : Type u_2} {S : Type u_3} [inst : CommRing R] [inst_1 : CommRing S] (f : R \u2192+* S) {I : Ideal R} {J : Ideal S},\n  Ideal.map f I \u2264 J \u2192 \u2200 {a : R} {r : \u2115}, a \u2208 I ^ r \u2192 f a \u2208 J ^ r"
   },
   "Singularity.map_modByMonic_le_augmentedValuationFun": {
    "axioms": [
@@ -92415,6 +93528,50 @@
    "kind": "theorem",
    "line": 185,
    "type": "\u2200 {A : Type u_3} [inst : CommRing A] [IsNoetherianRing A] (e : A \u2243+* A) {I : Ideal A},\n  Ideal.map e I \u2264 I \u2192 Ideal.map e I = I"
+  },
+  "Singularity.map_seriesCleanPart": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/InseparableStepPointExtension.lean",
+   "kind": "theorem",
+   "line": 76,
+   "type": "\u2200 {\u03c3 : Type u_1} {R : Type u_2} {S : Type u_3} [inst : CommRing R] [inst_1 : CommRing S] (f : R \u2192+* S) (q : \u2115)\n  (g : MvPowerSeries \u03c3 R),\n  (MvPowerSeries.map f) (Singularity.seriesCleanPart q g) = Singularity.seriesCleanPart q ((MvPowerSeries.map f) g)"
+  },
+  "Singularity.map_seriesPointChart": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/InseparableStepPointExtension.lean",
+   "kind": "theorem",
+   "line": 118,
+   "type": "\u2200 {\u03c3 : Type u_1} {k : Type u_2} {K : Type u_3} [inst : Fintype \u03c3] [inst_1 : DecidableEq \u03c3] [inst_2 : Field k]\n  [inst_3 : Field K] (f : k \u2192+* K) (j : \u03c3) (t : \u03c3 \u2192 k) (g : MvPowerSeries \u03c3 k),\n  (MvPowerSeries.map f) ((Singularity.seriesPointChart j t) g) =\n    (Singularity.seriesPointChart j fun s => f (t s)) ((MvPowerSeries.map f) g)"
+  },
+  "Singularity.map_seriesPointChartVar": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/InseparableStepPointExtension.lean",
+   "kind": "theorem",
+   "line": 105,
+   "type": "\u2200 {\u03c3 : Type u_1} {k : Type u_2} {K : Type u_3} [inst : DecidableEq \u03c3] [inst_1 : Field k] [inst_2 : Field K]\n  (f : k \u2192+* K) (j : \u03c3) (t : \u03c3 \u2192 k) (i : \u03c3),\n  (MvPowerSeries.map f) (Singularity.seriesPointChartVar j t i) = Singularity.seriesPointChartVar j (fun s => f (t s)) i"
+  },
+  "Singularity.map_seriesPointTransform": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/InseparableStepPointExtension.lean",
+   "kind": "theorem",
+   "line": 126,
+   "type": "\u2200 {\u03c3 : Type u_1} {k : Type u_2} {K : Type u_3} [inst : Fintype \u03c3] [inst_1 : DecidableEq \u03c3] [inst_2 : Field k]\n  [inst_3 : Field K] (f : k \u2192+* K) (p : \u2115) (j : \u03c3) (t : \u03c3 \u2192 k) (g : MvPowerSeries \u03c3 k),\n  (MvPowerSeries.map f) (Singularity.seriesPointTransform p j t g) =\n    Singularity.seriesPointTransform p j (fun s => f (t s)) ((MvPowerSeries.map f) g)"
   },
   "Singularity.map_span_monomial_eq_of_adapted": {
    "axioms": [
@@ -97022,6 +98179,28 @@
    "line": 103,
    "type": "\u2200 {K : Type u_1} {L : Type u_2} {\u0393\u2080 : Type u_3} [inst : CommRing K] [inst_1 : LinearOrderedCommGroupWithZero \u0393\u2080] {p : \u2115}\n  [Fact (Nat.Prime p)] [inst_3 : Field L] [inst_4 : Algebra K L] [CharP L p] (v : Valuation K \u0393\u2080) (w : Valuation L \u0393\u2080),\n  (\u2200 (x : K), w ((algebraMap K L) x) = v x) \u2192\n    \u2200 {\u03b8 : L} {a : K},\n      \u03b8 ^ p - \u03b8 = (algebraMap K L) a \u2192\n        (\u2200 (u : K), v u \u2264 1 \u2192 \u2203 r, r ^ p - r = u) \u2192\n          (\u2200 (c : K), \u03b8 \u2260 (algebraMap K L) c) \u2192 \u2200 (c : K), 1 < w (\u03b8 - (algebraMap K L) c)"
   },
+  "Singularity.one_lt_valuation_sub_of_artinSchreier": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/T2DistanceKernel.lean",
+   "kind": "theorem",
+   "line": 238,
+   "type": "\u2200 {K : Type u_1} {F : Type u_2} {\u0393\u2080 : Type u_3} [inst : Field K] [inst_1 : Field F] [inst_2 : Algebra K F]\n  [inst_3 : LinearOrderedCommGroupWithZero \u0393\u2080] {p : \u2115} [Fact (Nat.Prime p)] [CharP F p] (w : Valuation F \u0393\u2080) {\u03b8 g : F},\n  \u03b8 ^ p - \u03b8 = g \u2192\n    (\u2200 (b : K), 1 < w (\u03b8 - (algebraMap K F) b)) \u2192\n      (\u2200 (a : K), \u2203 \u03b1, \u03b1 ^ p - \u03b1 = (algebraMap K F) a) \u2192\n        (\u2200 (\u03b1 : F), IsAlgebraic K \u03b1 \u2192 \u2203 b, w (\u03b8 - (algebraMap K F) b) < w (\u03b8 - \u03b1)) \u2192\n          \u2200 (a : K), 1 < w (g - (algebraMap K F) a)"
+  },
+  "Singularity.one_lt_valuation_sub_of_artinSchreierClosed": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/T2DistanceKernel.lean",
+   "kind": "theorem",
+   "line": 256,
+   "type": "\u2200 {K : Type u_1} {F : Type u_2} {\u0393\u2080 : Type u_3} [inst : Field K] [inst_1 : Field F] [inst_2 : Algebra K F]\n  [inst_3 : LinearOrderedCommGroupWithZero \u0393\u2080] {p : \u2115} [Fact (Nat.Prime p)] [CharP F p] {N : Type u_4}\n  [inst_6 : Field N] [inst_7 : Algebra K N] [inst_8 : Algebra N F] [IsScalarTower K N F] (w : Valuation F \u0393\u2080) {\u03b8 : F}\n  {g : N},\n  \u03b8 ^ p - \u03b8 = (algebraMap N F) g \u2192\n    (\u2200 (u : N), w ((algebraMap N F) u) \u2264 1 \u2192 \u2203 r, r ^ p - r = u) \u2192\n      (\u2200 (c : N), \u03b8 \u2260 (algebraMap N F) c) \u2192 \u2200 (b : K), 1 < w (\u03b8 - (algebraMap K F) b)"
+  },
   "Singularity.one_mem_commonWeightSpace_zero": {
    "axioms": [
     "Classical.choice",
@@ -98155,6 +99334,39 @@
    "line": 407,
    "type": "\u2200 {k : Type u_1} [inst : Field k] (\u03c6 : PowerSeries k),\n  (((Polynomial.taylor \u03c6) (Polynomial.X ^ 2 + Polynomial.C (PowerSeries.X ^ 3))).coeff 0).order \u2264 3"
   },
+  "Singularity.order_map_algebraMap": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/InseparableStepPointExtension.lean",
+   "kind": "theorem",
+   "line": 153,
+   "type": "\u2200 {\u03c3 : Type u_1} {k : Type u_2} {K : Type u_3} [inst : Field k] [inst_1 : Field K] [inst_2 : Algebra k K]\n  (g : MvPowerSeries \u03c3 k), ((MvPowerSeries.map (algebraMap k K)) g).order = g.order"
+  },
+  "Singularity.order_map_of_injective": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/InseparableStepPointExtension.lean",
+   "kind": "theorem",
+   "line": 48,
+   "type": "\u2200 {\u03c3 : Type u_1} {R : Type u_2} {S : Type u_3} [inst : CommRing R] [inst_1 : CommRing S] {f : R \u2192+* S},\n  Function.Injective \u21d1f \u2192 \u2200 (g : MvPowerSeries \u03c3 R), ((MvPowerSeries.map f) g).order = g.order"
+  },
+  "Singularity.order_seriesCleanPart_seriesPointTransform_extension_le": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/InseparableStepPointExtension.lean",
+   "kind": "theorem",
+   "line": 188,
+   "type": "\u2200 {\u03c3 : Type u_1} {k : Type u_2} {K : Type u_3} [inst : Fintype \u03c3] [inst_1 : DecidableEq \u03c3] [inst_2 : Field k]\n  [inst_3 : Field K] [inst_4 : Algebra k K] (p : \u2115) [ExpChar k p] (e : \u2115) (j : \u03c3) (t : \u03c3 \u2192 K) {m : \u2115}\n  {g : MvPowerSeries \u03c3 k},\n  Singularity.IsSeriesClean (p ^ e) g \u2192\n    g.order = \u2191m \u2192\n      p ^ e \u2264 m \u2192\n        (Singularity.seriesCleanPart (p ^ e)\n              (Singularity.seriesPointTransform (p ^ e) j t ((MvPowerSeries.map (algebraMap k K)) g))).order \u2264\n          \u2191(2 * m - p ^ e)"
+  },
   "Singularity.order_seriesCleanPart_seriesPointTransform_le": {
    "axioms": [
     "Classical.choice",
@@ -98199,6 +99411,28 @@
    "line": 278,
    "type": "\u2200 {\u03c3 : Type u_1} {k : Type u_2} [Fintype \u03c3] [DecidableEq \u03c3] [inst : Field k] (j : \u03c3) {m : \u2115} {g : MvPowerSeries \u03c3 k},\n  g.order = \u2191m \u2192 (Singularity.seriesOriginTransform m j g).order \u2264 \u2191m"
   },
+  "Singularity.order_seriesPointTransform_algHom": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/InseparableStepPointExtension.lean",
+   "kind": "theorem",
+   "line": 137,
+   "type": "\u2200 {\u03c3 : Type u_1} {k : Type u_2} {K : Type u_3} {L : Type u_4} [inst : Fintype \u03c3] [inst_1 : DecidableEq \u03c3]\n  [inst_2 : Field k] [inst_3 : Field K] [inst_4 : Field L] [inst_5 : Algebra k K] [inst_6 : Algebra k L] (\u03c4 : K \u2192\u2090[k] L)\n  (p : \u2115) (j : \u03c3) (t : \u03c3 \u2192 K) (g : MvPowerSeries \u03c3 k),\n  (Singularity.seriesPointTransform p j (fun s => \u03c4 (t s)) ((MvPowerSeries.map (algebraMap k L)) g)).order =\n    (Singularity.seriesPointTransform p j t ((MvPowerSeries.map (algebraMap k K)) g)).order"
+  },
+  "Singularity.order_seriesPointTransform_extension_le": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/InseparableStepPointExtension.lean",
+   "kind": "theorem",
+   "line": 158,
+   "type": "\u2200 {\u03c3 : Type u_1} {k : Type u_2} {K : Type u_3} [inst : Fintype \u03c3] [inst_1 : DecidableEq \u03c3] [inst_2 : Field k]\n  [inst_3 : Field K] [inst_4 : Algebra k K] (j : \u03c3) (t : \u03c3 \u2192 K) {p m : \u2115} {g : MvPowerSeries \u03c3 k},\n  g.order = \u2191m \u2192\n    p \u2264 m \u2192 (Singularity.seriesPointTransform p j t ((MvPowerSeries.map (algebraMap k K)) g)).order \u2264 \u2191(2 * m - p)"
+  },
   "Singularity.order_seriesPointTransform_le": {
    "axioms": [
     "Classical.choice",
@@ -98209,6 +99443,17 @@
    "kind": "theorem",
    "line": 261,
    "type": "\u2200 {\u03c3 : Type u_1} {k : Type u_2} [inst : Fintype \u03c3] [inst_1 : DecidableEq \u03c3] [inst_2 : Field k] (j : \u03c3) (t : \u03c3 \u2192 k)\n  {p m : \u2115} {g : MvPowerSeries \u03c3 k},\n  g.order = \u2191m \u2192 p \u2264 m \u2192 (Singularity.seriesPointTransform p j t g).order \u2264 \u2191(2 * m - p)"
+  },
+  "Singularity.order_seriesPointTransform_self_extension_le": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/InseparableStepPointExtension.lean",
+   "kind": "theorem",
+   "line": 167,
+   "type": "\u2200 {\u03c3 : Type u_1} {k : Type u_2} {K : Type u_3} [inst : Fintype \u03c3] [inst_1 : DecidableEq \u03c3] [inst_2 : Field k]\n  [inst_3 : Field K] [inst_4 : Algebra k K] (j : \u03c3) (t : \u03c3 \u2192 K) {m : \u2115} {g : MvPowerSeries \u03c3 k},\n  g.order = \u2191m \u2192 (Singularity.seriesPointTransform m j t ((MvPowerSeries.map (algebraMap k K)) g)).order \u2264 \u2191m"
   },
   "Singularity.order_seriesPointTransform_self_le": {
    "axioms": [
@@ -106478,6 +107723,17 @@
    "line": 221,
    "type": "\u2200 (k : Type u_1) [inst : Field k],\n  Transcendental (RatFunc k) ((HahnSeries.ofPowerSeries \u2124 k) (Singularity.factorialSeries k))"
   },
+  "Singularity.transcendental_of_bestApprox": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/T2DistanceKernel.lean",
+   "kind": "theorem",
+   "line": 88,
+   "type": "\u2200 {K : Type u_1} {F : Type u_2} {\u0393\u2080 : Type u_3} [inst : Field K] [inst_1 : Field F] [inst_2 : Algebra K F]\n  [inst_3 : LinearOrderedCommGroupWithZero \u0393\u2080] (w : Valuation F \u0393\u2080) {t : F},\n  (\u2200 (b : K), \u2203 b', w (t - (algebraMap K F) b') < w (t - (algebraMap K F) b)) \u2192\n    (\u2200 (\u03b1 : F), IsAlgebraic K \u03b1 \u2192 \u2203 b\u2080, \u2200 (b : K), w (\u03b1 - (algebraMap K F) b\u2080) \u2264 w (\u03b1 - (algebraMap K F) b)) \u2192\n      Transcendental K t"
+  },
   "Singularity.translate": {
    "axioms": [
     "Classical.choice",
@@ -108682,6 +109938,17 @@
    "kind": "theorem",
    "line": 93,
    "type": "\u2200 {K : Type u_1} {L : Type u_2} {\u0393\u2080 : Type u_3} [inst : Field K] [inst_1 : Field L] [inst_2 : Algebra K L]\n  [inst_3 : LinearOrderedCommGroupWithZero \u0393\u2080] (v : Valuation K \u0393\u2080) (w : Valuation L \u0393\u2080) {p : \u2115} [Fact (Nat.Prime p)]\n  [CharP K p],\n  (\u2200 (u : K), v u \u2264 1 \u2192 \u2203 r, v r \u2264 1 \u2227 v (u - r ^ p) < 1) \u2192\n    (\u2200 (x : K), w ((algebraMap K L) x) = v x) \u2192\n      \u2200 {f h : K} {\u03b8 : L},\n        \u03b8 ^ p = (algebraMap K L) f \u2192\n          (\u2200 (h' : K), v (f - h ^ p) \u2264 v (f - h' ^ p)) \u2192\n            f \u2260 h ^ p \u2192 \u2200 {i : \u2115}, 0 < i \u2192 i < p \u2192 \u2200 (a : K), w (\u03b8 - (algebraMap K L) h) ^ i \u2260 v a"
+  },
+  "Singularity.valuation_sub_artinSchreier_eq_pow": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/T2DistanceKernel.lean",
+   "kind": "theorem",
+   "line": 198,
+   "type": "\u2200 {K : Type u_1} {F : Type u_2} {\u0393\u2080 : Type u_3} [inst : Field K] [inst_1 : Field F] [inst_2 : Algebra K F]\n  [inst_3 : LinearOrderedCommGroupWithZero \u0393\u2080] {p : \u2115} [Fact (Nat.Prime p)] [CharP F p] (w : Valuation F \u0393\u2080) {\u03b8 g : F},\n  \u03b8 ^ p - \u03b8 = g \u2192\n    \u2200 {b : K}, 1 < w (\u03b8 - (algebraMap K F) b) \u2192 w (g - (algebraMap K F) (b ^ p - b)) = w (\u03b8 - (algebraMap K F) b) ^ p"
   },
   "Singularity.valuation_sub_eq_of_eq_smul": {
    "axioms": [
