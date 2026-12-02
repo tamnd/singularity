@@ -6,6 +6,10 @@ Each release has a section. The newest release is first.
 
 ### Changed
 
+- Pin the Lean record at commit 66c8bf8 of tamnd/singularity-lean, the merge of tamnd/singularity-lean#542. The record has 9575 declarations, and each uses only propext, Classical.choice and Quot.sound.
+
+### Changed
+
 - The notes of the node SG0000003M now name the Lean proof of the transformation law at each point of the exceptional divisor of the chart with no translation, also at the points that are not $k$-rational.
 - The notes of the node SG0000003F now name the Lean proofs of $d^{\max} \in \{\rho, \rho + 1\}$ over the adapted changes of $k[x]$ and over the polynomial regular systems of parameters.
 
