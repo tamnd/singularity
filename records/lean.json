@@ -3,8 +3,8 @@
   "commit": "d371c44847463ddd4de1cc4b3208d95ef9ae4d0f",
   "record": "records/base-charzero.json"
  },
- "built": "2026-12-01",
- "commit": "12e8e6517a6c0d6914ed5a863e031188ae6198ca",
+ "built": "2026-12-02",
+ "commit": "49f74b4b746034c96f102fbf7925941c193cb36b",
  "decls": {
   "Singularity.AddSubgroup.inf_map_nsmul_of_coprime_relIndex": {
    "axioms": [
@@ -56386,6 +56386,17 @@
    "line": 101,
    "type": "\u2200 {K : Type u_1} [inst : Field K] {\u0393\u2080 : Type u_2} [inst_1 : LinearOrderedCommGroupWithZero \u0393\u2080] (v : Valuation K \u0393\u2080)\n  (L : Type u_3) [inst_2 : Field L] [inst_3 : Algebra K L], \u2203 B, v.HasExtension B.valuation"
   },
+  "Singularity.ValuationSubring.dominatedSubring": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/FundamentalInequalityIndependent.lean",
+   "kind": "def",
+   "line": 49,
+   "type": "{K : Type u_1} \u2192 [inst : Field K] \u2192 ValuationSubring K \u2192 ValuationSubring K \u2192 Subring K"
+  },
   "Singularity.ValuationSubring.eq_of_le_of_comap_eq": {
    "axioms": [
     "Classical.choice",
@@ -56452,6 +56463,28 @@
    "line": 73,
    "type": "\u2200 {K : Type u_1} [inst : Field K] {L : Type u_2} [inst_1 : Field L] [inst_2 : Algebra K L] (A : ValuationSubring K),\n  \u2203 B, B.comap (algebraMap K L) = A"
   },
+  "Singularity.ValuationSubring.exists_mem_valuation_le_of_sup_eq_top": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/FundamentalInequalityIndependent.lean",
+   "kind": "theorem",
+   "line": 89,
+   "type": "\u2200 {K : Type u_1} [inst : Field K] {A B : ValuationSubring K},\n  A \u2294 B = \u22a4 \u2192 \u2200 (a : K), \u2203 s \u2208 A, B.valuation a \u2264 B.valuation s"
+  },
+  "Singularity.ValuationSubring.exists_one_le_valuation_one_add": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/FundamentalInequalityIndependent.lean",
+   "kind": "theorem",
+   "line": 129,
+   "type": "\u2200 {K : Type u_1} [inst : Field K] {\u03b9 : Type u_2} {A B : ValuationSubring K} {C : \u03b9 \u2192 ValuationSubring K} {t : Finset \u03b9}\n  {\u03c1 : (i : \u03b9) \u2192 (C i).ValueGroup},\n  (\u2200 i \u2208 t, 1 \u2264 \u03c1 i) \u2192\n    \u2200 {y : K},\n      A.valuation y < 1 \u2192\n        (\u2200 i \u2208 t, \u03c1 i < (C i).valuation y) \u2192\n          \u2203 z, A.valuation z < 1 \u2227 (\u2200 i \u2208 t, \u03c1 i < (C i).valuation z) \u2227 1 \u2264 B.valuation (1 + z)"
+  },
   "Singularity.ValuationSubring.exists_one_lt_valuation_forall_lt_one": {
    "axioms": [
     "Classical.choice",
@@ -56474,6 +56507,17 @@
    "line": 256,
    "type": "\u2200 {K : Type u_1} [inst : Field K] {\u03b9 : Type u_2} [Fintype \u03b9] {L : Type u_3} [inst_2 : Field L] [inst_3 : Algebra K L]\n  [Algebra.IsAlgebraic K L] (B : \u03b9 \u2192 ValuationSubring L),\n  Function.Injective B \u2192\n    (\u2200 (i j : \u03b9), (B i).comap (algebraMap K L) = (B j).comap (algebraMap K L)) \u2192\n      \u2200 (i : \u03b9), (\u2203 j, j \u2260 i) \u2192 \u2203 x, 1 < (B i).valuation x \u2227 \u2200 (j : \u03b9), j \u2260 i \u2192 (B j).valuation x < 1"
   },
+  "Singularity.ValuationSubring.exists_valuation_eq_one_forall_valuation_lt_of_sup_eq_top": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/FundamentalInequalityIndependent.lean",
+   "kind": "theorem",
+   "line": 238,
+   "type": "\u2200 {K : Type u_1} [inst : Field K] {\u03b9 : Type u_2} [Fintype \u03b9] (A : \u03b9 \u2192 ValuationSubring K),\n  (\u2200 (i j : \u03b9), A i \u2264 A j \u2192 i = j) \u2192\n    (\u2200 (i j : \u03b9), i \u2260 j \u2192 A i \u2294 A j = \u22a4) \u2192\n      \u2200 (l : \u03b9) (\u03b3 : (i : \u03b9) \u2192 (A i).ValueGroup),\n        (\u2200 (i : \u03b9), \u03b3 i \u2260 0) \u2192\n          (\u2200 (i : \u03b9), \u03b3 i \u2264 1) \u2192 \u2203 u, (A l).valuation u = 1 \u2227 \u2200 (i : \u03b9), i \u2260 l \u2192 (A i).valuation u < \u03b3 i"
+  },
   "Singularity.ValuationSubring.exists_valuation_eq_one_forall_valuation_mul_lt": {
    "axioms": [
     "Classical.choice",
@@ -56485,6 +56529,28 @@
    "line": 240,
    "type": "\u2200 {K : Type u_1} {L : Type u_2} [inst : Field K] [inst_1 : Field L] [inst_2 : Algebra K L] [Algebra.IsAlgebraic K L]\n  {\u03c3 : Type u_3} [Fintype \u03c3] (V : \u03c3 \u2192 ValuationSubring L),\n  Function.Injective V \u2192\n    (\u2200 (i l : \u03c3), (V i).comap (algebraMap K L) = (V l).comap (algebraMap K L)) \u2192\n      \u2200 [\u2200 (l : \u03c3), MulArchimedean (V l).ValueGroup] {\u03b9 : \u03c3 \u2192 Type u_4} [(l : \u03c3) \u2192 Fintype (\u03b9 l)]\n        (x : (l : \u03c3) \u2192 \u03b9 l \u2192 L),\n        (\u2200 (l : \u03c3) (j : \u03b9 l), x l j \u2260 0) \u2192\n          \u2200 {\u03c4 : Type u_5} [Fintype \u03c4] (b : \u03c4 \u2192 L) (l : \u03c3),\n            \u2203 u,\n              (V l).valuation u = 1 \u2227\n                \u2200 (i : \u03c3), i \u2260 l \u2192 \u2200 (t : \u03c4) (j : \u03b9 i), (V i).valuation (u * b t) < (V i).valuation (x i j)"
   },
+  "Singularity.ValuationSubring.exists_valuation_eq_one_forall_valuation_mul_lt_of_sup_eq_top": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/FundamentalInequalityIndependent.lean",
+   "kind": "theorem",
+   "line": 289,
+   "type": "\u2200 {K : Type u_1} {L : Type u_2} [inst : Field K] [inst_1 : Field L] [inst_2 : Algebra K L] [Algebra.IsAlgebraic K L]\n  {\u03c3 : Type u_3} [Fintype \u03c3] (V : \u03c3 \u2192 ValuationSubring L),\n  Function.Injective V \u2192\n    (\u2200 (i l : \u03c3), (V i).comap (algebraMap K L) = (V l).comap (algebraMap K L)) \u2192\n      (\u2200 (i l : \u03c3), i \u2260 l \u2192 V i \u2294 V l = \u22a4) \u2192\n        \u2200 {\u03b9 : \u03c3 \u2192 Type u_4} [(l : \u03c3) \u2192 Fintype (\u03b9 l)] (x : (l : \u03c3) \u2192 \u03b9 l \u2192 L),\n          (\u2200 (l : \u03c3) (j : \u03b9 l), x l j \u2260 0) \u2192\n            \u2200 {\u03c4 : Type u_5} [Fintype \u03c4] (b : \u03c4 \u2192 L) (l : \u03c3),\n              \u2203 u,\n                (V l).valuation u = 1 \u2227\n                  \u2200 (i : \u03c3), i \u2260 l \u2192 \u2200 (t : \u03c4) (j : \u03b9 i), (V i).valuation (u * b t) < (V i).valuation (x i j)"
+  },
+  "Singularity.ValuationSubring.exists_valuation_lt_one_forall_lt_valuation": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/FundamentalInequalityIndependent.lean",
+   "kind": "theorem",
+   "line": 157,
+   "type": "\u2200 {K : Type u_1} [inst : Field K] {\u03b9 : Type u_2} (A : ValuationSubring K) (C : \u03b9 \u2192 ValuationSubring K)\n  (\u03c1 : (i : \u03b9) \u2192 (C i).ValueGroup) (s : Finset \u03b9),\n  (\u2200 i \u2208 s, 1 \u2264 \u03c1 i) \u2192\n    (\u2200 i \u2208 s, \u2203 z, A.valuation z < 1 \u2227 \u03c1 i < (C i).valuation z) \u2192\n      \u2203 x, A.valuation x < 1 \u2227 \u2200 i \u2208 s, \u03c1 i < (C i).valuation x"
+  },
   "Singularity.ValuationSubring.exists_valuation_lt_one_forall_one_lt": {
    "axioms": [
     "Classical.choice",
@@ -56495,6 +56561,17 @@
    "kind": "theorem",
    "line": 102,
    "type": "\u2200 {K : Type u_1} [inst : Field K] (A : ValuationSubring K) (s : Finset (ValuationSubring K)),\n  (\u2200 B \u2208 s, \u00acA \u2264 B \u2227 \u00acB \u2264 A) \u2192 \u2203 x, A.valuation x < 1 \u2227 \u2200 B \u2208 s, 1 < B.valuation x"
+  },
+  "Singularity.ValuationSubring.exists_valuation_lt_one_lt_valuation_of_sup_eq_top": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/FundamentalInequalityIndependent.lean",
+   "kind": "theorem",
+   "line": 108,
+   "type": "\u2200 {K : Type u_1} [inst : Field K] {A B : ValuationSubring K},\n  \u00acA \u2264 B \u2192 \u00acB \u2264 A \u2192 A \u2294 B = \u22a4 \u2192 \u2200 (\u03c1 : B.ValueGroup), 1 \u2264 \u03c1 \u2192 \u2203 z, A.valuation z < 1 \u2227 \u03c1 < B.valuation z"
   },
   "Singularity.ValuationSubring.exists_valuation_lt_one_one_lt_of_not_le": {
    "axioms": [
@@ -56562,6 +56639,17 @@
    "line": 137,
    "type": "\u2200 {K : Type u_1} {L : Type u_2} [inst : Field K] [inst_1 : Field L] [inst_2 : Algebra K L] {\u03c3 : Type u_3} [Fintype \u03c3]\n  (V : \u03c3 \u2192 ValuationSubring L),\n  (\u2200 (i l : \u03c3), (V i).comap (algebraMap K L) = (V l).comap (algebraMap K L)) \u2192\n    \u2200 {\u03b9 : \u03c3 \u2192 Type u_4} {\u03ba : \u03c3 \u2192 Type u_5} [(l : \u03c3) \u2192 Fintype (\u03b9 l)] [inst_5 : (l : \u03c3) \u2192 Fintype (\u03ba l)]\n      {x : (l : \u03c3) \u2192 \u03b9 l \u2192 L} {y : (l : \u03c3) \u2192 \u03ba l \u2192 L},\n      (\u2200 (l : \u03c3) (j : \u03b9 l), x l j \u2260 0) \u2192\n        (\u2200 (l : \u03c3) (j j' : \u03b9 l),\n            j \u2260 j' \u2192\n              \u2200 (a a' : K),\n                a \u2260 0 \u2192\n                  a' \u2260 0 \u2192\n                    (V l).valuation ((algebraMap K L) a * x l j) \u2260 (V l).valuation ((algebraMap K L) a' * x l j')) \u2192\n          (\u2200 (l : \u03c3) (k : \u03ba l), (V l).valuation (y l k) \u2264 1) \u2192\n            (\u2200 (l : \u03c3) (d : \u03ba l \u2192 K),\n                (\u2200 (k : \u03ba l), (V l).valuation ((algebraMap K L) (d k)) \u2264 1) \u2192\n                  (V l).valuation (\u2211 k, (algebraMap K L) (d k) * y l k) < 1 \u2192\n                    \u2200 (k : \u03ba l), (V l).valuation ((algebraMap K L) (d k)) < 1) \u2192\n              \u2200 {u : \u03c3 \u2192 L},\n                (\u2200 (l : \u03c3), (V l).valuation (u l) = 1) \u2192\n                  (\u2200 (l i : \u03c3),\n                      i \u2260 l \u2192\n                        \u2200 (q : \u03b9 l \u00d7 \u03ba l) (j : \u03b9 i),\n                          (V i).valuation (u l * (x l q.1 * y l q.2)) < (V i).valuation (x i j)) \u2192\n                    LinearIndependent K fun p => u p.fst * (x p.fst p.snd.1 * y p.fst p.snd.2)"
   },
+  "Singularity.ValuationSubring.mem_dominatedSubring": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/FundamentalInequalityIndependent.lean",
+   "kind": "theorem",
+   "line": 85,
+   "type": "\u2200 {K : Type u_1} [inst : Field K] {A B : ValuationSubring K} {y : K},\n  y \u2208 Singularity.ValuationSubring.dominatedSubring A B \u2194 \u2203 s \u2208 A, B.valuation y \u2264 B.valuation s"
+  },
   "Singularity.ValuationSubring.sum_card_mul_card_le_finrank_of_valuation": {
    "axioms": [
     "Classical.choice",
@@ -56583,6 +56671,28 @@
    "kind": "theorem",
    "line": 280,
    "type": "\u2200 {K : Type u_1} {L : Type u_2} [inst : Field K] [inst_1 : Field L] [inst_2 : Algebra K L] [FiniteDimensional K L]\n  {\u03c3 : Type u_3} [inst_4 : Fintype \u03c3] (V : \u03c3 \u2192 ValuationSubring L),\n  Function.Injective V \u2192\n    (\u2200 (i l : \u03c3), (V i).comap (algebraMap K L) = (V l).comap (algebraMap K L)) \u2192\n      \u2200 [\u2200 (l : \u03c3), MulArchimedean (V l).ValueGroup] (H : (l : \u03c3) \u2192 Subgroup (V l).ValueGroup\u02e3),\n        (\u2200 (l : \u03c3) (c : K) (u : (V l).ValueGroup\u02e3), \u2191u = (V l).valuation ((algebraMap K L) c) \u2192 u \u2208 H l) \u2192\n          \u2200 {F : \u03c3 \u2192 Type u_4} [inst_6 : (l : \u03c3) \u2192 Field (F l)]\n            [inst_7 : (l : \u03c3) \u2192 Algebra (F l) (IsLocalRing.ResidueField \u21a5(V l))],\n            (\u2200 (l : \u03c3) (c : K) (hc : (algebraMap K L) c \u2208 V l),\n                \u2203 f,\n                  (algebraMap (F l) (IsLocalRing.ResidueField \u21a5(V l))) f =\n                    (IsLocalRing.residue \u21a5(V l)) \u27e8(algebraMap K L) c, hc\u27e9) \u2192\n              \u2211 l, Nat.card ((V l).ValueGroup\u02e3 \u29f8 H l) * Module.finrank (F l) (IsLocalRing.ResidueField \u21a5(V l)) \u2264\n                Module.finrank K L"
+  },
+  "Singularity.ValuationSubring.sum_card_quotient_mul_finrank_residueField_le_finrank_of_sup_eq_top": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/FundamentalInequalityIndependent.lean",
+   "kind": "theorem",
+   "line": 325,
+   "type": "\u2200 {K : Type u_1} {L : Type u_2} [inst : Field K] [inst_1 : Field L] [inst_2 : Algebra K L] [FiniteDimensional K L]\n  {\u03c3 : Type u_3} [inst_4 : Fintype \u03c3] (V : \u03c3 \u2192 ValuationSubring L),\n  Function.Injective V \u2192\n    (\u2200 (i l : \u03c3), (V i).comap (algebraMap K L) = (V l).comap (algebraMap K L)) \u2192\n      (\u2200 (i l : \u03c3), i \u2260 l \u2192 V i \u2294 V l = \u22a4) \u2192\n        \u2200 (H : (l : \u03c3) \u2192 Subgroup (V l).ValueGroup\u02e3),\n          (\u2200 (l : \u03c3) (c : K) (u : (V l).ValueGroup\u02e3), \u2191u = (V l).valuation ((algebraMap K L) c) \u2192 u \u2208 H l) \u2192\n            \u2200 {F : \u03c3 \u2192 Type u_4} [inst_5 : (l : \u03c3) \u2192 Field (F l)]\n              [inst_6 : (l : \u03c3) \u2192 Algebra (F l) (IsLocalRing.ResidueField \u21a5(V l))],\n              (\u2200 (l : \u03c3) (c : K) (hc : (algebraMap K L) c \u2208 V l),\n                  \u2203 f,\n                    (algebraMap (F l) (IsLocalRing.ResidueField \u21a5(V l))) f =\n                      (IsLocalRing.residue \u21a5(V l)) \u27e8(algebraMap K L) c, hc\u27e9) \u2192\n                \u2211 l, Nat.card ((V l).ValueGroup\u02e3 \u29f8 H l) * Module.finrank (F l) (IsLocalRing.ResidueField \u21a5(V l)) \u2264\n                  Module.finrank K L"
+  },
+  "Singularity.ValuationSubring.sup_eq_top_of_mulArchimedean": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/FundamentalInequalityIndependent.lean",
+   "kind": "theorem",
+   "line": 262,
+   "type": "\u2200 {K : Type u_1} [inst : Field K] (A B : ValuationSubring K) [MulArchimedean A.ValueGroup], \u00acB \u2264 A \u2192 A \u2294 B = \u22a4"
   },
   "Singularity.ValuationSubring.valuation_algebraMap_le_of_comap_eq": {
    "axioms": [
