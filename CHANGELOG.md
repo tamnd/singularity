@@ -4,6 +4,8 @@ Each release has a section. The newest release is first.
 
 ## Unreleased
 
+## 0.4.91 - 2026-12-02
+
 ### Changed
 
 - Pin the Lean record at commit dd95abc of tamnd/singularity-lean, the merge of tamnd/singularity-lean#602. The record has 10490 declarations, and each uses only propext, Classical.choice and Quot.sound.
