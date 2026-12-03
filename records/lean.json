@@ -4,7 +4,7 @@
   "record": "records/base-charzero.json"
  },
  "built": "2026-12-03",
- "commit": "e3f9f484a964006f3c2f4bf19e3c28ad34a55211",
+ "commit": "8d1c3469c67513ae59b7a884510d21961b8aa6d8",
  "decls": {
   "Singularity.AddSubgroup.inf_map_nsmul_of_coprime_relIndex": {
    "axioms": [
@@ -41276,7 +41276,7 @@
    ],
    "file": "Singularity/Valuation/TameCorankOne.lean",
    "kind": "def",
-   "line": 83,
+   "line": 85,
    "type": "\u2115 \u2192 {\u03b9 : Type u_1} \u2192 [Fintype \u03b9] \u2192 {G : Type u_2} \u2192 [AddCommGroup G] \u2192 (\u03b9 \u2192 G) \u2192 Prop"
   },
   "Singularity.IsInseparableStep": {
@@ -43862,7 +43862,7 @@
    ],
    "file": "Singularity/Valuation/T1MonomialAlgMax.lean",
    "kind": "def",
-   "line": 276,
+   "line": 278,
    "type": "{K : Type u_1} \u2192\n  {\u03a9\u2081 : Type u_2} \u2192\n    {\u03a9\u2082 : Type u_3} \u2192\n      [inst : Field K] \u2192\n        [inst_1 : Field \u03a9\u2081] \u2192\n          [inst_2 : Field \u03a9\u2082] \u2192\n            [inst_3 : Algebra K \u03a9\u2081] \u2192\n              [inst_4 : Algebra K \u03a9\u2082] \u2192\n                ValuationSubring \u03a9\u2081 \u2192 ValuationSubring \u03a9\u2082 \u2192 IntermediateField.Lifts K \u03a9\u2081 \u03a9\u2082 \u2192 Prop"
   },
   "Singularity.IsVariety": {
@@ -48553,7 +48553,7 @@
    ],
    "file": "Singularity/Valuation/TameCorankOne.lean",
    "kind": "def",
-   "line": 138,
+   "line": 140,
    "type": "\u2115 \u2192 \u2115 \u2192 Prop"
   },
   "Singularity.LocalUniformizationTrdegTwo": {
@@ -48586,7 +48586,7 @@
    ],
    "file": "Singularity/Valuation/TameCorankOne.lean",
    "kind": "def",
-   "line": 160,
+   "line": 162,
    "type": "\u2115 \u2192 \u2115 \u2192 Prop"
   },
   "Singularity.LocalUniformizationZeroDimensionalInDim": {
@@ -57120,6 +57120,160 @@
    "line": 36,
    "type": "\u2200 {V \u0398 : \u211d} {B : WithTop \u211d} {n : \u2115}, 1 \u2264 n \u2192 \u2191V + \u2191\u0398 < B + \u2191(\u2191n * \u0398) \u2192 \u2191V < B + \u2191(\u2191(n - 1) * \u0398)"
   },
+  "Singularity.PolynomialRegular.X_mem_originIdeal": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/PolynomialRegular.lean",
+   "kind": "theorem",
+   "line": 75,
+   "type": "\u2200 (R : Type u_1) [inst : CommRing R] [inst_1 : IsLocalRing R],\n  Polynomial.X \u2208 Singularity.PolynomialRegular.originIdeal R"
+  },
+  "Singularity.PolynomialRegular.comap_C_originIdeal": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/PolynomialRegular.lean",
+   "kind": "theorem",
+   "line": 70,
+   "type": "\u2200 (R : Type u_1) [inst : CommRing R] [inst_1 : IsLocalRing R],\n  Ideal.comap Polynomial.C (Singularity.PolynomialRegular.originIdeal R) = IsLocalRing.maximalIdeal R"
+  },
+  "Singularity.PolynomialRegular.isLocalRing": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/PolynomialRegular.lean",
+   "kind": "theorem",
+   "line": 92,
+   "type": "\u2200 (R : Type u_1) [inst : CommRing R] [inst_1 : IsLocalRing R] (B : Type u_2) [inst_2 : CommRing B]\n  [inst_3 : Algebra (Polynomial R) B] [IsLocalization.AtPrime B (Singularity.PolynomialRegular.originIdeal R)],\n  IsLocalRing B"
+  },
+  "Singularity.PolynomialRegular.isPart_image_union_X": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/PolynomialRegular.lean",
+   "kind": "theorem",
+   "line": 134,
+   "type": "\u2200 {R : Type u_1} [inst : CommRing R] [inst_1 : IsLocalRing R] [IsNoetherianRing R] {B : Type u_2} [inst_3 : CommRing B]\n  [inst_4 : Algebra (Polynomial R) B] [IsLocalization.AtPrime B (Singularity.PolynomialRegular.originIdeal R)]\n  [inst_6 : IsLocalRing B] {t s\u2080 : Finset R},\n  Singularity.IsRegularSystemOfParameters (t \u222a s\u2080) \u2192\n    Singularity.IsPartOfRegularSystemOfParameters\n      (Finset.image (fun r => (algebraMap (Polynomial R) B) (Polynomial.C r)) t \u222a\n        {(algebraMap (Polynomial R) B) Polynomial.X})"
+  },
+  "Singularity.PolynomialRegular.isRegularLocalRing": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/PolynomialRegular.lean",
+   "kind": "theorem",
+   "line": 153,
+   "type": "\u2200 (R : Type u_1) [inst : CommRing R] [inst_1 : IsRegularLocalRing R] {B : Type u_2} [inst_2 : CommRing B]\n  [inst_3 : Algebra (Polynomial R) B] [IsLocalization.AtPrime B (Singularity.PolynomialRegular.originIdeal R)],\n  IsRegularLocalRing B"
+  },
+  "Singularity.PolynomialRegular.isRegularLocalRing_localization": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/PolynomialRegular.lean",
+   "kind": "theorem",
+   "line": 169,
+   "type": "\u2200 (R : Type u_1) [inst : CommRing R] [inst_1 : IsRegularLocalRing R],\n  IsRegularLocalRing (Localization.AtPrime (Singularity.PolynomialRegular.originIdeal R)) \u2227\n    ringKrullDim (Localization.AtPrime (Singularity.PolynomialRegular.originIdeal R)) = ringKrullDim R + 1"
+  },
+  "Singularity.PolynomialRegular.isRegularSystemOfParameters_union_X": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/PolynomialRegular.lean",
+   "kind": "theorem",
+   "line": 100,
+   "type": "\u2200 {R : Type u_1} [inst : CommRing R] [inst_1 : IsLocalRing R] [IsNoetherianRing R] {B : Type u_2} [inst_3 : CommRing B]\n  [inst_4 : Algebra (Polynomial R) B] [IsLocalization.AtPrime B (Singularity.PolynomialRegular.originIdeal R)]\n  [inst_6 : IsLocalRing B] {s : Finset R},\n  Singularity.IsRegularSystemOfParameters s \u2192\n    Disjoint (Finset.image (fun r => (algebraMap (Polynomial R) B) (Polynomial.C r)) s)\n        {(algebraMap (Polynomial R) B) Polynomial.X} \u2227\n      Singularity.IsRegularSystemOfParameters\n          (Finset.image (fun r => (algebraMap (Polynomial R) B) (Polynomial.C r)) s \u222a\n            {(algebraMap (Polynomial R) B) Polynomial.X}) \u2227\n        ringKrullDim B = ringKrullDim R + 1"
+  },
+  "Singularity.PolynomialRegular.mem_originIdeal": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/PolynomialRegular.lean",
+   "kind": "theorem",
+   "line": 56,
+   "type": "\u2200 {R : Type u_1} [inst : CommRing R] [inst_1 : IsLocalRing R] {f : Polynomial R},\n  f \u2208 Singularity.PolynomialRegular.originIdeal R \u2194 f.coeff 0 \u2208 IsLocalRing.maximalIdeal R"
+  },
+  "Singularity.PolynomialRegular.notMem_originIdeal": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/PolynomialRegular.lean",
+   "kind": "theorem",
+   "line": 60,
+   "type": "\u2200 {R : Type u_1} [inst : CommRing R] [inst_1 : IsLocalRing R] {f : Polynomial R},\n  f \u2209 Singularity.PolynomialRegular.originIdeal R \u2194 IsUnit (f.coeff 0)"
+  },
+  "Singularity.PolynomialRegular.originIdeal": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/PolynomialRegular.lean",
+   "kind": "def",
+   "line": 50,
+   "type": "(R : Type u_1) \u2192 [inst : CommRing R] \u2192 [IsLocalRing R] \u2192 Ideal (Polynomial R)"
+  },
+  "Singularity.PolynomialRegular.originIdeal_eq": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/PolynomialRegular.lean",
+   "kind": "theorem",
+   "line": 80,
+   "type": "\u2200 (R : Type u_1) [inst : CommRing R] [inst_1 : IsLocalRing R],\n  Singularity.PolynomialRegular.originIdeal R =\n    Ideal.map Polynomial.C (IsLocalRing.maximalIdeal R) \u2294 Ideal.span {Polynomial.X}"
+  },
+  "Singularity.PolynomialRegular.originIdeal_isMaximal": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/PolynomialRegular.lean",
+   "kind": "theorem",
+   "line": 66,
+   "type": "\u2200 (R : Type u_1) [inst : CommRing R] [inst_1 : IsLocalRing R], (Singularity.PolynomialRegular.originIdeal R).IsMaximal"
+  },
+  "Singularity.PolynomialRegular.originIdeal_liesOver": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/PolynomialRegular.lean",
+   "kind": "theorem",
+   "line": 84,
+   "type": "\u2200 (R : Type u_1) [inst : CommRing R] [inst_1 : IsLocalRing R],\n  (Singularity.PolynomialRegular.originIdeal R).LiesOver (IsLocalRing.maximalIdeal R)"
+  },
+  "Singularity.PolynomialRegular.ringKrullDim_eq": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/PolynomialRegular.lean",
+   "kind": "theorem",
+   "line": 163,
+   "type": "\u2200 (R : Type u_1) [inst : CommRing R] [inst_1 : IsRegularLocalRing R] {B : Type u_2} [inst_2 : CommRing B]\n  [inst_3 : Algebra (Polynomial R) B] [IsLocalization.AtPrime B (Singularity.PolynomialRegular.originIdeal R)],\n  ringKrullDim B = ringKrullDim R + 1"
+  },
   "Singularity.PolynomialState.exists_isState_polynomial": {
    "axioms": [
     "Classical.choice",
@@ -57592,7 +57746,18 @@
    ],
    "file": "Singularity/Valuation/TameCorankOne.lean",
    "kind": "def",
-   "line": 150,
+   "line": 152,
+   "type": "\u2115 \u2192 \u2115 \u2192 Prop"
+  },
+  "Singularity.PropertyMWildCorankOne": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/TameCorankOne.lean",
+   "kind": "def",
+   "line": 174,
    "type": "\u2115 \u2192 \u2115 \u2192 Prop"
   },
   "Singularity.PseudoCauchyTranscendental": {
@@ -62821,7 +62986,7 @@
    ],
    "file": "Singularity/Valuation/T1DescentAssembly.lean",
    "kind": "def",
-   "line": 252,
+   "line": 253,
    "type": "\u2115 \u2192 \u2115 \u2192 Prop"
   },
   "Singularity.T1DescentAssembly.CompleteCase": {
@@ -62832,7 +62997,7 @@
    ],
    "file": "Singularity/Valuation/T1DescentAssembly.lean",
    "kind": "def",
-   "line": 240,
+   "line": 241,
    "type": "\u2115 \u2192 \u2115 \u2192 Prop"
   },
   "Singularity.T1DescentAssembly.DefectStep": {
@@ -62843,7 +63008,7 @@
    ],
    "file": "Singularity/Valuation/T1DescentAssembly.lean",
    "kind": "def",
-   "line": 270,
+   "line": 271,
    "type": "\u2115 \u2192 \u2115 \u2192 Prop"
   },
   "Singularity.T1DescentAssembly.DescentHypotheses": {
@@ -62854,7 +63019,7 @@
    ],
    "file": "Singularity/Valuation/T1DescentAssembly.lean",
    "kind": "inductive",
-   "line": 317,
+   "line": 318,
    "type": "\u2115 \u2192 \u2115 \u2192 Prop"
   },
   "Singularity.T1DescentAssembly.DescentHypotheses.chain": {
@@ -62865,7 +63030,7 @@
    ],
    "file": "Singularity/Valuation/T1DescentAssembly.lean",
    "kind": "theorem",
-   "line": 326,
+   "line": 327,
    "type": "\u2200 {p r : \u2115}, Singularity.T1DescentAssembly.DescentHypotheses p r \u2192 Singularity.T1DescentAssembly.ChainExists p r"
   },
   "Singularity.T1DescentAssembly.DescentHypotheses.complete": {
@@ -62876,7 +63041,7 @@
    ],
    "file": "Singularity/Valuation/T1DescentAssembly.lean",
    "kind": "theorem",
-   "line": 324,
+   "line": 325,
    "type": "\u2200 {p r : \u2115}, Singularity.T1DescentAssembly.DescentHypotheses p r \u2192 Singularity.T1DescentAssembly.CompleteCase p r"
   },
   "Singularity.T1DescentAssembly.DescentHypotheses.defect": {
@@ -62887,7 +63052,7 @@
    ],
    "file": "Singularity/Valuation/T1DescentAssembly.lean",
    "kind": "theorem",
-   "line": 328,
+   "line": 329,
    "type": "\u2200 {p r : \u2115}, Singularity.T1DescentAssembly.DescentHypotheses p r \u2192 Singularity.T1DescentAssembly.DefectStep p r"
   },
   "Singularity.T1DescentAssembly.DescentHypotheses.dense": {
@@ -62898,7 +63063,7 @@
    ],
    "file": "Singularity/Valuation/T1DescentAssembly.lean",
    "kind": "theorem",
-   "line": 320,
+   "line": 321,
    "type": "\u2200 {p r : \u2115}, Singularity.T1DescentAssembly.DescentHypotheses p r \u2192 Singularity.T1DescentAssembly.HenselizationDense p r"
   },
   "Singularity.T1DescentAssembly.DescentHypotheses.pBasis": {
@@ -62909,7 +63074,7 @@
    ],
    "file": "Singularity/Valuation/T1DescentAssembly.lean",
    "kind": "theorem",
-   "line": 322,
+   "line": 323,
    "type": "\u2200 {p r : \u2115}, Singularity.T1DescentAssembly.DescentHypotheses p r \u2192 Singularity.T1DescentAssembly.PBasisExists p r"
   },
   "Singularity.T1DescentAssembly.DescentHypotheses.perturb": {
@@ -62920,7 +63085,7 @@
    ],
    "file": "Singularity/Valuation/T1DescentAssembly.lean",
    "kind": "theorem",
-   "line": 332,
+   "line": 333,
    "type": "\u2200 {p r : \u2115}, Singularity.T1DescentAssembly.DescentHypotheses p r \u2192 Singularity.T1DescentAssembly.Perturbation p r"
   },
   "Singularity.T1DescentAssembly.DescentHypotheses.tame": {
@@ -62931,7 +63096,7 @@
    ],
    "file": "Singularity/Valuation/T1DescentAssembly.lean",
    "kind": "theorem",
-   "line": 330,
+   "line": 331,
    "type": "\u2200 {p r : \u2115}, Singularity.T1DescentAssembly.DescentHypotheses p r \u2192 Singularity.T1DescentAssembly.TameDescent p r"
   },
   "Singularity.T1DescentAssembly.DescentHypotheses.taylor": {
@@ -62942,7 +63107,7 @@
    ],
    "file": "Singularity/Valuation/T1DescentAssembly.lean",
    "kind": "theorem",
-   "line": 334,
+   "line": 335,
    "type": "\u2200 {p r : \u2115}, Singularity.T1DescentAssembly.DescentHypotheses p r \u2192 Singularity.T1DescentAssembly.TaylorPoints p r"
   },
   "Singularity.T1DescentAssembly.HasFreeValues": {
@@ -62953,7 +63118,7 @@
    ],
    "file": "Singularity/Valuation/T1DescentAssembly.lean",
    "kind": "def",
-   "line": 170,
+   "line": 171,
    "type": "{\u03a9 : Type u_1} \u2192 [inst : Field \u03a9] \u2192 ValuationSubring \u03a9 \u2192 {n : \u2115} \u2192 (Fin n \u2192 \u03a9) \u2192 Prop"
   },
   "Singularity.T1DescentAssembly.HenselizationDense": {
@@ -62964,7 +63129,7 @@
    ],
    "file": "Singularity/Valuation/T1DescentAssembly.lean",
    "kind": "def",
-   "line": 223,
+   "line": 224,
    "type": "\u2115 \u2192 \u2115 \u2192 Prop"
   },
   "Singularity.T1DescentAssembly.IsCoordinate": {
@@ -62975,7 +63140,7 @@
    ],
    "file": "Singularity/Valuation/T1DescentAssembly.lean",
    "kind": "inductive",
-   "line": 174,
+   "line": 175,
    "type": "{\u03a9 : Type u_1} \u2192\n  [inst : Field \u03a9] \u2192\n    (k : Type u_2) \u2192\n      [inst_1 : Field k] \u2192\n        [inst_2 : Algebra k \u03a9] \u2192 ValuationSubring \u03a9 \u2192 {n : \u2115} \u2192 (Fin n \u2192 \u03a9) \u2192 IntermediateField k \u03a9 \u2192 \u03a9 \u2192 Prop"
   },
   "Singularity.T1DescentAssembly.IsCoordinate.algebraicIndependent": {
@@ -62986,7 +63151,7 @@
    ],
    "file": "Singularity/Valuation/T1DescentAssembly.lean",
    "kind": "theorem",
-   "line": 183,
+   "line": 184,
    "type": "\u2200 {\u03a9 : Type u_1} [inst : Field \u03a9] {k : Type u_2} [inst_1 : Field k] [inst_2 : Algebra k \u03a9] {W : ValuationSubring \u03a9}\n  {n : \u2115} {z : Fin n \u2192 \u03a9} {L : IntermediateField k \u03a9} {\u03b8 : \u03a9},\n  Singularity.T1DescentAssembly.IsCoordinate k W z L \u03b8 \u2192 AlgebraicIndependent k fun o => o.elim \u03b8 z"
   },
   "Singularity.T1DescentAssembly.IsCoordinate.distance": {
@@ -62997,7 +63162,7 @@
    ],
    "file": "Singularity/Valuation/T1DescentAssembly.lean",
    "kind": "theorem",
-   "line": 193,
+   "line": 194,
    "type": "\u2200 {\u03a9 : Type u_1} [inst : Field \u03a9] {k : Type u_2} [inst_1 : Field k] [inst_2 : Algebra k \u03a9] {W : ValuationSubring \u03a9}\n  {n : \u2115} {z : Fin n \u2192 \u03a9} {L : IntermediateField k \u03a9} {\u03b8 : \u03a9},\n  Singularity.T1DescentAssembly.IsCoordinate k W z L \u03b8 \u2192\n    \u2203 y,\n      y \u2260 0 \u2227\n        \u2200 b \u2208 Singularity.henselization W.valuation (IntermediateField.adjoin k (Set.range z)),\n          W.valuation y \u2264 W.valuation (\u03b8 - b)"
   },
   "Singularity.T1DescentAssembly.IsCoordinate.henselization_eq": {
@@ -63008,7 +63173,7 @@
    ],
    "file": "Singularity/Valuation/T1DescentAssembly.lean",
    "kind": "theorem",
-   "line": 185,
+   "line": 186,
    "type": "\u2200 {\u03a9 : Type u_1} [inst : Field \u03a9] {k : Type u_2} [inst_1 : Field k] [inst_2 : Algebra k \u03a9] {W : ValuationSubring \u03a9}\n  {n : \u2115} {z : Fin n \u2192 \u03a9} {L : IntermediateField k \u03a9} {\u03b8 : \u03a9},\n  Singularity.T1DescentAssembly.IsCoordinate k W z L \u03b8 \u2192\n    Singularity.henselization W.valuation (IntermediateField.adjoin k (insert \u03b8 (Set.range z))) = L"
   },
   "Singularity.T1DescentAssembly.IsCoordinate.mem": {
@@ -63019,7 +63184,7 @@
    ],
    "file": "Singularity/Valuation/T1DescentAssembly.lean",
    "kind": "theorem",
-   "line": 211,
+   "line": 212,
    "type": "\u2200 {\u03a9 : Type u_1} [inst : Field \u03a9] [IsAlgClosed \u03a9] {k : Type u_2} [inst_2 : Field k] [inst_3 : Algebra k \u03a9]\n  {W : ValuationSubring \u03a9} {n : \u2115} {z : Fin n \u2192 \u03a9} {L : IntermediateField k \u03a9} {\u03b8 : \u03a9},\n  Singularity.T1DescentAssembly.IsCoordinate k W z L \u03b8 \u2192 \u03b8 \u2208 L"
   },
   "Singularity.T1DescentAssembly.IsCoordinate.residue": {
@@ -63030,7 +63195,7 @@
    ],
    "file": "Singularity/Valuation/T1DescentAssembly.lean",
    "kind": "theorem",
-   "line": 190,
+   "line": 191,
    "type": "\u2200 {\u03a9 : Type u_1} [inst : Field \u03a9] {k : Type u_2} [inst_1 : Field k] [inst_2 : Algebra k \u03a9] {W : ValuationSubring \u03a9}\n  {n : \u2115} {z : Fin n \u2192 \u03a9} {L : IntermediateField k \u03a9} {\u03b8 : \u03a9},\n  Singularity.T1DescentAssembly.IsCoordinate k W z L \u03b8 \u2192\n    \u2200 u \u2208 L,\n      W.valuation u = 1 \u2192\n        \u2203 b \u2208 Singularity.henselization W.valuation (IntermediateField.adjoin k (Set.range z)), W.valuation (u - b) < 1"
   },
   "Singularity.T1DescentAssembly.IsCoordinate.value": {
@@ -63041,7 +63206,7 @@
    ],
    "file": "Singularity/Valuation/T1DescentAssembly.lean",
    "kind": "theorem",
-   "line": 187,
+   "line": 188,
    "type": "\u2200 {\u03a9 : Type u_1} [inst : Field \u03a9] {k : Type u_2} [inst_1 : Field k] [inst_2 : Algebra k \u03a9] {W : ValuationSubring \u03a9}\n  {n : \u2115} {z : Fin n \u2192 \u03a9} {L : IntermediateField k \u03a9} {\u03b8 : \u03a9},\n  Singularity.T1DescentAssembly.IsCoordinate k W z L \u03b8 \u2192\n    \u2200 u \u2208 L,\n      u \u2260 0 \u2192\n        \u2203 b \u2208 Singularity.henselization W.valuation (IntermediateField.adjoin k (Set.range z)),\n          W.valuation u = W.valuation b"
   },
   "Singularity.T1DescentAssembly.IsDefectStep": {
@@ -63052,7 +63217,7 @@
    ],
    "file": "Singularity/Valuation/T1DescentAssembly.lean",
    "kind": "inductive",
-   "line": 196,
+   "line": 197,
    "type": "{\u03a9 : Type u_1} \u2192\n  [inst : Field \u03a9] \u2192\n    \u2115 \u2192\n      (k : Type u_2) \u2192\n        [inst_1 : Field k] \u2192 [inst_2 : Algebra k \u03a9] \u2192 ValuationSubring \u03a9 \u2192 IntermediateField k \u03a9 \u2192 \u03a9 \u2192 Prop"
   },
   "Singularity.T1DescentAssembly.IsDefectStep.artinSchreier": {
@@ -63063,7 +63228,7 @@
    ],
    "file": "Singularity/Valuation/T1DescentAssembly.lean",
    "kind": "theorem",
-   "line": 200,
+   "line": 201,
    "type": "\u2200 {\u03a9 : Type u_1} [inst : Field \u03a9] {p : \u2115} {k : Type u_2} [inst_1 : Field k] [inst_2 : Algebra k \u03a9]\n  {W : ValuationSubring \u03a9} {L : IntermediateField k \u03a9} {\u03b8 : \u03a9},\n  Singularity.T1DescentAssembly.IsDefectStep p k W L \u03b8 \u2192 \u03b8 ^ p - \u03b8 \u2208 L"
   },
   "Singularity.T1DescentAssembly.IsDefectStep.not_mem": {
@@ -63074,7 +63239,7 @@
    ],
    "file": "Singularity/Valuation/T1DescentAssembly.lean",
    "kind": "theorem",
-   "line": 202,
+   "line": 203,
    "type": "\u2200 {\u03a9 : Type u_1} [inst : Field \u03a9] {p : \u2115} {k : Type u_2} [inst_1 : Field k] [inst_2 : Algebra k \u03a9]\n  {W : ValuationSubring \u03a9} {L : IntermediateField k \u03a9} {\u03b8 : \u03a9},\n  Singularity.T1DescentAssembly.IsDefectStep p k W L \u03b8 \u2192 \u03b8 \u2209 L"
   },
   "Singularity.T1DescentAssembly.IsDefectStep.residue": {
@@ -63085,7 +63250,7 @@
    ],
    "file": "Singularity/Valuation/T1DescentAssembly.lean",
    "kind": "theorem",
-   "line": 206,
+   "line": 207,
    "type": "\u2200 {\u03a9 : Type u_1} [inst : Field \u03a9] {p : \u2115} {k : Type u_2} [inst_1 : Field k] [inst_2 : Algebra k \u03a9]\n  {W : ValuationSubring \u03a9} {L : IntermediateField k \u03a9} {\u03b8 : \u03a9},\n  Singularity.T1DescentAssembly.IsDefectStep p k W L \u03b8 \u2192\n    \u2200 u \u2208 L \u2294 k\u27ee\u03b8\u27ef, W.valuation u = 1 \u2192 \u2203 b \u2208 L, W.valuation (u - b) < 1"
   },
   "Singularity.T1DescentAssembly.IsDefectStep.value": {
@@ -63096,7 +63261,7 @@
    ],
    "file": "Singularity/Valuation/T1DescentAssembly.lean",
    "kind": "theorem",
-   "line": 204,
+   "line": 205,
    "type": "\u2200 {\u03a9 : Type u_1} [inst : Field \u03a9] {p : \u2115} {k : Type u_2} [inst_1 : Field k] [inst_2 : Algebra k \u03a9]\n  {W : ValuationSubring \u03a9} {L : IntermediateField k \u03a9} {\u03b8 : \u03a9},\n  Singularity.T1DescentAssembly.IsDefectStep p k W L \u03b8 \u2192 \u2200 u \u2208 L \u2294 k\u27ee\u03b8\u27ef, u \u2260 0 \u2192 \u2203 b \u2208 L, W.valuation u = W.valuation b"
   },
   "Singularity.T1DescentAssembly.IsT1Data": {
@@ -63107,7 +63272,7 @@
    ],
    "file": "Singularity/Valuation/T1DescentAssembly.lean",
    "kind": "inductive",
-   "line": 146,
+   "line": 147,
    "type": "\u2115 \u2192\n  (k : Type u_2) \u2192\n    (K : Type u_3) \u2192\n      [inst : Field k] \u2192 [inst_1 : Field K] \u2192 [Algebra k K] \u2192 (V : ValuationSubring K) \u2192 [Algebra k \u21a5V] \u2192 Prop"
   },
   "Singularity.T1DescentAssembly.IsT1Data.finite": {
@@ -63118,7 +63283,7 @@
    ],
    "file": "Singularity/Valuation/T1DescentAssembly.lean",
    "kind": "theorem",
-   "line": 158,
+   "line": 159,
    "type": "\u2200 {r : \u2115} {k : Type u_2} {K : Type u_3} [inst : Field k] [inst_1 : Field K] [inst_2 : Algebra k K]\n  {V : ValuationSubring K} [inst_3 : Algebra k \u21a5V],\n  Singularity.T1DescentAssembly.IsT1Data r k K V \u2192 Module.Finite \u2124 (Additive V.ValueGroup\u02e3)"
   },
   "Singularity.T1DescentAssembly.IsT1Data.isFunctionField": {
@@ -63129,7 +63294,7 @@
    ],
    "file": "Singularity/Valuation/T1DescentAssembly.lean",
    "kind": "theorem",
-   "line": 150,
+   "line": 151,
    "type": "\u2200 {r : \u2115} {k : Type u_2} {K : Type u_3} [inst : Field k] [inst_1 : Field K] [inst_2 : Algebra k K]\n  {V : ValuationSubring K} [inst_3 : Algebra k \u21a5V],\n  Singularity.T1DescentAssembly.IsT1Data r k K V \u2192 Singularity.IsFunctionField k K"
   },
   "Singularity.T1DescentAssembly.IsT1Data.rationalRank_eq": {
@@ -63140,7 +63305,7 @@
    ],
    "file": "Singularity/Valuation/T1DescentAssembly.lean",
    "kind": "theorem",
-   "line": 160,
+   "line": 161,
    "type": "\u2200 {r : \u2115} {k : Type u_2} {K : Type u_3} [inst : Field k] [inst_1 : Field K] [inst_2 : Algebra k K]\n  {V : ValuationSubring K} [inst_3 : Algebra k \u21a5V],\n  Singularity.T1DescentAssembly.IsT1Data r k K V \u2192 Singularity.rationalRank V = \u2191r"
   },
   "Singularity.T1DescentAssembly.IsT1Data.residue_surjective": {
@@ -63151,7 +63316,7 @@
    ],
    "file": "Singularity/Valuation/T1DescentAssembly.lean",
    "kind": "theorem",
-   "line": 156,
+   "line": 157,
    "type": "\u2200 {r : \u2115} {k : Type u_2} {K : Type u_3} [inst : Field k] [inst_1 : Field K] [inst_2 : Algebra k K]\n  {V : ValuationSubring K} [inst_3 : Algebra k \u21a5V],\n  Singularity.T1DescentAssembly.IsT1Data r k K V \u2192 Function.Surjective \u21d1(algebraMap k (IsLocalRing.ResidueField \u21a5V))"
   },
   "Singularity.T1DescentAssembly.IsT1Data.ringKrullDim_eq": {
@@ -63162,7 +63327,7 @@
    ],
    "file": "Singularity/Valuation/T1DescentAssembly.lean",
    "kind": "theorem",
-   "line": 154,
+   "line": 155,
    "type": "\u2200 {r : \u2115} {k : Type u_2} {K : Type u_3} [inst : Field k] [inst_1 : Field K] [inst_2 : Algebra k K]\n  {V : ValuationSubring K} [inst_3 : Algebra k \u21a5V], Singularity.T1DescentAssembly.IsT1Data r k K V \u2192 ringKrullDim \u21a5V = 1"
   },
   "Singularity.T1DescentAssembly.IsT1Data.trdeg": {
@@ -63173,7 +63338,7 @@
    ],
    "file": "Singularity/Valuation/T1DescentAssembly.lean",
    "kind": "theorem",
-   "line": 152,
+   "line": 153,
    "type": "\u2200 {r : \u2115} {k : Type u_2} {K : Type u_3} [inst : Field k] [inst_1 : Field K] [inst_2 : Algebra k K]\n  {V : ValuationSubring K} [inst_3 : Algebra k \u21a5V],\n  Singularity.T1DescentAssembly.IsT1Data r k K V \u2192 Algebra.trdeg k K = \u2191(r + 1)"
   },
   "Singularity.T1DescentAssembly.IsT1Setting": {
@@ -63184,7 +63349,7 @@
    ],
    "file": "Singularity/Valuation/T1DescentAssembly.lean",
    "kind": "inductive",
-   "line": 162,
+   "line": 163,
    "type": "\u2115 \u2192\n  (k : Type u_2) \u2192\n    (K : Type u_3) \u2192\n      (\u03a9 : Type u_4) \u2192\n        [inst : Field k] \u2192\n          [inst_1 : Field K] \u2192\n            [Algebra k K] \u2192\n              [inst_3 : Field \u03a9] \u2192 [Algebra K \u03a9] \u2192 (V : ValuationSubring K) \u2192 [Algebra k \u21a5V] \u2192 ValuationSubring \u03a9 \u2192 Prop"
   },
   "Singularity.T1DescentAssembly.IsT1Setting.comap_eq": {
@@ -63195,7 +63360,7 @@
    ],
    "file": "Singularity/Valuation/T1DescentAssembly.lean",
    "kind": "theorem",
-   "line": 168,
+   "line": 169,
    "type": "\u2200 {r : \u2115} {k : Type u_2} {K : Type u_3} {\u03a9 : Type u_4} [inst : Field k] [inst_1 : Field K] [inst_2 : Algebra k K]\n  [inst_3 : Field \u03a9] [inst_4 : Algebra K \u03a9] {V : ValuationSubring K} [inst_5 : Algebra k \u21a5V] {W : ValuationSubring \u03a9},\n  Singularity.T1DescentAssembly.IsT1Setting r k K \u03a9 V W \u2192 W.comap (algebraMap K \u03a9) = V"
   },
   "Singularity.T1DescentAssembly.IsT1Setting.data": {
@@ -63206,7 +63371,7 @@
    ],
    "file": "Singularity/Valuation/T1DescentAssembly.lean",
    "kind": "theorem",
-   "line": 166,
+   "line": 167,
    "type": "\u2200 {r : \u2115} {k : Type u_2} {K : Type u_3} {\u03a9 : Type u_4} [inst : Field k] [inst_1 : Field K] [inst_2 : Algebra k K]\n  [inst_3 : Field \u03a9] [inst_4 : Algebra K \u03a9] {V : ValuationSubring K} [inst_5 : Algebra k \u21a5V] {W : ValuationSubring \u03a9},\n  Singularity.T1DescentAssembly.IsT1Setting r k K \u03a9 V W \u2192 Singularity.T1DescentAssembly.IsT1Data r k K V"
   },
   "Singularity.T1DescentAssembly.IsValueBasis": {
@@ -63217,7 +63382,7 @@
    ],
    "file": "Singularity/Valuation/T1DescentAssembly.lean",
    "kind": "inductive",
-   "line": 136,
+   "line": 137,
    "type": "{K : Type u_2} \u2192 [inst : Field K] \u2192 ValuationSubring K \u2192 {n : \u2115} \u2192 (Fin n \u2192 K) \u2192 Prop"
   },
   "Singularity.T1DescentAssembly.IsValueBasis.independent": {
@@ -63228,7 +63393,7 @@
    ],
    "file": "Singularity/Valuation/T1DescentAssembly.lean",
    "kind": "theorem",
-   "line": 142,
+   "line": 143,
    "type": "\u2200 {K : Type u_2} [inst : Field K] {V : ValuationSubring K} {n : \u2115} {x : Fin n \u2192 K},\n  Singularity.T1DescentAssembly.IsValueBasis V x \u2192\n    \u2200 (a : Fin n \u2192 \u2124), V.valuation (Singularity.laurentMonomial x a) = 1 \u2192 a = 0"
   },
   "Singularity.T1DescentAssembly.IsValueBasis.ne_zero": {
@@ -63239,7 +63404,7 @@
    ],
    "file": "Singularity/Valuation/T1DescentAssembly.lean",
    "kind": "theorem",
-   "line": 140,
+   "line": 141,
    "type": "\u2200 {K : Type u_2} [inst : Field K] {V : ValuationSubring K} {n : \u2115} {x : Fin n \u2192 K},\n  Singularity.T1DescentAssembly.IsValueBasis V x \u2192 \u2200 (i : Fin n), x i \u2260 0"
   },
   "Singularity.T1DescentAssembly.IsValueBasis.value": {
@@ -63250,7 +63415,7 @@
    ],
    "file": "Singularity/Valuation/T1DescentAssembly.lean",
    "kind": "theorem",
-   "line": 144,
+   "line": 145,
    "type": "\u2200 {K : Type u_2} [inst : Field K] {V : ValuationSubring K} {n : \u2115} {x : Fin n \u2192 K},\n  Singularity.T1DescentAssembly.IsValueBasis V x \u2192\n    \u2200 (y : K), y \u2260 0 \u2192 \u2203 a, V.valuation y = V.valuation (Singularity.laurentMonomial x a)"
   },
   "Singularity.T1DescentAssembly.PBasisExists": {
@@ -63261,7 +63426,7 @@
    ],
    "file": "Singularity/Valuation/T1DescentAssembly.lean",
    "kind": "def",
-   "line": 232,
+   "line": 233,
    "type": "\u2115 \u2192 \u2115 \u2192 Prop"
   },
   "Singularity.T1DescentAssembly.Perturbation": {
@@ -63272,7 +63437,7 @@
    ],
    "file": "Singularity/Valuation/T1DescentAssembly.lean",
    "kind": "def",
-   "line": 295,
+   "line": 296,
    "type": "\u2115 \u2192 \u2115 \u2192 Prop"
   },
   "Singularity.T1DescentAssembly.TameDescent": {
@@ -63283,7 +63448,7 @@
    ],
    "file": "Singularity/Valuation/T1DescentAssembly.lean",
    "kind": "def",
-   "line": 281,
+   "line": 282,
    "type": "\u2115 \u2192 \u2115 \u2192 Prop"
   },
   "Singularity.T1DescentAssembly.TaylorPoints": {
@@ -63294,8 +63459,19 @@
    ],
    "file": "Singularity/Valuation/T1DescentAssembly.lean",
    "kind": "def",
-   "line": 306,
+   "line": 307,
    "type": "\u2115 \u2192 \u2115 \u2192 Prop"
+  },
+  "Singularity.T1DescentAssembly.denseSubfield_of_le_henselization": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/T1DescentAssembly.lean",
+   "kind": "theorem",
+   "line": 559,
+   "type": "\u2200 {k : Type u_1} {K : Type u_2} {\u03a9 : Type u_3} [inst : Field k] [inst_1 : Field K] [inst_2 : Algebra k K]\n  [inst_3 : Field \u03a9] [IsAlgClosed \u03a9] [inst_5 : Algebra K \u03a9] [inst_6 : Algebra k \u03a9] [inst_7 : IsScalarTower k K \u03a9]\n  {V : ValuationSubring K} {W : ValuationSubring \u03a9},\n  W.comap (algebraMap K \u03a9) = V \u2192\n    \u2200 {E : IntermediateField k K},\n      (IsScalarTower.toAlgHom k K \u03a9).fieldRange \u2264\n          Singularity.henselization W.valuation (IntermediateField.map (IsScalarTower.toAlgHom k K \u03a9) E) \u2192\n        (\u2200 (z y : \u03a9),\n            z \u2208 Singularity.henselization W.valuation (IntermediateField.map (IsScalarTower.toAlgHom k K \u03a9) E) \u2192\n              y \u2260 0 \u2192\n                \u2203 c \u2208 IntermediateField.map (IsScalarTower.toAlgHom k K \u03a9) E, W.valuation (z - c) < W.valuation y) \u2192\n          Singularity.DenseSubfield V.valuation E.toSubfield"
   },
   "Singularity.T1DescentAssembly.exists_chart_of_le_henselization": {
    "axioms": [
@@ -63305,7 +63481,7 @@
    ],
    "file": "Singularity/Valuation/T1DescentAssembly.lean",
    "kind": "theorem",
-   "line": 539,
+   "line": 576,
    "type": "\u2200 {k : Type u_1} {K : Type u_2} {\u03a9 : Type u_3} [inst : Field k] [inst_1 : Field K] [inst_2 : Algebra k K]\n  [inst_3 : Field \u03a9] [IsAlgClosed \u03a9] [inst_5 : Algebra K \u03a9] [inst_6 : Algebra k \u03a9] [inst_7 : IsScalarTower k K \u03a9]\n  {V : ValuationSubring K} {W : ValuationSubring \u03a9},\n  W.comap (algebraMap K \u03a9) = V \u2192\n    Singularity.IsFunctionField k K \u2192\n      \u2200 {n : \u2115} {x : Fin n \u2192 K},\n        Singularity.T1DescentAssembly.IsValueBasis V x \u2192\n          \u2200 {s : K},\n            (AlgebraicIndependent k fun o => o.elim s x) \u2192\n              (IsScalarTower.toAlgHom k K \u03a9).fieldRange \u2264\n                  Singularity.henselization W.valuation\n                    (IntermediateField.map (IsScalarTower.toAlgHom k K \u03a9)\n                      (IntermediateField.adjoin k (insert s (Set.range x)))) \u2192\n                (\u2200 (z y : \u03a9),\n                    z \u2208\n                        Singularity.henselization W.valuation\n                          (IntermediateField.map (IsScalarTower.toAlgHom k K \u03a9)\n                            (IntermediateField.adjoin k (insert s (Set.range x)))) \u2192\n                      y \u2260 0 \u2192\n                        \u2203\n                          c \u2208\n                            IntermediateField.map (IsScalarTower.toAlgHom k K \u03a9)\n                              (IntermediateField.adjoin k (insert s (Set.range x))),\n                          W.valuation (z - c) < W.valuation y) \u2192\n                  Singularity.T1RationalChart.HasTaylorPoints V (\u21a5(IntermediateField.adjoin k (Set.range x))) s \u2192\n                    \u2203 E x' t,\n                      FiniteDimensional (\u21a5E) K \u2227\n                        Algebra.IsSeparable (\u21a5E) K \u2227\n                          Singularity.DenseSubfield V.valuation E.toSubfield \u2227\n                            Singularity.T1RationalChart.IsRationalChartData k (V.comap (algebraMap (\u21a5E) K)) x' t"
   },
   "Singularity.T1DescentAssembly.exists_coordinate_of_chain": {
@@ -63316,7 +63492,7 @@
    ],
    "file": "Singularity/Valuation/T1DescentAssembly.lean",
    "kind": "theorem",
-   "line": 657,
+   "line": 676,
    "type": "\u2200 {p r : \u2115} {k K \u03a9 : Type u} [inst : Field k] [IsAlgClosed k] [CharP k p] [inst_3 : Field K] [inst_4 : Algebra k K]\n  [inst_5 : Field \u03a9] [IsAlgClosed \u03a9] [inst_7 : Algebra K \u03a9] [Algebra.IsAlgebraic K \u03a9] [inst_9 : Algebra k \u03a9]\n  [IsScalarTower k K \u03a9] {V : ValuationSubring K} [inst_11 : Algebra k \u21a5V] [IsScalarTower k (\u21a5V) K]\n  {W : ValuationSubring \u03a9},\n  Singularity.T1DescentAssembly.DefectStep p r \u2192\n    Singularity.T1DescentAssembly.IsT1Setting r k K \u03a9 V W \u2192\n      \u2200 {y : Fin r \u2192 \u03a9},\n        Singularity.T1DescentAssembly.HasFreeValues W y \u2192\n          \u2200 {n : \u2115} {\u03b8 : \u2115 \u2192 \u03a9} {L : \u2115 \u2192 IntermediateField k \u03a9} {\u03b8\u2080 : \u03a9},\n            Singularity.T1DescentAssembly.IsCoordinate k W y (L 0) \u03b8\u2080 \u2192\n              (\u2200 i < n, Singularity.T1DescentAssembly.IsDefectStep p k W (L i) (\u03b8 i) \u2227 L (i + 1) = L i \u2294 k\u27ee\u03b8 i\u27ef) \u2192\n                \u2203 \u03b8', Singularity.T1DescentAssembly.IsCoordinate k W y (L n) \u03b8'"
   },
   "Singularity.T1DescentAssembly.exists_isValueBasis": {
@@ -63327,7 +63503,7 @@
    ],
    "file": "Singularity/Valuation/T1DescentAssembly.lean",
    "kind": "theorem",
-   "line": 340,
+   "line": 341,
    "type": "\u2200 {K : Type u_1} [inst : Field K] (V : ValuationSubring K) [Module.Finite \u2124 (Additive V.ValueGroup\u02e3)] {r : \u2115},\n  Singularity.rationalRank V = \u2191r \u2192 \u2203 x, Singularity.T1DescentAssembly.IsValueBasis V x"
   },
   "Singularity.T1DescentAssembly.exists_point_of_finite_distance": {
@@ -63338,7 +63514,7 @@
    ],
    "file": "Singularity/Valuation/T1DescentAssembly.lean",
    "kind": "theorem",
-   "line": 675,
+   "line": 694,
    "type": "\u2200 {p r : \u2115} {k K \u03a9 : Type u} [inst : Field k] [IsAlgClosed k] [CharP k p] [inst_3 : Field K] [inst_4 : Algebra k K]\n  [inst_5 : Field \u03a9] [IsAlgClosed \u03a9] [inst_7 : Algebra K \u03a9] [Algebra.IsAlgebraic K \u03a9] [inst_9 : Algebra k \u03a9]\n  [inst_10 : IsScalarTower k K \u03a9] {V : ValuationSubring K} [inst_11 : Algebra k \u21a5V] [IsScalarTower k (\u21a5V) K]\n  {W : ValuationSubring \u03a9},\n  Singularity.T1DescentAssembly.DescentHypotheses p r \u2192\n    Singularity.T1DescentAssembly.IsT1Setting r k K \u03a9 V W \u2192\n      \u2200 {x : Fin r \u2192 K},\n        Singularity.T1DescentAssembly.IsValueBasis V x \u2192\n          \u2200 {t : K},\n            (AlgebraicIndependent k fun o => o.elim t x) \u2192\n              Algebra.IsSeparable (\u21a5(IntermediateField.adjoin k (insert t (Set.range x)))) K \u2192\n                (\u2203 y, y \u2260 0 \u2227 \u2200 c \u2208 IntermediateField.adjoin k (Set.range x), V.valuation y \u2264 V.valuation (t - c)) \u2192\n                  \u2203 s,\n                    (AlgebraicIndependent k fun o => o.elim s x) \u2227\n                      (IsScalarTower.toAlgHom k K \u03a9).fieldRange \u2264\n                          Singularity.henselization W.valuation\n                            (IntermediateField.map (IsScalarTower.toAlgHom k K \u03a9)\n                              (IntermediateField.adjoin k (insert s (Set.range x)))) \u2227\n                        Singularity.T1RationalChart.HasTaylorPoints V (\u21a5(IntermediateField.adjoin k (Set.range x))) s"
   },
   "Singularity.T1DescentAssembly.hasFreeValues_of_isValueBasis": {
@@ -63349,7 +63525,7 @@
    ],
    "file": "Singularity/Valuation/T1DescentAssembly.lean",
    "kind": "theorem",
-   "line": 642,
+   "line": 661,
    "type": "\u2200 {r : \u2115} {K \u03a9 : Type u} [inst : Field K] [inst_1 : Field \u03a9] [inst_2 : Algebra K \u03a9] {V : ValuationSubring K}\n  {W : ValuationSubring \u03a9},\n  W.comap (algebraMap K \u03a9) = V \u2192\n    \u2200 {x : Fin r \u2192 K},\n      Singularity.T1DescentAssembly.IsValueBasis V x \u2192\n        Singularity.T1DescentAssembly.HasFreeValues W fun i => (algebraMap K \u03a9) (x i)"
   },
   "Singularity.T1DescentAssembly.hasFreeValues_of_pow_eq": {
@@ -63360,7 +63536,7 @@
    ],
    "file": "Singularity/Valuation/T1DescentAssembly.lean",
    "kind": "theorem",
-   "line": 650,
+   "line": 669,
    "type": "\u2200 {r : \u2115} {K \u03a9 : Type u} [inst : Field K] [inst_1 : Field \u03a9] [inst_2 : Algebra K \u03a9] {V : ValuationSubring K}\n  {W : ValuationSubring \u03a9},\n  W.comap (algebraMap K \u03a9) = V \u2192\n    \u2200 {x : Fin r \u2192 K},\n      Singularity.T1DescentAssembly.IsValueBasis V x \u2192\n        \u2200 {n\u2080 : \u2115} {y : Fin r \u2192 \u03a9},\n          (\u2200 (i : Fin r), y i ^ n\u2080 = (algebraMap K \u03a9) (x i)) \u2192 Singularity.T1DescentAssembly.HasFreeValues W y"
   },
   "Singularity.T1DescentAssembly.hasTaylorPoints_comap": {
@@ -63371,7 +63547,7 @@
    ],
    "file": "Singularity/Valuation/T1DescentAssembly.lean",
    "kind": "theorem",
-   "line": 369,
+   "line": 370,
    "type": "\u2200 {L : Type u_1} {F : Type u_2} {L' : Type u_3} {F' : Type u_4} [inst : Field L] [inst_1 : Field F]\n  [inst_2 : Algebra F L] [inst_3 : Field L'] [inst_4 : Field F'] [inst_5 : Algebra F' L'] (f : L \u2192+* L') (e : F \u2243+* F'),\n  (\u2200 (a : F), f ((algebraMap F L) a) = (algebraMap F' L') (e a)) \u2192\n    \u2200 {W' : ValuationSubring L'} {t : L},\n      Singularity.T1RationalChart.HasTaylorPoints W' F' (f t) \u2192\n        Singularity.T1RationalChart.HasTaylorPoints (W'.comap f) F t"
   },
   "Singularity.T1DescentAssembly.hasTaylorPoints_of_dense": {
@@ -63382,8 +63558,19 @@
    ],
    "file": "Singularity/Valuation/T1DescentAssembly.lean",
    "kind": "theorem",
-   "line": 403,
+   "line": 404,
    "type": "\u2200 {L : Type u_1} {F : Type u_2} [inst : Field L] [inst_1 : Field F] [inst_2 : Algebra F L] (W : ValuationSubring L)\n  {t : L},\n  (\u2200 (P : Polynomial F), P \u2260 0 \u2192 (Polynomial.aeval t) P \u2260 0) \u2192\n    (\u2200 (y : L), y \u2260 0 \u2192 \u2203 c, W.valuation (t - (algebraMap F L) c) < W.valuation y) \u2192\n      Singularity.T1RationalChart.HasTaylorPoints W F t"
+  },
+  "Singularity.T1DescentAssembly.isSeparable_of_le_henselization": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/T1DescentAssembly.lean",
+   "kind": "theorem",
+   "line": 540,
+   "type": "\u2200 {k : Type u_1} {K : Type u_2} {\u03a9 : Type u_3} [inst : Field k] [inst_1 : Field K] [inst_2 : Algebra k K]\n  [inst_3 : Field \u03a9] [IsAlgClosed \u03a9] [inst_5 : Algebra K \u03a9] [inst_6 : Algebra k \u03a9] [inst_7 : IsScalarTower k K \u03a9]\n  {W : ValuationSubring \u03a9} {E : IntermediateField k K},\n  (IsScalarTower.toAlgHom k K \u03a9).fieldRange \u2264\n      Singularity.henselization W.valuation (IntermediateField.map (IsScalarTower.toAlgHom k K \u03a9) E) \u2192\n    Algebra.IsSeparable (\u21a5E) K"
   },
   "Singularity.T1DescentAssembly.laurentMonomial_pow_eq": {
    "axioms": [
@@ -63393,7 +63580,7 @@
    ],
    "file": "Singularity/Valuation/T1DescentAssembly.lean",
    "kind": "theorem",
-   "line": 120,
+   "line": 121,
    "type": "\u2200 {K : Type u_1} {L : Type u_2} [inst : Field K] [inst_1 : Field L] {n n\u2080 : \u2115} (f : K \u2192+* L) {x : Fin n \u2192 K}\n  {y : Fin n \u2192 L},\n  (\u2200 (i : Fin n), y i ^ n\u2080 = f (x i)) \u2192\n    \u2200 (a : Fin n \u2192 \u2124), Singularity.laurentMonomial y a ^ n\u2080 = f (Singularity.laurentMonomial x a)"
   },
   "Singularity.T1DescentAssembly.localUniformizationDefectOneFinitelyGenerated_of_hypotheses": {
@@ -63404,7 +63591,7 @@
    ],
    "file": "Singularity/Valuation/T1DescentAssembly.lean",
    "kind": "theorem",
-   "line": 746,
+   "line": 765,
    "type": "\u2200 {p r : \u2115},\n  Singularity.T1DescentAssembly.DescentHypotheses p r \u2192 Singularity.LocalUniformizationDefectOneFinitelyGenerated p r"
   },
   "Singularity.T1DescentAssembly.map_adjoin_insert_range": {
@@ -63415,7 +63602,7 @@
    ],
    "file": "Singularity/Valuation/T1DescentAssembly.lean",
    "kind": "theorem",
-   "line": 529,
+   "line": 530,
    "type": "\u2200 {k : Type u_1} {K : Type u_2} {\u03a9 : Type u_3} [inst : Field k] [inst_1 : Field K] [inst_2 : Algebra k K]\n  [inst_3 : Field \u03a9] [inst_4 : Algebra k \u03a9] (f : K \u2192\u2090[k] \u03a9) {n : \u2115} (x : Fin n \u2192 K) (s : K),\n  IntermediateField.map f (IntermediateField.adjoin k (insert s (Set.range x))) =\n    IntermediateField.adjoin k (insert (f s) (Set.range fun i => f (x i)))"
   },
   "Singularity.T1DescentAssembly.map_laurentMonomial": {
@@ -63426,7 +63613,7 @@
    ],
    "file": "Singularity/Valuation/T1DescentAssembly.lean",
    "kind": "theorem",
-   "line": 115,
+   "line": 116,
    "type": "\u2200 {K : Type u_1} {L : Type u_2} [inst : Field K] [inst_1 : Field L] {n : \u2115} (f : K \u2192+* L) (x : Fin n \u2192 K)\n  (a : Fin n \u2192 \u2124), f (Singularity.laurentMonomial x a) = Singularity.laurentMonomial (fun i => f (x i)) a"
   },
   "Singularity.T1DescentAssembly.t1Descent_of_hypotheses": {
@@ -63437,7 +63624,7 @@
    ],
    "file": "Singularity/Valuation/T1DescentAssembly.lean",
    "kind": "theorem",
-   "line": 719,
+   "line": 738,
    "type": "\u2200 {p r : \u2115}, Singularity.T1DescentAssembly.DescentHypotheses p r \u2192 Singularity.T1LocalUniformization.T1Descent p r"
   },
   "Singularity.T1DescentAssembly.transcendental_adjoin_of_algebraicIndependent": {
@@ -63448,7 +63635,7 @@
    ],
    "file": "Singularity/Valuation/T1DescentAssembly.lean",
    "kind": "theorem",
-   "line": 522,
+   "line": 523,
    "type": "\u2200 {k : Type u_1} {L : Type u_2} [inst : Field k] [inst_1 : Field L] [inst_2 : Algebra k L] {n : \u2115} {x : Fin n \u2192 L}\n  {t : L}, (AlgebraicIndependent k fun o => o.elim t x) \u2192 Transcendental (\u21a5(IntermediateField.adjoin k (Set.range x))) t"
   },
   "Singularity.T1DescentAssembly.valuation_eq_iff_of_comap_eq": {
@@ -63459,7 +63646,7 @@
    ],
    "file": "Singularity/Valuation/T1DescentAssembly.lean",
    "kind": "theorem",
-   "line": 101,
+   "line": 102,
    "type": "\u2200 {K : Type u_1} {L : Type u_2} [inst : Field K] [inst_1 : Field L] {A : ValuationSubring L} {B : ValuationSubring K}\n  {f : K \u2192+* L}, A.comap f = B \u2192 \u2200 (a b : K), B.valuation a = B.valuation b \u2194 A.valuation (f a) = A.valuation (f b)"
   },
   "Singularity.T1DescentAssembly.valuation_eq_one_iff_of_comap_eq": {
@@ -63470,7 +63657,7 @@
    ],
    "file": "Singularity/Valuation/T1DescentAssembly.lean",
    "kind": "theorem",
-   "line": 108,
+   "line": 109,
    "type": "\u2200 {K : Type u_1} {L : Type u_2} [inst : Field K] [inst_1 : Field L] {A : ValuationSubring L} {B : ValuationSubring K}\n  {f : K \u2192+* L}, A.comap f = B \u2192 \u2200 (a : K), B.valuation a = 1 \u2194 A.valuation (f a) = 1"
   },
   "Singularity.T1DescentAssembly.valuation_eval_le_of_coeff_le": {
@@ -63481,7 +63668,7 @@
    ],
    "file": "Singularity/Valuation/T1DescentAssembly.lean",
    "kind": "theorem",
-   "line": 393,
+   "line": 394,
    "type": "\u2200 {L : Type u_1} [inst : Field L] (W : ValuationSubring L) (Q : Polynomial L) {M B : W.ValueGroup} {N : \u2115},\n  Q.natDegree \u2264 N \u2192\n    (\u2200 (i : \u2115), W.valuation (Q.coeff i) \u2264 M) \u2192\n      1 \u2264 B \u2192 \u2200 {z : L}, W.valuation z \u2264 B \u2192 W.valuation (Polynomial.eval z Q) \u2264 M * B ^ N"
   },
   "Singularity.T1DescentAssembly.valuation_le_iff_of_comap_eq": {
@@ -63492,7 +63679,7 @@
    ],
    "file": "Singularity/Valuation/T1DescentAssembly.lean",
    "kind": "theorem",
-   "line": 85,
+   "line": 86,
    "type": "\u2200 {K : Type u_1} {L : Type u_2} [inst : Field K] [inst_1 : Field L] {A : ValuationSubring L} {B : ValuationSubring K}\n  {f : K \u2192+* L}, A.comap f = B \u2192 \u2200 (a b : K), B.valuation a \u2264 B.valuation b \u2194 A.valuation (f a) \u2264 A.valuation (f b)"
   },
   "Singularity.T1DescentAssembly.valuation_lt_iff_of_comap_eq": {
@@ -63503,7 +63690,7 @@
    ],
    "file": "Singularity/Valuation/T1DescentAssembly.lean",
    "kind": "theorem",
-   "line": 95,
+   "line": 96,
    "type": "\u2200 {K : Type u_1} {L : Type u_2} [inst : Field K] [inst_1 : Field L] {A : ValuationSubring L} {B : ValuationSubring K}\n  {f : K \u2192+* L}, A.comap f = B \u2192 \u2200 (a b : K), B.valuation a < B.valuation b \u2194 A.valuation (f a) < A.valuation (f b)"
   },
   "Singularity.T1DominanceAtValue.ArchimedeanValues": {
@@ -70280,6 +70467,72 @@
    "line": 352,
    "type": "\u2200 {p r : \u2115}, Singularity.T2Perturbation.UnionBaseMaximal p r \u2192 Singularity.T2Assembly.Perturbation p r"
   },
+  "Singularity.T2Proof.localUniformizationTameCorankOne_holds": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/T2Proof.lean",
+   "kind": "theorem",
+   "line": 90,
+   "type": "\u2200 (p r : \u2115) [Fact (Nat.Prime p)], Singularity.LocalUniformizationTameCorankOne p r"
+  },
+  "Singularity.T2Proof.localUniformizationTameCorankOne_of_ne_zero": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/T2Proof.lean",
+   "kind": "theorem",
+   "line": 107,
+   "type": "\u2200 (p r : \u2115), p \u2260 0 \u2192 Singularity.LocalUniformizationTameCorankOne p r"
+  },
+  "Singularity.T2Proof.localUniformizationTameCorankOne_of_propertyMTameCorankOne": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/T2Proof.lean",
+   "kind": "theorem",
+   "line": 101,
+   "type": "\u2200 {p r : \u2115}, Singularity.PropertyMTameCorankOne p r \u2192 Singularity.LocalUniformizationTameCorankOne p r"
+  },
+  "Singularity.T2Proof.propertyMTameCorankOne_holds": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/T2Proof.lean",
+   "kind": "theorem",
+   "line": 96,
+   "type": "\u2200 (p r : \u2115) [Fact (Nat.Prime p)], Singularity.PropertyMTameCorankOne p r"
+  },
+  "Singularity.T2Proof.propertyMTameCorankOne_of_ne_zero": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/T2Proof.lean",
+   "kind": "theorem",
+   "line": 116,
+   "type": "\u2200 (p r : \u2115), p \u2260 0 \u2192 Singularity.PropertyMTameCorankOne p r"
+  },
+  "Singularity.T2Proof.t2Hypotheses_holds": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/T2Proof.lean",
+   "kind": "theorem",
+   "line": 73,
+   "type": "\u2200 (p r : \u2115) [Fact (Nat.Prime p)], Singularity.T2Assembly.T2Hypotheses p r"
+  },
   "Singularity.T2RadicalBase.caseOneIrrational_holds": {
    "axioms": [
     "Classical.choice",
@@ -72444,6 +72697,325 @@
    "line": 33,
    "type": "\u2200 (p r : \u2115) [hp : Fact (Nat.Prime p)], Singularity.T2Perturbation.UnionBaseMaximal p r"
   },
+  "Singularity.T3Assembly.HRLarge": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/T3Assembly.lean",
+   "kind": "def",
+   "line": 125,
+   "type": "\u2115 \u2192 \u2115 \u2192 Prop"
+  },
+  "Singularity.T3Assembly.HRLargeOfStep": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/T3Assembly.lean",
+   "kind": "def",
+   "line": 133,
+   "type": "\u2115 \u2192 \u2115 \u2192 Prop"
+  },
+  "Singularity.T3Assembly.HRSmall": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/T3Assembly.lean",
+   "kind": "def",
+   "line": 117,
+   "type": "\u2115 \u2192 \u2115 \u2192 Prop"
+  },
+  "Singularity.T3Assembly.HRWild": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/T3Assembly.lean",
+   "kind": "def",
+   "line": 137,
+   "type": "\u2115 \u2192 \u2115 \u2192 Prop"
+  },
+  "Singularity.T3Assembly.HasRationalHenselianSubfield": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/T3Assembly.lean",
+   "kind": "def",
+   "line": 86,
+   "type": "\u2115 \u2192\n  (k : Type u_1) \u2192\n    (K : Type u_2) \u2192\n      {\u03a9 : Type u_3} \u2192\n        [inst : Field k] \u2192\n          [inst_1 : Field K] \u2192\n            [inst_2 : Algebra k K] \u2192\n              [inst_3 : Field \u03a9] \u2192\n                [inst_4 : Algebra K \u03a9] \u2192\n                  [inst_5 : Algebra k \u03a9] \u2192 [IsScalarTower k K \u03a9] \u2192 ValuationSubring K \u2192 ValuationSubring \u03a9 \u2192 Prop"
+  },
+  "Singularity.T3Assembly.IsAnalyticCompletion": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/T3Assembly.lean",
+   "kind": "def",
+   "line": 94,
+   "type": "\u2115 \u2192 \u2115 \u2192 {K : Type u} \u2192 [inst : Field K] \u2192 ValuationSubring K \u2192 Prop"
+  },
+  "Singularity.T3Assembly.RationalM": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/T3Assembly.lean",
+   "kind": "def",
+   "line": 106,
+   "type": "\u2115 \u2192 \u2115 \u2192 Prop"
+  },
+  "Singularity.T3Assembly.T3Hypotheses": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/T3Assembly.lean",
+   "kind": "inductive",
+   "line": 145,
+   "type": "\u2115 \u2192 \u2115 \u2192 Prop"
+  },
+  "Singularity.T3Assembly.T3Hypotheses.hrLarge": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/T3Assembly.lean",
+   "kind": "theorem",
+   "line": 154,
+   "type": "\u2200 {p r : \u2115}, Singularity.T3Assembly.T3Hypotheses p r \u2192 Singularity.T3Assembly.HRLargeOfStep p r"
+  },
+  "Singularity.T3Assembly.T3Hypotheses.hrSmall": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/T3Assembly.lean",
+   "kind": "theorem",
+   "line": 150,
+   "type": "\u2200 {p r : \u2115}, Singularity.T3Assembly.T3Hypotheses p r \u2192 Singularity.T3Assembly.HRSmall p r"
+  },
+  "Singularity.T3Assembly.T3Hypotheses.rationalM": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/T3Assembly.lean",
+   "kind": "theorem",
+   "line": 148,
+   "type": "\u2200 {p r : \u2115}, Singularity.T3Assembly.T3Hypotheses p r \u2192 Singularity.T3Assembly.RationalM p r"
+  },
+  "Singularity.T3Assembly.T3Hypotheses.stepByPthRoot": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/T3Assembly.lean",
+   "kind": "theorem",
+   "line": 152,
+   "type": "\u2200 {p r : \u2115}, Singularity.T3Assembly.T3Hypotheses p r \u2192 Singularity.StepByPthRootProblem p r"
+  },
+  "Singularity.T3Assembly.exists_isIndependentModP_zero": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/T3Assembly.lean",
+   "kind": "theorem",
+   "line": 169,
+   "type": "\u2200 {K : Type u_1} [inst : Field K] (V : ValuationSubring K) {r : \u2115},\n  Singularity.rationalRank V = \u2191r \u2192 \u2203 g, Singularity.IsIndependentModP 0 g"
+  },
+  "Singularity.T3Assembly.hasLocalUniformization_of_hasRationalHenselianSubfield": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/T3Assembly.lean",
+   "kind": "theorem",
+   "line": 239,
+   "type": "\u2200 {p r : \u2115} {k K \u03a9 : Type u} [inst : Field k] [IsAlgClosed k] [CharP k p] [inst_3 : Field K] [inst_4 : Algebra k K]\n  [inst_5 : Field \u03a9] [IsAlgClosed \u03a9] [inst_7 : Algebra K \u03a9] [Algebra.IsAlgebraic K \u03a9] [inst_9 : Algebra k \u03a9]\n  [inst_10 : IsScalarTower k K \u03a9] {V : ValuationSubring K} [inst_11 : Algebra k \u21a5V] [IsScalarTower k (\u21a5V) K]\n  {W : ValuationSubring \u03a9},\n  Singularity.T3Assembly.RationalM p r \u2192\n    Nat.Prime p \u2192\n      Singularity.T2Assembly.IsT2Setting r k K \u03a9 V W \u2192\n        \u00acModule.Finite \u2124 (Additive V.ValueGroup\u02e3) \u2192\n          Singularity.T3Assembly.HasRationalHenselianSubfield r k K V W \u2192 Singularity.HasLocalUniformization k V"
+  },
+  "Singularity.T3Assembly.hasLocalUniformization_of_le_henselization": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/T3Assembly.lean",
+   "kind": "theorem",
+   "line": 207,
+   "type": "\u2200 {r : \u2115} {k K \u03a9 : Type u} [inst : Field k] [inst_1 : Field K] [inst_2 : Algebra k K] [inst_3 : Field \u03a9] [IsAlgClosed \u03a9]\n  [inst_5 : Algebra K \u03a9] [Algebra.IsAlgebraic K \u03a9] [inst_7 : Algebra k \u03a9] [inst_8 : IsScalarTower k K \u03a9]\n  {V : ValuationSubring K} [inst_9 : Algebra k \u21a5V] {W : ValuationSubring \u03a9},\n  Singularity.T2Assembly.IsT2Setting r k K \u03a9 V W \u2192\n    \u2200 {x : Fin r \u2192 K} {t : K},\n      (IsScalarTower.toAlgHom k K \u03a9).fieldRange \u2264\n          Singularity.henselization W.valuation\n            (IntermediateField.map (IsScalarTower.toAlgHom k K \u03a9)\n              (IntermediateField.adjoin k (insert t (Set.range x)))) \u2192\n        Singularity.HasLocalUniformization k\n            (V.comap (algebraMap (\u21a5(IntermediateField.adjoin k (insert t (Set.range x)))) K)) \u2192\n          Singularity.HasLocalUniformization k V"
+  },
+  "Singularity.T3Assembly.hasPropertyM_of_hasRationalHenselianSubfield": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/T3Assembly.lean",
+   "kind": "theorem",
+   "line": 230,
+   "type": "\u2200 {p r : \u2115} {k K \u03a9 : Type u} [inst : Field k] [IsAlgClosed k] [CharP k p] [inst_3 : Field K] [inst_4 : Algebra k K]\n  [inst_5 : Field \u03a9] [IsAlgClosed \u03a9] [inst_7 : Algebra K \u03a9] [Algebra.IsAlgebraic K \u03a9] [inst_9 : Algebra k \u03a9]\n  [inst_10 : IsScalarTower k K \u03a9] {V : ValuationSubring K} [inst_11 : Algebra k \u21a5V] [IsScalarTower k (\u21a5V) K]\n  {W : ValuationSubring \u03a9},\n  Singularity.T3Assembly.RationalM p r \u2192\n    Nat.Prime p \u2192\n      Singularity.T2Assembly.IsT2Setting r k K \u03a9 V W \u2192\n        \u00acModule.Finite \u2124 (Additive V.ValueGroup\u02e3) \u2192\n          Singularity.T3Assembly.HasRationalHenselianSubfield r k K V W \u2192 Singularity.HasPropertyM k V"
+  },
+  "Singularity.T3Assembly.hasPropertyM_of_le_henselization": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/T3Assembly.lean",
+   "kind": "theorem",
+   "line": 219,
+   "type": "\u2200 {r : \u2115} {k K \u03a9 : Type u} [inst : Field k] [inst_1 : Field K] [inst_2 : Algebra k K] [inst_3 : Field \u03a9] [IsAlgClosed \u03a9]\n  [inst_5 : Algebra K \u03a9] [Algebra.IsAlgebraic K \u03a9] [inst_7 : Algebra k \u03a9] [inst_8 : IsScalarTower k K \u03a9]\n  {V : ValuationSubring K} [inst_9 : Algebra k \u21a5V] {W : ValuationSubring \u03a9},\n  Singularity.T2Assembly.IsT2Setting r k K \u03a9 V W \u2192\n    \u2200 {x : Fin r \u2192 K} {t : K},\n      (IsScalarTower.toAlgHom k K \u03a9).fieldRange \u2264\n          Singularity.henselization W.valuation\n            (IntermediateField.map (IsScalarTower.toAlgHom k K \u03a9)\n              (IntermediateField.adjoin k (insert t (Set.range x)))) \u2192\n        Singularity.HasPropertyM k (V.comap (algebraMap (\u21a5(IntermediateField.adjoin k (insert t (Set.range x)))) K)) \u2192\n          Singularity.HasPropertyM k V"
+  },
+  "Singularity.T3Assembly.hrWild_of_hrSmall_of_hrLarge": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/T3Assembly.lean",
+   "kind": "theorem",
+   "line": 187,
+   "type": "\u2200 {p r : \u2115}, Singularity.T3Assembly.HRSmall p r \u2192 Singularity.T3Assembly.HRLarge p r \u2192 Singularity.T3Assembly.HRWild p r"
+  },
+  "Singularity.T3Assembly.hrWild_of_hypotheses": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/T3Assembly.lean",
+   "kind": "theorem",
+   "line": 195,
+   "type": "\u2200 {p r : \u2115}, Singularity.T3Assembly.T3Hypotheses p r \u2192 Singularity.T3Assembly.HRWild p r"
+  },
+  "Singularity.T3Assembly.localUniformizationWildCorankOne_of_hrWild": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/T3Assembly.lean",
+   "kind": "theorem",
+   "line": 259,
+   "type": "\u2200 {p r : \u2115},\n  Singularity.T3Assembly.RationalM p r \u2192\n    Singularity.T3Assembly.HRWild p r \u2192 Singularity.LocalUniformizationWildCorankOne p r"
+  },
+  "Singularity.T3Assembly.localUniformizationWildCorankOne_of_hypotheses": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/T3Assembly.lean",
+   "kind": "theorem",
+   "line": 271,
+   "type": "\u2200 {p r : \u2115}, Singularity.T3Assembly.T3Hypotheses p r \u2192 Singularity.LocalUniformizationWildCorankOne p r"
+  },
+  "Singularity.T3Assembly.localUniformization_of_pDegree_le": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/T3Assembly.lean",
+   "kind": "theorem",
+   "line": 276,
+   "type": "\u2200 {p r : \u2115},\n  Singularity.T3Assembly.RationalM p r \u2192\n    Singularity.T3Assembly.HRSmall p r \u2192\n      \u2200 (k K : Type u) [inst : Field k] [IsAlgClosed k] [CharP k p] [inst_3 : Field K] [inst_4 : Algebra k K],\n        Singularity.IsFunctionField k K \u2192\n          Algebra.trdeg k K = \u2191(r + 1) \u2192\n            \u2200 (V : ValuationSubring K) [inst_5 : Algebra k \u21a5V] [IsScalarTower k (\u21a5V) K],\n              ringKrullDim \u21a5V = 1 \u2192\n                Function.Surjective \u21d1(algebraMap k (IsLocalRing.ResidueField \u21a5V)) \u2192\n                  Singularity.rationalRank V = \u2191r \u2192\n                    (\u00ac\u2203 g, Singularity.IsIndependentModP p g) \u2192\n                      \u00acSingularity.T3Assembly.IsAnalyticCompletion p r V \u2192\n                        Singularity.HasPropertyM k V \u2227 Singularity.HasLocalUniformization k V"
+  },
+  "Singularity.T3Assembly.localUniformization_of_t2Hypotheses_of_t3Hypotheses": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/T3Assembly.lean",
+   "kind": "theorem",
+   "line": 304,
+   "type": "\u2200 {p r : \u2115},\n  Singularity.LocalUniformizationDefectOneFinitelyGenerated p r \u2192\n    Singularity.T2Assembly.T2Hypotheses p r \u2192\n      Singularity.T3Assembly.T3Hypotheses p r \u2192\n        \u2200 (k K : Type u) [inst : Field k] [IsAlgClosed k] [CharP k p] [inst_3 : Field K] [inst_4 : Algebra k K],\n          Singularity.IsFunctionField k K \u2192\n            Algebra.trdeg k K = \u2191(r + 1) \u2192\n              \u2200 (V : ValuationSubring K) [inst_5 : Algebra k \u21a5V] [IsScalarTower k (\u21a5V) K],\n                ringKrullDim \u21a5V = 1 \u2192\n                  Function.Surjective \u21d1(algebraMap k (IsLocalRing.ResidueField \u21a5V)) \u2192\n                    Singularity.rationalRank V = \u2191r \u2192 Singularity.HasLocalUniformization k V"
+  },
+  "Singularity.T3Assembly.localUniformization_of_tame_of_hypotheses": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/T3Assembly.lean",
+   "kind": "theorem",
+   "line": 294,
+   "type": "\u2200 {p r : \u2115},\n  Singularity.LocalUniformizationTameCorankOne p r \u2192\n    Singularity.T3Assembly.T3Hypotheses p r \u2192\n      \u2200 (k K : Type u) [inst : Field k] [IsAlgClosed k] [CharP k p] [inst_3 : Field K] [inst_4 : Algebra k K],\n        Singularity.IsFunctionField k K \u2192\n          Algebra.trdeg k K = \u2191(r + 1) \u2192\n            \u2200 (V : ValuationSubring K) [inst_5 : Algebra k \u21a5V] [IsScalarTower k (\u21a5V) K],\n              ringKrullDim \u21a5V = 1 \u2192\n                Function.Surjective \u21d1(algebraMap k (IsLocalRing.ResidueField \u21a5V)) \u2192\n                  Singularity.rationalRank V = \u2191r \u2192 Singularity.HasLocalUniformization k V"
+  },
+  "Singularity.T3Assembly.not_finite_of_wild": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/T3Assembly.lean",
+   "kind": "theorem",
+   "line": 160,
+   "type": "\u2200 {K : Type u_1} [inst : Field K] (V : ValuationSubring K) {p r : \u2115},\n  Singularity.rationalRank V = \u2191r \u2192\n    (\u00ac\u2203 g, Singularity.IsIndependentModP p g) \u2192 \u00acModule.Finite \u2124 (Additive V.ValueGroup\u02e3)"
+  },
+  "Singularity.T3Assembly.prime_of_wild": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/T3Assembly.lean",
+   "kind": "theorem",
+   "line": 179,
+   "type": "\u2200 (k : Type u_1) [inst : Field k] {p : \u2115} [CharP k p] {K : Type u_2} [inst : Field K] (V : ValuationSubring K) {r : \u2115},\n  Singularity.rationalRank V = \u2191r \u2192 (\u00ac\u2203 g, Singularity.IsIndependentModP p g) \u2192 Nat.Prime p"
+  },
+  "Singularity.T3Assembly.propertyMWildCorankOne_of_hrWild": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/T3Assembly.lean",
+   "kind": "theorem",
+   "line": 250,
+   "type": "\u2200 {p r : \u2115},\n  Singularity.T3Assembly.RationalM p r \u2192 Singularity.T3Assembly.HRWild p r \u2192 Singularity.PropertyMWildCorankOne p r"
+  },
+  "Singularity.T3Assembly.propertyMWildCorankOne_of_hypotheses": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/T3Assembly.lean",
+   "kind": "theorem",
+   "line": 266,
+   "type": "\u2200 {p r : \u2115}, Singularity.T3Assembly.T3Hypotheses p r \u2192 Singularity.PropertyMWildCorankOne p r"
+  },
+  "Singularity.T3Assembly.propertyM_of_t2Hypotheses_of_t3Hypotheses": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/T3Assembly.lean",
+   "kind": "theorem",
+   "line": 316,
+   "type": "\u2200 {p r : \u2115},\n  Singularity.T2Assembly.T2Hypotheses p r \u2192\n    Singularity.T3Assembly.T3Hypotheses p r \u2192\n      \u2200 (k K : Type u) [inst : Field k] [IsAlgClosed k] [CharP k p] [inst_3 : Field K] [inst_4 : Algebra k K],\n        Singularity.IsFunctionField k K \u2192\n          Algebra.trdeg k K = \u2191(r + 1) \u2192\n            \u2200 (V : ValuationSubring K) [inst_5 : Algebra k \u21a5V] [IsScalarTower k (\u21a5V) K],\n              ringKrullDim \u21a5V = 1 \u2192\n                Function.Surjective \u21d1(algebraMap k (IsLocalRing.ResidueField \u21a5V)) \u2192\n                  Singularity.rationalRank V = \u2191r \u2192 Singularity.HasPropertyM k V"
+  },
   "Singularity.T3CompletionDegree.charP_completion": {
    "axioms": [
     "Classical.choice",
@@ -73620,6 +74192,138 @@
    "line": 180,
    "type": "\u2200 {k : Type u_1} {F : Type u_2} [inst : Field k] [inst_1 : Field F] [inst_2 : Algebra k F] {V : ValuationSubring F}\n  {E : IntermediateField k F} {t : F},\n  (\u2200 (y : F), y \u2260 0 \u2192 \u2203 c \u2208 E, V.valuation (t - c) < V.valuation y) \u2192\n    t \u2208 Singularity.T1CompleteCase.limits V.valuation E"
   },
+  "Singularity.T4Perturbation.aeval_mem": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/T4Perturbation.lean",
+   "kind": "theorem",
+   "line": 161,
+   "type": "\u2200 {k : Type u_1} {F : Type u_2} [inst : Field k] [inst_1 : Field F] [inst_2 : Algebra k F]\n  {K S : IntermediateField k F}, K \u2264 S \u2192 \u2200 (f : Polynomial \u21a5K) {u : F}, u \u2208 S \u2192 (Polynomial.aeval u) f \u2208 S"
+  },
+  "Singularity.T4Perturbation.denseSubfield_adjoin_of_near": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/T4Perturbation.lean",
+   "kind": "theorem",
+   "line": 319,
+   "type": "\u2200 {k : Type u_1} {F : Type u_2} [inst : Field k] [inst_1 : Field F] [inst_2 : Algebra k F] (V : ValuationSubring F)\n  {m : \u2115} (p : \u2115) [Fact (Nat.Prime p)] [IsAlgClosed k] [CharP k p],\n  (\u2200 (a : k), (algebraMap k F) a \u2208 V) \u2192\n    ringKrullDim \u21a5V = 1 \u2192\n      \u2200 {x : Fin m \u2192 F} {t\u2081 : F},\n        Singularity.IsCompleteOverFirstLevel k V x t\u2081 \u2192\n          \u2200 {e z : F},\n            (\u2200 c \u2208 IntermediateField.adjoin k (Set.range x), V.valuation e \u2264 V.valuation (t\u2081 - c)) \u2192\n              V.valuation (z - t\u2081) < V.valuation e \u2192\n                Singularity.DenseSubfield V.valuation (IntermediateField.adjoin k (insert z (Set.range x))).toSubfield"
+  },
+  "Singularity.T4Perturbation.denseSubfield_monomial_of_infinite_distance": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/T4Perturbation.lean",
+   "kind": "theorem",
+   "line": 177,
+   "type": "\u2200 {k : Type u_1} {F : Type u_2} [inst : Field k] [inst_1 : Field F] [inst_2 : Algebra k F] (V : ValuationSubring F)\n  {m : \u2115} {x : Fin m \u2192 F} {t\u2081 : F},\n  Singularity.IsCompleteOverFirstLevel k V x t\u2081 \u2192\n    \u00acSingularity.HasFiniteDistance V (IntermediateField.adjoin k (Set.range x)) t\u2081 \u2192\n      Singularity.DenseSubfield V.valuation (IntermediateField.adjoin k (Set.range x)).toSubfield"
+  },
+  "Singularity.T4Perturbation.denseSubfield_of_le_closure": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/T4Perturbation.lean",
+   "kind": "theorem",
+   "line": 148,
+   "type": "\u2200 {k : Type u_1} {F : Type u_2} [inst : Field k] [inst_1 : Field F] [inst_2 : Algebra k F] (V : ValuationSubring F)\n  {E L : IntermediateField k F},\n  Singularity.DenseSubfield V.valuation L.toSubfield \u2192\n    L \u2264 IntermediateField.restrictScalars k (Singularity.valuationClosure (\u21a5E) V) \u2192\n      Singularity.DenseSubfield V.valuation E.toSubfield"
+  },
+  "Singularity.T4Perturbation.exists_eq_div_of_mem_adjoin_insert": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/T4Perturbation.lean",
+   "kind": "theorem",
+   "line": 191,
+   "type": "\u2200 {k : Type u_1} {F : Type u_2} [inst : Field k] [inst_1 : Field F] [inst_2 : Algebra k F] {S : Set F} {t c : F},\n  c \u2208 IntermediateField.adjoin k (insert t S) \u2192 \u2203 r s, c = (Polynomial.aeval t) r / (Polynomial.aeval t) s"
+  },
+  "Singularity.T4Perturbation.exists_mem_valuation_sub_mul_lt": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/T4Perturbation.lean",
+   "kind": "theorem",
+   "line": 197,
+   "type": "\u2200 {k : Type u_1} {F : Type u_2} [inst : Field k] [inst_1 : Field F] [inst_2 : Algebra k F] (V : ValuationSubring F)\n  {K\u2080 C : IntermediateField k F},\n  K\u2080 \u2264 C \u2192\n    \u2200 {t\u2081 e u c : F},\n      (\u2200 (f : Polynomial \u21a5K\u2080),\n          f \u2260 0 \u2192\n            \u2200 (i : \u2115),\n              1 \u2264 i \u2192\n                V.valuation ((Polynomial.aeval t\u2081) ((Polynomial.hasseDeriv i) f)) * V.valuation e ^ i <\n                  V.valuation ((Polynomial.aeval t\u2081) f)) \u2192\n        u \u2208 C \u2192\n          u - t\u2081 \u2260 0 \u2192\n            V.valuation (u - t\u2081) \u2264 V.valuation e \u2192\n              \u2200 {r s : Polynomial \u21a5K\u2080},\n                c = (Polynomial.aeval t\u2081) r / (Polynomial.aeval t\u2081) s \u2192\n                  c \u2260 0 \u2192 \u2203 c' \u2208 C, V.valuation (c' - c) * V.valuation e < V.valuation c * V.valuation (u - t\u2081)"
+  },
+  "Singularity.T4Perturbation.exists_valuation_sub_lt_of_near": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/T4Perturbation.lean",
+   "kind": "theorem",
+   "line": 215,
+   "type": "\u2200 {k : Type u_1} {F : Type u_2} [inst : Field k] [inst_1 : Field F] [inst_2 : Algebra k F] (V : ValuationSubring F)\n  {m : \u2115} (p : \u2115) [Fact (Nat.Prime p)] [IsAlgClosed k] [CharP k p],\n  (\u2200 (a : k), (algebraMap k F) a \u2208 V) \u2192\n    ringKrullDim \u21a5V = 1 \u2192\n      \u2200 {x : Fin m \u2192 F} {t\u2081 : F},\n        Singularity.IsCompleteOverFirstLevel k V x t\u2081 \u2192\n          \u2200 {e z : F},\n            (\u2200 c \u2208 IntermediateField.adjoin k (Set.range x), V.valuation e \u2264 V.valuation (t\u2081 - c)) \u2192\n              V.valuation (z - t\u2081) < V.valuation e \u2192\n                \u2200 (y : F),\n                  y \u2260 0 \u2192\n                    \u2203 c \u2208 IntermediateField.adjoin k (insert z (Set.range x)), V.valuation (t\u2081 - c) < V.valuation y"
+  },
+  "Singularity.T4Perturbation.le_closure": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/T4Perturbation.lean",
+   "kind": "theorem",
+   "line": 144,
+   "type": "\u2200 {k : Type u_1} {F : Type u_2} [inst : Field k] [inst_1 : Field F] [inst_2 : Algebra k F] (V : ValuationSubring F)\n  (E : IntermediateField k F), E \u2264 IntermediateField.restrictScalars k (Singularity.valuationClosure (\u21a5E) V)"
+  },
+  "Singularity.T4Perturbation.mem_closure_iff": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/T4Perturbation.lean",
+   "kind": "theorem",
+   "line": 131,
+   "type": "\u2200 {k : Type u_1} {F : Type u_2} [inst : Field k] [inst_1 : Field F] [inst_2 : Algebra k F] (V : ValuationSubring F)\n  (E : IntermediateField k F) {z : F},\n  z \u2208 IntermediateField.restrictScalars k (Singularity.valuationClosure (\u21a5E) V) \u2194\n    \u2200 (y : F), y \u2260 0 \u2192 \u2203 c \u2208 E, V.valuation (z - c) < V.valuation y"
+  },
+  "Singularity.T4Perturbation.perturbationInClosure_holds": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/T4Perturbation.lean",
+   "kind": "theorem",
+   "line": 336,
+   "type": "\u2200 (p : \u2115), Singularity.T4Assembly.PerturbationInClosure p"
+  },
+  "Singularity.T4Perturbation.valuation_aeval_sub_aeval_mul_lt": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/T4Perturbation.lean",
+   "kind": "theorem",
+   "line": 63,
+   "type": "\u2200 {F : Type u_1} {\u0393\u2080 : Type u_2} [inst : Field F] [inst_1 : LinearOrderedCommGroupWithZero \u0393\u2080] (v : Valuation F \u0393\u2080)\n  {K : Type u_3} [inst_2 : Field K] [inst_3 : Algebra K F] (f : Polynomial K) {t e y : F},\n  (Polynomial.aeval t) f \u2260 0 \u2192\n    (\u2200 (i : \u2115), 1 \u2264 i \u2192 v ((Polynomial.aeval t) ((Polynomial.hasseDeriv i) f)) * v e ^ i < v ((Polynomial.aeval t) f)) \u2192\n      y - t \u2260 0 \u2192\n        v (y - t) \u2264 v e \u2192\n          v ((Polynomial.aeval y) f - (Polynomial.aeval t) f) * v e < v ((Polynomial.aeval t) f) * v (y - t)"
+  },
+  "Singularity.T4Perturbation.valuation_div_sub_div_mul_lt": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/T4Perturbation.lean",
+   "kind": "theorem",
+   "line": 90,
+   "type": "\u2200 {F : Type u_1} {\u0393\u2080 : Type u_2} [inst : Field F] [inst_1 : LinearOrderedCommGroupWithZero \u0393\u2080] (v : Valuation F \u0393\u2080)\n  {A B F\u2081 G\u2081 : F} {\u03b4 \u03b5 : \u0393\u2080},\n  F\u2081 \u2260 0 \u2192\n    G\u2081 \u2260 0 \u2192 v (A - F\u2081) * \u03b5 < v F\u2081 * \u03b4 \u2192 v (B - G\u2081) * \u03b5 < v G\u2081 * \u03b4 \u2192 \u03b4 \u2264 \u03b5 \u2192 v (A / B - F\u2081 / G\u2081) * \u03b5 < v (F\u2081 / G\u2081) * \u03b4"
+  },
   "Singularity.T4RationalField.adjoin_insert_eq_adjoin_range": {
    "axioms": [
     "Classical.choice",
@@ -73850,6 +74554,105 @@
    "kind": "theorem",
    "line": 161,
    "type": "\u2200 {k : Type u_1} {F : Type u_2} [inst : Field k] [inst_1 : Field F] [inst_2 : Algebra k F] {V : ValuationSubring F}\n  [inst_3 : Algebra k \u21a5V] [IsScalarTower k (\u21a5V) F] {m : \u2115} {x : Fin m \u2192 F} {E : IntermediateField k F}\n  (hx : Singularity.IsValueIndependent V x) (h\u2080 : IntermediateField.adjoin k (Set.range x) \u2264 E),\n  Singularity.IsImmediateOver V (IntermediateField.adjoin k (Set.range x)) E \u2192\n    Function.Surjective \u21d1(Singularity.T4RationalField.valueHom hx h\u2080)"
+  },
+  "Singularity.T4TaylorBound.exists_valuation_hasseDeriv_lt": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/T4TaylorBound.lean",
+   "kind": "theorem",
+   "line": 63,
+   "type": "\u2200 {K : Type u_1} {\u03a9 : Type u_2} {\u0393\u2081 : Type u_3} [inst : Field K] [inst_1 : Field \u03a9] [inst_2 : Algebra K \u03a9]\n  [inst_3 : LinearOrderedCommGroupWithZero \u0393\u2081] (u : Valuation \u03a9 \u0393\u2081) {\u03b1 : \u03a9},\n  (\u2200 (b : K), \u2203 a, u (\u03b1 - (algebraMap K \u03a9) a) < u (\u03b1 - (algebraMap K \u03a9) b)) \u2192\n    (\u2200 (P : Polynomial K),\n        \u2203 c,\n          \u2200\u1da0 (a : K) in Singularity.approxFilter fun a => u (\u03b1 - (algebraMap K \u03a9) a),\n            u ((algebraMap K \u03a9) (Polynomial.eval a P)) = c) \u2192\n      \u2200 {f : Polynomial K},\n        (Polynomial.aeval \u03b1) f \u2260 0 \u2192\n          \u2203 a,\n            \u2200 j \u2208 Finset.Icc 1 f.natDegree,\n              u ((Polynomial.aeval \u03b1) ((Polynomial.hasseDeriv j) f)) * u (\u03b1 - (algebraMap K \u03a9) a) ^ j <\n                u ((Polynomial.aeval \u03b1) f)"
+  },
+  "Singularity.T4TaylorBound.exists_valuation_le_of_aeval_eq_zero": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/T4TaylorBound.lean",
+   "kind": "theorem",
+   "line": 131,
+   "type": "\u2200 {K : Type u_1} {\u03a9 : Type u_2} {\u0393\u2081 : Type u_3} [inst : Field K] [inst_1 : Field \u03a9] [inst_2 : Algebra K \u03a9]\n  [inst_3 : LinearOrderedCommGroupWithZero \u0393\u2081] (u : Valuation \u03a9 \u0393\u2081) {\u03b1 : \u03a9} [IsAlgClosed \u03a9] {H : Type u_4}\n  [inst_5 : Field H] [inst_6 : Algebra H \u03a9] (\u03c8 : K \u2192+* H),\n  (\u2200 (a : K), (algebraMap H \u03a9) (\u03c8 a) = (algebraMap K \u03a9) a) \u2192\n    Singularity.IsAlgebraicallyMaximalIn H u \u2192\n      \u2200 {e : \u03a9},\n        (\u2200 (b : H), \u2203 a, u ((algebraMap H \u03a9) b - (algebraMap K \u03a9) a) < u e) \u2192\n          (\u2200 (b : K), \u2203 a, u (\u03b1 - (algebraMap K \u03a9) a) < u (\u03b1 - (algebraMap K \u03a9) b)) \u2192\n            (\u2200 (a : K), u e \u2264 u (\u03b1 - (algebraMap K \u03a9) a)) \u2192\n              \u2200 {P : Polynomial K},\n                P \u2260 0 \u2192 \u2200 {\u03b3 : \u03a9}, (Polynomial.aeval \u03b3) P = 0 \u2192 \u2203 a, u (\u03b1 - (algebraMap K \u03a9) a) \u2264 u (\u03b3 - \u03b1)"
+  },
+  "Singularity.T4TaylorBound.exists_valuation_sub_lt_of_isImmediateOver": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/T4TaylorBound.lean",
+   "kind": "theorem",
+   "line": 234,
+   "type": "\u2200 {k : Type u_1} {F : Type u_2} [inst : Field k] [inst_1 : Field F] [inst_2 : Algebra k F] (V : ValuationSubring F)\n  {m : \u2115} {x : Fin m \u2192 F} {t\u2081 : F},\n  Singularity.IsImmediateOver V (IntermediateField.adjoin k (Set.range x))\n      (IntermediateField.adjoin k (insert t\u2081 (Set.range x))) \u2192\n    \u2200 {a : F},\n      a \u2208 IntermediateField.adjoin k (Set.range x) \u2192\n        t\u2081 - a \u2260 0 \u2192 \u2203 a' \u2208 IntermediateField.adjoin k (Set.range x), V.valuation (t\u2081 - a') < V.valuation (t\u2081 - a)"
+  },
+  "Singularity.T4TaylorBound.mulArchimedean_of_forall_pow_lt": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/T4TaylorBound.lean",
+   "kind": "theorem",
+   "line": 201,
+   "type": "\u2200 {\u03a9 : Type u_1} [inst : Field \u03a9] (W : ValuationSubring \u03a9),\n  (\u2200 (e y : \u03a9), W.valuation e < 1 \u2192 y \u2260 0 \u2192 \u2203 n, W.valuation e ^ n < W.valuation y) \u2192 MulArchimedean W.ValueGroup\u02e3"
+  },
+  "Singularity.T4TaylorBound.taylorBound": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/T4TaylorBound.lean",
+   "kind": "theorem",
+   "line": 274,
+   "type": "\u2200 {k : Type u_1} {F : Type u_2} [inst : Field k] [inst_1 : Field F] [inst_2 : Algebra k F] (V : ValuationSubring F)\n  {m : \u2115} {x : Fin m \u2192 F} {t\u2081 : F} (p : \u2115) [Fact (Nat.Prime p)] [IsAlgClosed k] [CharP k p],\n  (\u2200 (a : k), (algebraMap k F) a \u2208 V) \u2192\n    ringKrullDim \u21a5V = 1 \u2192\n      Singularity.IsValueIndependent V x \u2192\n        (\u2200 a \u2208 IntermediateField.adjoin k (Set.range x),\n            \u2203 a' \u2208 IntermediateField.adjoin k (Set.range x), V.valuation (t\u2081 - a') < V.valuation (t\u2081 - a)) \u2192\n          \u2200 {e : F},\n            e \u2260 0 \u2192\n              (\u2200 c \u2208 IntermediateField.adjoin k (Set.range x), V.valuation e \u2264 V.valuation (t\u2081 - c)) \u2192\n                (\u2200 (f : Polynomial \u21a5(IntermediateField.adjoin k (Set.range x))), f \u2260 0 \u2192 (Polynomial.aeval t\u2081) f \u2260 0) \u2227\n                  \u2200 (f : Polynomial \u21a5(IntermediateField.adjoin k (Set.range x))),\n                    f \u2260 0 \u2192\n                      \u2200 (i : \u2115),\n                        1 \u2264 i \u2192\n                          V.valuation ((Polynomial.aeval t\u2081) ((Polynomial.hasseDeriv i) f)) * V.valuation e ^ i <\n                            V.valuation ((Polynomial.aeval t\u2081) f)"
+  },
+  "Singularity.T4TaylorBound.taylor_of_isAlgebraicallyMaximalIn": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/T4TaylorBound.lean",
+   "kind": "theorem",
+   "line": 165,
+   "type": "\u2200 {K : Type u_1} {\u03a9 : Type u_2} {\u0393\u2081 : Type u_3} [inst : Field K] [inst_1 : Field \u03a9] [inst_2 : Algebra K \u03a9]\n  [inst_3 : LinearOrderedCommGroupWithZero \u0393\u2081] (u : Valuation \u03a9 \u0393\u2081) {\u03b1 : \u03a9} [IsAlgClosed \u03a9] {H : Type u_4}\n  [inst_5 : Field H] [inst_6 : Algebra H \u03a9] (\u03c8 : K \u2192+* H),\n  (\u2200 (a : K), (algebraMap H \u03a9) (\u03c8 a) = (algebraMap K \u03a9) a) \u2192\n    Singularity.IsAlgebraicallyMaximalIn H u \u2192\n      \u2200 {e : \u03a9},\n        (\u2200 (b : H), \u2203 a, u ((algebraMap H \u03a9) b - (algebraMap K \u03a9) a) < u e) \u2192\n          (\u2200 (b : K), \u2203 a, u (\u03b1 - (algebraMap K \u03a9) a) < u (\u03b1 - (algebraMap K \u03a9) b)) \u2192\n            (\u2200 (a : K), u e \u2264 u (\u03b1 - (algebraMap K \u03a9) a)) \u2192\n              (\u2200 (f : Polynomial K), f \u2260 0 \u2192 (Polynomial.aeval \u03b1) f \u2260 0) \u2227\n                \u2200 (f : Polynomial K),\n                  f \u2260 0 \u2192\n                    \u2200 j \u2208 Finset.Icc 1 f.natDegree,\n                      u ((Polynomial.aeval \u03b1) ((Polynomial.hasseDeriv j) f)) * u e ^ j < u ((Polynomial.aeval \u03b1) f)"
+  },
+  "Singularity.T4TaylorBound.valuation_algebraMap_eq_one": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/T4TaylorBound.lean",
+   "kind": "theorem",
+   "line": 260,
+   "type": "\u2200 {k : Type u_1} {F : Type u_2} [inst : Field k] [inst_1 : Field F] [inst_2 : Algebra k F] (V : ValuationSubring F),\n  (\u2200 (a : k), (algebraMap k F) a \u2208 V) \u2192 \u2200 {c : k}, c \u2260 0 \u2192 V.valuation ((algebraMap k F) c) = 1"
+  },
+  "Singularity.T6AbhyankarCell.hasLocalUniformization_abhyankar_algClosed": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/T6AbhyankarCell.lean",
+   "kind": "theorem",
+   "line": 111,
+   "type": "\u2200 (p : \u2115) [Fact (Nat.Prime p)] {n : \u2115} {k : Type u_1} {K : Type u_2} [inst : Field k] [IsAlgClosed k] [CharP k p]\n  [inst_3 : Field K] [inst_4 : Algebra k K],\n  Singularity.IsFunctionField k K \u2192\n    Algebra.trdeg k K = \u2191n \u2192\n      \u2200 (V : ValuationSubring K) [inst_5 : Algebra k \u21a5V] [IsScalarTower k (\u21a5V) K],\n        ringKrullDim \u21a5V = 1 \u2192\n          Singularity.residueTrdeg k V = 0 \u2192 Singularity.rationalRank V = \u2191n \u2192 Singularity.HasLocalUniformization k V"
+  },
+  "Singularity.T6AbhyankarCell.le_henselization_adjoin": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/T6AbhyankarCell.lean",
+   "kind": "theorem",
+   "line": 56,
+   "type": "\u2200 {k : Type u_1} {K : Type u_2} {\u03a9 : Type u_3} [inst : Field k] [inst_1 : Field K] [inst_2 : Algebra k K]\n  [inst_3 : Field \u03a9] [IsAlgClosed \u03a9] [inst_5 : Algebra K \u03a9] [inst_6 : Algebra k \u03a9] [inst_7 : IsScalarTower k K \u03a9]\n  {V : ValuationSubring K} {W : ValuationSubring \u03a9} [inst_8 : Algebra k \u21a5V] [IsScalarTower k (\u21a5V) K],\n  W.comap (algebraMap K \u03a9) = V \u2192\n    Function.Surjective \u21d1(algebraMap k (IsLocalRing.ResidueField \u21a5V)) \u2192\n      (\u2200 (F : IntermediateField k \u03a9) (z y : \u03a9),\n          z \u2208 Singularity.henselization W.valuation F \u2192 y \u2260 0 \u2192 \u2203 c \u2208 F, W.valuation (z - c) < W.valuation y) \u2192\n        \u2200 {n : \u2115} {x : Fin n \u2192 K},\n          Singularity.T1DescentAssembly.IsValueBasis V x \u2192\n            \u2200 [Algebra.IsAlgebraic (\u21a5(IntermediateField.adjoin k (Set.range x))) K],\n              Singularity.IsAlgebraicallyMaximalIn\n                  (\u21a5(Singularity.henselization W.valuation\n                      (IntermediateField.map (IsScalarTower.toAlgHom k K \u03a9)\n                        (IntermediateField.adjoin k (Set.range x)))))\n                  W.valuation \u2192\n                (IsScalarTower.toAlgHom k K \u03a9).fieldRange \u2264\n                  Singularity.henselization W.valuation\n                    (IntermediateField.map (IsScalarTower.toAlgHom k K \u03a9) (IntermediateField.adjoin k (Set.range x)))"
   },
   "Singularity.T6CellTableFour": {
    "axioms": [
@@ -74663,6 +75466,325 @@
    "line": 139,
    "type": "\u2200 {K : Type u_1} [inst : Field K] {V V\u2081 : ValuationSubring K},\n  V \u2264 V\u2081 \u2192 \u2200 {y a : K}, V\u2081.valuation y < 1 \u2192 V\u2081.valuation a = 1 \u2192 V.valuation (y / a) < 1"
   },
+  "Singularity.T8Bookkeeping.ModelResolutionBridge": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/T8Bookkeeping.lean",
+   "kind": "def",
+   "line": 228,
+   "type": "Prop"
+  },
+  "Singularity.T8Bookkeeping.ModelResolutionFour": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/T8Bookkeeping.lean",
+   "kind": "def",
+   "line": 180,
+   "type": "\u2115 \u2192 Prop"
+  },
+  "Singularity.T8Bookkeeping.charZero_of_resolutionInDim": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/T8Bookkeeping.lean",
+   "kind": "theorem",
+   "line": 232,
+   "type": "Singularity.ResolutionInDim 0 4 \u2192\n  Singularity.T8Bookkeeping.ModelResolutionBridge \u2192\n    Singularity.T8Bookkeeping.ModelResolutionFour 0 \u2227\n      Singularity.T8Statements.TwoModelsFour 0 \u2227\n        Singularity.T8Statements.PatchFour 0 \u2227 Singularity.T8Statements.PatchFourEmbedded 0"
+  },
+  "Singularity.T8Bookkeeping.coe_centerSubring_eq_centerLocalRing": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/T8Bookkeeping.lean",
+   "kind": "theorem",
+   "line": 65,
+   "type": "\u2200 {k : Type u_1} {K : Type u_2} [inst : Field k] [inst_1 : Field K] [inst_2 : Algebra k K] {V : ValuationSubring K}\n  {A : Subalgebra k K},\n  (\u2200 (a : \u21a5A), \u2191a \u2208 V) \u2192 \u2191(Singularity.centerSubring V A.toSubring) = Singularity.centerLocalRing V A"
+  },
+  "Singularity.T8Bookkeeping.exists_forall_hasRegularCenterOn_of_finset": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/T8Bookkeeping.lean",
+   "kind": "theorem",
+   "line": 128,
+   "type": "\u2200 {k : Type u_1} {K : Type u_2} [inst : Field k] [inst_1 : Field K] [inst_2 : Algebra k K] {X : Set (Subalgebra k K)},\n  Singularity.T8Statements.IsModel k X \u2192\n    (\u2200 (X\u2081 X\u2082 : Set (Subalgebra k K)),\n        Singularity.T8Statements.IsModel k X\u2081 \u2192\n          Singularity.T8Statements.IsModel k X\u2082 \u2192\n            Singularity.T8Statements.IsProperBirational X\u2081 X \u2192\n              Singularity.T8Statements.IsProperBirational X\u2082 X \u2192\n                \u2203 Y,\n                  Singularity.T8Statements.IsModel k Y \u2227\n                    Singularity.T8Statements.IsProperBirational Y X \u2227\n                      Singularity.ModelDominates Y X\u2081 \u2227\n                        Singularity.ModelDominates Y X\u2082 \u2227\n                          \u2200 (V : ValuationSubring K),\n                            Singularity.HasRegularCenterOn V X\u2081 \u2228 Singularity.HasRegularCenterOn V X\u2082 \u2192\n                              Singularity.HasRegularCenterOn V Y) \u2192\n      \u2200 (L : Finset (Set (Subalgebra k K))),\n        (\u2200 W \u2208 L, Singularity.T8Statements.IsModel k W \u2227 Singularity.T8Statements.IsProperBirational W X) \u2192\n          \u2203 Y,\n            Singularity.T8Statements.IsModel k Y \u2227\n              Singularity.T8Statements.IsProperBirational Y X \u2227\n                \u2200 W \u2208 L,\n                  \u2200 (V : ValuationSubring K), Singularity.HasRegularCenterOn V W \u2192 Singularity.HasRegularCenterOn V Y"
+  },
+  "Singularity.T8Bookkeeping.exists_isRegularModel_of_twoModels": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/T8Bookkeeping.lean",
+   "kind": "theorem",
+   "line": 151,
+   "type": "\u2200 {k : Type u_1} {K : Type u_2} [inst : Field k] [inst_1 : Field K] [inst_2 : Algebra k K] {X : Set (Subalgebra k K)},\n  Singularity.T8Statements.IsModel k X \u2192\n    (\u2200 (V : ValuationSubring K), Singularity.T8Statements.HasCenterOn V X \u2192 Singularity.HasLocalUniformization k V) \u2192\n      (\u2200 (X\u2081 X\u2082 : Set (Subalgebra k K)),\n          Singularity.T8Statements.IsModel k X\u2081 \u2192\n            Singularity.T8Statements.IsModel k X\u2082 \u2192\n              Singularity.T8Statements.IsProperBirational X\u2081 X \u2192\n                Singularity.T8Statements.IsProperBirational X\u2082 X \u2192\n                  \u2203 Y,\n                    Singularity.T8Statements.IsModel k Y \u2227\n                      Singularity.T8Statements.IsProperBirational Y X \u2227\n                        Singularity.ModelDominates Y X\u2081 \u2227\n                          Singularity.ModelDominates Y X\u2082 \u2227\n                            \u2200 (V : ValuationSubring K),\n                              Singularity.HasRegularCenterOn V X\u2081 \u2228 Singularity.HasRegularCenterOn V X\u2082 \u2192\n                                Singularity.HasRegularCenterOn V Y) \u2192\n        \u2203 W,\n          Singularity.T8Statements.IsModel k W \u2227\n            Singularity.T8Statements.IsProperBirational W X \u2227 Singularity.T8Statements.IsRegularModel W"
+  },
+  "Singularity.T8Bookkeeping.isRegularLocalRing_of_hasRegularCenterOn": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/T8Bookkeeping.lean",
+   "kind": "theorem",
+   "line": 85,
+   "type": "\u2200 {k : Type u_1} {K : Type u_2} [inst : Field k] [inst_1 : Field K] [inst_2 : Algebra k K] {M : Set (Subalgebra k K)},\n  Singularity.T8Statements.IsModel k M \u2192\n    \u2200 {V : ValuationSubring K},\n      Singularity.HasRegularCenterOn V M \u2192\n        \u2200 {A : Subalgebra k K},\n          A \u2208 M \u2192\n            \u2200 (hAV : \u2200 (a : \u21a5A), \u2191a \u2208 V),\n              IsRegularLocalRing (Localization.AtPrime (Singularity.valuationCenter V A hAV))"
+  },
+  "Singularity.T8Bookkeeping.isRegularModel_of_forall_hasRegularCenterOn": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/T8Bookkeeping.lean",
+   "kind": "theorem",
+   "line": 105,
+   "type": "\u2200 {k : Type u_1} {K : Type u_2} [inst : Field k] [inst_1 : Field K] [inst_2 : Algebra k K] {Y : Set (Subalgebra k K)},\n  Singularity.T8Statements.IsModel k Y \u2192\n    (\u2200 (V : ValuationSubring K), Singularity.T8Statements.HasCenterOn V Y \u2192 Singularity.HasRegularCenterOn V Y) \u2192\n      Singularity.T8Statements.IsRegularModel Y"
+  },
+  "Singularity.T8Bookkeeping.modelResolutionFour_iff_twoModelsFour": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/T8Bookkeeping.lean",
+   "kind": "theorem",
+   "line": 220,
+   "type": "\u2200 {p : \u2115},\n  Singularity.LocalUniformizationInDim p 4 \u2192\n    (Singularity.T8Bookkeeping.ModelResolutionFour p \u2194 Singularity.T8Statements.TwoModelsFour p)"
+  },
+  "Singularity.T8Bookkeeping.modelResolutionFour_of_patchFour": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/T8Bookkeeping.lean",
+   "kind": "theorem",
+   "line": 205,
+   "type": "\u2200 {p : \u2115},\n  Singularity.LocalUniformizationInDim p 4 \u2192\n    Singularity.T8Statements.PatchFour p \u2192 Singularity.T8Bookkeeping.ModelResolutionFour p"
+  },
+  "Singularity.T8Bookkeeping.modelResolutionFour_of_twoModelsFour": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/T8Bookkeeping.lean",
+   "kind": "theorem",
+   "line": 215,
+   "type": "\u2200 {p : \u2115},\n  Singularity.LocalUniformizationInDim p 4 \u2192\n    Singularity.T8Statements.TwoModelsFour p \u2192 Singularity.T8Bookkeeping.ModelResolutionFour p"
+  },
+  "Singularity.T8Bookkeeping.patchFourEmbedded_of_twoModelsFour": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/T8Bookkeeping.lean",
+   "kind": "theorem",
+   "line": 171,
+   "type": "\u2200 {p : \u2115}, Singularity.T8Statements.TwoModelsFour p \u2192 Singularity.T8Statements.PatchFourEmbedded p"
+  },
+  "Singularity.T8Bookkeeping.patchFour_of_modelResolutionFour": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/T8Bookkeeping.lean",
+   "kind": "theorem",
+   "line": 200,
+   "type": "\u2200 {p : \u2115}, Singularity.T8Bookkeeping.ModelResolutionFour p \u2192 Singularity.T8Statements.PatchFour p"
+  },
+  "Singularity.T8Bookkeeping.patchFour_of_twoModelsFour": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/T8Bookkeeping.lean",
+   "kind": "theorem",
+   "line": 166,
+   "type": "\u2200 {p : \u2115}, Singularity.T8Statements.TwoModelsFour p \u2192 Singularity.T8Statements.PatchFour p"
+  },
+  "Singularity.T8Bookkeeping.twoModelsFour_of_modelResolutionFour": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/T8Bookkeeping.lean",
+   "kind": "theorem",
+   "line": 186,
+   "type": "\u2200 {p : \u2115}, Singularity.T8Bookkeeping.ModelResolutionFour p \u2192 Singularity.T8Statements.TwoModelsFour p"
+  },
+  "Singularity.T8Compactness.algebraMap_mem_of_hasCenterOn": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/T8Compactness.lean",
+   "kind": "theorem",
+   "line": 88,
+   "type": "\u2200 {k : Type u_1} {K : Type u_2} [inst : Field k] [inst_1 : Field K] [inst_2 : Algebra k K] {X : Set (Subalgebra k K)}\n  {V : ValuationSubring K}, Singularity.T8Statements.HasCenterOn V X \u2192 \u2200 (c : k), (algebraMap k K) c \u2208 V"
+  },
+  "Singularity.T8Compactness.continuous_inclusion": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/T8Compactness.lean",
+   "kind": "theorem",
+   "line": 53,
+   "type": "\u2200 {k : Type u_1} {K : Type u_2} [inst : Field k] [inst_1 : Field K] [inst_2 : Algebra k K] (B : Subalgebra k K),\n  Continuous (Singularity.T8Compactness.inclusion B)"
+  },
+  "Singularity.T8Compactness.div_mem_projectiveChart": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/T8Compactness.lean",
+   "kind": "theorem",
+   "line": 144,
+   "type": "\u2200 {k : Type u_1} {K : Type u_2} [inst : Field k] [inst_1 : Field K] [inst_2 : Algebra k K] {T : Finset K} {x : K},\n  x \u2208 T \u2192 \u2200 (t : K), x / t \u2208 Singularity.T8Compactness.projectiveChart k T t"
+  },
+  "Singularity.T8Compactness.exists_finset_isProperBirational_hasRegularCenterOn": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/T8Compactness.lean",
+   "kind": "theorem",
+   "line": 226,
+   "type": "\u2200 {k : Type u_1} {K : Type u_2} [inst : Field k] [inst_1 : Field K] [inst_2 : Algebra k K] {X : Set (Subalgebra k K)},\n  Singularity.T8Statements.IsModel k X \u2192\n    (\u2200 (V : ValuationSubring K), Singularity.T8Statements.HasCenterOn V X \u2192 Singularity.HasLocalUniformization k V) \u2192\n      \u2203 L,\n        (\u2200 W \u2208 L, Singularity.T8Statements.IsModel k W \u2227 Singularity.T8Statements.IsProperBirational W X) \u2227\n          \u2200 (V : ValuationSubring K),\n            Singularity.T8Statements.HasCenterOn V X \u2192 \u2203 W \u2208 L, Singularity.HasRegularCenterOn V W"
+  },
+  "Singularity.T8Compactness.exists_finset_regularCenter_of_isModel": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/T8Compactness.lean",
+   "kind": "theorem",
+   "line": 94,
+   "type": "\u2200 {k : Type u_1} {K : Type u_2} [inst : Field k] [inst_1 : Field K] [inst_2 : Algebra k K] {X : Set (Subalgebra k K)},\n  Singularity.T8Statements.IsModel k X \u2192\n    (\u2200 (V : ValuationSubring K), Singularity.T8Statements.HasCenterOn V X \u2192 Singularity.HasLocalUniformization k V) \u2192\n      \u2203 t,\n        (\u2200 A \u2208 t, Singularity.IsAffineModel A \u2227 \u2203 B \u2208 X, B \u2264 A) \u2227\n          \u2200 (V : ValuationSubring K),\n            Singularity.T8Statements.HasCenterOn V X \u2192\n              \u2203 A \u2208 t,\n                \u2203 (h : \u2200 (a : \u21a5A), \u2191a \u2208 V),\n                  IsRegularLocalRing (Localization.AtPrime (Singularity.valuationCenter V A h))"
+  },
+  "Singularity.T8Compactness.exists_isProperBirational_mem": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/T8Compactness.lean",
+   "kind": "theorem",
+   "line": 215,
+   "type": "\u2200 {k : Type u_1} {K : Type u_2} [inst : Field k] [inst_1 : Field K] [inst_2 : Algebra k K] {X : Set (Subalgebra k K)},\n  Singularity.T8Statements.IsModel k X \u2192\n    \u2200 {B A : Subalgebra k K},\n      B \u2208 X \u2192\n        B \u2264 A \u2192\n          A.FG \u2192 \u2203 W, Singularity.T8Statements.IsModel k W \u2227 Singularity.T8Statements.IsProperBirational W X \u2227 A \u2208 W"
+  },
+  "Singularity.T8Compactness.extendModel": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/T8Compactness.lean",
+   "kind": "def",
+   "line": 140,
+   "type": "{k : Type u_1} \u2192\n  {K : Type u_2} \u2192\n    [inst : Field k] \u2192\n      [inst_1 : Field K] \u2192 [inst_2 : Algebra k K] \u2192 Set (Subalgebra k K) \u2192 Finset K \u2192 Set (Subalgebra k K)"
+  },
+  "Singularity.T8Compactness.inclusion": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/T8Compactness.lean",
+   "kind": "def",
+   "line": 49,
+   "type": "{k : Type u_1} \u2192\n  {K : Type u_2} \u2192\n    [inst : Field k] \u2192\n      [inst_1 : Field K] \u2192\n        [inst_2 : Algebra k K] \u2192\n          (B : Subalgebra k K) \u2192 Singularity.ZariskiRiemann (\u21a5B) K \u2192 Singularity.ZariskiRiemann k K"
+  },
+  "Singularity.T8Compactness.isCompact_setOf_forall_mem": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/T8Compactness.lean",
+   "kind": "theorem",
+   "line": 59,
+   "type": "\u2200 {k : Type u_1} {K : Type u_2} [inst : Field k] [inst_1 : Field K] [inst_2 : Algebra k K] (B : Subalgebra k K),\n  IsCompact {w | \u2200 (b : \u21a5B), \u2191b \u2208 w.toValuationSubring}"
+  },
+  "Singularity.T8Compactness.isCompact_setOf_hasCenterOn": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/T8Compactness.lean",
+   "kind": "theorem",
+   "line": 71,
+   "type": "\u2200 {k : Type u_1} {K : Type u_2} [inst : Field k] [inst_1 : Field K] [inst_2 : Algebra k K] {X : Set (Subalgebra k K)},\n  X.Finite \u2192 IsCompact {w | Singularity.T8Statements.HasCenterOn w.toValuationSubring X}"
+  },
+  "Singularity.T8Compactness.isModel_extendModel": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/T8Compactness.lean",
+   "kind": "theorem",
+   "line": 159,
+   "type": "\u2200 {k : Type u_1} {K : Type u_2} [inst : Field k] [inst_1 : Field K] [inst_2 : Algebra k K] {X : Set (Subalgebra k K)},\n  Singularity.T8Statements.IsModel k X \u2192\n    \u2200 {T : Finset K}, 1 \u2208 T \u2192 Singularity.T8Statements.IsModel k (Singularity.T8Compactness.extendModel X T)"
+  },
+  "Singularity.T8Compactness.isProperBirational_extendModel": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/T8Compactness.lean",
+   "kind": "theorem",
+   "line": 191,
+   "type": "\u2200 {k : Type u_1} {K : Type u_2} [inst : Field k] [inst_1 : Field K] [inst_2 : Algebra k K] {X : Set (Subalgebra k K)}\n  {T : Finset K}, 1 \u2208 T \u2192 Singularity.T8Statements.IsProperBirational (Singularity.T8Compactness.extendModel X T) X"
+  },
+  "Singularity.T8Compactness.projectiveChart": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/T8Compactness.lean",
+   "kind": "def",
+   "line": 136,
+   "type": "(k : Type u_1) \u2192\n  {K : Type u_2} \u2192 [inst : Field k] \u2192 [inst_1 : Field K] \u2192 [inst_2 : Algebra k K] \u2192 Finset K \u2192 K \u2192 Subalgebra k K"
+  },
+  "Singularity.T8Compactness.projectiveChart_insert_one": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/T8Compactness.lean",
+   "kind": "theorem",
+   "line": 149,
+   "type": "\u2200 {k : Type u_1} {K : Type u_2} [inst : Field k] [inst_1 : Field K] [inst_2 : Algebra k K] [inst_3 : DecidableEq K]\n  (s : Finset K), Singularity.T8Compactness.projectiveChart k (insert 1 s) 1 = Algebra.adjoin k \u2191s"
+  },
   "Singularity.T8Join.centerLocalRing_mono": {
    "axioms": [
     "Classical.choice",
@@ -74959,6 +76081,457 @@
    "kind": "theorem",
    "line": 108,
    "type": "\u2200 {k : Type u_1} {K : Type u_2} [inst : Field k] [inst_1 : Field K] [inst_2 : Algebra k K]\n  {S X\u2081 X\u2082 : Set (Subalgebra k K)},\n  Singularity.T8Statements.IsModel k X\u2081 \u2192\n    Singularity.T8Statements.IsProperBirational X\u2081 S \u2192\n      Singularity.T8Statements.IsProperBirational X\u2082 S \u2192\n        Singularity.T8Statements.IsRegularModel X\u2081 \u2192\n          Singularity.ModelDominates X\u2081 X\u2082 \u2192\n            \u2203 Y,\n              Singularity.T8Statements.IsModel k Y \u2227\n                Singularity.T8Statements.IsProperBirational Y S \u2227\n                  Singularity.ModelDominates Y X\u2081 \u2227\n                    Singularity.ModelDominates Y X\u2082 \u2227\n                      \u2200 (V : ValuationSubring K),\n                        Singularity.HasRegularCenterOn V X\u2081 \u2228 Singularity.HasRegularCenterOn V X\u2082 \u2192\n                          Singularity.HasRegularCenterOn V Y"
+  },
+  "Singularity.T8Reductions.CompleteNormalCompletion": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/T8Reductions.lean",
+   "kind": "def",
+   "line": 217,
+   "type": "(k : Type u_1) \u2192 (K : Type u_2) \u2192 [inst : Field k] \u2192 [inst_1 : Field K] \u2192 [Algebra k K] \u2192 Prop"
+  },
+  "Singularity.T8Reductions.FundamentalPair": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/T8Reductions.lean",
+   "kind": "def",
+   "line": 345,
+   "type": "(k : Type u_1) \u2192 (K : Type u_2) \u2192 [inst : Field k] \u2192 [inst_1 : Field K] \u2192 [Algebra k K] \u2192 Prop"
+  },
+  "Singularity.T8Reductions.HasLocalRingsIn": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/T8Reductions.lean",
+   "kind": "def",
+   "line": 189,
+   "type": "{k : Type u_1} \u2192\n  {K : Type u_2} \u2192\n    [inst : Field k] \u2192 [inst_1 : Field K] \u2192 [inst_2 : Algebra k K] \u2192 Set (Subalgebra k K) \u2192 Set (Subalgebra k K) \u2192 Prop"
+  },
+  "Singularity.T8Reductions.IsNormalCompletion": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/T8Reductions.lean",
+   "kind": "def",
+   "line": 203,
+   "type": "{k : Type u_1} \u2192\n  {K : Type u_2} \u2192\n    [inst : Field k] \u2192 [inst_1 : Field K] \u2192 [inst_2 : Algebra k K] \u2192 Set (Subalgebra k K) \u2192 Set (Subalgebra k K) \u2192 Prop"
+  },
+  "Singularity.T8Reductions.IsSeparatedModel": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/T8Reductions.lean",
+   "kind": "def",
+   "line": 75,
+   "type": "{k : Type u_1} \u2192\n  {K : Type u_2} \u2192 [inst : Field k] \u2192 [inst_1 : Field K] \u2192 [inst_2 : Algebra k K] \u2192 Set (Subalgebra k K) \u2192 Prop"
+  },
+  "Singularity.T8Reductions.ModelRestriction": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/T8Reductions.lean",
+   "kind": "def",
+   "line": 222,
+   "type": "(k : Type u_1) \u2192 (K : Type u_2) \u2192 [inst : Field k] \u2192 [inst_1 : Field K] \u2192 [Algebra k K] \u2192 Prop"
+  },
+  "Singularity.T8Reductions.PatchFourAlgClosed": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/T8Reductions.lean",
+   "kind": "def",
+   "line": 477,
+   "type": "\u2115 \u2192 Prop"
+  },
+  "Singularity.T8Reductions.TwoModelsFourAlgClosed": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/T8Reductions.lean",
+   "kind": "def",
+   "line": 484,
+   "type": "\u2115 \u2192 Prop"
+  },
+  "Singularity.T8Reductions.algebraMap_mem_of_hasCenterOn": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/T8Reductions.lean",
+   "kind": "theorem",
+   "line": 157,
+   "type": "\u2200 {k : Type u_1} {K : Type u_2} [inst : Field k] [inst_1 : Field K] [inst_2 : Algebra k K] {M : Set (Subalgebra k K)}\n  {V : ValuationSubring K}, Singularity.T8Statements.HasCenterOn V M \u2192 \u2200 (c : k), (algebraMap k K) c \u2208 V"
+  },
+  "Singularity.T8Reductions.centerLocalRing_eq_centerSubring": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/T8Reductions.lean",
+   "kind": "theorem",
+   "line": 98,
+   "type": "\u2200 {k : Type u_1} {K : Type u_2} [inst : Field k] [inst_1 : Field K] [inst_2 : Algebra k K] {V : ValuationSubring K}\n  {A : Subalgebra k K},\n  (\u2200 (a : \u21a5A), \u2191a \u2208 V) \u2192 Singularity.centerLocalRing V A = \u2191(Singularity.centerSubring V A.toSubring)"
+  },
+  "Singularity.T8Reductions.centerLocalRing_eq_of_isSeparatedModel": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/T8Reductions.lean",
+   "kind": "theorem",
+   "line": 90,
+   "type": "\u2200 {k : Type u_1} {K : Type u_2} [inst : Field k] [inst_1 : Field K] [inst_2 : Algebra k K] {M : Set (Subalgebra k K)},\n  Singularity.T8Reductions.IsSeparatedModel M \u2192\n    \u2200 {V : ValuationSubring K} {A A' : Subalgebra k K},\n      A \u2208 M \u2192\n        A' \u2208 M \u2192\n          (\u2200 (a : \u21a5A), \u2191a \u2208 V) \u2192\n            (\u2200 (a : \u21a5A'), \u2191a \u2208 V) \u2192 Singularity.centerLocalRing V A = Singularity.centerLocalRing V A'"
+  },
+  "Singularity.T8Reductions.continuous_toZariskiRiemann": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/T8Reductions.lean",
+   "kind": "theorem",
+   "line": 275,
+   "type": "\u2200 {k : Type u_1} {K : Type u_2} [inst : Field k] [inst_1 : Field K] [inst_2 : Algebra k K] (A : Subalgebra k K),\n  Continuous (Singularity.T8Reductions.toZariskiRiemann A)"
+  },
+  "Singularity.T8Reductions.exists_finset_of_isModel": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/T8Reductions.lean",
+   "kind": "theorem",
+   "line": 307,
+   "type": "\u2200 {k : Type u_1} {K : Type u_2} [inst : Field k] [inst_1 : Field K] [inst_2 : Algebra k K] {M : Set (Subalgebra k K)},\n  M.Finite \u2192\n    (\u2200 (V : ValuationSubring K), Singularity.T8Statements.HasCenterOn V M \u2192 Singularity.HasRegularCenter k V \u2205) \u2192\n      \u2203 t,\n        (\u2200 B \u2208 t, Singularity.IsAffineModel B) \u2227\n          \u2200 (V : ValuationSubring K), Singularity.T8Statements.HasCenterOn V M \u2192 Singularity.HasRegularCenterOn V \u2191t"
+  },
+  "Singularity.T8Reductions.exists_finset_of_subalgebra": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/T8Reductions.lean",
+   "kind": "theorem",
+   "line": 281,
+   "type": "\u2200 {k : Type u_1} {K : Type u_2} [inst : Field k] [inst_1 : Field K] [inst_2 : Algebra k K] (A : Subalgebra k K),\n  (\u2200 (V : ValuationSubring K), (\u2200 (a : \u21a5A), \u2191a \u2208 V) \u2192 Singularity.HasRegularCenter k V \u2205) \u2192\n    \u2203 t,\n      (\u2200 B \u2208 t, Singularity.IsAffineModel B) \u2227\n        \u2200 (V : ValuationSubring K), (\u2200 (a : \u21a5A), \u2191a \u2208 V) \u2192 Singularity.HasRegularCenterOn V \u2191t"
+  },
+  "Singularity.T8Reductions.exists_finset_of_weakLU": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/T8Reductions.lean",
+   "kind": "theorem",
+   "line": 327,
+   "type": "\u2200 {k : Type u_1} {K : Type u_2} [inst : Field k] [inst_1 : Field K] [inst_2 : Algebra k K],\n  (\u2200 (V : ValuationSubring K), (\u2200 (c : k), (algebraMap k K) c \u2208 V) \u2192 Singularity.HasRegularCenter k V \u2205) \u2192\n    \u2203 t,\n      (\u2200 B \u2208 t, Singularity.IsAffineModel B) \u2227\n        \u2200 (V : ValuationSubring K), (\u2200 (c : k), (algebraMap k K) c \u2208 V) \u2192 Singularity.HasRegularCenterOn V \u2191t"
+  },
+  "Singularity.T8Reductions.exists_regularOn_finset": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/T8Reductions.lean",
+   "kind": "theorem",
+   "line": 352,
+   "type": "\u2200 {k : Type u_1} {K : Type u_2} [inst : Field k] [inst_1 : Field K] [inst_2 : Algebra k K],\n  Singularity.T8Reductions.FundamentalPair k K \u2192\n    Singularity.T8Reductions.CompleteNormalCompletion k K \u2192\n      \u2200 {M\u2080 : Set (Subalgebra k K)},\n        Singularity.IsCompleteNormalModel k M\u2080 \u2192\n          \u2200 (t : Finset (Subalgebra k K)),\n            (\u2200 B \u2208 t, Singularity.IsAffineModel B) \u2192\n              \u2203 W,\n                Singularity.IsCompleteNormalModel k W \u2227\n                  Singularity.ModelDominates W M\u2080 \u2227\n                    \u2200 (V : ValuationSubring K),\n                      Singularity.HasRegularCenterOn V M\u2080 \u2228 Singularity.HasRegularCenterOn V \u2191t \u2192\n                        Singularity.HasRegularCenterOn V W"
+  },
+  "Singularity.T8Reductions.exists_regular_completeNormalModel": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/T8Reductions.lean",
+   "kind": "theorem",
+   "line": 454,
+   "type": "\u2200 {k : Type u_1} {K : Type u_2} [inst : Field k] [inst_1 : Field K] [inst_2 : Algebra k K],\n  Singularity.T8Reductions.FundamentalPair k K \u2192\n    Singularity.T8Reductions.CompleteNormalCompletion k K \u2192\n      \u2200 {M\u2080 : Set (Subalgebra k K)},\n        Singularity.IsCompleteNormalModel k M\u2080 \u2192\n          (\u2200 (V : ValuationSubring K), (\u2200 (c : k), (algebraMap k K) c \u2208 V) \u2192 Singularity.HasRegularCenter k V \u2205) \u2192\n            \u2203 W,\n              Singularity.IsCompleteNormalModel k W \u2227\n                Singularity.T8Statements.IsRegularModel W \u2227 Singularity.ModelDominates W M\u2080"
+  },
+  "Singularity.T8Reductions.exists_regular_of_weakLocalUniformization_fundamental": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/T8Reductions.lean",
+   "kind": "theorem",
+   "line": 529,
+   "type": "\u2200 {p : \u2115},\n  Singularity.WeakLocalUniformizationInDim p 4 \u2192\n    Singularity.FundamentalTheoremInDim p 4 \u2192\n      \u2200 (k K : Type u) [inst : Field k] [IsAlgClosed k] [CharP k p] [inst_3 : Field K] [inst_4 : Algebra k K],\n        Singularity.IsFunctionField k K \u2192\n          Algebra.trdeg k K = 4 \u2192\n            Singularity.T8Reductions.CompleteNormalCompletion k K \u2192\n              \u2200 {M\u2080 : Set (Subalgebra k K)},\n                Singularity.IsCompleteNormalModel k M\u2080 \u2192\n                  \u2203 W,\n                    Singularity.IsCompleteNormalModel k W \u2227\n                      Singularity.T8Statements.IsRegularModel W \u2227 Singularity.ModelDominates W M\u2080"
+  },
+  "Singularity.T8Reductions.exists_subset_of_isNormalCompletion": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/T8Reductions.lean",
+   "kind": "theorem",
+   "line": 248,
+   "type": "\u2200 {k : Type u_1} {K : Type u_2} [inst : Field k] [inst_1 : Field K] [inst_2 : Algebra k K]\n  {X Xbar W : Set (Subalgebra k K)},\n  Singularity.T8Reductions.IsNormalCompletion X Xbar \u2192\n    Singularity.ModelDominates W Xbar \u2192\n      \u2200 {V : ValuationSubring K},\n        Singularity.T8Statements.HasCenterOn V X \u2192\n          \u2200 {C : Subalgebra k K}, C \u2208 W \u2192 (\u2200 (c : \u21a5C), \u2191c \u2208 V) \u2192 \u2203 A \u2208 X, \u2191A \u2286 Singularity.centerLocalRing V C"
+  },
+  "Singularity.T8Reductions.fundamentalPair_conclusion_of_twoModelsFour_conclusion": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/T8Reductions.lean",
+   "kind": "theorem",
+   "line": 434,
+   "type": "\u2200 {k : Type u_1} {K : Type u_2} [inst : Field k] [inst_1 : Field K] [inst_2 : Algebra k K],\n  Singularity.T8Reductions.CompleteNormalCompletion k K \u2192\n    \u2200 {S M\u2080 M\u2081 : Set (Subalgebra k K)},\n      Singularity.IsCompleteNormalModel k M\u2080 \u2192\n        Singularity.ModelDominates M\u2080 S \u2192\n          (\u2203 Y,\n              Singularity.T8Statements.IsModel k Y \u2227\n                Singularity.T8Statements.IsProperBirational Y S \u2227\n                  Singularity.ModelDominates Y M\u2080 \u2227\n                    Singularity.ModelDominates Y M\u2081 \u2227\n                      \u2200 (V : ValuationSubring K),\n                        Singularity.HasRegularCenterOn V M\u2080 \u2228 Singularity.HasRegularCenterOn V M\u2081 \u2192\n                          Singularity.HasRegularCenterOn V Y) \u2192\n            \u2203 W,\n              Singularity.IsCompleteNormalModel k W \u2227\n                Singularity.ModelDominates W M\u2080 \u2227\n                  Singularity.ModelDominates W M\u2081 \u2227\n                    \u2200 (V : ValuationSubring K),\n                      Singularity.HasRegularCenterOn V M\u2080 \u2228 Singularity.HasRegularCenterOn V M\u2081 \u2192\n                        Singularity.HasRegularCenterOn V W"
+  },
+  "Singularity.T8Reductions.fundamentalTheoremInDim_iff": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/T8Reductions.lean",
+   "kind": "theorem",
+   "line": 470,
+   "type": "\u2200 {p n : \u2115},\n  Singularity.FundamentalTheoremInDim p n \u2194\n    \u2200 (k K : Type u) [inst : Field k] [IsAlgClosed k] [CharP k p] [inst_3 : Field K] [inst_4 : Algebra k K],\n      Singularity.IsFunctionField k K \u2192 Algebra.trdeg k K = \u2191n \u2192 Singularity.T8Reductions.FundamentalPair k K"
+  },
+  "Singularity.T8Reductions.hasCenterOn_of_isCompleteNormalModel": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/T8Reductions.lean",
+   "kind": "theorem",
+   "line": 163,
+   "type": "\u2200 {k : Type u_1} {K : Type u_2} [inst : Field k] [inst_1 : Field K] [inst_2 : Algebra k K] {M : Set (Subalgebra k K)},\n  Singularity.IsCompleteNormalModel k M \u2192\n    \u2200 {V : ValuationSubring K}, (\u2200 (c : k), (algebraMap k K) c \u2208 V) \u2192 Singularity.T8Statements.HasCenterOn V M"
+  },
+  "Singularity.T8Reductions.hasRegularCenterOn_of_hasLocalRingsIn": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/T8Reductions.lean",
+   "kind": "theorem",
+   "line": 194,
+   "type": "\u2200 {k : Type u_1} {K : Type u_2} [inst : Field k] [inst_1 : Field K] [inst_2 : Algebra k K] {Y W : Set (Subalgebra k K)},\n  Singularity.T8Reductions.IsSeparatedModel W \u2192\n    Singularity.T8Reductions.HasLocalRingsIn Y W \u2192\n      \u2200 {V : ValuationSubring K},\n        Singularity.T8Statements.HasCenterOn V Y \u2192\n          Singularity.HasRegularCenterOn V W \u2192 Singularity.HasRegularCenterOn V Y"
+  },
+  "Singularity.T8Reductions.hasRegularCenterOn_of_isNormalCompletion": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/T8Reductions.lean",
+   "kind": "theorem",
+   "line": 239,
+   "type": "\u2200 {k : Type u_1} {K : Type u_2} [inst : Field k] [inst_1 : Field K] [inst_2 : Algebra k K]\n  {X Xbar : Set (Subalgebra k K)},\n  Singularity.T8Reductions.IsNormalCompletion X Xbar \u2192\n    \u2200 {V : ValuationSubring K}, Singularity.HasRegularCenterOn V X \u2192 Singularity.HasRegularCenterOn V Xbar"
+  },
+  "Singularity.T8Reductions.isCompleteNormalModel_iff": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/T8Reductions.lean",
+   "kind": "theorem",
+   "line": 175,
+   "type": "\u2200 {k : Type u_1} {K : Type u_2} [inst : Field k] [inst_1 : Field K] [inst_2 : Algebra k K] {M : Set (Subalgebra k K)},\n  Singularity.IsCompleteNormalModel k M \u2194\n    Singularity.T8Statements.IsModel k M \u2227\n      (\u2200 A \u2208 M, IsIntegrallyClosed \u21a5A) \u2227\n        \u2200 (V : ValuationSubring K), (\u2200 (c : k), (algebraMap k K) c \u2208 V) \u2192 Singularity.T8Statements.HasCenterOn V M"
+  },
+  "Singularity.T8Reductions.isModel_of_isCompleteNormalModel": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/T8Reductions.lean",
+   "kind": "theorem",
+   "line": 169,
+   "type": "\u2200 {k : Type u_1} {K : Type u_2} [inst : Field k] [inst_1 : Field K] [inst_2 : Algebra k K] {M : Set (Subalgebra k K)},\n  Singularity.IsCompleteNormalModel k M \u2192 Singularity.T8Statements.IsModel k M"
+  },
+  "Singularity.T8Reductions.isProperBirational_of_isCompleteNormalModel": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/T8Reductions.lean",
+   "kind": "theorem",
+   "line": 182,
+   "type": "\u2200 {k : Type u_1} {K : Type u_2} [inst : Field k] [inst_1 : Field K] [inst_2 : Algebra k K] {W M : Set (Subalgebra k K)},\n  Singularity.IsCompleteNormalModel k W \u2192\n    Singularity.ModelDominates W M \u2192 Singularity.T8Statements.IsProperBirational W M"
+  },
+  "Singularity.T8Reductions.isRegularLocalRing_of_centerLocalRing_eq": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/T8Reductions.lean",
+   "kind": "theorem",
+   "line": 118,
+   "type": "\u2200 {k : Type u_1} {K : Type u_2} [inst : Field k] [inst_1 : Field K] [inst_2 : Algebra k K] {V : ValuationSubring K}\n  {A B : Subalgebra k K} (hA : \u2200 (a : \u21a5A), \u2191a \u2208 V) (hB : \u2200 (b : \u21a5B), \u2191b \u2208 V),\n  Singularity.centerLocalRing V A = Singularity.centerLocalRing V B \u2192\n    IsRegularLocalRing (Localization.AtPrime (Singularity.valuationCenter V A hA)) \u2192\n      IsRegularLocalRing (Localization.AtPrime (Singularity.valuationCenter V B hB))"
+  },
+  "Singularity.T8Reductions.isRegularModel_of_forall": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/T8Reductions.lean",
+   "kind": "theorem",
+   "line": 140,
+   "type": "\u2200 {k : Type u_1} {K : Type u_2} [inst : Field k] [inst_1 : Field K] [inst_2 : Algebra k K] {M : Set (Subalgebra k K)},\n  Singularity.T8Reductions.IsSeparatedModel M \u2192\n    (\u2200 (V : ValuationSubring K), Singularity.T8Statements.HasCenterOn V M \u2192 Singularity.HasRegularCenterOn V M) \u2192\n      Singularity.T8Statements.IsRegularModel M"
+  },
+  "Singularity.T8Reductions.isRegular_of_hasRegularCenterOn": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/T8Reductions.lean",
+   "kind": "theorem",
+   "line": 131,
+   "type": "\u2200 {k : Type u_1} {K : Type u_2} [inst : Field k] [inst_1 : Field K] [inst_2 : Algebra k K] {M : Set (Subalgebra k K)},\n  Singularity.T8Reductions.IsSeparatedModel M \u2192\n    \u2200 {V : ValuationSubring K},\n      Singularity.HasRegularCenterOn V M \u2192\n        \u2200 {B : Subalgebra k K},\n          B \u2208 M \u2192\n            \u2200 (hBV : \u2200 (b : \u21a5B), \u2191b \u2208 V),\n              IsRegularLocalRing (Localization.AtPrime (Singularity.valuationCenter V B hBV))"
+  },
+  "Singularity.T8Reductions.isSeparatedModel_of_isCompleteNormalModel": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/T8Reductions.lean",
+   "kind": "theorem",
+   "line": 85,
+   "type": "\u2200 {k : Type u_1} {K : Type u_2} [inst : Field k] [inst_1 : Field K] [inst_2 : Algebra k K] {M : Set (Subalgebra k K)},\n  Singularity.IsCompleteNormalModel k M \u2192 Singularity.T8Reductions.IsSeparatedModel M"
+  },
+  "Singularity.T8Reductions.isSeparatedModel_of_isModel": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/T8Reductions.lean",
+   "kind": "theorem",
+   "line": 80,
+   "type": "\u2200 {k : Type u_1} {K : Type u_2} [inst : Field k] [inst_1 : Field K] [inst_2 : Algebra k K] {M : Set (Subalgebra k K)},\n  Singularity.T8Statements.IsModel k M \u2192 Singularity.T8Reductions.IsSeparatedModel M"
+  },
+  "Singularity.T8Reductions.modelDominates_of_hasLocalRingsIn": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/T8Reductions.lean",
+   "kind": "theorem",
+   "line": 257,
+   "type": "\u2200 {k : Type u_1} {K : Type u_2} [inst : Field k] [inst_1 : Field K] [inst_2 : Algebra k K]\n  {X Xbar W Y : Set (Subalgebra k K)},\n  Singularity.T8Reductions.IsNormalCompletion X Xbar \u2192\n    Singularity.ModelDominates W Xbar \u2192\n      Singularity.T8Reductions.HasLocalRingsIn Y W \u2192\n        (\u2200 (V : ValuationSubring K),\n            Singularity.T8Statements.HasCenterOn V Y \u2192 Singularity.T8Statements.HasCenterOn V X) \u2192\n          Singularity.ModelDominates Y X"
+  },
+  "Singularity.T8Reductions.modelDominates_of_isNormalCompletion": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/T8Reductions.lean",
+   "kind": "theorem",
+   "line": 232,
+   "type": "\u2200 {k : Type u_1} {K : Type u_2} [inst : Field k] [inst_1 : Field K] [inst_2 : Algebra k K]\n  {X Xbar : Set (Subalgebra k K)},\n  Singularity.T8Reductions.IsNormalCompletion X Xbar \u2192\n    (\u2200 (V : ValuationSubring K), (\u2200 (c : k), (algebraMap k K) c \u2208 V) \u2192 Singularity.T8Statements.HasCenterOn V X) \u2192\n      Singularity.ModelDominates Xbar X"
+  },
+  "Singularity.T8Reductions.patchFourAlgClosed_of_fundamentalTheoremInDim": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/T8Reductions.lean",
+   "kind": "theorem",
+   "line": 505,
+   "type": "\u2200 {p : \u2115},\n  Singularity.FundamentalTheoremInDim p 4 \u2192\n    (\u2200 (k K : Type u) [inst : Field k] [inst_1 : Field K] [inst_2 : Algebra k K],\n        Singularity.IsFunctionField k K \u2192 Singularity.T8Reductions.CompleteNormalCompletion k K) \u2192\n      (\u2200 (k K : Type u) [inst : Field k] [inst_1 : Field K] [inst_2 : Algebra k K],\n          Singularity.IsFunctionField k K \u2192 Singularity.T8Reductions.ModelRestriction k K) \u2192\n        Singularity.T8Reductions.PatchFourAlgClosed p"
+  },
+  "Singularity.T8Reductions.patchFourAlgClosed_of_patchFour": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/T8Reductions.lean",
+   "kind": "theorem",
+   "line": 493,
+   "type": "\u2200 {p : \u2115}, Singularity.T8Statements.PatchFour p \u2192 Singularity.T8Reductions.PatchFourAlgClosed p"
+  },
+  "Singularity.T8Reductions.patchFour_conclusion_of_fundamentalPair": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/T8Reductions.lean",
+   "kind": "theorem",
+   "line": 380,
+   "type": "\u2200 {k : Type u_1} {K : Type u_2} [inst : Field k] [inst_1 : Field K] [inst_2 : Algebra k K],\n  Singularity.T8Reductions.FundamentalPair k K \u2192\n    Singularity.T8Reductions.CompleteNormalCompletion k K \u2192\n      Singularity.T8Reductions.ModelRestriction k K \u2192\n        \u2200 {M : Set (Subalgebra k K)},\n          Singularity.T8Statements.IsModel k M \u2192\n            (\u2200 (V : ValuationSubring K),\n                Singularity.T8Statements.HasCenterOn V M \u2192 Singularity.HasRegularCenter k V \u2205) \u2192\n              \u2203 W,\n                Singularity.T8Statements.IsModel k W \u2227\n                  Singularity.T8Statements.IsProperBirational W M \u2227 Singularity.T8Statements.IsRegularModel W"
+  },
+  "Singularity.T8Reductions.toZariskiRiemann": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/T8Reductions.lean",
+   "kind": "def",
+   "line": 271,
+   "type": "{k : Type u_1} \u2192\n  {K : Type u_2} \u2192\n    [inst : Field k] \u2192\n      [inst_1 : Field K] \u2192\n        [inst_2 : Algebra k K] \u2192\n          (A : Subalgebra k K) \u2192 Singularity.ZariskiRiemann (\u21a5A) K \u2192 Singularity.ZariskiRiemann k K"
+  },
+  "Singularity.T8Reductions.twoModelsFourAlgClosed_of_fundamentalTheoremInDim": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/T8Reductions.lean",
+   "kind": "theorem",
+   "line": 517,
+   "type": "\u2200 {p : \u2115},\n  Singularity.FundamentalTheoremInDim p 4 \u2192\n    (\u2200 (k K : Type u) [inst : Field k] [inst_1 : Field K] [inst_2 : Algebra k K],\n        Singularity.IsFunctionField k K \u2192 Singularity.T8Reductions.CompleteNormalCompletion k K) \u2192\n      (\u2200 (k K : Type u) [inst : Field k] [inst_1 : Field K] [inst_2 : Algebra k K],\n          Singularity.IsFunctionField k K \u2192 Singularity.T8Reductions.ModelRestriction k K) \u2192\n        Singularity.T8Reductions.TwoModelsFourAlgClosed p"
+  },
+  "Singularity.T8Reductions.twoModelsFourAlgClosed_of_twoModelsFour": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/T8Reductions.lean",
+   "kind": "theorem",
+   "line": 499,
+   "type": "\u2200 {p : \u2115}, Singularity.T8Statements.TwoModelsFour p \u2192 Singularity.T8Reductions.TwoModelsFourAlgClosed p"
+  },
+  "Singularity.T8Reductions.twoModelsFour_conclusion_of_fundamentalPair": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/T8Reductions.lean",
+   "kind": "theorem",
+   "line": 398,
+   "type": "\u2200 {k : Type u_1} {K : Type u_2} [inst : Field k] [inst_1 : Field K] [inst_2 : Algebra k K],\n  Singularity.T8Reductions.FundamentalPair k K \u2192\n    Singularity.T8Reductions.CompleteNormalCompletion k K \u2192\n      Singularity.T8Reductions.ModelRestriction k K \u2192\n        \u2200 {S X\u2081 X\u2082 : Set (Subalgebra k K)},\n          Singularity.T8Statements.IsModel k S \u2192\n            Singularity.T8Statements.IsModel k X\u2081 \u2192\n              Singularity.T8Statements.IsModel k X\u2082 \u2192\n                Singularity.T8Statements.IsProperBirational X\u2081 S \u2192\n                  Singularity.T8Statements.IsProperBirational X\u2082 S \u2192\n                    \u2203 Y,\n                      Singularity.T8Statements.IsModel k Y \u2227\n                        Singularity.T8Statements.IsProperBirational Y S \u2227\n                          Singularity.ModelDominates Y X\u2081 \u2227\n                            Singularity.ModelDominates Y X\u2082 \u2227\n                              \u2200 (V : ValuationSubring K),\n                                Singularity.HasRegularCenterOn V X\u2081 \u2228 Singularity.HasRegularCenterOn V X\u2082 \u2192\n                                  Singularity.HasRegularCenterOn V Y"
   },
   "Singularity.T8RegularLocus.exists_finset_affineModel_regularCenter_of_hasLocalUniformization": {
    "axioms": [
@@ -75388,6 +76961,487 @@
    "kind": "theorem",
    "line": 66,
    "type": "\u2200 {E : Type u_1} {F : Type u_2} [inst : Field E] [inst_1 : Field F] [inst_2 : Algebra E F] {W : ValuationSubring F}\n  {c : \u2115 \u2192 E} {t : F},\n  Singularity.IsTranscendentalPseudoLimit W c t \u2192\n    \u2200 {\u03c1 \u03c3 : \u2115}, \u03c1 < \u03c3 \u2192 W.valuation ((algebraMap E F) (c \u03c3 - c \u03c1)) = W.valuation (t - (algebraMap E F) (c \u03c1))"
+  },
+  "Singularity.T9PolynomialState.baseMap": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/T9PolynomialState.lean",
+   "kind": "def",
+   "line": 102,
+   "type": "{k : Type u_1} \u2192\n  {F : Type u_2} \u2192\n    [inst : Field k] \u2192\n      [inst_1 : Field F] \u2192\n        [inst_2 : Algebra k F] \u2192\n          (W : ValuationSubring F) \u2192\n            {S : Type u_3} \u2192\n              [inst_3 : CommRing S] \u2192\n                [inst_4 : Algebra k S] \u2192\n                  (\u03b9 : S \u2192\u2090[k] F) \u2192 (t : F) \u2192 S \u2192+* \u21a5(Singularity.T9PolynomialState.extension W \u03b9 t)"
+  },
+  "Singularity.T9PolynomialState.coe_baseMap": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/T9PolynomialState.lean",
+   "kind": "theorem",
+   "line": 114,
+   "type": "\u2200 {k : Type u_1} {F : Type u_2} [inst : Field k] [inst_1 : Field F] [inst_2 : Algebra k F] (W : ValuationSubring F)\n  {S : Type u_3} [inst_3 : CommRing S] [inst_4 : Algebra k S] (\u03b9 : S \u2192\u2090[k] F) (t : F) (a : S),\n  \u2191((Singularity.T9PolynomialState.baseMap W \u03b9 t) a) = \u03b9 a"
+  },
+  "Singularity.T9PolynomialState.coe_polyMap": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/T9PolynomialState.lean",
+   "kind": "theorem",
+   "line": 110,
+   "type": "\u2200 {k : Type u_1} {F : Type u_2} [inst : Field k] [inst_1 : Field F] [inst_2 : Algebra k F] (W : ValuationSubring F)\n  {S : Type u_3} [inst_3 : CommRing S] [inst_4 : Algebra k S] (\u03b9 : S \u2192\u2090[k] F) (t : F) (f : Polynomial S),\n  \u2191((Singularity.T9PolynomialState.polyMap W \u03b9 t) f) = (Singularity.T9PolynomialState.evalMap \u03b9 t) f"
+  },
+  "Singularity.T9PolynomialState.coe_var": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/T9PolynomialState.lean",
+   "kind": "theorem",
+   "line": 118,
+   "type": "\u2200 {k : Type u_1} {F : Type u_2} [inst : Field k] [inst_1 : Field F] [inst_2 : Algebra k F] (W : ValuationSubring F)\n  {S : Type u_3} [inst_3 : CommRing S] [inst_4 : Algebra k S] (\u03b9 : S \u2192\u2090[k] F) (t : F),\n  \u2191(Singularity.T9PolynomialState.var W \u03b9 t) = t"
+  },
+  "Singularity.T9PolynomialState.dividesIn_map": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/T9PolynomialState.lean",
+   "kind": "theorem",
+   "line": 470,
+   "type": "\u2200 {k : Type u_1} {E : Type u_2} {F : Type u_3} [inst : Field k] [inst_1 : Field E] [inst_2 : Field F]\n  [inst_3 : Algebra k E] [inst_4 : Algebra k F] [inst_5 : Algebra E F] {A : Subalgebra k E} {R' : Subalgebra k F}\n  (\u03b9 : \u21a5A \u2192+* \u21a5R'),\n  (\u2200 (a : \u21a5A), \u2191(\u03b9 a) = (algebraMap E F) \u2191a) \u2192\n    \u2200 {s' s : E}, Singularity.DividesIn A s' s \u2192 Singularity.DividesIn R' ((algebraMap E F) s') ((algebraMap E F) s)"
+  },
+  "Singularity.T9PolynomialState.essFiniteType_extension": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/T9PolynomialState.lean",
+   "kind": "theorem",
+   "line": 257,
+   "type": "\u2200 {k : Type u_1} {F : Type u_2} [inst : Field k] [inst_1 : Field F] [inst_2 : Algebra k F] {W : ValuationSubring F}\n  {S : Type u_3} [inst_3 : CommRing S] [inst_4 : Algebra k S] {\u03b9 : S \u2192\u2090[k] F} {t : F} [IsLocalRing S]\n  [Algebra.EssFiniteType k S],\n  Function.Injective \u21d1(Singularity.T9PolynomialState.evalMap \u03b9 t) \u2192\n    (\u2200 (a : S), \u03b9 a \u2208 W) \u2192\n      (\u2200 (a : S), \u00acIsUnit a \u2192 W.valuation (\u03b9 a) < 1) \u2192\n        W.valuation t < 1 \u2192 Algebra.EssFiniteType k \u21a5(Singularity.T9PolynomialState.extension W \u03b9 t)"
+  },
+  "Singularity.T9PolynomialState.evalMap": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/T9PolynomialState.lean",
+   "kind": "def",
+   "line": 71,
+   "type": "{k : Type u_1} \u2192\n  {F : Type u_2} \u2192\n    [inst : Field k] \u2192\n      [inst_1 : Field F] \u2192\n        [inst_2 : Algebra k F] \u2192\n          {S : Type u_3} \u2192 [inst_3 : CommRing S] \u2192 [inst_4 : Algebra k S] \u2192 (S \u2192\u2090[k] F) \u2192 F \u2192 Polynomial S \u2192+* F"
+  },
+  "Singularity.T9PolynomialState.evalMap_C": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/T9PolynomialState.lean",
+   "kind": "theorem",
+   "line": 78,
+   "type": "\u2200 {k : Type u_1} {F : Type u_2} [inst : Field k] [inst_1 : Field F] [inst_2 : Algebra k F] {S : Type u_3}\n  [inst_3 : CommRing S] [inst_4 : Algebra k S] (\u03b9 : S \u2192\u2090[k] F) (t : F) (a : S),\n  (Singularity.T9PolynomialState.evalMap \u03b9 t) (Polynomial.C a) = \u03b9 a"
+  },
+  "Singularity.T9PolynomialState.evalMap_X": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/T9PolynomialState.lean",
+   "kind": "theorem",
+   "line": 81,
+   "type": "\u2200 {k : Type u_1} {F : Type u_2} [inst : Field k] [inst_1 : Field F] [inst_2 : Algebra k F] {S : Type u_3}\n  [inst_3 : CommRing S] [inst_4 : Algebra k S] (\u03b9 : S \u2192\u2090[k] F) (t : F),\n  (Singularity.T9PolynomialState.evalMap \u03b9 t) Polynomial.X = t"
+  },
+  "Singularity.T9PolynomialState.evalMap_apply": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/T9PolynomialState.lean",
+   "kind": "theorem",
+   "line": 75,
+   "type": "\u2200 {k : Type u_1} {F : Type u_2} [inst : Field k] [inst_1 : Field F] [inst_2 : Algebra k F] {S : Type u_3}\n  [inst_3 : CommRing S] [inst_4 : Algebra k S] (\u03b9 : S \u2192\u2090[k] F) (t : F) (f : Polynomial S),\n  (Singularity.T9PolynomialState.evalMap \u03b9 t) f = Polynomial.eval\u2082 (\u2191\u03b9) t f"
+  },
+  "Singularity.T9PolynomialState.evalMap_mem": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/T9PolynomialState.lean",
+   "kind": "theorem",
+   "line": 151,
+   "type": "\u2200 {k : Type u_1} {F : Type u_2} [inst : Field k] [inst_1 : Field F] [inst_2 : Algebra k F] {W : ValuationSubring F}\n  {S : Type u_3} [inst_3 : CommRing S] [inst_4 : Algebra k S] {\u03b9 : S \u2192\u2090[k] F} {t : F},\n  (\u2200 (a : S), \u03b9 a \u2208 W) \u2192 W.valuation t < 1 \u2192 \u2200 (f : Polynomial S), (Singularity.T9PolynomialState.evalMap \u03b9 t) f \u2208 W"
+  },
+  "Singularity.T9PolynomialState.evalMap_mem_extension": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/T9PolynomialState.lean",
+   "kind": "theorem",
+   "line": 95,
+   "type": "\u2200 {k : Type u_1} {F : Type u_2} [inst : Field k] [inst_1 : Field F] [inst_2 : Algebra k F] (W : ValuationSubring F)\n  {S : Type u_3} [inst_3 : CommRing S] [inst_4 : Algebra k S] (\u03b9 : S \u2192\u2090[k] F) (t : F) (f : Polynomial S),\n  (Singularity.T9PolynomialState.evalMap \u03b9 t) f \u2208 Singularity.T9PolynomialState.extension W \u03b9 t"
+  },
+  "Singularity.T9PolynomialState.evalMap_subalgebraMap": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/T9PolynomialState.lean",
+   "kind": "theorem",
+   "line": 369,
+   "type": "\u2200 {k : Type u_1} {E : Type u_2} {F : Type u_3} [inst : Field k] [inst_1 : Field E] [inst_2 : Field F]\n  [inst_3 : Algebra k E] [inst_4 : Algebra k F] [inst_5 : Algebra E F] [inst_6 : IsScalarTower k E F]\n  {A : Subalgebra k E} (t : F) (f : Polynomial \u21a5A),\n  (Singularity.T9PolynomialState.evalMap (Singularity.T9PolynomialState.subalgebraMap F A) t) f =\n    (Polynomial.aeval t) (Polynomial.map (algebraMap (\u21a5A) E) f)"
+  },
+  "Singularity.T9PolynomialState.exists_isState_polynomial_regular": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/T9PolynomialState.lean",
+   "kind": "theorem",
+   "line": 409,
+   "type": "\u2200 {k : Type u_1} {E : Type u_2} {F : Type u_3} [inst : Field k] [inst_1 : Field E] [inst_2 : Field F]\n  [inst_3 : Algebra k E] [inst_4 : Algebra k F] [inst_5 : Algebra E F] [inst_6 : IsScalarTower k E F]\n  {W : ValuationSubring F} {A : Subalgebra k E} {D : Finset \u21a5A},\n  Singularity.IsState (W.comap (algebraMap E F)) A D \u2192\n    \u2200 {t : F},\n      Transcendental E t \u2192\n        W.valuation t < 1 \u2192\n          E\u27eet\u27ef = \u22a4 \u2192\n            \u2203 R' \u03b9 t',\n              Singularity.IsState W R' (Finset.image (\u21d1\u03b9) D) \u2227\n                (\u2203 (x : IsLocalRing \u21a5R'), Singularity.IsPartOfRegularSystemOfParameters (Finset.image (\u21d1\u03b9) D \u222a {t'})) \u2227\n                  ringKrullDim \u21a5R' = ringKrullDim \u21a5A + 1 \u2227\n                    (\u2200 (a : \u21a5A), \u2191(\u03b9 a) = (algebraMap E F) \u2191a) \u2227\n                      \u2191t' = t \u2227\n                        Subalgebra.map (IsScalarTower.toAlgHom k E F) A \u2264 R' \u2227\n                          (\u2200 (a : \u21a5A), IsUnit a \u2192 IsUnit (\u03b9 a)) \u2227\n                            (\u2200 (x : F),\n                                x \u2208 R' \u2194\n                                  \u2203 p q,\n                                    IsUnit (q.coeff 0) \u2227\n                                      x * (Polynomial.aeval t) (Polynomial.map (algebraMap (\u21a5A) E) q) =\n                                        (Polynomial.aeval t) (Polynomial.map (algebraMap (\u21a5A) E) p)) \u2227\n                              \u2200 (r : \u21a5R'), IsUnit (1 + t' * r)"
+  },
+  "Singularity.T9PolynomialState.exists_mul_evalMap_eq": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/T9PolynomialState.lean",
+   "kind": "theorem",
+   "line": 382,
+   "type": "\u2200 {k : Type u_1} {E : Type u_2} {F : Type u_3} [inst : Field k] [inst_1 : Field E] [inst_2 : Field F]\n  [inst_3 : Algebra k E] [inst_4 : Algebra k F] [inst_5 : Algebra E F] [inst_6 : IsScalarTower k E F]\n  (A : Subalgebra k E) [IsFractionRing (\u21a5A) E] {t : F},\n  E\u27eet\u27ef = \u22a4 \u2192\n    \u2200 (y : F),\n      \u2203 p q,\n        (Singularity.T9PolynomialState.evalMap (Singularity.T9PolynomialState.subalgebraMap F A) t) q \u2260 0 \u2227\n          y * (Singularity.T9PolynomialState.evalMap (Singularity.T9PolynomialState.subalgebraMap F A) t) q =\n            (Singularity.T9PolynomialState.evalMap (Singularity.T9PolynomialState.subalgebraMap F A) t) p"
+  },
+  "Singularity.T9PolynomialState.extension": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/T9PolynomialState.lean",
+   "kind": "def",
+   "line": 84,
+   "type": "{k : Type u_1} \u2192\n  {F : Type u_2} \u2192\n    [inst : Field k] \u2192\n      [inst_1 : Field F] \u2192\n        [inst_2 : Algebra k F] \u2192\n          ValuationSubring F \u2192\n            {S : Type u_3} \u2192 [inst_3 : CommRing S] \u2192 [inst_4 : Algebra k S] \u2192 (S \u2192\u2090[k] F) \u2192 F \u2192 Subalgebra k F"
+  },
+  "Singularity.T9PolynomialState.injective_evalMap": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/T9PolynomialState.lean",
+   "kind": "theorem",
+   "line": 375,
+   "type": "\u2200 {k : Type u_1} {E : Type u_2} {F : Type u_3} [inst : Field k] [inst_1 : Field E] [inst_2 : Field F]\n  [inst_3 : Algebra k E] [inst_4 : Algebra k F] [inst_5 : Algebra E F] [inst_6 : IsScalarTower k E F]\n  (A : Subalgebra k E) {t : F},\n  Transcendental E t \u2192\n    Function.Injective \u21d1(Singularity.T9PolynomialState.evalMap (Singularity.T9PolynomialState.subalgebraMap F A) t)"
+  },
+  "Singularity.T9PolynomialState.inv_mem_extension": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/T9PolynomialState.lean",
+   "kind": "theorem",
+   "line": 136,
+   "type": "\u2200 {k : Type u_1} {F : Type u_2} [inst : Field k] [inst_1 : Field F] [inst_2 : Algebra k F] {W : ValuationSubring F}\n  {S : Type u_3} [inst_3 : CommRing S] [inst_4 : Algebra k S] {\u03b9 : S \u2192\u2090[k] F} {t z : F},\n  z \u2208 Singularity.T9PolynomialState.extension W \u03b9 t \u2192\n    W.valuation z = 1 \u2192 z\u207b\u00b9 \u2208 Singularity.T9PolynomialState.extension W \u03b9 t"
+  },
+  "Singularity.T9PolynomialState.isFractionRing_extension": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/T9PolynomialState.lean",
+   "kind": "theorem",
+   "line": 187,
+   "type": "\u2200 {k : Type u_1} {F : Type u_2} [inst : Field k] [inst_1 : Field F] [inst_2 : Algebra k F] {W : ValuationSubring F}\n  {S : Type u_3} [inst_3 : CommRing S] [inst_4 : Algebra k S] {\u03b9 : S \u2192\u2090[k] F} {t : F},\n  (\u2200 (y : F),\n      \u2203 p q,\n        (Singularity.T9PolynomialState.evalMap \u03b9 t) q \u2260 0 \u2227\n          y * (Singularity.T9PolynomialState.evalMap \u03b9 t) q = (Singularity.T9PolynomialState.evalMap \u03b9 t) p) \u2192\n    IsFractionRing (\u21a5(Singularity.T9PolynomialState.extension W \u03b9 t)) F"
+  },
+  "Singularity.T9PolynomialState.isLocalization": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/T9PolynomialState.lean",
+   "kind": "theorem",
+   "line": 242,
+   "type": "\u2200 {k : Type u_1} {F : Type u_2} [inst : Field k] [inst_1 : Field F] [inst_2 : Algebra k F] {W : ValuationSubring F}\n  {S : Type u_3} [inst_3 : CommRing S] [inst_4 : Algebra k S] {\u03b9 : S \u2192\u2090[k] F} {t : F} [inst_5 : IsLocalRing S],\n  Function.Injective \u21d1(Singularity.T9PolynomialState.evalMap \u03b9 t) \u2192\n    (\u2200 (a : S), \u03b9 a \u2208 W) \u2192\n      (\u2200 (a : S), \u00acIsUnit a \u2192 W.valuation (\u03b9 a) < 1) \u2192\n        W.valuation t < 1 \u2192\n          IsLocalization (Singularity.PolynomialRegular.originIdeal S).primeCompl\n            \u21a5(Singularity.T9PolynomialState.extension W \u03b9 t)"
+  },
+  "Singularity.T9PolynomialState.isMonomial_map": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/T9PolynomialState.lean",
+   "kind": "theorem",
+   "line": 454,
+   "type": "\u2200 {k : Type u_1} {E : Type u_2} {F : Type u_3} [inst : Field k] [inst_1 : Field E] [inst_2 : Field F]\n  [inst_3 : Algebra k E] [inst_4 : Algebra k F] [inst_5 : Algebra E F] {A : Subalgebra k E} {R' : Subalgebra k F}\n  (\u03b9 : \u21a5A \u2192+* \u21a5R'),\n  (\u2200 (a : \u21a5A), \u2191(\u03b9 a) = (algebraMap E F) \u2191a) \u2192\n    \u2200 {D : Finset \u21a5A} {s : E},\n      Singularity.IsMonomial A D s \u2192 Singularity.IsMonomial R' (Finset.image (\u21d1\u03b9) D) ((algebraMap E F) s)"
+  },
+  "Singularity.T9PolynomialState.isPart_extension": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/T9PolynomialState.lean",
+   "kind": "theorem",
+   "line": 293,
+   "type": "\u2200 {k : Type u_1} {F : Type u_2} [inst : Field k] [inst_1 : Field F] [inst_2 : Algebra k F] {W : ValuationSubring F}\n  {S : Type u_3} [inst_3 : CommRing S] [inst_4 : Algebra k S] {\u03b9 : S \u2192\u2090[k] F} {t : F} [inst_5 : IsLocalRing S]\n  [IsNoetherianRing S],\n  Function.Injective \u21d1(Singularity.T9PolynomialState.evalMap \u03b9 t) \u2192\n    (\u2200 (a : S), \u03b9 a \u2208 W) \u2192\n      (\u2200 (a : S), \u00acIsUnit a \u2192 W.valuation (\u03b9 a) < 1) \u2192\n        W.valuation t < 1 \u2192\n          \u2200 [inst_7 : IsLocalRing \u21a5(Singularity.T9PolynomialState.extension W \u03b9 t)] {D : Finset S},\n            Singularity.IsPartOfRegularSystemOfParameters D \u2192\n              Singularity.IsPartOfRegularSystemOfParameters\n                (Finset.image (\u21d1(Singularity.T9PolynomialState.baseMap W \u03b9 t)) D \u222a\n                  {Singularity.T9PolynomialState.var W \u03b9 t})"
+  },
+  "Singularity.T9PolynomialState.isRegularLocalRing_extension": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/T9PolynomialState.lean",
+   "kind": "theorem",
+   "line": 314,
+   "type": "\u2200 {k : Type u_1} {F : Type u_2} [inst : Field k] [inst_1 : Field F] [inst_2 : Algebra k F] {W : ValuationSubring F}\n  {S : Type u_3} [inst_3 : CommRing S] [inst_4 : Algebra k S] {\u03b9 : S \u2192\u2090[k] F} {t : F} [IsRegularLocalRing S],\n  Function.Injective \u21d1(Singularity.T9PolynomialState.evalMap \u03b9 t) \u2192\n    (\u2200 (a : S), \u03b9 a \u2208 W) \u2192\n      (\u2200 (a : S), \u00acIsUnit a \u2192 W.valuation (\u03b9 a) < 1) \u2192\n        W.valuation t < 1 \u2192 IsRegularLocalRing \u21a5(Singularity.T9PolynomialState.extension W \u03b9 t)"
+  },
+  "Singularity.T9PolynomialState.isRegularSystemOfParameters_union_var": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/T9PolynomialState.lean",
+   "kind": "theorem",
+   "line": 276,
+   "type": "\u2200 {k : Type u_1} {F : Type u_2} [inst : Field k] [inst_1 : Field F] [inst_2 : Algebra k F] {W : ValuationSubring F}\n  {S : Type u_3} [inst_3 : CommRing S] [inst_4 : Algebra k S] {\u03b9 : S \u2192\u2090[k] F} {t : F} [inst_5 : IsLocalRing S]\n  [IsNoetherianRing S],\n  Function.Injective \u21d1(Singularity.T9PolynomialState.evalMap \u03b9 t) \u2192\n    (\u2200 (a : S), \u03b9 a \u2208 W) \u2192\n      (\u2200 (a : S), \u00acIsUnit a \u2192 W.valuation (\u03b9 a) < 1) \u2192\n        W.valuation t < 1 \u2192\n          \u2200 [inst_7 : IsLocalRing \u21a5(Singularity.T9PolynomialState.extension W \u03b9 t)] {s : Finset S},\n            Singularity.IsRegularSystemOfParameters s \u2192\n              Disjoint (Finset.image (\u21d1(Singularity.T9PolynomialState.baseMap W \u03b9 t)) s)\n                  {Singularity.T9PolynomialState.var W \u03b9 t} \u2227\n                Singularity.IsRegularSystemOfParameters\n                    (Finset.image (\u21d1(Singularity.T9PolynomialState.baseMap W \u03b9 t)) s \u222a\n                      {Singularity.T9PolynomialState.var W \u03b9 t}) \u2227\n                  ringKrullDim \u21a5(Singularity.T9PolynomialState.extension W \u03b9 t) = ringKrullDim S + 1"
+  },
+  "Singularity.T9PolynomialState.isState_extension": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/T9PolynomialState.lean",
+   "kind": "theorem",
+   "line": 336,
+   "type": "\u2200 {k : Type u_1} {F : Type u_2} [inst : Field k] [inst_1 : Field F] [inst_2 : Algebra k F] {W : ValuationSubring F}\n  {S : Type u_3} [inst_3 : CommRing S] [inst_4 : Algebra k S] {\u03b9 : S \u2192\u2090[k] F} {t : F} [inst_5 : IsRegularLocalRing S]\n  [Algebra.EssFiniteType k S],\n  Function.Injective \u21d1(Singularity.T9PolynomialState.evalMap \u03b9 t) \u2192\n    (\u2200 (a : S), \u03b9 a \u2208 W) \u2192\n      (\u2200 (a : S), \u00acIsUnit a \u2192 W.valuation (\u03b9 a) < 1) \u2192\n        W.valuation t < 1 \u2192\n          (\u2200 (y : F),\n              \u2203 p q,\n                (Singularity.T9PolynomialState.evalMap \u03b9 t) q \u2260 0 \u2227\n                  y * (Singularity.T9PolynomialState.evalMap \u03b9 t) q = (Singularity.T9PolynomialState.evalMap \u03b9 t) p) \u2192\n            \u2200 {D : Finset S},\n              Singularity.IsPartOfRegularSystemOfParameters D \u2192\n                Singularity.IsState W (Singularity.T9PolynomialState.extension W \u03b9 t)\n                  (Finset.image (\u21d1(Singularity.T9PolynomialState.baseMap W \u03b9 t)) D)"
+  },
+  "Singularity.T9PolynomialState.isTotallyOrderedByDivisibility_map": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/T9PolynomialState.lean",
+   "kind": "theorem",
+   "line": 479,
+   "type": "\u2200 {k : Type u_1} {E : Type u_2} {F : Type u_3} [inst : Field k] [inst_1 : Field E] [inst_2 : Field F]\n  [inst_3 : Algebra k E] [inst_4 : Algebra k F] [inst_5 : Algebra E F] {A : Subalgebra k E} {R' : Subalgebra k F}\n  (\u03b9 : \u21a5A \u2192+* \u21a5R'),\n  (\u2200 (a : \u21a5A), \u2191(\u03b9 a) = (algebraMap E F) \u2191a) \u2192\n    \u2200 {S : Finset E},\n      Singularity.IsTotallyOrderedByDivisibility A S \u2192\n        Singularity.IsTotallyOrderedByDivisibility R' (Finset.image (\u21d1(algebraMap E F)) S)"
+  },
+  "Singularity.T9PolynomialState.isUnit_baseMap": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/T9PolynomialState.lean",
+   "kind": "theorem",
+   "line": 132,
+   "type": "\u2200 {k : Type u_1} {F : Type u_2} [inst : Field k] [inst_1 : Field F] [inst_2 : Algebra k F] {W : ValuationSubring F}\n  {S : Type u_3} [inst_3 : CommRing S] [inst_4 : Algebra k S] {\u03b9 : S \u2192\u2090[k] F} {t : F} {a : S},\n  IsUnit a \u2192 IsUnit ((Singularity.T9PolynomialState.baseMap W \u03b9 t) a)"
+  },
+  "Singularity.T9PolynomialState.isUnit_of_valuation_eq_one": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/T9PolynomialState.lean",
+   "kind": "theorem",
+   "line": 141,
+   "type": "\u2200 {k : Type u_1} {F : Type u_2} [inst : Field k] [inst_1 : Field F] [inst_2 : Algebra k F] {W : ValuationSubring F}\n  {S : Type u_3} [inst_3 : CommRing S] [inst_4 : Algebra k S] {\u03b9 : S \u2192\u2090[k] F} {t : F}\n  {z : \u21a5(Singularity.T9PolynomialState.extension W \u03b9 t)}, W.valuation \u2191z = 1 \u2192 IsUnit z"
+  },
+  "Singularity.T9PolynomialState.isUnit_one_add_mul": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/T9PolynomialState.lean",
+   "kind": "theorem",
+   "line": 169,
+   "type": "\u2200 {k : Type u_1} {F : Type u_2} [inst : Field k] [inst_1 : Field F] [inst_2 : Algebra k F] {W : ValuationSubring F}\n  {S : Type u_3} [inst_3 : CommRing S] [inst_4 : Algebra k S] {\u03b9 : S \u2192\u2090[k] F} {t : F},\n  (\u2200 (a : S), \u03b9 a \u2208 W) \u2192\n    W.valuation t < 1 \u2192\n      \u2200 (r : \u21a5(Singularity.T9PolynomialState.extension W \u03b9 t)), IsUnit (1 + Singularity.T9PolynomialState.var W \u03b9 t * r)"
+  },
+  "Singularity.T9PolynomialState.map_mem_extension": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/T9PolynomialState.lean",
+   "kind": "theorem",
+   "line": 122,
+   "type": "\u2200 {k : Type u_1} {F : Type u_2} [inst : Field k] [inst_1 : Field F] [inst_2 : Algebra k F] (W : ValuationSubring F)\n  {S : Type u_3} [inst_3 : CommRing S] [inst_4 : Algebra k S] (\u03b9 : S \u2192\u2090[k] F) (t : F) (a : S),\n  \u03b9 a \u2208 Singularity.T9PolynomialState.extension W \u03b9 t"
+  },
+  "Singularity.T9PolynomialState.mem_extension": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/T9PolynomialState.lean",
+   "kind": "theorem",
+   "line": 90,
+   "type": "\u2200 {k : Type u_1} {F : Type u_2} [inst : Field k] [inst_1 : Field F] [inst_2 : Algebra k F] (W : ValuationSubring F)\n  {S : Type u_3} [inst_3 : CommRing S] [inst_4 : Algebra k S] (\u03b9 : S \u2192\u2090[k] F) (t : F) {z : F},\n  z \u2208 Singularity.T9PolynomialState.extension W \u03b9 t \u2194\n    \u2203 a \u2208 (Singularity.T9PolynomialState.evalMap \u03b9 t).range,\n      \u2203 c \u2208 (Singularity.T9PolynomialState.evalMap \u03b9 t).range, W.valuation c = 1 \u2227 z * c = a"
+  },
+  "Singularity.T9PolynomialState.mem_extension_iff": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/T9PolynomialState.lean",
+   "kind": "theorem",
+   "line": 227,
+   "type": "\u2200 {k : Type u_1} {F : Type u_2} [inst : Field k] [inst_1 : Field F] [inst_2 : Algebra k F] {W : ValuationSubring F}\n  {S : Type u_3} [inst_3 : CommRing S] [inst_4 : Algebra k S] {\u03b9 : S \u2192\u2090[k] F} {t : F} [IsLocalRing S],\n  (\u2200 (a : S), \u03b9 a \u2208 W) \u2192\n    (\u2200 (a : S), \u00acIsUnit a \u2192 W.valuation (\u03b9 a) < 1) \u2192\n      W.valuation t < 1 \u2192\n        \u2200 {z : F},\n          z \u2208 Singularity.T9PolynomialState.extension W \u03b9 t \u2194\n            \u2203 p q,\n              IsUnit (q.coeff 0) \u2227\n                z * (Singularity.T9PolynomialState.evalMap \u03b9 t) q = (Singularity.T9PolynomialState.evalMap \u03b9 t) p"
+  },
+  "Singularity.T9PolynomialState.mem_extension_self": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/T9PolynomialState.lean",
+   "kind": "theorem",
+   "line": 126,
+   "type": "\u2200 {k : Type u_1} {F : Type u_2} [inst : Field k] [inst_1 : Field F] [inst_2 : Algebra k F] (W : ValuationSubring F)\n  {S : Type u_3} [inst_3 : CommRing S] [inst_4 : Algebra k S] (\u03b9 : S \u2192\u2090[k] F) (t : F),\n  t \u2208 Singularity.T9PolynomialState.extension W \u03b9 t"
+  },
+  "Singularity.T9PolynomialState.mem_of_mem_extension": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/T9PolynomialState.lean",
+   "kind": "theorem",
+   "line": 158,
+   "type": "\u2200 {k : Type u_1} {F : Type u_2} [inst : Field k] [inst_1 : Field F] [inst_2 : Algebra k F] {W : ValuationSubring F}\n  {S : Type u_3} [inst_3 : CommRing S] [inst_4 : Algebra k S] {\u03b9 : S \u2192\u2090[k] F} {t : F},\n  (\u2200 (a : S), \u03b9 a \u2208 W) \u2192 W.valuation t < 1 \u2192 \u2200 {z : F}, z \u2208 Singularity.T9PolynomialState.extension W \u03b9 t \u2192 z \u2208 W"
+  },
+  "Singularity.T9PolynomialState.polyMap": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/T9PolynomialState.lean",
+   "kind": "def",
+   "line": 98,
+   "type": "{k : Type u_1} \u2192\n  {F : Type u_2} \u2192\n    [inst : Field k] \u2192\n      [inst_1 : Field F] \u2192\n        [inst_2 : Algebra k F] \u2192\n          (W : ValuationSubring F) \u2192\n            {S : Type u_3} \u2192\n              [inst_3 : CommRing S] \u2192\n                [inst_4 : Algebra k S] \u2192\n                  (\u03b9 : S \u2192\u2090[k] F) \u2192 (t : F) \u2192 Polynomial S \u2192+* \u21a5(Singularity.T9PolynomialState.extension W \u03b9 t)"
+  },
+  "Singularity.T9PolynomialState.ringKrullDim_extension": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/T9PolynomialState.lean",
+   "kind": "theorem",
+   "line": 325,
+   "type": "\u2200 {k : Type u_1} {F : Type u_2} [inst : Field k] [inst_1 : Field F] [inst_2 : Algebra k F] {W : ValuationSubring F}\n  {S : Type u_3} [inst_3 : CommRing S] [inst_4 : Algebra k S] {\u03b9 : S \u2192\u2090[k] F} {t : F} [IsRegularLocalRing S],\n  Function.Injective \u21d1(Singularity.T9PolynomialState.evalMap \u03b9 t) \u2192\n    (\u2200 (a : S), \u03b9 a \u2208 W) \u2192\n      (\u2200 (a : S), \u00acIsUnit a \u2192 W.valuation (\u03b9 a) < 1) \u2192\n        W.valuation t < 1 \u2192 ringKrullDim \u21a5(Singularity.T9PolynomialState.extension W \u03b9 t) = ringKrullDim S + 1"
+  },
+  "Singularity.T9PolynomialState.subalgebraMap": {
+   "axioms": [
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/T9PolynomialState.lean",
+   "kind": "def",
+   "line": 361,
+   "type": "{k : Type u_1} \u2192\n  {E : Type u_2} \u2192\n    (F : Type u_3) \u2192\n      [inst : Field k] \u2192\n        [inst_1 : Field E] \u2192\n          [inst_2 : Field F] \u2192\n            [inst_3 : Algebra k E] \u2192\n              [inst_4 : Algebra k F] \u2192\n                [inst_5 : Algebra E F] \u2192 [IsScalarTower k E F] \u2192 (A : Subalgebra k E) \u2192 \u21a5A \u2192\u2090[k] F"
+  },
+  "Singularity.T9PolynomialState.subalgebraMap.congr_simp": {
+   "axioms": [
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/T9PolynomialState.lean",
+   "kind": "theorem",
+   "line": 0,
+   "type": "\u2200 {k : Type u_1} {E : Type u_2} (F : Type u_3) [inst : Field k] [inst_1 : Field E] [inst_2 : Field F]\n  [inst_3 : Algebra k E] [inst_4 : Algebra k F] [inst_5 : Algebra E F] [inst_6 : IsScalarTower k E F]\n  (A : Subalgebra k E),\n  Singularity.T9PolynomialState.subalgebraMap F A = Singularity.T9PolynomialState.subalgebraMap F A"
+  },
+  "Singularity.T9PolynomialState.subalgebraMap_apply": {
+   "axioms": [
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/T9PolynomialState.lean",
+   "kind": "theorem",
+   "line": 365,
+   "type": "\u2200 {k : Type u_1} {E : Type u_2} {F : Type u_3} [inst : Field k] [inst_1 : Field E] [inst_2 : Field F]\n  [inst_3 : Algebra k E] [inst_4 : Algebra k F] [inst_5 : Algebra E F] [inst_6 : IsScalarTower k E F]\n  {A : Subalgebra k E} (a : \u21a5A), (Singularity.T9PolynomialState.subalgebraMap F A) a = (algebraMap E F) \u2191a"
+  },
+  "Singularity.T9PolynomialState.valuation_evalMap_eq_one_iff": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/T9PolynomialState.lean",
+   "kind": "theorem",
+   "line": 219,
+   "type": "\u2200 {k : Type u_1} {F : Type u_2} [inst : Field k] [inst_1 : Field F] [inst_2 : Algebra k F] {W : ValuationSubring F}\n  {S : Type u_3} [inst_3 : CommRing S] [inst_4 : Algebra k S] {\u03b9 : S \u2192\u2090[k] F} {t : F} [inst_5 : IsLocalRing S],\n  (\u2200 (a : S), \u03b9 a \u2208 W) \u2192\n    (\u2200 (a : S), \u00acIsUnit a \u2192 W.valuation (\u03b9 a) < 1) \u2192\n      W.valuation t < 1 \u2192\n        \u2200 (f : Polynomial S),\n          W.valuation ((Singularity.T9PolynomialState.evalMap \u03b9 t) f) = 1 \u2194\n            f \u2209 Singularity.PolynomialRegular.originIdeal S"
+  },
+  "Singularity.T9PolynomialState.valuation_evalMap_lt_one_iff": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/T9PolynomialState.lean",
+   "kind": "theorem",
+   "line": 199,
+   "type": "\u2200 {k : Type u_1} {F : Type u_2} [inst : Field k] [inst_1 : Field F] [inst_2 : Algebra k F] {W : ValuationSubring F}\n  {S : Type u_3} [inst_3 : CommRing S] [inst_4 : Algebra k S] {\u03b9 : S \u2192\u2090[k] F} {t : F} [inst_5 : IsLocalRing S],\n  (\u2200 (a : S), \u03b9 a \u2208 W) \u2192\n    (\u2200 (a : S), \u00acIsUnit a \u2192 W.valuation (\u03b9 a) < 1) \u2192\n      W.valuation t < 1 \u2192\n        \u2200 (f : Polynomial S),\n          W.valuation ((Singularity.T9PolynomialState.evalMap \u03b9 t) f) < 1 \u2194\n            f \u2208 Singularity.PolynomialRegular.originIdeal S"
+  },
+  "Singularity.T9PolynomialState.valuation_lt_one_of_not_isUnit": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/T9PolynomialState.lean",
+   "kind": "theorem",
+   "line": 163,
+   "type": "\u2200 {k : Type u_1} {F : Type u_2} [inst : Field k] [inst_1 : Field F] [inst_2 : Algebra k F] {W : ValuationSubring F}\n  {S : Type u_3} [inst_3 : CommRing S] [inst_4 : Algebra k S] {\u03b9 : S \u2192\u2090[k] F} {t : F},\n  (\u2200 (a : S), \u03b9 a \u2208 W) \u2192\n    W.valuation t < 1 \u2192 \u2200 (z : \u21a5(Singularity.T9PolynomialState.extension W \u03b9 t)), \u00acIsUnit z \u2192 W.valuation \u2191z < 1"
+  },
+  "Singularity.T9PolynomialState.valuation_map_eq_one": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/T9PolynomialState.lean",
+   "kind": "theorem",
+   "line": 181,
+   "type": "\u2200 {k : Type u_1} {F : Type u_2} [inst : Field k] [inst_1 : Field F] [inst_2 : Algebra k F] {W : ValuationSubring F}\n  {S : Type u_3} [inst_3 : CommRing S] [inst_4 : Algebra k S] {\u03b9 : S \u2192\u2090[k] F},\n  (\u2200 (a : S), \u03b9 a \u2208 W) \u2192 \u2200 {a : S}, IsUnit a \u2192 W.valuation (\u03b9 a) = 1"
+  },
+  "Singularity.T9PolynomialState.var": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/T9PolynomialState.lean",
+   "kind": "def",
+   "line": 106,
+   "type": "{k : Type u_1} \u2192\n  {F : Type u_2} \u2192\n    [inst : Field k] \u2192\n      [inst_1 : Field F] \u2192\n        [inst_2 : Algebra k F] \u2192\n          (W : ValuationSubring F) \u2192\n            {S : Type u_3} \u2192\n              [inst_3 : CommRing S] \u2192\n                [inst_4 : Algebra k S] \u2192 (\u03b9 : S \u2192\u2090[k] F) \u2192 (t : F) \u2192 \u21a5(Singularity.T9PolynomialState.extension W \u03b9 t)"
   },
   "Singularity.T9Rules.inv_mem_map": {
    "axioms": [
@@ -81809,7 +83863,7 @@
    ],
    "file": "Singularity/Valuation/T1MonomialAlgMax.lean",
    "kind": "theorem",
-   "line": 491,
+   "line": 493,
    "type": "\u2200 {G : Type u_1} {F : Type u_2} [inst : AddGroup G] [inst_1 : Field F] (m : AddChar G F) (\u03b3 : G), m \u03b3 \u2260 0"
   },
   "Singularity.addChar_injective_of_le_iff": {
@@ -82535,6 +84589,17 @@
    "line": 266,
    "type": "\u2200 {k : Type u_1} {K : Type u_2} [inst : Field k] [inst_1 : Field K] [inst_2 : Algebra k K] {V : ValuationSubring K}\n  [inst_3 : Algebra k \u21a5V] [IsScalarTower k (\u21a5V) K] {\u03ba : Type u_3} {y : \u03ba \u2192 \u21a5V},\n  (AlgebraicIndependent k fun i => (IsLocalRing.residue \u21a5V) (y i)) \u2192 AlgebraicIndependent k fun i => \u2191(y i)"
   },
+  "Singularity.algebraicIndependent_of_valuation_laurentMonomial": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/T1MonomialAlgMax.lean",
+   "kind": "theorem",
+   "line": 579,
+   "type": "\u2200 {k : Type u_1} {L : Type u_2} [inst : Field k] [inst_1 : Field L] [inst_2 : Algebra k L] (U : ValuationSubring L)\n  {n : \u2115} {y : Fin n \u2192 L},\n  (\u2200 (i : Fin n), y i \u2260 0) \u2192\n    (\u2200 (c : k), c \u2260 0 \u2192 U.valuation ((algebraMap k L) c) = 1) \u2192\n      (\u2200 (a : Fin n \u2192 \u2124), U.valuation (Singularity.laurentMonomial y a) = 1 \u2192 a = 0) \u2192 AlgebraicIndependent k y"
+  },
   "Singularity.algebraicIndependent_residue": {
    "axioms": [
     "Classical.choice",
@@ -82716,7 +84781,7 @@
    ],
    "file": "Singularity/Valuation/T1MonomialAlgMax.lean",
    "kind": "theorem",
-   "line": 112,
+   "line": 114,
    "type": "\u2200 {K : Type u_1} {\u03a9\u2081 : Type u_2} {\u03a9\u2082 : Type u_3} [inst : Field K] [inst_1 : Field \u03a9\u2081] [inst_2 : Field \u03a9\u2082]\n  [inst_3 : Algebra K \u03a9\u2081] [inst_4 : Algebra K \u03a9\u2082] [IsAlgClosed \u03a9\u2081] [IsAlgClosed \u03a9\u2082] (W\u2081 : ValuationSubring \u03a9\u2081)\n  (W\u2082 : ValuationSubring \u03a9\u2082) [HenselianLocalRing \u21a5(W\u2081.comap (algebraMap K \u03a9\u2081))]\n  [HenselianLocalRing \u21a5(W\u2082.comap (algebraMap K \u03a9\u2082))],\n  (\u2200 (a : K), (algebraMap K \u03a9\u2082) a \u2208 W\u2082 \u2194 (algebraMap K \u03a9\u2081) a \u2208 W\u2081) \u2192\n    \u2200 {L : IntermediateField K \u03a9\u2081} (\u03c8 : \u21a5L \u2192\u2090[K] \u03a9\u2082) (y : \u21a5L), IsIntegral K y \u2192 (\u03c8 y \u2208 W\u2082 \u2194 \u2191y \u2208 W\u2081)"
   },
   "Singularity.apply_mem_iff_of_mem_decompositionSubgroup": {
@@ -82768,7 +84833,7 @@
    ],
    "file": "Singularity/Valuation/T1MonomialAlgMax.lean",
    "kind": "theorem",
-   "line": 638,
+   "line": 651,
    "type": "\u2200 {G : Type u_2} [inst : AddCommGroup G] [inst_1 : LinearOrder G] [IsOrderedAddMonoid G] [Archimedean G]\n  (H : AddSubgroup G), Archimedean \u21a5H"
   },
   "Singularity.artinSchreierCorrector": {
@@ -86793,7 +88858,7 @@
    ],
    "file": "Singularity/Valuation/T1MonomialAlgMax.lean",
    "kind": "theorem",
-   "line": 623,
+   "line": 636,
    "type": "\u2200 {K : Type u_1} [inst : Field K] (V : ValuationSubring K) {n : \u2115} {x : Fin n \u2192 K} (hx : \u2200 (i : Fin n), x i \u2260 0)\n  (a : Fin n \u2192 \u2124), \u2191(Singularity.monomialValue V hx a) = V.valuation (Singularity.laurentMonomial x a)"
   },
   "Singularity.coe_t1Coeff": {
@@ -87750,7 +89815,7 @@
    ],
    "file": "Singularity/Valuation/T1MonomialAlgMax.lean",
    "kind": "def",
-   "line": 92,
+   "line": 94,
    "type": "{A : Type u_2} \u2192\n  {B : Type u_3} \u2192\n    {\u03a9\u2081 : Type u_4} \u2192\n      {\u03a9\u2082 : Type u_5} \u2192\n        [inst : Field A] \u2192\n          [inst_1 : Field B] \u2192\n            [inst_2 : Field \u03a9\u2081] \u2192\n              [inst_3 : Field \u03a9\u2082] \u2192\n                (W\u2081 : ValuationSubring \u03a9\u2081) \u2192\n                  (W\u2082 : ValuationSubring \u03a9\u2082) \u2192\n                    (j\u2081 : A \u2192+* \u03a9\u2081) \u2192\n                      (j\u2082 : B \u2192+* \u03a9\u2082) \u2192\n                        (e : A \u2243+* B) \u2192 (\u2200 (a : A), j\u2082 (e a) \u2208 W\u2082 \u2194 j\u2081 a \u2208 W\u2081) \u2192 \u21a5(W\u2081.comap j\u2081) \u2243+* \u21a5(W\u2082.comap j\u2082)"
   },
   "Singularity.comapValuationSubringHom": {
@@ -87902,7 +89967,7 @@
    ],
    "file": "Singularity/Valuation/T1MonomialAlgMax.lean",
    "kind": "theorem",
-   "line": 880,
+   "line": 900,
    "type": "\u2200 {p r : \u2115} [Fact (Nat.Prime p)],\n  Singularity.T1DescentAssembly.HenselizationDense p r \u2192 Singularity.T1DescentAssembly.CompleteCase p r"
   },
   "Singularity.completeFamily": {
@@ -95469,7 +97534,7 @@
    ],
    "file": "Singularity/Valuation/T1MonomialAlgMax.lean",
    "kind": "theorem",
-   "line": 310,
+   "line": 312,
    "type": "\u2200 {K : Type u_1} {\u03a9\u2081 : Type u_2} {\u03a9\u2082 : Type u_3} [inst : Field K] [inst_1 : Field \u03a9\u2081] [inst_2 : Field \u03a9\u2082]\n  [inst_3 : Algebra K \u03a9\u2081] [inst_4 : Algebra K \u03a9\u2082] [IsAlgClosed \u03a9\u2081] [IsAlgClosed \u03a9\u2082] (W\u2081 : ValuationSubring \u03a9\u2081)\n  (W\u2082 : ValuationSubring \u03a9\u2082) (\u03c6 : IntermediateField.Lifts K \u03a9\u2081 \u03a9\u2082),\n  Singularity.IsValuedLift W\u2081 W\u2082 \u03c6 \u2192\n    \u2200 {\u03b1 : \u03a9\u2081}, IsSeparable K \u03b1 \u2192 \u03b1 \u2209 \u03c6.carrier \u2192 \u2203 \u03c6', \u03c6 < \u03c6' \u2227 Singularity.IsValuedLift W\u2081 W\u2082 \u03c6'"
   },
   "Singularity.exists_iterate_eq_zero_le": {
@@ -97081,7 +99146,7 @@
    ],
    "file": "Singularity/Valuation/T1MonomialAlgMax.lean",
    "kind": "theorem",
-   "line": 372,
+   "line": 374,
    "type": "\u2200 {K : Type u_1} {\u03a9\u2081 : Type u_2} {\u03a9\u2082 : Type u_3} [inst : Field K] [inst_1 : Field \u03a9\u2081] [inst_2 : Field \u03a9\u2082]\n  [inst_3 : Algebra K \u03a9\u2081] [inst_4 : Algebra K \u03a9\u2082] [IsAlgClosed \u03a9\u2081] [IsAlgClosed \u03a9\u2082] (W\u2081 : ValuationSubring \u03a9\u2081)\n  (W\u2082 : ValuationSubring \u03a9\u2082),\n  (\u2200 (a : K), (algebraMap K \u03a9\u2082) a \u2208 W\u2082 \u2194 (algebraMap K \u03a9\u2081) a \u2208 W\u2081) \u2192\n    \u2203 \u03c6, \u2200 (y : \u21a5(Singularity.henselizationOver W\u2081)), \u2191(\u03c6 y) \u2208 W\u2082 \u2194 \u2191y \u2208 W\u2081"
   },
   "Singularity.exists_ringKrullDim_eq_and_trdeg_eq": {
@@ -97114,7 +99179,7 @@
    ],
    "file": "Singularity/Valuation/T1MonomialAlgMax.lean",
    "kind": "theorem",
-   "line": 202,
+   "line": 204,
    "type": "\u2200 {K : Type u_1} {L : Type u_2} [inst : Field K] [inst_1 : Field L] [inst_2 : Algebra K L] [FiniteDimensional K L]\n  [IsGalois K L] (U\u2081 U\u2082 : ValuationSubring L), U\u2082.comap (algebraMap K L) = U\u2081.comap (algebraMap K L) \u2192 \u2203 \u03c3, \u03c3 \u2022 U\u2081 = U\u2082"
   },
   "Singularity.exists_smul_mem_adjoin_singleton": {
@@ -97542,7 +99607,7 @@
    ],
    "file": "Singularity/Valuation/T1MonomialAlgMax.lean",
    "kind": "theorem",
-   "line": 538,
+   "line": 540,
    "type": "\u2200 {k : Type u_1} {L : Type u_2} [inst : Field k] [inst_1 : Field L] [inst_2 : Algebra k L] (U : ValuationSubring L)\n  {n : \u2115} {y : Fin n \u2192 L},\n  (\u2200 (i : Fin n), y i \u2260 0) \u2192\n    (\u2200 (c : k), c \u2260 0 \u2192 U.valuation ((algebraMap k L) c) = 1) \u2192\n      (\u2200 (a : Fin n \u2192 \u2124), U.valuation (Singularity.laurentMonomial y a) = 1 \u2192 a = 0) \u2192\n        \u2200 {f : MvPolynomial (Fin n) k},\n          f \u2260 0 \u2192\n            \u2203 d \u2208 f.support,\n              (\u2200 d' \u2208 f.support,\n                  U.valuation (Singularity.laurentMonomial y fun i => \u2191(d' i)) \u2264\n                    U.valuation (Singularity.laurentMonomial y fun i => \u2191(d i))) \u2227\n                U.valuation ((MvPolynomial.aeval y) f) = U.valuation (Singularity.laurentMonomial y fun i => \u2191(d i))"
   },
   "Singularity.exists_valuation_aeval_eq_of_forall_approx": {
@@ -98246,7 +100311,7 @@
    ],
    "file": "Singularity/Valuation/T1MonomialAlgMax.lean",
    "kind": "theorem",
-   "line": 348,
+   "line": 350,
    "type": "\u2200 {K : Type u_1} {\u03a9\u2081 : Type u_2} {\u03a9\u2082 : Type u_3} [inst : Field K] [inst_1 : Field \u03a9\u2081] [inst_2 : Field \u03a9\u2082]\n  [inst_3 : Algebra K \u03a9\u2081] [inst_4 : Algebra K \u03a9\u2082] [IsAlgClosed \u03a9\u2081] [IsAlgClosed \u03a9\u2082] (W\u2081 : ValuationSubring \u03a9\u2081)\n  (W\u2082 : ValuationSubring \u03a9\u2082),\n  (\u2200 (a : K), (algebraMap K \u03a9\u2082) a \u2208 W\u2082 \u2194 (algebraMap K \u03a9\u2081) a \u2208 W\u2081) \u2192\n    \u2203 \u03c8, \u2200 (y : \u21a5(separableClosure K \u03a9\u2081)), \u03c8 y \u2208 W\u2082 \u2194 \u2191y \u2208 W\u2081"
   },
   "Singularity.exists_weierstrass_X_pow_add_C": {
@@ -102107,7 +104172,7 @@
    ],
    "file": "Singularity/Valuation/T1MonomialAlgMax.lean",
    "kind": "theorem",
-   "line": 479,
+   "line": 481,
    "type": "\u2200 {\u03a9 : Type u_1} [inst : Field \u03a9] [IsAlgClosed \u03a9] (W : ValuationSubring \u03a9) {F : Type u_2} {F' : Type u_3}\n  [inst_2 : Field F] [inst_3 : Field F'] [inst_4 : Algebra F \u03a9] [inst_5 : Algebra F' \u03a9],\n  (algebraMap F \u03a9).fieldRange = (algebraMap F' \u03a9).fieldRange \u2192\n    (Singularity.henselizationOver W).toSubfield = (Singularity.henselizationOver W).toSubfield"
   },
   "Singularity.henselizationOver_toSubfield_le": {
@@ -102118,7 +104183,7 @@
    ],
    "file": "Singularity/Valuation/T1MonomialAlgMax.lean",
    "kind": "theorem",
-   "line": 455,
+   "line": 457,
    "type": "\u2200 {\u03a9 : Type u_1} [inst : Field \u03a9] [IsAlgClosed \u03a9] (W : ValuationSubring \u03a9) {F : Type u_2} {F' : Type u_3}\n  [inst_2 : Field F] [inst_3 : Field F'] [inst_4 : Algebra F \u03a9] [inst_5 : Algebra F' \u03a9],\n  (algebraMap F \u03a9).fieldRange \u2264 (algebraMap F' \u03a9).fieldRange \u2192\n    (Singularity.henselizationOver W).toSubfield \u2264 (Singularity.henselizationOver W).toSubfield"
   },
   "Singularity.henselization_eq_iff": {
@@ -103743,6 +105808,17 @@
    "line": 86,
    "type": "\u2200 {k : Type u_1} {K : Type u} [inst : Field k] [inst_1 : Field K] [inst_2 : Algebra k K] {V : ValuationSubring K}\n  [inst_3 : Algebra k \u21a5V] [inst_4 : IsScalarTower k (\u21a5V) K] {\u03ba : Type u_2} {y : \u03ba \u2192 \u21a5V}\n  (hy : IsTranscendenceBasis k fun i => (IsLocalRing.residue \u21a5V) (y i)),\n  Algebra.IsAlgebraic (\u21a5(Singularity.residueAdjoinHom \u22ef).range) (IsLocalRing.ResidueField \u21a5V)"
   },
+  "Singularity.isAlgebraicallyMaximalIn_henselization_of_comap_eq": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/T1MonomialAlgMax.lean",
+   "kind": "theorem",
+   "line": 854,
+   "type": "\u2200 {k : Type u_1} {\u03a9 : Type u_2} [inst : Field k] [IsAlgClosed k] [inst_2 : Field \u03a9] [IsAlgClosed \u03a9]\n  [inst_4 : Algebra k \u03a9] {W : ValuationSubring \u03a9} {r : \u2115} {K : Type u_3} [inst_5 : Field K] [inst_6 : Algebra k K]\n  [inst_7 : Algebra K \u03a9] [inst_8 : IsScalarTower k K \u03a9] [Algebra.IsAlgebraic K \u03a9] {V : ValuationSubring K}\n  [inst_10 : Algebra k \u21a5V] [IsScalarTower k (\u21a5V) K] (p : \u2115) [Fact (Nat.Prime p)] [CharP k p],\n  W.comap (algebraMap K \u03a9) = V \u2192\n    ringKrullDim \u21a5V = 1 \u2192\n      Singularity.rationalRank V = \u2191r \u2192\n        \u2200 {x : Fin r \u2192 K},\n          Singularity.T1DescentAssembly.IsValueBasis V x \u2192\n            Singularity.IsAlgebraicallyMaximalIn\n              (\u21a5(Singularity.henselization W.valuation\n                  (IntermediateField.map (IsScalarTower.toAlgHom k K \u03a9) (IntermediateField.adjoin k (Set.range x)))))\n              W.valuation"
+  },
   "Singularity.isAlgebraicallyMaximalIn_henselization_of_hasFreeValues": {
    "axioms": [
     "Classical.choice",
@@ -103751,7 +105827,7 @@
    ],
    "file": "Singularity/Valuation/T1MonomialAlgMax.lean",
    "kind": "theorem",
-   "line": 705,
+   "line": 718,
    "type": "\u2200 {k : Type u_1} {\u03a9 : Type u_2} [inst : Field k] [IsAlgClosed k] [inst_2 : Field \u03a9] [IsAlgClosed \u03a9]\n  [inst_4 : Algebra k \u03a9] {W : ValuationSubring \u03a9} {r : \u2115} (p : \u2115) [Fact (Nat.Prime p)] [CharP k p]\n  [MulArchimedean W.ValueGroup\u02e3],\n  (\u2200 (c : k), c \u2260 0 \u2192 W.valuation ((algebraMap k \u03a9) c) = 1) \u2192\n    \u2200 {y : Fin r \u2192 \u03a9},\n      AlgebraicIndependent k y \u2192\n        Singularity.T1DescentAssembly.HasFreeValues W y \u2192\n          Singularity.IsAlgebraicallyMaximalIn\n            (\u21a5(Singularity.henselization W.valuation (IntermediateField.adjoin k (Set.range y)))) W.valuation"
   },
   "Singularity.isAlgebraicallyMaximalIn_henselization_of_isT1Setting": {
@@ -103762,7 +105838,7 @@
    ],
    "file": "Singularity/Valuation/T1MonomialAlgMax.lean",
    "kind": "theorem",
-   "line": 832,
+   "line": 845,
    "type": "\u2200 {k : Type u_1} {\u03a9 : Type u_2} [inst : Field k] [IsAlgClosed k] [inst_2 : Field \u03a9] [IsAlgClosed \u03a9]\n  [inst_4 : Algebra k \u03a9] {W : ValuationSubring \u03a9} {r : \u2115} {K : Type u_3} [inst_5 : Field K] [inst_6 : Algebra k K]\n  [inst_7 : Algebra K \u03a9] [IsScalarTower k K \u03a9] [Algebra.IsAlgebraic K \u03a9] {V : ValuationSubring K}\n  [inst_10 : Algebra k \u21a5V] [IsScalarTower k (\u21a5V) K] (p : \u2115) [Fact (Nat.Prime p)] [CharP k p],\n  Singularity.T1DescentAssembly.IsT1Setting r k K \u03a9 V W \u2192\n    \u2200 {z : Fin r \u2192 \u03a9},\n      AlgebraicIndependent k z \u2192\n        Singularity.T1DescentAssembly.HasFreeValues W z \u2192\n          Singularity.IsAlgebraicallyMaximalIn\n            (\u21a5(Singularity.henselization W.valuation (IntermediateField.adjoin k (Set.range z)))) W.valuation"
   },
   "Singularity.isAlgebraicallyMaximalIn_henselization_of_isValueBasis": {
@@ -103773,7 +105849,7 @@
    ],
    "file": "Singularity/Valuation/T1MonomialAlgMax.lean",
    "kind": "theorem",
-   "line": 841,
+   "line": 885,
    "type": "\u2200 {k : Type u_1} {\u03a9 : Type u_2} [inst : Field k] [IsAlgClosed k] [inst_2 : Field \u03a9] [IsAlgClosed \u03a9]\n  [inst_4 : Algebra k \u03a9] {W : ValuationSubring \u03a9} {r : \u2115} {K : Type u_3} [inst_5 : Field K] [inst_6 : Algebra k K]\n  [inst_7 : Algebra K \u03a9] [inst_8 : IsScalarTower k K \u03a9] [Algebra.IsAlgebraic K \u03a9] {V : ValuationSubring K}\n  [inst_10 : Algebra k \u21a5V] [IsScalarTower k (\u21a5V) K] (p : \u2115) [Fact (Nat.Prime p)] [CharP k p],\n  Singularity.T1DescentAssembly.IsT1Setting r k K \u03a9 V W \u2192\n    \u2200 {x : Fin r \u2192 K},\n      Singularity.T1DescentAssembly.IsValueBasis V x \u2192\n        Singularity.IsAlgebraicallyMaximalIn\n          (\u21a5(Singularity.henselization W.valuation\n              (IntermediateField.map (IsScalarTower.toAlgHom k K \u03a9) (IntermediateField.adjoin k (Set.range x)))))\n          W.valuation"
   },
   "Singularity.isAlgebraicallyMaximalIn_of_isAlgebraicallyMaximalWithin": {
@@ -103817,7 +105893,7 @@
    ],
    "file": "Singularity/Valuation/T1MonomialAlgMax.lean",
    "kind": "theorem",
-   "line": 433,
+   "line": 435,
    "type": "\u2200 {K : Type u_1} {\u03a9\u2081 : Type u_2} {\u03a9\u2082 : Type u_3} [inst : Field K] [inst_1 : Field \u03a9\u2081] [inst_2 : Field \u03a9\u2082]\n  [inst_3 : Algebra K \u03a9\u2081] [inst_4 : Algebra K \u03a9\u2082] [IsAlgClosed \u03a9\u2081] [IsAlgClosed \u03a9\u2082] (W\u2081 : ValuationSubring \u03a9\u2081)\n  (W\u2082 : ValuationSubring \u03a9\u2082),\n  (\u2200 (a : K), (algebraMap K \u03a9\u2082) a \u2208 W\u2082 \u2194 (algebraMap K \u03a9\u2081) a \u2208 W\u2081) \u2192\n    Singularity.IsAlgebraicallyMaximalWithin W\u2082 (Singularity.henselizationOver W\u2082).toSubfield \u2192\n      Singularity.IsAlgebraicallyMaximalWithin W\u2081 (Singularity.henselizationOver W\u2081).toSubfield"
   },
   "Singularity.isAlgebraicallyMaximalWithin_of_ringEquiv": {
@@ -103828,7 +105904,7 @@
    ],
    "file": "Singularity/Valuation/T1MonomialAlgMax.lean",
    "kind": "theorem",
-   "line": 140,
+   "line": 142,
    "type": "\u2200 {\u03a9\u2081 : Type u_1} {\u03a9\u2082 : Type u_2} [inst : Field \u03a9\u2081] [inst_1 : Field \u03a9\u2082] [IsAlgClosed \u03a9\u2081] [IsAlgClosed \u03a9\u2082]\n  (W\u2081 : ValuationSubring \u03a9\u2081) (W\u2082 : ValuationSubring \u03a9\u2082) (F\u2081 : Subfield \u03a9\u2081) (F\u2082 : Subfield \u03a9\u2082)\n  [HenselianLocalRing \u21a5(W\u2081.comap (algebraMap (\u21a5F\u2081) \u03a9\u2081))] [HenselianLocalRing \u21a5(W\u2082.comap (algebraMap (\u21a5F\u2082) \u03a9\u2082))]\n  (\u03c6 : \u21a5F\u2081 \u2243+* \u21a5F\u2082),\n  (\u2200 (a : \u21a5F\u2081), \u2191(\u03c6 a) \u2208 W\u2082 \u2194 \u2191a \u2208 W\u2081) \u2192\n    Singularity.IsAlgebraicallyMaximalWithin W\u2082 F\u2082 \u2192 Singularity.IsAlgebraicallyMaximalWithin W\u2081 F\u2081"
   },
   "Singularity.isAlgebraicallyMaximalWithin_t1Base": {
@@ -104671,7 +106747,7 @@
    ],
    "file": "Singularity/Valuation/TameCorankOne.lean",
    "kind": "theorem",
-   "line": 118,
+   "line": 120,
    "type": "\u2200 {G : Type u_1} [inst : AddCommGroup G] {H : AddSubgroup G} {d p : \u2115},\n  (\u2200 (x : G), d \u2022 x \u2208 H) \u2192\n    d.Coprime p \u2192\n      \u2200 {\u03b9 : Type u_2} [inst_1 : Fintype \u03b9] {g : \u03b9 \u2192 \u21a5H},\n        Singularity.IsIndependentModP p g \u2192 Singularity.IsIndependentModP p fun i => \u2191(g i)"
   },
   "Singularity.isIndependentModP_of_linearEquiv": {
@@ -104682,7 +106758,7 @@
    ],
    "file": "Singularity/Valuation/TameCorankOne.lean",
    "kind": "theorem",
-   "line": 88,
+   "line": 90,
    "type": "\u2200 {G : Type u_1} [inst : AddCommGroup G] {r : \u2115} (e : G \u2243\u2097[\u2124] Fin r \u2192 \u2124) (p : \u2115),\n  Singularity.IsIndependentModP p fun i => e.symm (Pi.single i 1)"
   },
   "Singularity.isIntegral_aeval_divX_iterate": {
@@ -106222,7 +108298,7 @@
    ],
    "file": "Singularity/Valuation/T1MonomialAlgMax.lean",
    "kind": "theorem",
-   "line": 281,
+   "line": 283,
    "type": "\u2200 {K : Type u_1} {\u03a9\u2081 : Type u_2} {\u03a9\u2082 : Type u_3} [inst : Field K] [inst_1 : Field \u03a9\u2081] [inst_2 : Field \u03a9\u2082]\n  [inst_3 : Algebra K \u03a9\u2081] [inst_4 : Algebra K \u03a9\u2082] (W\u2081 : ValuationSubring \u03a9\u2081) (W\u2082 : ValuationSubring \u03a9\u2082),\n  (\u2200 (a : K), (algebraMap K \u03a9\u2082) a \u2208 W\u2082 \u2194 (algebraMap K \u03a9\u2081) a \u2208 W\u2081) \u2192 Singularity.IsValuedLift W\u2081 W\u2082 \u22a5"
   },
   "Singularity.isValuedLift_union": {
@@ -106233,7 +108309,7 @@
    ],
    "file": "Singularity/Valuation/T1MonomialAlgMax.lean",
    "kind": "theorem",
-   "line": 291,
+   "line": 293,
    "type": "\u2200 {K : Type u_1} {\u03a9\u2081 : Type u_2} {\u03a9\u2082 : Type u_3} [inst : Field K] [inst_1 : Field \u03a9\u2081] [inst_2 : Field \u03a9\u2082]\n  [inst_3 : Algebra K \u03a9\u2081] [inst_4 : Algebra K \u03a9\u2082] (W\u2081 : ValuationSubring \u03a9\u2081) (W\u2082 : ValuationSubring \u03a9\u2082)\n  (c : Set (IntermediateField.Lifts K \u03a9\u2081 \u03a9\u2082)) (hc : IsChain (fun x1 x2 => x1 \u2264 x2) c),\n  c.Nonempty \u2192\n    (\u2200 \u03c6 \u2208 c, Singularity.IsValuedLift W\u2081 W\u2082 \u03c6) \u2192 Singularity.IsValuedLift W\u2081 W\u2082 (IntermediateField.Lifts.union c hc)"
   },
   "Singularity.isVariety_p1Hypersurface": {
@@ -108758,6 +110834,17 @@
    "line": 279,
    "type": "\u2200 {p n : \u2115},\n  (\u2200 (k : Type u) [inst : Field k] [IsAlgClosed k] [CharP k p], Singularity.RankOneReductionOverField k n) \u2192\n    (\u2200 m < n, Singularity.LocalUniformizationInDim p m) \u2192\n      (\u2200 (r s : \u2115), r + s = n \u2192 1 \u2264 r \u2192 Singularity.LocalUniformizationCellAlgClosed p r s) \u2192\n        Singularity.LocalUniformizationAlgClosedInDim p n"
   },
+  "Singularity.localUniformizationCellAlgClosed_abhyankar_holds": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/T6AbhyankarCell.lean",
+   "kind": "theorem",
+   "line": 157,
+   "type": "\u2200 (p n : \u2115) [Fact (Nat.Prime p)], Singularity.LocalUniformizationCellAlgClosed p n 0"
+  },
   "Singularity.localUniformizationCellAlgClosed_abhyankar_of_completeCase": {
    "axioms": [
     "Classical.choice",
@@ -108898,7 +110985,7 @@
    ],
    "file": "Singularity/Valuation/TameCorankOne.lean",
    "kind": "theorem",
-   "line": 192,
+   "line": 204,
    "type": "\u2200 {p r : \u2115},\n  Singularity.LocalUniformizationTameCorankOne p r \u2192 Singularity.LocalUniformizationDefectOneFinitelyGenerated p r"
   },
   "Singularity.localUniformizationFour_iff_zeroDimensional": {
@@ -109151,7 +111238,7 @@
    ],
    "file": "Singularity/Valuation/TameCorankOne.lean",
    "kind": "theorem",
-   "line": 178,
+   "line": 190,
    "type": "\u2200 {p r : \u2115}, Singularity.LocalUniformizationDefectOneCell p r \u2192 Singularity.LocalUniformizationTameCorankOne p r"
   },
   "Singularity.localUniformizationTrdegTwoHard_of_localUniformizationTrdegTwo": {
@@ -109195,7 +111282,7 @@
    ],
    "file": "Singularity/Valuation/TameCorankOne.lean",
    "kind": "theorem",
-   "line": 185,
+   "line": 197,
    "type": "\u2200 {p r : \u2115}, Singularity.LocalUniformizationDefectOneCell p r \u2192 Singularity.LocalUniformizationWildCorankOne p r"
   },
   "Singularity.localUniformization_abhyankar": {
@@ -109239,7 +111326,7 @@
    ],
    "file": "Singularity/Valuation/TameCorankOne.lean",
    "kind": "theorem",
-   "line": 200,
+   "line": 212,
    "type": "\u2200 {p r : \u2115},\n  Singularity.LocalUniformizationTameCorankOne p r \u2192\n    Singularity.LocalUniformizationWildCorankOne p r \u2192\n      \u2200 (k K : Type u) [inst : Field k] [IsAlgClosed k] [CharP k p] [inst_3 : Field K] [inst_4 : Algebra k K],\n        Singularity.IsFunctionField k K \u2192\n          Algebra.trdeg k K = \u2191(r + 1) \u2192\n            \u2200 (V : ValuationSubring K) [inst_5 : Algebra k \u21a5V] [IsScalarTower k (\u21a5V) K],\n              ringKrullDim \u21a5V = 1 \u2192\n                Function.Surjective \u21d1(algebraMap k (IsLocalRing.ResidueField \u21a5V)) \u2192\n                  Singularity.rationalRank V = \u2191r \u2192 Singularity.HasLocalUniformization k V"
   },
   "Singularity.localUniformization_three": {
@@ -113044,7 +115131,7 @@
    ],
    "file": "Singularity/Valuation/T1MonomialAlgMax.lean",
    "kind": "theorem",
-   "line": 508,
+   "line": 510,
    "type": "\u2200 {A : Type u_1} {F : Type u_2} {G : Type u_3} {\u03a9\u2081 : Type u_4} {\u03a9\u2082 : Type u_5} [inst : CommRing A] [IsDomain A]\n  [inst_2 : Field F] [inst_3 : Algebra A F] [IsFractionRing A F] [inst_5 : AddGroup G] [inst_6 : Field \u03a9\u2081]\n  [inst_7 : Field \u03a9\u2082] (W\u2081 : ValuationSubring \u03a9\u2081) (W\u2082 : ValuationSubring \u03a9\u2082) (f\u2081 : F \u2192+* \u03a9\u2081) (f\u2082 : F \u2192+* \u03a9\u2082)\n  (m : AddChar G F),\n  (\u2200 (\u03b3 : G), f\u2082 (m \u03b3) \u2208 W\u2082 \u2194 f\u2081 (m \u03b3) \u2208 W\u2081) \u2192\n    (\u2200 (P : A),\n        P \u2260 0 \u2192\n          \u2203 \u03b3,\n            W\u2081.valuation (f\u2081 ((algebraMap A F) P)) = W\u2081.valuation (f\u2081 (m \u03b3)) \u2227\n              W\u2082.valuation (f\u2082 ((algebraMap A F) P)) = W\u2082.valuation (f\u2082 (m \u03b3))) \u2192\n      \u2200 (a : F), f\u2082 a \u2208 W\u2082 \u2194 f\u2081 a \u2208 W\u2081"
   },
   "Singularity.mem_iff_valuation_lt_one_of_le": {
@@ -114294,7 +116381,7 @@
    ],
    "file": "Singularity/Valuation/T1MonomialAlgMax.lean",
    "kind": "theorem",
-   "line": 874,
+   "line": 894,
    "type": "\u2200 (p r : \u2115) [Fact (Nat.Prime p)], Singularity.T1CompleteCase.MonomialAlgebraicallyMaximal p r"
   },
   "Singularity.monomialExponent": {
@@ -114611,7 +116698,7 @@
    ],
    "file": "Singularity/Valuation/T1MonomialAlgMax.lean",
    "kind": "def",
-   "line": 619,
+   "line": 632,
    "type": "{K : Type u_1} \u2192\n  [inst : Field K] \u2192\n    (V : ValuationSubring K) \u2192 {n : \u2115} \u2192 {x : Fin n \u2192 K} \u2192 (\u2200 (i : Fin n), x i \u2260 0) \u2192 (Fin n \u2192 \u2124) \u2192 V.ValueGroup\u02e3"
   },
   "Singularity.monomialValueHom": {
@@ -114622,7 +116709,7 @@
    ],
    "file": "Singularity/Valuation/T1MonomialAlgMax.lean",
    "kind": "def",
-   "line": 627,
+   "line": 640,
    "type": "{K : Type u_1} \u2192\n  [inst : Field K] \u2192\n    (V : ValuationSubring K) \u2192\n      {n : \u2115} \u2192 {x : Fin n \u2192 K} \u2192 (\u2200 (i : Fin n), x i \u2260 0) \u2192 (Fin n \u2192 \u2124) \u2192+ Additive V.ValueGroup\u02e3\u1d52\u1d48"
   },
   "Singularity.monomialWeight": {
@@ -114996,7 +117083,7 @@
    ],
    "file": "Singularity/Valuation/T1MonomialAlgMax.lean",
    "kind": "theorem",
-   "line": 645,
+   "line": 658,
    "type": "\u2200 {K : Type u_1} [inst : Field K] (V : ValuationSubring K) {\u03a9 : Type u_2} [inst_1 : Field \u03a9] [inst_2 : Algebra K \u03a9]\n  [Algebra.IsAlgebraic K \u03a9] {W : ValuationSubring \u03a9},\n  W.comap (algebraMap K \u03a9) = V \u2192 \u2200 [MulArchimedean V.ValueGroup\u02e3], MulArchimedean W.ValueGroup\u02e3"
   },
   "Singularity.mulArchimedean_of_isT1Setting": {
@@ -115007,7 +117094,7 @@
    ],
    "file": "Singularity/Valuation/T1MonomialAlgMax.lean",
    "kind": "theorem",
-   "line": 819,
+   "line": 832,
    "type": "\u2200 {k : Type u_1} {\u03a9 : Type u_2} [inst : Field k] [inst_1 : Field \u03a9] {W : ValuationSubring \u03a9} {r : \u2115} {K : Type u_3}\n  [inst_2 : Field K] [inst_3 : Algebra k K] [inst_4 : Algebra K \u03a9] [Algebra.IsAlgebraic K \u03a9] {V : ValuationSubring K}\n  [inst_6 : Algebra k \u21a5V], Singularity.T1DescentAssembly.IsT1Setting r k K \u03a9 V W \u2192 MulArchimedean W.ValueGroup\u02e3"
   },
   "Singularity.mulArchimedean_of_ringKrullDim_eq_one": {
@@ -115018,7 +117105,7 @@
    ],
    "file": "Singularity/Valuation/T1MonomialAlgMax.lean",
    "kind": "theorem",
-   "line": 587,
+   "line": 600,
    "type": "\u2200 {K : Type u_1} [inst : Field K] (V : ValuationSubring K) {r : \u2115},\n  Singularity.rationalRank V = \u2191r \u2192 ringKrullDim \u21a5V = 1 \u2192 MulArchimedean V.ValueGroup\u02e3"
   },
   "Singularity.mulQuotientSpanPair": {
@@ -116515,7 +118602,7 @@
    ],
    "file": "Singularity/Valuation/TameCorankOne.lean",
    "kind": "theorem",
-   "line": 100,
+   "line": 102,
    "type": "\u2200 {p : \u2115},\n  2 \u2264 p \u2192\n    \u2200 {\u03b9 : Type u_1} [inst : Fintype \u03b9] [Nonempty \u03b9] {G : Type u_2} [inst_2 : AddCommGroup G],\n      (\u2200 (x : G), \u2203 y, x = p \u2022 y) \u2192 \u2200 (g : \u03b9 \u2192 G), \u00acSingularity.IsIndependentModP p g"
   },
   "Singularity.not_isPrincipal_map_logJacobian_centerChart_curveExample": {
@@ -120856,6 +122943,17 @@
    "kind": "theorem",
    "line": 189,
    "type": "\u2200 {p : \u2115},\n  Singularity.PropertyMSecondLevelAlgebraic p \u2192\n    Singularity.PropertyMSecondLevelTranscendental p \u2192 Singularity.PropertyMSecondLevel p"
+  },
+  "Singularity.propertyM_of_tame_of_wild": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Valuation/TameCorankOne.lean",
+   "kind": "theorem",
+   "line": 225,
+   "type": "\u2200 {p r : \u2115},\n  Singularity.PropertyMTameCorankOne p r \u2192\n    Singularity.PropertyMWildCorankOne p r \u2192\n      \u2200 (k K : Type u) [inst : Field k] [IsAlgClosed k] [CharP k p] [inst_3 : Field K] [inst_4 : Algebra k K],\n        Singularity.IsFunctionField k K \u2192\n          Algebra.trdeg k K = \u2191(r + 1) \u2192\n            \u2200 (V : ValuationSubring K) [inst_5 : Algebra k \u21a5V] [IsScalarTower k (\u21a5V) K],\n              ringKrullDim \u21a5V = 1 \u2192\n                Function.Surjective \u21d1(algebraMap k (IsLocalRing.ResidueField \u21a5V)) \u2192\n                  Singularity.rationalRank V = \u2191r \u2192 Singularity.HasPropertyM k V"
   },
   "Singularity.pseudoCauchyTranscendental_comap": {
    "axioms": [
@@ -128334,7 +130432,7 @@
    ],
    "file": "Singularity/Valuation/T1MonomialAlgMax.lean",
    "kind": "theorem",
-   "line": 826,
+   "line": 839,
    "type": "\u2200 {k : Type u_1} {\u03a9 : Type u_2} [inst : Field k] [inst_1 : Field \u03a9] [inst_2 : Algebra k \u03a9] {W : ValuationSubring \u03a9}\n  {r : \u2115} {K : Type u_3} [inst_3 : Field K] [inst_4 : Algebra k K] [inst_5 : Algebra K \u03a9] [IsScalarTower k K \u03a9]\n  {V : ValuationSubring K} [inst_7 : Algebra k \u21a5V] [IsScalarTower k (\u21a5V) K],\n  Singularity.T1DescentAssembly.IsT1Setting r k K \u03a9 V W \u2192 \u2200 {c : k}, c \u2260 0 \u2192 W.valuation ((algebraMap k \u03a9) c) = 1"
   },
   "Singularity.valuation_algebraMap_eq_pow_natDegree": {
@@ -128664,7 +130762,7 @@
    ],
    "file": "Singularity/Valuation/T1MonomialAlgMax.lean",
    "kind": "theorem",
-   "line": 499,
+   "line": 501,
    "type": "\u2200 {G : Type u_1} {F : Type u_2} {\u03a9 : Type u_3} [inst : AddGroup G] [inst_1 : Field F] [inst_2 : Field \u03a9]\n  (W : ValuationSubring \u03a9) (f : F \u2192+* \u03a9) (m : AddChar G F) {a b : F} {\u03b3 \u03b4 : G},\n  W.valuation (f a) = W.valuation (f (m \u03b3)) \u2192\n    W.valuation (f b) = W.valuation (f (m \u03b4)) \u2192 W.valuation (f (a / b)) = W.valuation (f (m (\u03b3 - \u03b4)))"
   },
   "Singularity.valuation_eq_max_of_ne": {
@@ -129247,7 +131345,7 @@
    ],
    "file": "Singularity/Valuation/T1MonomialAlgMax.lean",
    "kind": "theorem",
-   "line": 67,
+   "line": 69,
    "type": "\u2200 {\u03a9 : Type u_1} [inst : Field \u03a9] (W : ValuationSubring \u03a9) (a b : \u03a9),\n  W.valuation a < W.valuation b \u2194 b \u2260 0 \u2227 (a = 0 \u2228 b / a \u2209 W)"
   },
   "Singularity.valuation_lt_iff_of_mem_iff": {
@@ -129258,7 +131356,7 @@
    ],
    "file": "Singularity/Valuation/T1MonomialAlgMax.lean",
    "kind": "theorem",
-   "line": 83,
+   "line": 85,
    "type": "\u2200 {\u03a9\u2081 : Type u_2} {\u03a9\u2082 : Type u_3} {A : Type u_4} [inst : Field \u03a9\u2081] [inst_1 : Field \u03a9\u2082] [inst_2 : Field A]\n  (W\u2081 : ValuationSubring \u03a9\u2081) (W\u2082 : ValuationSubring \u03a9\u2082) (f\u2081 : A \u2192+* \u03a9\u2081) (f\u2082 : A \u2192+* \u03a9\u2082),\n  (\u2200 (a : A), f\u2082 a \u2208 W\u2082 \u2194 f\u2081 a \u2208 W\u2081) \u2192\n    \u2200 (a b : A), W\u2082.valuation (f\u2082 a) < W\u2082.valuation (f\u2082 b) \u2194 W\u2081.valuation (f\u2081 a) < W\u2081.valuation (f\u2081 b)"
   },
   "Singularity.valuation_lt_one_iff_eq_zero_or_inv_notMem": {
