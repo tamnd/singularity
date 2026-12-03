@@ -3,8 +3,8 @@
   "commit": "d371c44847463ddd4de1cc4b3208d95ef9ae4d0f",
   "record": "records/base-charzero.json"
  },
- "built": "2026-12-02",
- "commit": "0312bc4c75d01480229e502821923036b9f806c7",
+ "built": "2026-12-03",
+ "commit": "5bae65aee6a33b54c4ec7d2c5f2ef8205d214fdb",
  "decls": {
   "Singularity.AddSubgroup.inf_map_nsmul_of_coprime_relIndex": {
    "axioms": [
@@ -4766,6 +4766,17 @@
    "line": 191,
    "type": "\u2200 (\u03c3 : Type u_1) (k : Type u_2) [inst : Field k],\n  Function.Injective \u21d1(algebraMap (MvPolynomial \u03c3 k) (Singularity.Algebra.OriginLocalRing \u03c3 k))"
   },
+  "Singularity.Algebra.algebraMap_reesGrade_zero_bijective": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Surface/Blowup/Proj.lean",
+   "kind": "theorem",
+   "line": 52,
+   "type": "\u2200 {A : Type u} [inst : CommRing A] (I : Ideal A),\n  Function.Bijective \u21d1(algebraMap A \u21a5(Singularity.Algebra.reesGrade I 0))"
+  },
   "Singularity.Algebra.algebraMap_x_ne_zero": {
    "axioms": [
     "Classical.choice",
@@ -5757,6 +5768,105 @@
    "line": 197,
    "type": "\u2200 {R : Type u} [inst : CommRing R] [inst_1 : IsLocalRing R] (x : R),\n  Singularity.Algebra.blowupChart R x = Singularity.Algebra.idealBlowupChart R (IsLocalRing.maximalIdeal R) x"
   },
+  "Singularity.Algebra.blowupScheme": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Surface/Blowup/Proj.lean",
+   "kind": "def",
+   "line": 104,
+   "type": "{A : Type u} \u2192 [inst : CommRing A] \u2192 Ideal A \u2192 AlgebraicGeometry.Scheme"
+  },
+  "Singularity.Algebra.blowupSchemeChartCover": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Surface/Blowup/Proj.lean",
+   "kind": "def",
+   "line": 195,
+   "type": "{A : Type u} \u2192\n  [inst : CommRing A] \u2192\n    {\u03b9 : Type u_1} \u2192 (x : \u03b9 \u2192 A) \u2192 (Singularity.Algebra.blowupScheme (Ideal.span (Set.range x))).AffineOpenCover"
+  },
+  "Singularity.Algebra.blowupSchemeChartCover_f": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Surface/Blowup/Proj.lean",
+   "kind": "theorem",
+   "line": 210,
+   "type": "\u2200 {A : Type u} [inst : CommRing A] {\u03b9 : Type u_1} (x : \u03b9 \u2192 A) (i : \u03b9),\n  (Singularity.Algebra.blowupSchemeChartCover x).f i = Singularity.Algebra.blowupSchemeChart\u03b9 \u22ef"
+  },
+  "Singularity.Algebra.blowupSchemeChartIso": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Surface/Blowup/Proj.lean",
+   "kind": "def",
+   "line": 118,
+   "type": "{A : Type u} \u2192\n  [inst : CommRing A] \u2192\n    {I : Ideal A} \u2192\n      {x : A} \u2192\n        (hx : x \u2208 I) \u2192\n          \u2191(Singularity.Algebra.blowupSchemeChartOpen hx) \u2245 AlgebraicGeometry.Spec \u21a7\u21a5(Singularity.idealChart I x)"
+  },
+  "Singularity.Algebra.blowupSchemeChartIso_inv_\u03b9": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Surface/Blowup/Proj.lean",
+   "kind": "theorem",
+   "line": 135,
+   "type": "\u2200 {A : Type u} [inst : CommRing A] {I : Ideal A} {x : A} (hx : x \u2208 I),\n  CategoryTheory.CategoryStruct.comp (Singularity.Algebra.blowupSchemeChartIso hx).inv\n      (Singularity.Algebra.blowupSchemeChartOpen hx).\u03b9 =\n    Singularity.Algebra.blowupSchemeChart\u03b9 hx"
+  },
+  "Singularity.Algebra.blowupSchemeChartOpen": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Surface/Blowup/Proj.lean",
+   "kind": "def",
+   "line": 114,
+   "type": "{A : Type u} \u2192 [inst : CommRing A] \u2192 {I : Ideal A} \u2192 {x : A} \u2192 x \u2208 I \u2192 (Singularity.Algebra.blowupScheme I).Opens"
+  },
+  "Singularity.Algebra.blowupSchemeChart\u03b9": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Surface/Blowup/Proj.lean",
+   "kind": "def",
+   "line": 124,
+   "type": "{A : Type u} \u2192\n  [inst : CommRing A] \u2192\n    {I : Ideal A} \u2192\n      {x : A} \u2192 x \u2208 I \u2192 (AlgebraicGeometry.Spec \u21a7\u21a5(Singularity.idealChart I x) \u27f6 Singularity.Algebra.blowupScheme I)"
+  },
+  "Singularity.Algebra.blowupSchemeChart\u03b9_toSpec": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Surface/Blowup/Proj.lean",
+   "kind": "theorem",
+   "line": 153,
+   "type": "\u2200 {A : Type u} [inst : CommRing A] {I : Ideal A} {x : A} (hx : x \u2208 I),\n  CategoryTheory.CategoryStruct.comp (Singularity.Algebra.blowupSchemeChart\u03b9 hx)\n      (Singularity.Algebra.blowupSchemeToSpec I) =\n    AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A \u21a5(Singularity.idealChart I x)))"
+  },
+  "Singularity.Algebra.blowupSchemeToSpec": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Surface/Blowup/Proj.lean",
+   "kind": "def",
+   "line": 108,
+   "type": "{A : Type u} \u2192 [inst : CommRing A] \u2192 (I : Ideal A) \u2192 Singularity.Algebra.blowupScheme I \u27f6 AlgebraicGeometry.Spec \u21a7A"
+  },
   "Singularity.Algebra.boxBasis": {
    "axioms": [
     "Classical.choice",
@@ -6050,6 +6160,17 @@
    "kind": "theorem",
    "line": 351,
    "type": "\u2200 (a b : \u2115), (a + b).choose 2 = a.choose 2 + a * b + b.choose 2"
+  },
+  "Singularity.Algebra.coe_algebraMap_reesGrade_zero": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Surface/Blowup/Proj.lean",
+   "kind": "theorem",
+   "line": 46,
+   "type": "\u2200 {A : Type u} [inst : CommRing A] (I : Ideal A) (a : A),\n  \u2191\u2191((algebraMap A \u21a5(Singularity.Algebra.reesGrade I 0)) a) = Polynomial.C a"
   },
   "Singularity.Algebra.coe_blowupChartAeval": {
    "axioms": [
@@ -10526,6 +10647,17 @@
    "line": 618,
    "type": "\u2200 {R : Type u} [inst : CommRing R] {I : Ideal R} {M : Type v} [inst_1 : AddCommGroup M] [inst_2 : Module R M],\n  iSupIndep fun n => (DirectSum.lof R \u2115 (Singularity.Algebra.grPiece I M) n).range"
   },
+  "Singularity.Algebra.iSup_blowupSchemeChartOpen_eq_top": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Surface/Blowup/Proj.lean",
+   "kind": "theorem",
+   "line": 189,
+   "type": "\u2200 {A : Type u} [inst : CommRing A] {\u03b9 : Type u_1} (x : \u03b9 \u2192 A), \u2a06 i, Singularity.Algebra.blowupSchemeChartOpen \u22ef = \u22a4"
+  },
   "Singularity.Algebra.iSup_cokerGrading": {
    "axioms": [
     "Classical.choice",
@@ -11232,6 +11364,28 @@
    "line": 73,
    "type": "\u2200 {R : Type u_1} [inst : CommRing R] [inst_1 : IsDomain R] [inst_2 : IsDiscreteValuationRing R] {\u03d6 : R},\n  Irreducible \u03d6 \u2192 Irreducible ((algebraMap R (AdicCompletion (IsLocalRing.maximalIdeal R) R)) \u03d6)"
   },
+  "Singularity.Algebra.irrelevant_reesGrade_le_reesIrrelevant": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Surface/Blowup/Proj.lean",
+   "kind": "theorem",
+   "line": 170,
+   "type": "\u2200 {A : Type u} [inst : CommRing A] (I : Ideal A),\n  (HomogeneousIdeal.irrelevant (Singularity.Algebra.reesGrade I)).toIdeal \u2264 Singularity.Algebra.reesIrrelevant I"
+  },
+  "Singularity.Algebra.irrelevant_reesGrade_le_span_reesGen": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Surface/Blowup/Proj.lean",
+   "kind": "theorem",
+   "line": 183,
+   "type": "\u2200 {A : Type u} [inst : CommRing A] {\u03b9 : Type u_1} (x : \u03b9 \u2192 A),\n  (HomogeneousIdeal.irrelevant (Singularity.Algebra.reesGrade (Ideal.span (Set.range x)))).toIdeal \u2264\n    Ideal.span (Set.range (Singularity.Algebra.reesGen x))"
+  },
   "Singularity.Algebra.isAdicComplete_map_adicCompletion": {
    "axioms": [
     "Classical.choice",
@@ -11264,6 +11418,17 @@
    "kind": "theorem",
    "line": 103,
    "type": "\u2200 (p : \u2115) {R : Type v} [inst : CommRing R] [inst_1 : IsLocalRing R] [IsNoetherianRing R]\n  [IsAdicComplete (IsLocalRing.maximalIdeal R) R] [CharP (IsLocalRing.ResidueField R) p],\n  IsAdicComplete (Ideal.span {\u2191p}) R"
+  },
+  "Singularity.Algebra.isAffineOpen_blowupSchemeChartOpen": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Surface/Blowup/Proj.lean",
+   "kind": "theorem",
+   "line": 148,
+   "type": "\u2200 {A : Type u} [inst : CommRing A] {I : Ideal A} {x : A} (hx : x \u2208 I),\n  AlgebraicGeometry.IsAffineOpen (Singularity.Algebra.blowupSchemeChartOpen hx)"
   },
   "Singularity.Algebra.isAssociatedPrime_of_mem_minimalPrimes": {
    "axioms": [
@@ -12063,6 +12228,28 @@
    "line": 227,
    "type": "\u2200 (R : Type u) [inst : CommRing R] [IsRegularLocalRing R], IsIntegrallyClosed R"
   },
+  "Singularity.Algebra.isIso_reesGradeZeroHom": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Surface/Blowup/Proj.lean",
+   "kind": "theorem",
+   "line": 86,
+   "type": "\u2200 {A : Type u} [inst : CommRing A] (I : Ideal A), CategoryTheory.IsIso (Singularity.Algebra.reesGradeZeroHom I)"
+  },
+  "Singularity.Algebra.isIso_specMap_reesGradeZeroHom": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Surface/Blowup/Proj.lean",
+   "kind": "theorem",
+   "line": 92,
+   "type": "\u2200 {A : Type u} [inst : CommRing A] (I : Ideal A),\n  CategoryTheory.IsIso (AlgebraicGeometry.Spec.map (Singularity.Algebra.reesGradeZeroHom I))"
+  },
   "Singularity.Algebra.isJ1_of_isDedekindDomain": {
    "axioms": [
     "Classical.choice",
@@ -12480,6 +12667,17 @@
    "kind": "theorem",
    "line": 35,
    "type": "\u2200 {R : Type u_1} [inst : CommRing R] [IsNoetherianRing R] (I : Ideal R), IsNoetherianRing \u21a5(reesAlgebra I)"
+  },
+  "Singularity.Algebra.isOpenImmersion_blowupSchemeChart\u03b9": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Surface/Blowup/Proj.lean",
+   "kind": "theorem",
+   "line": 130,
+   "type": "\u2200 {A : Type u} [inst : CommRing A] {I : Ideal A} {x : A} (hx : x \u2208 I),\n  AlgebraicGeometry.IsOpenImmersion (Singularity.Algebra.blowupSchemeChart\u03b9 hx)"
   },
   "Singularity.Algebra.isOpen_of_stableUnderGeneralization": {
    "axioms": [
@@ -18304,6 +18502,17 @@
    "line": 143,
    "type": "\u2200 (\u03c3 : Type u_1) (L : Type u_2) (K : Type u_3) [inst : Field L] [inst_1 : Field K] [inst_2 : Algebra L K] (m : \u2115)\n  (a : MvPowerSeries \u03c3 L) (y : MvPowerSeries \u03c3 K),\n  1 \u2297\u209c[MvPowerSeries \u03c3 L] (a \u2022 y) =\n    (Ideal.Quotient.mk (Singularity.Algebra.boxPowIdeal \u03c3 L m)) a \u2022 1 \u2297\u209c[MvPowerSeries \u03c3 L] y"
   },
+  "Singularity.Algebra.opensRange_blowupSchemeChart\u03b9": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Surface/Blowup/Proj.lean",
+   "kind": "theorem",
+   "line": 142,
+   "type": "\u2200 {A : Type u} [inst : CommRing A] {I : Ideal A} {x : A} (hx : x \u2208 I),\n  AlgebraicGeometry.Scheme.Hom.opensRange (Singularity.Algebra.blowupSchemeChart\u03b9 hx) =\n    Singularity.Algebra.blowupSchemeChartOpen hx"
+  },
   "Singularity.Algebra.ord_am": {
    "axioms": [
     "Classical.choice",
@@ -19632,6 +19841,39 @@
    "line": 52,
    "type": "{A : Type u_1} \u2192 [inst : CommRing A] \u2192 (I : Ideal A) \u2192 \u2115 \u2192 Submodule A \u21a5(reesAlgebra I)"
   },
+  "Singularity.Algebra.reesGradeZeroEquiv": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Surface/Blowup/Proj.lean",
+   "kind": "def",
+   "line": 74,
+   "type": "{A : Type u} \u2192 [inst : CommRing A] \u2192 (I : Ideal A) \u2192 A \u2243+* \u21a5(Singularity.Algebra.reesGrade I 0)"
+  },
+  "Singularity.Algebra.reesGradeZeroEquiv_apply": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Surface/Blowup/Proj.lean",
+   "kind": "theorem",
+   "line": 78,
+   "type": "\u2200 {A : Type u} [inst : CommRing A] (I : Ideal A) (a : A),\n  (Singularity.Algebra.reesGradeZeroEquiv I) a = (algebraMap A \u21a5(Singularity.Algebra.reesGrade I 0)) a"
+  },
+  "Singularity.Algebra.reesGradeZeroHom": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Surface/Blowup/Proj.lean",
+   "kind": "def",
+   "line": 82,
+   "type": "{A : Type u} \u2192 [inst : CommRing A] \u2192 (I : Ideal A) \u2192 \u21a7A \u27f6 \u21a7\u21a5(Singularity.Algebra.reesGrade I 0)"
+  },
   "Singularity.Algebra.reesGrade_gradedMonoid": {
    "axioms": [
     "Classical.choice",
@@ -19664,6 +19906,17 @@
    "kind": "theorem",
    "line": 84,
    "type": "\u2200 {A : Type u_1} [inst : CommRing A] (I : Ideal A), DirectSum.IsInternal (Singularity.Algebra.reesGrade I)"
+  },
+  "Singularity.Algebra.reesGrade_zero_eq_range": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Surface/Blowup/Proj.lean",
+   "kind": "theorem",
+   "line": 63,
+   "type": "\u2200 {A : Type u} [inst : CommRing A] (I : Ideal A),\n  \u2191(Singularity.Algebra.reesGrade I 0) = Set.range \u21d1(algebraMap A \u21a5(reesAlgebra I))"
   },
   "Singularity.Algebra.reesIrrelevant": {
    "axioms": [
