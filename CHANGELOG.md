@@ -6,6 +6,7 @@ Each release has a section. The newest release is first.
 
 ### Added
 
+- Papers IR15 (Ishii and Reguera, Singularities in arbitrary characteristic via jet schemes, arXiv:1510.05210), Ish18 (Ishii, Finite determination conjecture for Mather-Jacobian minimal log discrepancies and its applications, Eur. J. Math. 4 (2018)), EM09 (Ein and Mustaţă, Jet schemes and singularities, Proc. Sympos. Pure Math. 80 (2009)), DL99 (Denef and Loeser, Germs of arcs on singular algebraic varieties and motivic integration, Invent. Math. 135 (1999)) and Gre66 (Greenberg, Rational points in Henselian discrete valuation rings, Publ. Math. IHÉS 31 (1966)). The handbook cites them in Volume 10, Chapter 11. The data was checked against the arXiv API and Crossref.
 - Paper KN82 (Kimura and Niitsuma, On Kunz's conjecture, J. Math. Soc. Japan 34 (1982)). The handbook cites it in Volume 9, Section 14.12, for Proposition 14.12.5.
 - Paper EGA2 (Grothendieck, EGA II, Publ. Math. IHÉS 8 (1961)). The handbook cites it in Volume 9, Section 9.98.
 - Papers AMR99, APZ88, Ax70, Ber17, BGR, BK17, CLS, CPS26, Cut05, Du, Du22, Eck01, Eke87, EP, ER2, Fos73, KN13, KPR86, Kru32, KT18, Kuh-def, Kuh18, KV, Lip69, Mac21, Mat00, Mat00a, Mor96, MR84, Neu, Oda88, RG71, San13, SGA2, Te, War85 and Wlo03. Volume 9 of the handbook lists them in the sources of its sections, and `shb check` needs each key in the map. Each record gives the authors, the title, the journal or the publisher, the year, and the arXiv id or the DOI where one exists. The data was checked against the arXiv API and Crossref.
