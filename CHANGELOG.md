@@ -6,6 +6,7 @@ Each release has a section. The newest release is first.
 
 ### Added
 
+- Papers KK26 (Knaf and Kuhlmann, Large imperfect fields are existentially closed in function fields after finite constant extension, arXiv:2606.01310), ADF (Anscombe, Dittmann and Fehm, Axiomatizing the existential theory of F_q((t)), Algebra Number Theory 17 (2023)) and AO (Abramovich and Oort, Alterations and resolution of singularities, Progr. Math. 181 (2000)). The handbook cites them in Volume 10, Section 7.4, and AO also in Section 8.5. The data was checked against the arXiv API and Crossref.
 - Papers IR15 (Ishii and Reguera, Singularities in arbitrary characteristic via jet schemes, arXiv:1510.05210), Ish18 (Ishii, Finite determination conjecture for Mather-Jacobian minimal log discrepancies and its applications, Eur. J. Math. 4 (2018)), EM09 (Ein and Mustaţă, Jet schemes and singularities, Proc. Sympos. Pure Math. 80 (2009)), DL99 (Denef and Loeser, Germs of arcs on singular algebraic varieties and motivic integration, Invent. Math. 135 (1999)) and Gre66 (Greenberg, Rational points in Henselian discrete valuation rings, Publ. Math. IHÉS 31 (1966)). The handbook cites them in Volume 10, Chapter 11. The data was checked against the arXiv API and Crossref.
 - Paper KN82 (Kimura and Niitsuma, On Kunz's conjecture, J. Math. Soc. Japan 34 (1982)). The handbook cites it in Volume 9, Section 14.12, for Proposition 14.12.5.
 - Paper EGA2 (Grothendieck, EGA II, Publ. Math. IHÉS 8 (1961)). The handbook cites it in Volume 9, Section 9.98.
