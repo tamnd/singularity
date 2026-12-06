@@ -4,6 +4,10 @@ Each release has a section. The newest release is first.
 
 ## Unreleased
 
+### Added
+
+- Papers AMR99, APZ88, Ax70, Ber17, BGR, BK17, CLS, CPS26, Cut05, Du, Du22, Eck01, Eke87, EP, ER2, Fos73, KN13, KPR86, Kru32, KT18, Kuh-def, Kuh18, KV, Lip69, Mac21, Mat00, Mat00a, Mor96, MR84, Neu, Oda88, RG71, San13, SGA2, Te, War85 and Wlo03. Volume 9 of the handbook lists them in the sources of its sections, and `shb check` needs each key in the map. Each record gives the authors, the title, the journal or the publisher, the year, and the arXiv id or the DOI where one exists. The data was checked against the arXiv API and Crossref.
+
 ## 0.4.103 - 2026-12-04
 
 ### Changed
