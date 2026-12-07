@@ -4,7 +4,7 @@
   "record": "records/base-charzero.json"
  },
  "built": "2026-12-07",
- "commit": "9034227068a0e30823278a9fe254b0e2bc131c6a",
+ "commit": "5a3ddcdf771400a20681f83fa93159a218e76e1a",
  "decls": {
   "Singularity.AddSubgroup.inf_map_nsmul_of_coprime_relIndex": {
    "axioms": [
@@ -25274,6 +25274,17 @@
    "line": 32,
    "type": "\u2200 {X : AlgebraicGeometry.Scheme} (w : Singularity.BethPoint X), w.idealNorm \u22a4 = 1"
   },
+  "Singularity.BethPoint.le_norm": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Frames/FramePatching.lean",
+   "kind": "theorem",
+   "line": 40,
+   "type": "\u2200 {X : AlgebraicGeometry.Scheme} (w : Singularity.BethPoint X) {I : Ideal \u2191(X.presheaf.stalk w.centre)}\n  {f : \u2191(X.presheaf.stalk w.centre)}, f \u2208 I \u2192 w.seminorm f \u2264 w.norm I"
+  },
   "Singularity.BethPoint.le_one": {
    "axioms": [
     "Classical.choice",
@@ -25350,6 +25361,17 @@
    "kind": "def",
    "line": 59,
    "type": "{X : AlgebraicGeometry.Scheme} \u2192 (w : Singularity.BethPoint X) \u2192 Ideal \u2191(X.presheaf.stalk w.centre) \u2192 \u211d"
+  },
+  "Singularity.BethPoint.norm_le": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Frames/FramePatching.lean",
+   "kind": "theorem",
+   "line": 45,
+   "type": "\u2200 {X : AlgebraicGeometry.Scheme} (w : Singularity.BethPoint X) {I : Ideal \u2191(X.presheaf.stalk w.centre)} {c : \u211d},\n  (\u2200 f \u2208 I, w.seminorm f \u2264 c) \u2192 w.norm I \u2264 c"
   },
   "Singularity.BethPoint.seminorm": {
    "axioms": [
@@ -38585,6 +38607,17 @@
    "line": 116,
    "type": "\u2115 \u2192 \u2115 \u2192 (k : Type v) \u2192 [Field k] \u2192 Prop"
   },
+  "Singularity.FramePatchingInDim": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Statements/Reduction.lean",
+   "kind": "def",
+   "line": 89,
+   "type": "(p : \u2115) \u2192 \u2115 \u2192 [Fact (Nat.Prime p)] \u2192 Prop"
+  },
   "Singularity.FrobeniusDescentFour": {
    "axioms": [
     "Classical.choice",
@@ -42146,6 +42179,17 @@
    "line": 1189,
    "type": "(Singularity.TwoRises.zData (Singularity.GermW5Rises.ptsOf Singularity.GermW5Rises.polyW\u2085) {0, 2}).\u03c9 = 107 / 90"
   },
+  "Singularity.GlobalROfPropertyRAtFFiniteInDim": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Statements/Reduction.lean",
+   "kind": "def",
+   "line": 96,
+   "type": "(p : \u2115) \u2192 \u2115 \u2192 [Fact (Nat.Prime p)] \u2192 Prop"
+  },
   "Singularity.GlobalRTrivialInDim": {
    "axioms": [
     "Classical.choice",
@@ -42154,7 +42198,7 @@
    ],
    "file": "Singularity/Statements/OneBlowup.lean",
    "kind": "def",
-   "line": 38,
+   "line": 39,
    "type": "\u2115 \u2192 \u2115 \u2192 (k : Type u) \u2192 [Field k] \u2192 Prop"
   },
   "Singularity.GradedPBasis": {
@@ -44285,6 +44329,17 @@
    "line": 59,
    "type": "\u2200 {X Y : AlgebraicGeometry.Scheme} {f : Y \u27f6 X} {D : X.IdealSheafData},\n  Singularity.IsBlowup f D \u2192 AlgebraicGeometry.IsLocallyNoetherian Y"
   },
+  "Singularity.IsBlowup.of_mul": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Frames/BlowupTwist.lean",
+   "kind": "theorem",
+   "line": 41,
+   "type": "\u2200 {X Y : AlgebraicGeometry.Scheme} {f : Y \u27f6 X} {\ud835\udd20 \ud835\udd21 P : X.IdealSheafData},\n  Singularity.IsBlowup f \ud835\udd21 \u2192\n    Singularity.IsInvertibleInverseImage f \ud835\udd20 \u2192\n      (\u2200 (x : \u21a5X), Singularity.stalkIdeal P x = Singularity.stalkIdeal \ud835\udd20 x * Singularity.stalkIdeal \ud835\udd21 x) \u2192\n        Singularity.IsBlowup f P"
+  },
   "Singularity.IsBlowup.universal": {
    "axioms": [
     "Classical.choice",
@@ -45900,7 +45955,7 @@
    ],
    "file": "Singularity/Statements/OneBlowup.lean",
    "kind": "def",
-   "line": 33,
+   "line": 34,
    "type": "{R : Type u_1} \u2192 [inst : CommRing R] \u2192 [IsLocalRing R] \u2192 Ideal R \u2192 Ideal R \u2192 Prop"
   },
   "Singularity.IsMonomialModPow": {
@@ -52984,6 +53039,28 @@
    "line": 70,
    "type": "(k : Type u) \u2192 [Field k] \u2192 Type (u + 1)"
   },
+  "Singularity.LinkFrame.ChartsOverBoxesAt": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Statements/PropertyR.lean",
+   "kind": "def",
+   "line": 78,
+   "type": "{k : Type u} \u2192 [inst : Field k] \u2192 (A : Singularity.LinkFrame k) \u2192 \u2115 \u2192 A.Link \u2192 Prop"
+  },
+  "Singularity.LinkFrame.Completion": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Statements/Codim.lean",
+   "kind": "def",
+   "line": 54,
+   "type": "{k : Type u} \u2192 [inst : Field k] \u2192 (A : Singularity.LinkFrame k) \u2192 \u21a5A.X \u2192 Type u"
+  },
   "Singularity.LinkFrame.CubeFrame": {
    "axioms": [
     "Classical.choice",
@@ -52994,6 +53071,17 @@
    "kind": "inductive",
    "line": 50,
    "type": "{k : Type u} \u2192 [inst : Field k] \u2192 Singularity.LinkFrame k \u2192 Finset Singularity.Patching.Var \u2192 Type (u + 1)"
+  },
+  "Singularity.LinkFrame.CubeFrame.IsOver": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Statements/PropertyR.lean",
+   "kind": "def",
+   "line": 62,
+   "type": "{k : Type u} \u2192\n  [inst : Field k] \u2192\n    {A : Singularity.LinkFrame k} \u2192\n      {S : Finset Singularity.Patching.Var} \u2192 (C : A.CubeFrame S) \u2192 Set A.Link \u2192 C.frame.Link \u2192 Prop"
   },
   "Singularity.LinkFrame.CubeFrame.Restricts": {
    "axioms": [
@@ -53061,6 +53149,17 @@
    "line": 0,
    "type": "{k : Type u} \u2192\n  {inst : Field k} \u2192 {A : Singularity.LinkFrame k} \u2192 {S : Finset Singularity.Patching.Var} \u2192 A.CubeFrame S \u2192 \u2115"
   },
+  "Singularity.LinkFrame.CubeFrame.cubeCoords": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Statements/PropertyR.lean",
+   "kind": "def",
+   "line": 58,
+   "type": "{k : Type u} \u2192\n  [inst : Field k] \u2192\n    {A : Singularity.LinkFrame k} \u2192\n      {S : Finset Singularity.Patching.Var} \u2192 (C : A.CubeFrame S) \u2192 (i : \u2115) \u2192 C.frame.Link \u2192 Fin i \u2192 \u211d"
+  },
   "Singularity.LinkFrame.CubeFrame.cubeLink": {
    "axioms": [
     "Classical.choice",
@@ -53126,6 +53225,17 @@
    "kind": "def",
    "line": 104,
    "type": "{k : Type u} \u2192\n  [inst : Field k] \u2192\n    {A : Singularity.LinkFrame k} \u2192 {S : Finset Singularity.Patching.Var} \u2192 (C : A.CubeFrame S) \u2192 \u21a5S \u2192 C.frame.Link \u2192 \u211d"
+  },
+  "Singularity.LinkFrame.CubeFrame.logCoordOf": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Statements/PropertyR.lean",
+   "kind": "def",
+   "line": 54,
+   "type": "{k : Type u} \u2192\n  [inst : Field k] \u2192\n    {A : Singularity.LinkFrame k} \u2192\n      {S : Finset Singularity.Patching.Var} \u2192 (C : A.CubeFrame S) \u2192 Singularity.Patching.Var \u2192 C.frame.Link \u2192 \u211d"
   },
   "Singularity.LinkFrame.CubeFrame.map_mem_weight": {
    "axioms": [
@@ -53303,6 +53413,325 @@
    "line": 68,
    "type": "\u2200 {k : Type u} [inst : Field k] {A : Singularity.LinkFrame k} {S : Finset Singularity.Patching.Var}\n  (self : A.CubeFrame S) (z : \u21a5self.frame.X),\n  self.\u03b9.comp (algebraMap \u2191(A.X.presheaf.stalk (self.proj z)) \u2191A.X.functionField) =\n    (algebraMap \u2191(self.frame.X.presheaf.stalk z) \u2191self.frame.X.functionField).comp\n      (CommRingCat.Hom.hom (AlgebraicGeometry.Scheme.Hom.stalkMap self.proj z))"
   },
+  "Singularity.LinkFrame.FrameSystem": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Statements/FramePatching.lean",
+   "kind": "inductive",
+   "line": 131,
+   "type": "{k : Type u} \u2192 [inst : Field k] \u2192 \u2115 \u2192 Singularity.LinkFrame k \u2192 Type (u + 1)"
+  },
+  "Singularity.LinkFrame.FrameSystem.Closure": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Statements/Reduction.lean",
+   "kind": "def",
+   "line": 81,
+   "type": "{k : Type u} \u2192 [inst : Field k] \u2192 {p : \u2115} \u2192 {A : Singularity.LinkFrame k} \u2192 Singularity.LinkFrame.FrameSystem p A \u2192 Prop"
+  },
+  "Singularity.LinkFrame.FrameSystem.CodimZero": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Statements/Reduction.lean",
+   "kind": "def",
+   "line": 77,
+   "type": "{k : Type u} \u2192 [inst : Field k] \u2192 {p : \u2115} \u2192 {A : Singularity.LinkFrame k} \u2192 Singularity.LinkFrame.FrameSystem p A \u2192 Prop"
+  },
+  "Singularity.LinkFrame.FrameSystem.NonValuative": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Statements/Reduction.lean",
+   "kind": "def",
+   "line": 67,
+   "type": "{k : Type u} \u2192 [inst : Field k] \u2192 {p : \u2115} \u2192 {A : Singularity.LinkFrame k} \u2192 Singularity.LinkFrame.FrameSystem p A \u2192 Prop"
+  },
+  "Singularity.LinkFrame.FrameSystem.Round": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Statements/Reduction.lean",
+   "kind": "def",
+   "line": 72,
+   "type": "{k : Type u} \u2192 [inst : Field k] \u2192 {p : \u2115} \u2192 {A : Singularity.LinkFrame k} \u2192 Singularity.LinkFrame.FrameSystem p A \u2192 Prop"
+  },
+  "Singularity.LinkFrame.FrameSystem.apply_mem_span": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Frames/RationalRank.lean",
+   "kind": "theorem",
+   "line": 259,
+   "type": "\u2200 {k : Type u} [inst : Field k] {A : Singularity.LinkFrame k} {p : \u2115} (G : Singularity.LinkFrame.FrameSystem p A)\n  {f : G.sys.L \u2205 \u2192 \u211d},\n  f \u2208 G.sys.\u03a6 \u2205 \u2192\n    \u2200 (w : G.sys.L \u2205),\n      f w \u2208 Submodule.span \u211a {x | \u2203 g, 0 < (G.link w).seminorm g \u2227 Real.log ((G.link w).seminorm g) = x}"
+  },
+  "Singularity.LinkFrame.FrameSystem.chartsNearFibreAt": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Frames/FramePatching.lean",
+   "kind": "theorem",
+   "line": 103,
+   "type": "\u2200 {k : Type u} [inst : Field k] {A : Singularity.LinkFrame k} {p : \u2115} (G : Singularity.LinkFrame.FrameSystem p A)\n  {z : G.sys.L \u2205},\n  (\u2200 (J : A.X.IdealSheafData),\n      A.IsStable J \u2192\n        \u2203 I,\n          A.IsStable I \u2227\n            \u2203 N,\n              IsOpen N \u2227\n                A.levelFibre (G.link z) \u2286 N \u2227 \u2200 w' \u2208 N, Singularity.ControlsAt p A.boundary I J w'.toBethPoint) \u2192\n    G.sys.ChartsNearFibreAt z"
+  },
+  "Singularity.LinkFrame.FrameSystem.chartsNearFibreAt_of_hasPropertyRAt": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Frames/FramePatching.lean",
+   "kind": "theorem",
+   "line": 119,
+   "type": "\u2200 {k : Type u} [inst : Field k] {A : Singularity.LinkFrame k} {p : \u2115} (G : Singularity.LinkFrame.FrameSystem p A)\n  {z : G.sys.L \u2205}, A.HasPropertyRAt p (G.link z) \u2192 G.sys.ChartsNearFibreAt z"
+  },
+  "Singularity.LinkFrame.FrameSystem.ctorIdx": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Statements/FramePatching.lean",
+   "kind": "def",
+   "line": 0,
+   "type": "{k : Type u} \u2192 {inst : Field k} \u2192 {p : \u2115} \u2192 {A : Singularity.LinkFrame k} \u2192 Singularity.LinkFrame.FrameSystem p A \u2192 \u2115"
+  },
+  "Singularity.LinkFrame.FrameSystem.exists_ideal": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Statements/FramePatching.lean",
+   "kind": "theorem",
+   "line": 147,
+   "type": "\u2200 {k : Type u} [inst : Field k] {p : \u2115} {A : Singularity.LinkFrame k} (self : Singularity.LinkFrame.FrameSystem p A)\n  (I : A.X.IdealSheafData), A.IsStable I \u2192 \u2203 s, self.ideal s = I"
+  },
+  "Singularity.LinkFrame.FrameSystem.hasGlobalR": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Frames/FramePatching.lean",
+   "kind": "theorem",
+   "line": 139,
+   "type": "\u2200 {k : Type u} [inst : Field k] {A : Singularity.LinkFrame k} {p : \u2115} (G : Singularity.LinkFrame.FrameSystem p A)\n  {D : \u2115}, G.sys.Hypotheses D \u2192 Singularity.LinkFrame.HasGlobalR p A"
+  },
+  "Singularity.LinkFrame.FrameSystem.ideal": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Statements/FramePatching.lean",
+   "kind": "def",
+   "line": 145,
+   "type": "{k : Type u} \u2192\n  [inst : Field k] \u2192\n    {p : \u2115} \u2192\n      {A : Singularity.LinkFrame k} \u2192 (self : Singularity.LinkFrame.FrameSystem p A) \u2192 self.sys.M \u2205 \u2192 A.X.IdealSheafData"
+  },
+  "Singularity.LinkFrame.FrameSystem.isStable_ideal": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Statements/FramePatching.lean",
+   "kind": "theorem",
+   "line": 146,
+   "type": "\u2200 {k : Type u} [inst : Field k] {p : \u2115} {A : Singularity.LinkFrame k} (self : Singularity.LinkFrame.FrameSystem p A)\n  (s : self.sys.M \u2205), A.IsStable (self.ideal s)"
+  },
+  "Singularity.LinkFrame.FrameSystem.link": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Statements/FramePatching.lean",
+   "kind": "def",
+   "line": 143,
+   "type": "{k : Type u} \u2192\n  [inst : Field k] \u2192\n    {p : \u2115} \u2192 {A : Singularity.LinkFrame k} \u2192 (self : Singularity.LinkFrame.FrameSystem p A) \u2192 self.sys.L \u2205 \u2243\u209c A.Link"
+  },
+  "Singularity.LinkFrame.FrameSystem.link_mem_levelFibre": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Frames/FramePatching.lean",
+   "kind": "theorem",
+   "line": 91,
+   "type": "\u2200 {k : Type u} [inst : Field k] {A : Singularity.LinkFrame k} {p : \u2115} (G : Singularity.LinkFrame.FrameSystem p A)\n  {z z' : G.sys.L \u2205}, z' \u2208 G.sys.levelFibre z \u2192 G.link z' \u2208 A.levelFibre (G.link z)"
+  },
+  "Singularity.LinkFrame.FrameSystem.localBoxAt": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Statements/FramePatching.lean",
+   "kind": "theorem",
+   "line": 153,
+   "type": "\u2200 {k : Type u} [inst : Field k] {p : \u2115} {A : Singularity.LinkFrame k} (self : Singularity.LinkFrame.FrameSystem p A)\n  (w : A.Link), A.ChartsOverBoxesAt p w \u2192 self.sys.LocalBoxAt (self.link.symm w)"
+  },
+  "Singularity.LinkFrame.FrameSystem.localBoxAt_of_hasPropertyRAt": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Frames/FramePatching.lean",
+   "kind": "theorem",
+   "line": 124,
+   "type": "\u2200 {k : Type u} [inst : Field k] {A : Singularity.LinkFrame k} {p : \u2115} (G : Singularity.LinkFrame.FrameSystem p A)\n  {z : G.sys.L \u2205}, A.HasPropertyRAt p (G.link z) \u2192 G.sys.LocalBoxAt z"
+  },
+  "Singularity.LinkFrame.FrameSystem.logFn_eq": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Statements/FramePatching.lean",
+   "kind": "theorem",
+   "line": 150,
+   "type": "\u2200 {k : Type u} [inst : Field k] {p : \u2115} {A : Singularity.LinkFrame k} (self : Singularity.LinkFrame.FrameSystem p A)\n  (s : self.sys.M \u2205) (z : self.sys.L \u2205), self.sys.logFn s z = Real.log ((self.link z).idealNorm (self.ideal s))"
+  },
+  "Singularity.LinkFrame.FrameSystem.log_mem_\u03a6": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Frames/FramePatching.lean",
+   "kind": "theorem",
+   "line": 86,
+   "type": "\u2200 {k : Type u} [inst : Field k] {A : Singularity.LinkFrame k} {p : \u2115} (G : Singularity.LinkFrame.FrameSystem p A)\n  {J : A.X.IdealSheafData}, A.IsStable J \u2192 (fun z => Real.log ((G.link z).idealNorm J)) \u2208 G.sys.\u03a6 \u2205"
+  },
+  "Singularity.LinkFrame.FrameSystem.log_sub_log_le_iff": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Frames/FramePatching.lean",
+   "kind": "theorem",
+   "line": 129,
+   "type": "\u2200 {k : Type u} [inst : Field k] {A : Singularity.LinkFrame k} {a b : A.X.IdealSheafData},\n  A.IsStable a \u2192\n    A.IsStable b \u2192\n      \u2200 {y : \u211d},\n        0 < y \u2192\n          \u2200 (w : A.Link),\n            Real.log (w.idealNorm a) - Real.log (w.idealNorm b) \u2264 Real.log y \u2194 w.idealNorm a \u2264 y * w.idealNorm b"
+  },
+  "Singularity.LinkFrame.FrameSystem.mem_\u03a6_iff": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Statements/FramePatching.lean",
+   "kind": "theorem",
+   "line": 148,
+   "type": "\u2200 {k : Type u} [inst : Field k] {p : \u2115} {A : Singularity.LinkFrame k} (self : Singularity.LinkFrame.FrameSystem p A)\n  (f : self.sys.L \u2205 \u2192 \u211d),\n  f \u2208 self.sys.\u03a6 \u2205 \u2194 \u2203 q J, 0 < q \u2227 A.IsStable J \u2227 f = fun z => \u2191q * Real.log ((self.link z).idealNorm J)"
+  },
+  "Singularity.LinkFrame.FrameSystem.mk.inj": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Statements/FramePatching.lean",
+   "kind": "theorem",
+   "line": 0,
+   "type": "\u2200 {k : Type u} {inst : Field k} {p : \u2115} {A : Singularity.LinkFrame k} {sys : Singularity.Patching.PatchingSystem}\n  {link : sys.L \u2205 \u2243\u209c A.Link} {ideal : sys.M \u2205 \u2192 A.X.IdealSheafData}\n  {isStable_ideal : \u2200 (s : sys.M \u2205), A.IsStable (ideal s)}\n  {exists_ideal : \u2200 (I : A.X.IdealSheafData), A.IsStable I \u2192 \u2203 s, ideal s = I}\n  {mem_\u03a6_iff :\n    \u2200 (f : sys.L \u2205 \u2192 \u211d), f \u2208 sys.\u03a6 \u2205 \u2194 \u2203 q J, 0 < q \u2227 A.IsStable J \u2227 f = fun z => \u2191q * Real.log ((link z).idealNorm J)}\n  {logFn_eq : \u2200 (s : sys.M \u2205) (z : sys.L \u2205), sys.logFn s z = Real.log ((link z).idealNorm (ideal s))}\n  {vis_eq :\n    \u2200 (s : sys.M \u2205) (J : A.X.IdealSheafData),\n      A.IsStable J \u2192\n        (sys.Vis s fun z => Real.log ((link z).idealNorm J)) =\n          {z | Singularity.ControlsAt p A.boundary (ideal s) J (link z).toBethPoint}}\n  {localBoxAt : \u2200 (w : A.Link), A.ChartsOverBoxesAt p w \u2192 sys.LocalBoxAt (link.symm w)}\n  {sys_1 : Singularity.Patching.PatchingSystem} {link_1 : sys_1.L \u2205 \u2243\u209c A.Link}\n  {ideal_1 : sys_1.M \u2205 \u2192 A.X.IdealSheafData} {isStable_ideal_1 : \u2200 (s : sys_1.M \u2205), A.IsStable (ideal_1 s)}\n  {exists_ideal_1 : \u2200 (I : A.X.IdealSheafData), A.IsStable I \u2192 \u2203 s, ideal_1 s = I}\n  {mem_\u03a6_iff_1 :\n    \u2200 (f : sys_1.L \u2205 \u2192 \u211d),\n      f \u2208 sys_1.\u03a6 \u2205 \u2194 \u2203 q J, 0 < q \u2227 A.IsStable J \u2227 f = fun z => \u2191q * Real.log ((link_1 z).idealNorm J)}\n  {logFn_eq_1 : \u2200 (s : sys_1.M \u2205) (z : sys_1.L \u2205), sys_1.logFn s z = Real.log ((link_1 z).idealNorm (ideal_1 s))}\n  {vis_eq_1 :\n    \u2200 (s : sys_1.M \u2205) (J : A.X.IdealSheafData),\n      A.IsStable J \u2192\n        (sys_1.Vis s fun z => Real.log ((link_1 z).idealNorm J)) =\n          {z | Singularity.ControlsAt p A.boundary (ideal_1 s) J (link_1 z).toBethPoint}}\n  {localBoxAt_1 : \u2200 (w : A.Link), A.ChartsOverBoxesAt p w \u2192 sys_1.LocalBoxAt (link_1.symm w)},\n  { sys := sys, link := link, ideal := ideal, isStable_ideal := isStable_ideal, exists_ideal := exists_ideal,\n        mem_\u03a6_iff := mem_\u03a6_iff, logFn_eq := logFn_eq, vis_eq := vis_eq, localBoxAt := localBoxAt } =\n      { sys := sys_1, link := link_1, ideal := ideal_1, isStable_ideal := isStable_ideal_1,\n        exists_ideal := exists_ideal_1, mem_\u03a6_iff := mem_\u03a6_iff_1, logFn_eq := logFn_eq_1, vis_eq := vis_eq_1,\n        localBoxAt := localBoxAt_1 } \u2192\n    sys = sys_1 \u2227 link \u224d link_1 \u2227 ideal \u224d ideal_1"
+  },
+  "Singularity.LinkFrame.FrameSystem.mk.injEq": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Statements/FramePatching.lean",
+   "kind": "theorem",
+   "line": 0,
+   "type": "\u2200 {k : Type u} [inst : Field k] {p : \u2115} {A : Singularity.LinkFrame k} (sys : Singularity.Patching.PatchingSystem)\n  (link : sys.L \u2205 \u2243\u209c A.Link) (ideal : sys.M \u2205 \u2192 A.X.IdealSheafData)\n  (isStable_ideal : \u2200 (s : sys.M \u2205), A.IsStable (ideal s))\n  (exists_ideal : \u2200 (I : A.X.IdealSheafData), A.IsStable I \u2192 \u2203 s, ideal s = I)\n  (mem_\u03a6_iff :\n    \u2200 (f : sys.L \u2205 \u2192 \u211d), f \u2208 sys.\u03a6 \u2205 \u2194 \u2203 q J, 0 < q \u2227 A.IsStable J \u2227 f = fun z => \u2191q * Real.log ((link z).idealNorm J))\n  (logFn_eq : \u2200 (s : sys.M \u2205) (z : sys.L \u2205), sys.logFn s z = Real.log ((link z).idealNorm (ideal s)))\n  (vis_eq :\n    \u2200 (s : sys.M \u2205) (J : A.X.IdealSheafData),\n      A.IsStable J \u2192\n        (sys.Vis s fun z => Real.log ((link z).idealNorm J)) =\n          {z | Singularity.ControlsAt p A.boundary (ideal s) J (link z).toBethPoint})\n  (localBoxAt : \u2200 (w : A.Link), A.ChartsOverBoxesAt p w \u2192 sys.LocalBoxAt (link.symm w))\n  (sys_1 : Singularity.Patching.PatchingSystem) (link_1 : sys_1.L \u2205 \u2243\u209c A.Link)\n  (ideal_1 : sys_1.M \u2205 \u2192 A.X.IdealSheafData) (isStable_ideal_1 : \u2200 (s : sys_1.M \u2205), A.IsStable (ideal_1 s))\n  (exists_ideal_1 : \u2200 (I : A.X.IdealSheafData), A.IsStable I \u2192 \u2203 s, ideal_1 s = I)\n  (mem_\u03a6_iff_1 :\n    \u2200 (f : sys_1.L \u2205 \u2192 \u211d),\n      f \u2208 sys_1.\u03a6 \u2205 \u2194 \u2203 q J, 0 < q \u2227 A.IsStable J \u2227 f = fun z => \u2191q * Real.log ((link_1 z).idealNorm J))\n  (logFn_eq_1 : \u2200 (s : sys_1.M \u2205) (z : sys_1.L \u2205), sys_1.logFn s z = Real.log ((link_1 z).idealNorm (ideal_1 s)))\n  (vis_eq_1 :\n    \u2200 (s : sys_1.M \u2205) (J : A.X.IdealSheafData),\n      A.IsStable J \u2192\n        (sys_1.Vis s fun z => Real.log ((link_1 z).idealNorm J)) =\n          {z | Singularity.ControlsAt p A.boundary (ideal_1 s) J (link_1 z).toBethPoint})\n  (localBoxAt_1 : \u2200 (w : A.Link), A.ChartsOverBoxesAt p w \u2192 sys_1.LocalBoxAt (link_1.symm w)),\n  ({ sys := sys, link := link, ideal := ideal, isStable_ideal := isStable_ideal, exists_ideal := exists_ideal,\n        mem_\u03a6_iff := mem_\u03a6_iff, logFn_eq := logFn_eq, vis_eq := vis_eq, localBoxAt := localBoxAt } =\n      { sys := sys_1, link := link_1, ideal := ideal_1, isStable_ideal := isStable_ideal_1,\n        exists_ideal := exists_ideal_1, mem_\u03a6_iff := mem_\u03a6_iff_1, logFn_eq := logFn_eq_1, vis_eq := vis_eq_1,\n        localBoxAt := localBoxAt_1 }) =\n    (sys = sys_1 \u2227 link \u224d link_1 \u2227 ideal \u224d ideal_1)"
+  },
+  "Singularity.LinkFrame.FrameSystem.mk.sizeOf_spec": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Statements/FramePatching.lean",
+   "kind": "theorem",
+   "line": 0,
+   "type": "\u2200 {k : Type u} [inst : Field k] {p : \u2115} {A : Singularity.LinkFrame k} [inst_1 : SizeOf k]\n  (sys : Singularity.Patching.PatchingSystem) (link : sys.L \u2205 \u2243\u209c A.Link) (ideal : sys.M \u2205 \u2192 A.X.IdealSheafData)\n  (isStable_ideal : \u2200 (s : sys.M \u2205), A.IsStable (ideal s))\n  (exists_ideal : \u2200 (I : A.X.IdealSheafData), A.IsStable I \u2192 \u2203 s, ideal s = I)\n  (mem_\u03a6_iff :\n    \u2200 (f : sys.L \u2205 \u2192 \u211d), f \u2208 sys.\u03a6 \u2205 \u2194 \u2203 q J, 0 < q \u2227 A.IsStable J \u2227 f = fun z => \u2191q * Real.log ((link z).idealNorm J))\n  (logFn_eq : \u2200 (s : sys.M \u2205) (z : sys.L \u2205), sys.logFn s z = Real.log ((link z).idealNorm (ideal s)))\n  (vis_eq :\n    \u2200 (s : sys.M \u2205) (J : A.X.IdealSheafData),\n      A.IsStable J \u2192\n        (sys.Vis s fun z => Real.log ((link z).idealNorm J)) =\n          {z | Singularity.ControlsAt p A.boundary (ideal s) J (link z).toBethPoint})\n  (localBoxAt : \u2200 (w : A.Link), A.ChartsOverBoxesAt p w \u2192 sys.LocalBoxAt (link.symm w)),\n  sizeOf\n      { sys := sys, link := link, ideal := ideal, isStable_ideal := isStable_ideal, exists_ideal := exists_ideal,\n        mem_\u03a6_iff := mem_\u03a6_iff, logFn_eq := logFn_eq, vis_eq := vis_eq, localBoxAt := localBoxAt } =\n    1 + sizeOf sys + sizeOf link"
+  },
+  "Singularity.LinkFrame.FrameSystem.noConfusionType": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Statements/FramePatching.lean",
+   "kind": "def",
+   "line": 0,
+   "type": "Sort u_1 \u2192\n  {k : Type u} \u2192\n    [inst : Field k] \u2192\n      {p : \u2115} \u2192\n        {A : Singularity.LinkFrame k} \u2192\n          Singularity.LinkFrame.FrameSystem p A \u2192\n            {k' : Type u} \u2192\n              [inst' : Field k'] \u2192\n                {p' : \u2115} \u2192 {A' : Singularity.LinkFrame k'} \u2192 Singularity.LinkFrame.FrameSystem p' A' \u2192 Sort u_1"
+  },
+  "Singularity.LinkFrame.FrameSystem.rationalRank": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Frames/RationalRank.lean",
+   "kind": "theorem",
+   "line": 275,
+   "type": "\u2200 {k : Type u} [inst : Field k] {A : Singularity.LinkFrame k} {p : \u2115} (G : Singularity.LinkFrame.FrameSystem p A)\n  (w : G.sys.L \u2205) (n : \u2115) (\u03c8 : Fin n \u2192 G.sys.PLFun \u2205),\n  (LinearIndependent \u211a fun j => (\u03c8 j).eval w) \u2192 n \u2264 Cardinal.toNat (Algebra.trdeg k \u2191A.X.functionField)"
+  },
+  "Singularity.LinkFrame.FrameSystem.sys": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Statements/FramePatching.lean",
+   "kind": "def",
+   "line": 141,
+   "type": "{k : Type u} \u2192\n  [inst : Field k] \u2192\n    {p : \u2115} \u2192\n      {A : Singularity.LinkFrame k} \u2192 Singularity.LinkFrame.FrameSystem p A \u2192 Singularity.Patching.PatchingSystem"
+  },
+  "Singularity.LinkFrame.FrameSystem.vis_eq": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Statements/FramePatching.lean",
+   "kind": "theorem",
+   "line": 151,
+   "type": "\u2200 {k : Type u} [inst : Field k] {p : \u2115} {A : Singularity.LinkFrame k} (self : Singularity.LinkFrame.FrameSystem p A)\n  (s : self.sys.M \u2205) (J : A.X.IdealSheafData),\n  A.IsStable J \u2192\n    (self.sys.Vis s fun z => Real.log ((self.link z).idealNorm J)) =\n      {z | Singularity.ControlsAt p A.boundary (self.ideal s) J (self.link z).toBethPoint}"
+  },
+  "Singularity.LinkFrame.FrameSystem.vis_smul_eq": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Frames/FramePatching.lean",
+   "kind": "theorem",
+   "line": 96,
+   "type": "\u2200 {k : Type u} [inst : Field k] {A : Singularity.LinkFrame k} {p : \u2115} (G : Singularity.LinkFrame.FrameSystem p A)\n  (s : G.sys.M \u2205) (q : \u211a),\n  0 < q \u2192\n    \u2200 {J : A.X.IdealSheafData},\n      A.IsStable J \u2192\n        (G.sys.Vis s fun z => \u2191q * Real.log ((G.link z).idealNorm J)) =\n          {z | Singularity.ControlsAt p A.boundary (G.ideal s) J (G.link z).toBethPoint}"
+  },
   "Singularity.LinkFrame.HasGlobalR": {
    "axioms": [
     "Classical.choice",
@@ -53324,6 +53753,72 @@
    "kind": "theorem",
    "line": 47,
    "type": "\u2200 {k : Type u} [inst : Field k] {A : Singularity.LinkFrame k} {p : \u2115},\n  Singularity.LinkFrame.HasGlobalR p A \u2192\n    A.IsStable \u22a4 \u2192\n      \u2200 {J : A.X.IdealSheafData},\n        A.IsStable J \u2192 \u2203 I, A.IsStable I \u2227 \u2200 (w : A.Link), Singularity.ControlsAt p A.boundary I J w.toBethPoint"
+  },
+  "Singularity.LinkFrame.HasPropertyRAt": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Statements/PropertyR.lean",
+   "kind": "inductive",
+   "line": 98,
+   "type": "{k : Type u} \u2192 [inst : Field k] \u2192 (A : Singularity.LinkFrame k) \u2192 \u2115 \u2192 A.Link \u2192 Prop"
+  },
+  "Singularity.LinkFrame.HasPropertyRAt.chartNearFibre": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Statements/PropertyR.lean",
+   "kind": "theorem",
+   "line": 104,
+   "type": "\u2200 {k : Type u} [inst : Field k] {A : Singularity.LinkFrame k} {p : \u2115} {w : A.Link},\n  A.HasPropertyRAt p w \u2192\n    \u2200 (J : A.X.IdealSheafData),\n      A.IsStable J \u2192\n        \u2203 I,\n          A.IsStable I \u2227\n            \u2203 N, IsOpen N \u2227 A.levelFibre w \u2286 N \u2227 \u2200 w' \u2208 N, Singularity.ControlsAt p A.boundary I J w'.toBethPoint"
+  },
+  "Singularity.LinkFrame.HasPropertyRAt.chartsOverBoxes": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Statements/PropertyR.lean",
+   "kind": "theorem",
+   "line": 107,
+   "type": "\u2200 {k : Type u} [inst : Field k] {A : Singularity.LinkFrame k} {p : \u2115} {w : A.Link},\n  A.HasPropertyRAt p w \u2192 A.ChartsOverBoxesAt p w"
+  },
+  "Singularity.LinkFrame.HasPropertyRAt.newFlow": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Statements/PropertyR.lean",
+   "kind": "theorem",
+   "line": 108,
+   "type": "\u2200 {k : Type u} [inst : Field k] {A : Singularity.LinkFrame k} {p : \u2115} {w : A.Link},\n  A.HasPropertyRAt p w \u2192\n    0 < A.codim w.centre \u2192\n      \u2203 v \u03b8 \u039b,\n        w.IsEquivalentValuation v \u2227\n          (\u2203 (x : ExpChar (\u2191A.X.functionField) p), Singularity.IsApproximateAdditiveFlow p v \u03b8 \u039b) \u2227\n            A.IsChainExtension w \u03b8 \u039b \u2227 A.orbitTrdeg A.flow w.centre < A.orbitTrdeg (Fin.snoc A.flow \u03b8) w.centre"
+  },
+  "Singularity.LinkFrame.HasPropertyRAtValuative": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Statements/Reduction.lean",
+   "kind": "def",
+   "line": 51,
+   "type": "{k : Type u} \u2192 [inst : Field k] \u2192 \u2115 \u2192 Singularity.LinkFrame k \u2192 Prop"
+  },
+  "Singularity.LinkFrame.IsChainExtension": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Statements/PropertyR.lean",
+   "kind": "def",
+   "line": 70,
+   "type": "{k : Type u} \u2192\n  [inst : Field k] \u2192\n    (A : Singularity.LinkFrame k) \u2192 A.Link \u2192 (\u2191A.X.functionField \u2192+* PowerSeries \u2191A.X.functionField) \u2192 NNReal \u2192 Prop"
   },
   "Singularity.LinkFrame.IsInvariant": {
    "axioms": [
@@ -53369,6 +53864,292 @@
    "line": 147,
    "type": "{k : Type u} \u2192 [inst : Field k] \u2192 Singularity.LinkFrame k \u2192 Type u"
   },
+  "Singularity.LinkFrame.OrbitChoice": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Statements/Codim.lean",
+   "kind": "inductive",
+   "line": 58,
+   "type": "{k : Type u} \u2192 [inst : Field k] \u2192 (A : Singularity.LinkFrame k) \u2192 \u21a5A.X \u2192 Type u"
+  },
+  "Singularity.LinkFrame.OrbitChoice.algebraFrac": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Statements/Codim.lean",
+   "kind": "def",
+   "line": 105,
+   "type": "{k : Type u} \u2192 [inst : Field k] \u2192 {A : Singularity.LinkFrame k} \u2192 (z : \u21a5A.X) \u2192 Algebra k (FractionRing (A.Completion z))"
+  },
+  "Singularity.LinkFrame.OrbitChoice.algebraMap_mem_coeffField": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Statements/Codim.lean",
+   "kind": "theorem",
+   "line": 67,
+   "type": "\u2200 {k : Type u} [inst : Field k] {A : Singularity.LinkFrame k} {z : \u21a5A.X} (self : A.OrbitChoice z) (c : k),\n  (algebraMap (\u2191(A.X.presheaf.stalk z)) (A.Completion z)) ((A.toStalk z) c) \u2208 self.coeffField"
+  },
+  "Singularity.LinkFrame.OrbitChoice.char": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Statements/Codim.lean",
+   "kind": "def",
+   "line": 92,
+   "type": "{k : Type u} \u2192\n  [inst : Field k] \u2192\n    {A : Singularity.LinkFrame k} \u2192 {z : \u21a5A.X} \u2192 (self : A.OrbitChoice z) \u2192 Fin self.charCount \u2192 \u2191(A.X.presheaf.stalk z)"
+  },
+  "Singularity.LinkFrame.OrbitChoice.charCount": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Statements/Codim.lean",
+   "kind": "def",
+   "line": 90,
+   "type": "{k : Type u} \u2192 [inst : Field k] \u2192 {A : Singularity.LinkFrame k} \u2192 {z : \u21a5A.X} \u2192 A.OrbitChoice z \u2192 \u2115"
+  },
+  "Singularity.LinkFrame.OrbitChoice.char_independent": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Statements/Codim.lean",
+   "kind": "theorem",
+   "line": 95,
+   "type": "\u2200 {k : Type u} [inst : Field k] {A : Singularity.LinkFrame k} {z : \u21a5A.X} (self : A.OrbitChoice z)\n  (e : Fin self.charCount \u2192 \u2124) (v : (\u2191(A.X.presheaf.stalk z))\u02e3),\n  (algebraMap \u2191(A.X.presheaf.stalk z) \u2191A.X.functionField) \u2191v =\n      \u220f j, (algebraMap \u2191(A.X.presheaf.stalk z) \u2191A.X.functionField) (self.char j) ^ e j \u2192\n    e = 0"
+  },
+  "Singularity.LinkFrame.OrbitChoice.char_mem_nonZeroDivisors": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Statements/Codim.lean",
+   "kind": "theorem",
+   "line": 93,
+   "type": "\u2200 {k : Type u} [inst : Field k] {A : Singularity.LinkFrame k} {z : \u21a5A.X} (self : A.OrbitChoice z)\n  (j : Fin self.charCount), self.char j \u2208 nonZeroDivisors \u2191(A.X.presheaf.stalk z)"
+  },
+  "Singularity.LinkFrame.OrbitChoice.char_spans": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Statements/Codim.lean",
+   "kind": "theorem",
+   "line": 98,
+   "type": "\u2200 {k : Type u} [inst : Field k] {A : Singularity.LinkFrame k} {z : \u21a5A.X} (self : A.OrbitChoice z),\n  \u2200 g \u2208 nonZeroDivisors \u2191(A.X.presheaf.stalk z),\n    Singularity.stalkIdeal A.boundary z \u2264 (Ideal.span {g}).radical \u2192\n      \u2203 N e v, 0 < N \u2227 g ^ N = \u2191v * \u220f j, self.char j ^ e j"
+  },
+  "Singularity.LinkFrame.OrbitChoice.coeffField": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Statements/Codim.lean",
+   "kind": "def",
+   "line": 66,
+   "type": "{k : Type u} \u2192\n  [inst : Field k] \u2192 {A : Singularity.LinkFrame k} \u2192 {z : \u21a5A.X} \u2192 A.OrbitChoice z \u2192 Subring (A.Completion z)"
+  },
+  "Singularity.LinkFrame.OrbitChoice.ctorIdx": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Statements/Codim.lean",
+   "kind": "def",
+   "line": 0,
+   "type": "{k : Type u} \u2192 {inst : Field k} \u2192 {A : Singularity.LinkFrame k} \u2192 {z : \u21a5A.X} \u2192 A.OrbitChoice z \u2192 \u2115"
+  },
+  "Singularity.LinkFrame.OrbitChoice.existsUnique_mem_coeffField": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Statements/Codim.lean",
+   "kind": "theorem",
+   "line": 69,
+   "type": "\u2200 {k : Type u} [inst : Field k] {A : Singularity.LinkFrame k} {z : \u21a5A.X} (self : A.OrbitChoice z) (x : A.Completion z),\n  \u2203! c,\n    c \u2208 self.coeffField \u2227\n      x - c \u2208\n        Ideal.map (algebraMap (\u2191(A.X.presheaf.stalk z)) (A.Completion z))\n          (IsLocalRing.maximalIdeal \u2191(A.X.presheaf.stalk z))"
+  },
+  "Singularity.LinkFrame.OrbitChoice.generators": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Statements/Codim.lean",
+   "kind": "def",
+   "line": 111,
+   "type": "{k : Type u} \u2192\n  [inst : Field k] \u2192\n    {A : Singularity.LinkFrame k} \u2192\n      {z : \u21a5A.X} \u2192\n        A.OrbitChoice z \u2192\n          {q : \u2115} \u2192\n            (Fin q \u2192 \u2191A.X.functionField \u2192+* PowerSeries \u2191A.X.functionField) \u2192 Set (FractionRing (A.Completion z))"
+  },
+  "Singularity.LinkFrame.OrbitChoice.linearIndependent_orbitWeight": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Statements/Codim.lean",
+   "kind": "theorem",
+   "line": 85,
+   "type": "\u2200 {k : Type u} [inst : Field k] {A : Singularity.LinkFrame k} {z : \u21a5A.X} (self : A.OrbitChoice z),\n  LinearIndependent \u2124 self.orbitWeight"
+  },
+  "Singularity.LinkFrame.OrbitChoice.mem_span_orbitWeight": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Statements/Codim.lean",
+   "kind": "theorem",
+   "line": 86,
+   "type": "\u2200 {k : Type u} [inst : Field k] {A : Singularity.LinkFrame k} {z : \u21a5A.X} (self : A.OrbitChoice z)\n  (v : (\u2191(A.X.presheaf.stalk z))\u02e3) (\u2113 : Fin A.rank \u2192 \u2124),\n  (algebraMap \u2191(A.X.presheaf.stalk z) \u2191A.X.functionField) \u2191v \u2208 A.weight \u2113 \u2192\n    \u2113 \u2208 Submodule.span \u2124 (Set.range self.orbitWeight)"
+  },
+  "Singularity.LinkFrame.OrbitChoice.mk.inj": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Statements/Codim.lean",
+   "kind": "theorem",
+   "line": 0,
+   "type": "\u2200 {k : Type u} {inst : Field k} {A : Singularity.LinkFrame k} {z : \u21a5A.X} {coeffField : Subring (A.Completion z)}\n  {algebraMap_mem_coeffField :\n    \u2200 (c : k), (algebraMap (\u2191(A.X.presheaf.stalk z)) (A.Completion z)) ((A.toStalk z) c) \u2208 coeffField}\n  {existsUnique_mem_coeffField :\n    \u2200 (x : A.Completion z),\n      \u2203! c,\n        c \u2208 coeffField \u2227\n          x - c \u2208\n            Ideal.map (algebraMap (\u2191(A.X.presheaf.stalk z)) (A.Completion z))\n              (IsLocalRing.maximalIdeal \u2191(A.X.presheaf.stalk z))}\n  {toFrac : \u2191A.X.functionField \u2192+* FractionRing (A.Completion z)}\n  {toFrac_comp :\n    toFrac.comp (algebraMap \u2191(A.X.presheaf.stalk z) \u2191A.X.functionField) =\n      (algebraMap (A.Completion z) (FractionRing (A.Completion z))).comp\n        (algebraMap (\u2191(A.X.presheaf.stalk z)) (A.Completion z))}\n  {orbitRank : \u2115} {orbitUnit : Fin orbitRank \u2192 (\u2191(A.X.presheaf.stalk z))\u02e3}\n  {orbitWeight : Fin orbitRank \u2192 Fin A.rank \u2192 \u2124}\n  {orbitUnit_mem_weight :\n    \u2200 (i : Fin orbitRank),\n      (algebraMap \u2191(A.X.presheaf.stalk z) \u2191A.X.functionField) \u2191(orbitUnit i) \u2208 A.weight (orbitWeight i)}\n  {linearIndependent_orbitWeight : LinearIndependent \u2124 orbitWeight}\n  {mem_span_orbitWeight :\n    \u2200 (v : (\u2191(A.X.presheaf.stalk z))\u02e3) (\u2113 : Fin A.rank \u2192 \u2124),\n      (algebraMap \u2191(A.X.presheaf.stalk z) \u2191A.X.functionField) \u2191v \u2208 A.weight \u2113 \u2192\n        \u2113 \u2208 Submodule.span \u2124 (Set.range orbitWeight)}\n  {charCount : \u2115} {char : Fin charCount \u2192 \u2191(A.X.presheaf.stalk z)}\n  {char_mem_nonZeroDivisors : \u2200 (j : Fin charCount), char j \u2208 nonZeroDivisors \u2191(A.X.presheaf.stalk z)}\n  {stalkIdeal_le_char : \u2200 (j : Fin charCount), Singularity.stalkIdeal A.boundary z \u2264 (Ideal.span {char j}).radical}\n  {char_independent :\n    \u2200 (e : Fin charCount \u2192 \u2124) (v : (\u2191(A.X.presheaf.stalk z))\u02e3),\n      (algebraMap \u2191(A.X.presheaf.stalk z) \u2191A.X.functionField) \u2191v =\n          \u220f j, (algebraMap \u2191(A.X.presheaf.stalk z) \u2191A.X.functionField) (char j) ^ e j \u2192\n        e = 0}\n  {char_spans :\n    \u2200 g \u2208 nonZeroDivisors \u2191(A.X.presheaf.stalk z),\n      Singularity.stalkIdeal A.boundary z \u2264 (Ideal.span {g}).radical \u2192 \u2203 N e v, 0 < N \u2227 g ^ N = \u2191v * \u220f j, char j ^ e j}\n  {coeffField_1 : Subring (A.Completion z)}\n  {algebraMap_mem_coeffField_1 :\n    \u2200 (c : k), (algebraMap (\u2191(A.X.presheaf.stalk z)) (A.Completion z)) ((A.toStalk z) c) \u2208 coeffField_1}\n  {existsUnique_mem_coeffField_1 :\n    \u2200 (x : A.Completion z),\n      \u2203! c,\n        c \u2208 coeffField_1 \u2227\n          x - c \u2208\n            Ideal.map (algebraMap (\u2191(A.X.presheaf.stalk z)) (A.Completion z))\n              (IsLocalRing.maximalIdeal \u2191(A.X.presheaf.stalk z))}\n  {toFrac_1 : \u2191A.X.functionField \u2192+* FractionRing (A.Completion z)}\n  {toFrac_comp_1 :\n    toFrac_1.comp (algebraMap \u2191(A.X.presheaf.stalk z) \u2191A.X.functionField) =\n      (algebraMap (A.Completion z) (FractionRing (A.Completion z))).comp\n        (algebraMap (\u2191(A.X.presheaf.stalk z)) (A.Completion z))}\n  {orbitRank_1 : \u2115} {orbitUnit_1 : Fin orbitRank_1 \u2192 (\u2191(A.X.presheaf.stalk z))\u02e3}\n  {orbitWeight_1 : Fin orbitRank_1 \u2192 Fin A.rank \u2192 \u2124}\n  {orbitUnit_mem_weight_1 :\n    \u2200 (i : Fin orbitRank_1),\n      (algebraMap \u2191(A.X.presheaf.stalk z) \u2191A.X.functionField) \u2191(orbitUnit_1 i) \u2208 A.weight (orbitWeight_1 i)}\n  {linearIndependent_orbitWeight_1 : LinearIndependent \u2124 orbitWeight_1}\n  {mem_span_orbitWeight_1 :\n    \u2200 (v : (\u2191(A.X.presheaf.stalk z))\u02e3) (\u2113 : Fin A.rank \u2192 \u2124),\n      (algebraMap \u2191(A.X.presheaf.stalk z) \u2191A.X.functionField) \u2191v \u2208 A.weight \u2113 \u2192\n        \u2113 \u2208 Submodule.span \u2124 (Set.range orbitWeight_1)}\n  {charCount_1 : \u2115} {char_1 : Fin charCount_1 \u2192 \u2191(A.X.presheaf.stalk z)}\n  {char_mem_nonZeroDivisors_1 : \u2200 (j : Fin charCount_1), char_1 j \u2208 nonZeroDivisors \u2191(A.X.presheaf.stalk z)}\n  {stalkIdeal_le_char_1 :\n    \u2200 (j : Fin charCount_1), Singularity.stalkIdeal A.boundary z \u2264 (Ideal.span {char_1 j}).radical}\n  {char_independent_1 :\n    \u2200 (e : Fin charCount_1 \u2192 \u2124) (v : (\u2191(A.X.presheaf.stalk z))\u02e3),\n      (algebraMap \u2191(A.X.presheaf.stalk z) \u2191A.X.functionField) \u2191v =\n          \u220f j, (algebraMap \u2191(A.X.presheaf.stalk z) \u2191A.X.functionField) (char_1 j) ^ e j \u2192\n        e = 0}\n  {char_spans_1 :\n    \u2200 g \u2208 nonZeroDivisors \u2191(A.X.presheaf.stalk z),\n      Singularity.stalkIdeal A.boundary z \u2264 (Ideal.span {g}).radical \u2192\n        \u2203 N e v, 0 < N \u2227 g ^ N = \u2191v * \u220f j, char_1 j ^ e j},\n  { coeffField := coeffField, algebraMap_mem_coeffField := algebraMap_mem_coeffField,\n        existsUnique_mem_coeffField := existsUnique_mem_coeffField, toFrac := toFrac, toFrac_comp := toFrac_comp,\n        orbitRank := orbitRank, orbitUnit := orbitUnit, orbitWeight := orbitWeight,\n        orbitUnit_mem_weight := orbitUnit_mem_weight, linearIndependent_orbitWeight := linearIndependent_orbitWeight,\n        mem_span_orbitWeight := mem_span_orbitWeight, charCount := charCount, char := char,\n        char_mem_nonZeroDivisors := char_mem_nonZeroDivisors, stalkIdeal_le_char := stalkIdeal_le_char,\n        char_independent := char_independent, char_spans := char_spans } =\n      { coeffField := coeffField_1, algebraMap_mem_coeffField := algebraMap_mem_coeffField_1,\n        existsUnique_mem_coeffField := existsUnique_mem_coeffField_1, toFrac := toFrac_1, toFrac_comp := toFrac_comp_1,\n        orbitRank := orbitRank_1, orbitUnit := orbitUnit_1, orbitWeight := orbitWeight_1,\n        orbitUnit_mem_weight := orbitUnit_mem_weight_1,\n        linearIndependent_orbitWeight := linearIndependent_orbitWeight_1,\n        mem_span_orbitWeight := mem_span_orbitWeight_1, charCount := charCount_1, char := char_1,\n        char_mem_nonZeroDivisors := char_mem_nonZeroDivisors_1, stalkIdeal_le_char := stalkIdeal_le_char_1,\n        char_independent := char_independent_1, char_spans := char_spans_1 } \u2192\n    coeffField = coeffField_1 \u2227\n      toFrac = toFrac_1 \u2227\n        orbitRank = orbitRank_1 \u2227\n          orbitUnit \u224d orbitUnit_1 \u2227 orbitWeight \u224d orbitWeight_1 \u2227 charCount = charCount_1 \u2227 char \u224d char_1"
+  },
+  "Singularity.LinkFrame.OrbitChoice.mk.injEq": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Statements/Codim.lean",
+   "kind": "theorem",
+   "line": 0,
+   "type": "\u2200 {k : Type u} [inst : Field k] {A : Singularity.LinkFrame k} {z : \u21a5A.X} (coeffField : Subring (A.Completion z))\n  (algebraMap_mem_coeffField :\n    \u2200 (c : k), (algebraMap (\u2191(A.X.presheaf.stalk z)) (A.Completion z)) ((A.toStalk z) c) \u2208 coeffField)\n  (existsUnique_mem_coeffField :\n    \u2200 (x : A.Completion z),\n      \u2203! c,\n        c \u2208 coeffField \u2227\n          x - c \u2208\n            Ideal.map (algebraMap (\u2191(A.X.presheaf.stalk z)) (A.Completion z))\n              (IsLocalRing.maximalIdeal \u2191(A.X.presheaf.stalk z)))\n  (toFrac : \u2191A.X.functionField \u2192+* FractionRing (A.Completion z))\n  (toFrac_comp :\n    toFrac.comp (algebraMap \u2191(A.X.presheaf.stalk z) \u2191A.X.functionField) =\n      (algebraMap (A.Completion z) (FractionRing (A.Completion z))).comp\n        (algebraMap (\u2191(A.X.presheaf.stalk z)) (A.Completion z)))\n  (orbitRank : \u2115) (orbitUnit : Fin orbitRank \u2192 (\u2191(A.X.presheaf.stalk z))\u02e3)\n  (orbitWeight : Fin orbitRank \u2192 Fin A.rank \u2192 \u2124)\n  (orbitUnit_mem_weight :\n    \u2200 (i : Fin orbitRank),\n      (algebraMap \u2191(A.X.presheaf.stalk z) \u2191A.X.functionField) \u2191(orbitUnit i) \u2208 A.weight (orbitWeight i))\n  (linearIndependent_orbitWeight : LinearIndependent \u2124 orbitWeight)\n  (mem_span_orbitWeight :\n    \u2200 (v : (\u2191(A.X.presheaf.stalk z))\u02e3) (\u2113 : Fin A.rank \u2192 \u2124),\n      (algebraMap \u2191(A.X.presheaf.stalk z) \u2191A.X.functionField) \u2191v \u2208 A.weight \u2113 \u2192\n        \u2113 \u2208 Submodule.span \u2124 (Set.range orbitWeight))\n  (charCount : \u2115) (char : Fin charCount \u2192 \u2191(A.X.presheaf.stalk z))\n  (char_mem_nonZeroDivisors : \u2200 (j : Fin charCount), char j \u2208 nonZeroDivisors \u2191(A.X.presheaf.stalk z))\n  (stalkIdeal_le_char : \u2200 (j : Fin charCount), Singularity.stalkIdeal A.boundary z \u2264 (Ideal.span {char j}).radical)\n  (char_independent :\n    \u2200 (e : Fin charCount \u2192 \u2124) (v : (\u2191(A.X.presheaf.stalk z))\u02e3),\n      (algebraMap \u2191(A.X.presheaf.stalk z) \u2191A.X.functionField) \u2191v =\n          \u220f j, (algebraMap \u2191(A.X.presheaf.stalk z) \u2191A.X.functionField) (char j) ^ e j \u2192\n        e = 0)\n  (char_spans :\n    \u2200 g \u2208 nonZeroDivisors \u2191(A.X.presheaf.stalk z),\n      Singularity.stalkIdeal A.boundary z \u2264 (Ideal.span {g}).radical \u2192 \u2203 N e v, 0 < N \u2227 g ^ N = \u2191v * \u220f j, char j ^ e j)\n  (coeffField_1 : Subring (A.Completion z))\n  (algebraMap_mem_coeffField_1 :\n    \u2200 (c : k), (algebraMap (\u2191(A.X.presheaf.stalk z)) (A.Completion z)) ((A.toStalk z) c) \u2208 coeffField_1)\n  (existsUnique_mem_coeffField_1 :\n    \u2200 (x : A.Completion z),\n      \u2203! c,\n        c \u2208 coeffField_1 \u2227\n          x - c \u2208\n            Ideal.map (algebraMap (\u2191(A.X.presheaf.stalk z)) (A.Completion z))\n              (IsLocalRing.maximalIdeal \u2191(A.X.presheaf.stalk z)))\n  (toFrac_1 : \u2191A.X.functionField \u2192+* FractionRing (A.Completion z))\n  (toFrac_comp_1 :\n    toFrac_1.comp (algebraMap \u2191(A.X.presheaf.stalk z) \u2191A.X.functionField) =\n      (algebraMap (A.Completion z) (FractionRing (A.Completion z))).comp\n        (algebraMap (\u2191(A.X.presheaf.stalk z)) (A.Completion z)))\n  (orbitRank_1 : \u2115) (orbitUnit_1 : Fin orbitRank_1 \u2192 (\u2191(A.X.presheaf.stalk z))\u02e3)\n  (orbitWeight_1 : Fin orbitRank_1 \u2192 Fin A.rank \u2192 \u2124)\n  (orbitUnit_mem_weight_1 :\n    \u2200 (i : Fin orbitRank_1),\n      (algebraMap \u2191(A.X.presheaf.stalk z) \u2191A.X.functionField) \u2191(orbitUnit_1 i) \u2208 A.weight (orbitWeight_1 i))\n  (linearIndependent_orbitWeight_1 : LinearIndependent \u2124 orbitWeight_1)\n  (mem_span_orbitWeight_1 :\n    \u2200 (v : (\u2191(A.X.presheaf.stalk z))\u02e3) (\u2113 : Fin A.rank \u2192 \u2124),\n      (algebraMap \u2191(A.X.presheaf.stalk z) \u2191A.X.functionField) \u2191v \u2208 A.weight \u2113 \u2192\n        \u2113 \u2208 Submodule.span \u2124 (Set.range orbitWeight_1))\n  (charCount_1 : \u2115) (char_1 : Fin charCount_1 \u2192 \u2191(A.X.presheaf.stalk z))\n  (char_mem_nonZeroDivisors_1 : \u2200 (j : Fin charCount_1), char_1 j \u2208 nonZeroDivisors \u2191(A.X.presheaf.stalk z))\n  (stalkIdeal_le_char_1 :\n    \u2200 (j : Fin charCount_1), Singularity.stalkIdeal A.boundary z \u2264 (Ideal.span {char_1 j}).radical)\n  (char_independent_1 :\n    \u2200 (e : Fin charCount_1 \u2192 \u2124) (v : (\u2191(A.X.presheaf.stalk z))\u02e3),\n      (algebraMap \u2191(A.X.presheaf.stalk z) \u2191A.X.functionField) \u2191v =\n          \u220f j, (algebraMap \u2191(A.X.presheaf.stalk z) \u2191A.X.functionField) (char_1 j) ^ e j \u2192\n        e = 0)\n  (char_spans_1 :\n    \u2200 g \u2208 nonZeroDivisors \u2191(A.X.presheaf.stalk z),\n      Singularity.stalkIdeal A.boundary z \u2264 (Ideal.span {g}).radical \u2192\n        \u2203 N e v, 0 < N \u2227 g ^ N = \u2191v * \u220f j, char_1 j ^ e j),\n  ({ coeffField := coeffField, algebraMap_mem_coeffField := algebraMap_mem_coeffField,\n        existsUnique_mem_coeffField := existsUnique_mem_coeffField, toFrac := toFrac, toFrac_comp := toFrac_comp,\n        orbitRank := orbitRank, orbitUnit := orbitUnit, orbitWeight := orbitWeight,\n        orbitUnit_mem_weight := orbitUnit_mem_weight, linearIndependent_orbitWeight := linearIndependent_orbitWeight,\n        mem_span_orbitWeight := mem_span_orbitWeight, charCount := charCount, char := char,\n        char_mem_nonZeroDivisors := char_mem_nonZeroDivisors, stalkIdeal_le_char := stalkIdeal_le_char,\n        char_independent := char_independent, char_spans := char_spans } =\n      { coeffField := coeffField_1, algebraMap_mem_coeffField := algebraMap_mem_coeffField_1,\n        existsUnique_mem_coeffField := existsUnique_mem_coeffField_1, toFrac := toFrac_1, toFrac_comp := toFrac_comp_1,\n        orbitRank := orbitRank_1, orbitUnit := orbitUnit_1, orbitWeight := orbitWeight_1,\n        orbitUnit_mem_weight := orbitUnit_mem_weight_1,\n        linearIndependent_orbitWeight := linearIndependent_orbitWeight_1,\n        mem_span_orbitWeight := mem_span_orbitWeight_1, charCount := charCount_1, char := char_1,\n        char_mem_nonZeroDivisors := char_mem_nonZeroDivisors_1, stalkIdeal_le_char := stalkIdeal_le_char_1,\n        char_independent := char_independent_1, char_spans := char_spans_1 }) =\n    (coeffField = coeffField_1 \u2227\n      toFrac = toFrac_1 \u2227\n        orbitRank = orbitRank_1 \u2227\n          orbitUnit \u224d orbitUnit_1 \u2227 orbitWeight \u224d orbitWeight_1 \u2227 charCount = charCount_1 \u2227 char \u224d char_1)"
+  },
+  "Singularity.LinkFrame.OrbitChoice.mk.sizeOf_spec": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Statements/Codim.lean",
+   "kind": "theorem",
+   "line": 0,
+   "type": "\u2200 {k : Type u} [inst : Field k] {A : Singularity.LinkFrame k} {z : \u21a5A.X} [inst_1 : SizeOf k]\n  (coeffField : Subring (A.Completion z))\n  (algebraMap_mem_coeffField :\n    \u2200 (c : k), (algebraMap (\u2191(A.X.presheaf.stalk z)) (A.Completion z)) ((A.toStalk z) c) \u2208 coeffField)\n  (existsUnique_mem_coeffField :\n    \u2200 (x : A.Completion z),\n      \u2203! c,\n        c \u2208 coeffField \u2227\n          x - c \u2208\n            Ideal.map (algebraMap (\u2191(A.X.presheaf.stalk z)) (A.Completion z))\n              (IsLocalRing.maximalIdeal \u2191(A.X.presheaf.stalk z)))\n  (toFrac : \u2191A.X.functionField \u2192+* FractionRing (A.Completion z))\n  (toFrac_comp :\n    toFrac.comp (algebraMap \u2191(A.X.presheaf.stalk z) \u2191A.X.functionField) =\n      (algebraMap (A.Completion z) (FractionRing (A.Completion z))).comp\n        (algebraMap (\u2191(A.X.presheaf.stalk z)) (A.Completion z)))\n  (orbitRank : \u2115) (orbitUnit : Fin orbitRank \u2192 (\u2191(A.X.presheaf.stalk z))\u02e3)\n  (orbitWeight : Fin orbitRank \u2192 Fin A.rank \u2192 \u2124)\n  (orbitUnit_mem_weight :\n    \u2200 (i : Fin orbitRank),\n      (algebraMap \u2191(A.X.presheaf.stalk z) \u2191A.X.functionField) \u2191(orbitUnit i) \u2208 A.weight (orbitWeight i))\n  (linearIndependent_orbitWeight : LinearIndependent \u2124 orbitWeight)\n  (mem_span_orbitWeight :\n    \u2200 (v : (\u2191(A.X.presheaf.stalk z))\u02e3) (\u2113 : Fin A.rank \u2192 \u2124),\n      (algebraMap \u2191(A.X.presheaf.stalk z) \u2191A.X.functionField) \u2191v \u2208 A.weight \u2113 \u2192\n        \u2113 \u2208 Submodule.span \u2124 (Set.range orbitWeight))\n  (charCount : \u2115) (char : Fin charCount \u2192 \u2191(A.X.presheaf.stalk z))\n  (char_mem_nonZeroDivisors : \u2200 (j : Fin charCount), char j \u2208 nonZeroDivisors \u2191(A.X.presheaf.stalk z))\n  (stalkIdeal_le_char : \u2200 (j : Fin charCount), Singularity.stalkIdeal A.boundary z \u2264 (Ideal.span {char j}).radical)\n  (char_independent :\n    \u2200 (e : Fin charCount \u2192 \u2124) (v : (\u2191(A.X.presheaf.stalk z))\u02e3),\n      (algebraMap \u2191(A.X.presheaf.stalk z) \u2191A.X.functionField) \u2191v =\n          \u220f j, (algebraMap \u2191(A.X.presheaf.stalk z) \u2191A.X.functionField) (char j) ^ e j \u2192\n        e = 0)\n  (char_spans :\n    \u2200 g \u2208 nonZeroDivisors \u2191(A.X.presheaf.stalk z),\n      Singularity.stalkIdeal A.boundary z \u2264 (Ideal.span {g}).radical \u2192 \u2203 N e v, 0 < N \u2227 g ^ N = \u2191v * \u220f j, char j ^ e j),\n  sizeOf\n      { coeffField := coeffField, algebraMap_mem_coeffField := algebraMap_mem_coeffField,\n        existsUnique_mem_coeffField := existsUnique_mem_coeffField, toFrac := toFrac, toFrac_comp := toFrac_comp,\n        orbitRank := orbitRank, orbitUnit := orbitUnit, orbitWeight := orbitWeight,\n        orbitUnit_mem_weight := orbitUnit_mem_weight, linearIndependent_orbitWeight := linearIndependent_orbitWeight,\n        mem_span_orbitWeight := mem_span_orbitWeight, charCount := charCount, char := char,\n        char_mem_nonZeroDivisors := char_mem_nonZeroDivisors, stalkIdeal_le_char := stalkIdeal_le_char,\n        char_independent := char_independent, char_spans := char_spans } =\n    1 + sizeOf coeffField + sizeOf toFrac + sizeOf toFrac_comp + sizeOf orbitRank + sizeOf charCount"
+  },
+  "Singularity.LinkFrame.OrbitChoice.noConfusionType": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Statements/Codim.lean",
+   "kind": "def",
+   "line": 0,
+   "type": "Sort u_1 \u2192\n  {k : Type u} \u2192\n    [inst : Field k] \u2192\n      {A : Singularity.LinkFrame k} \u2192\n        {z : \u21a5A.X} \u2192\n          A.OrbitChoice z \u2192\n            {k' : Type u} \u2192\n              [inst' : Field k'] \u2192 {A' : Singularity.LinkFrame k'} \u2192 {z' : \u21a5A'.X} \u2192 A'.OrbitChoice z' \u2192 Sort u_1"
+  },
+  "Singularity.LinkFrame.OrbitChoice.orbitRank": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Statements/Codim.lean",
+   "kind": "def",
+   "line": 78,
+   "type": "{k : Type u} \u2192 [inst : Field k] \u2192 {A : Singularity.LinkFrame k} \u2192 {z : \u21a5A.X} \u2192 A.OrbitChoice z \u2192 \u2115"
+  },
+  "Singularity.LinkFrame.OrbitChoice.orbitUnit": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Statements/Codim.lean",
+   "kind": "def",
+   "line": 80,
+   "type": "{k : Type u} \u2192\n  [inst : Field k] \u2192\n    {A : Singularity.LinkFrame k} \u2192\n      {z : \u21a5A.X} \u2192 (self : A.OrbitChoice z) \u2192 Fin self.orbitRank \u2192 (\u2191(A.X.presheaf.stalk z))\u02e3"
+  },
+  "Singularity.LinkFrame.OrbitChoice.orbitUnit_mem_weight": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Statements/Codim.lean",
+   "kind": "theorem",
+   "line": 83,
+   "type": "\u2200 {k : Type u} [inst : Field k] {A : Singularity.LinkFrame k} {z : \u21a5A.X} (self : A.OrbitChoice z)\n  (i : Fin self.orbitRank),\n  (algebraMap \u2191(A.X.presheaf.stalk z) \u2191A.X.functionField) \u2191(self.orbitUnit i) \u2208 A.weight (self.orbitWeight i)"
+  },
+  "Singularity.LinkFrame.OrbitChoice.orbitWeight": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Statements/Codim.lean",
+   "kind": "def",
+   "line": 82,
+   "type": "{k : Type u} \u2192\n  [inst : Field k] \u2192\n    {A : Singularity.LinkFrame k} \u2192 {z : \u21a5A.X} \u2192 (self : A.OrbitChoice z) \u2192 Fin self.orbitRank \u2192 Fin A.rank \u2192 \u2124"
+  },
+  "Singularity.LinkFrame.OrbitChoice.stalkIdeal_le_char": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Statements/Codim.lean",
+   "kind": "theorem",
+   "line": 94,
+   "type": "\u2200 {k : Type u} [inst : Field k] {A : Singularity.LinkFrame k} {z : \u21a5A.X} (self : A.OrbitChoice z)\n  (j : Fin self.charCount), Singularity.stalkIdeal A.boundary z \u2264 (Ideal.span {self.char j}).radical"
+  },
+  "Singularity.LinkFrame.OrbitChoice.toFrac": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Statements/Codim.lean",
+   "kind": "def",
+   "line": 73,
+   "type": "{k : Type u} \u2192\n  [inst : Field k] \u2192\n    {A : Singularity.LinkFrame k} \u2192 {z : \u21a5A.X} \u2192 A.OrbitChoice z \u2192 \u2191A.X.functionField \u2192+* FractionRing (A.Completion z)"
+  },
+  "Singularity.LinkFrame.OrbitChoice.toFrac_comp": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Statements/Codim.lean",
+   "kind": "theorem",
+   "line": 74,
+   "type": "\u2200 {k : Type u} [inst : Field k] {A : Singularity.LinkFrame k} {z : \u21a5A.X} (self : A.OrbitChoice z),\n  self.toFrac.comp (algebraMap \u2191(A.X.presheaf.stalk z) \u2191A.X.functionField) =\n    (algebraMap (A.Completion z) (FractionRing (A.Completion z))).comp\n      (algebraMap (\u2191(A.X.presheaf.stalk z)) (A.Completion z))"
+  },
+  "Singularity.LinkFrame.OrbitChoice.trdeg": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Statements/Codim.lean",
+   "kind": "def",
+   "line": 122,
+   "type": "{k : Type u} \u2192\n  [inst : Field k] \u2192\n    {A : Singularity.LinkFrame k} \u2192\n      {z : \u21a5A.X} \u2192 A.OrbitChoice z \u2192 {q : \u2115} \u2192 (Fin q \u2192 \u2191A.X.functionField \u2192+* PowerSeries \u2191A.X.functionField) \u2192 \u2115"
+  },
   "Singularity.LinkFrame.StableChartRel": {
    "axioms": [
     "Classical.choice",
@@ -53390,6 +54171,28 @@
    "kind": "def",
    "line": 79,
    "type": "{k : Type u} \u2192 [inst : Field k] \u2192 Singularity.LinkFrame k \u2192 AlgebraicGeometry.Scheme"
+  },
+  "Singularity.LinkFrame.algebraFunctionField": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Statements/Codim.lean",
+   "kind": "def",
+   "line": 135,
+   "type": "{k : Type u} \u2192 [inst : Field k] \u2192 (A : Singularity.LinkFrame k) \u2192 Algebra k \u2191A.X.functionField"
+  },
+  "Singularity.LinkFrame.algebraMap_comp_toStalk": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Frames/RationalRank.lean",
+   "kind": "theorem",
+   "line": 173,
+   "type": "\u2200 {k : Type u} [inst : Field k] (A : Singularity.LinkFrame k) (z : \u21a5A.X),\n  (algebraMap \u2191(A.X.presheaf.stalk z) \u2191A.X.functionField).comp (A.toStalk z) = Singularity.toFunctionField A.toBase"
   },
   "Singularity.LinkFrame.base_mem_weight": {
    "axioms": [
@@ -53435,6 +54238,17 @@
    "line": 87,
    "type": "\u2200 {k : Type u} [inst : Field k] (self : Singularity.LinkFrame k) (x : \u21a5self.X),\n  \u2203 a \u2208 nonZeroDivisors \u2191(self.X.presheaf.stalk x), Singularity.stalkIdeal self.boundary x = Ideal.span {a}"
   },
+  "Singularity.LinkFrame.card_le_trdeg": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Frames/RationalRank.lean",
+   "kind": "theorem",
+   "line": 229,
+   "type": "\u2200 {k : Type u} [inst : Field k] (A : Singularity.LinkFrame k) (w : A.Link) {s : Finset \u211d},\n  (\u2200 x \u2208 s, \u2203 g, 0 < w.seminorm g \u2227 Real.log (w.seminorm g) = x) \u2192\n    LinearIndepOn \u211a id \u2191s \u2192 s.card \u2264 Cardinal.toNat (Algebra.trdeg k \u2191A.X.functionField)"
+  },
   "Singularity.LinkFrame.chainLength": {
    "axioms": [
     "Classical.choice",
@@ -53445,6 +54259,28 @@
    "kind": "def",
    "line": 106,
    "type": "{k : Type u} \u2192 [inst : Field k] \u2192 Singularity.LinkFrame k \u2192 \u2115"
+  },
+  "Singularity.LinkFrame.closureClass": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Statements/Reduction.lean",
+   "kind": "def",
+   "line": 59,
+   "type": "{k : Type u} \u2192 [inst : Field k] \u2192 Singularity.LinkFrame k \u2192 Set (Singularity.LinkFrame k)"
+  },
+  "Singularity.LinkFrame.codim": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Statements/Codim.lean",
+   "kind": "def",
+   "line": 139,
+   "type": "{k : Type u} \u2192 [inst : Field k] \u2192 (A : Singularity.LinkFrame k) \u2192 \u21a5A.X \u2192 \u2124"
   },
   "Singularity.LinkFrame.constantCoeff_flow": {
    "axioms": [
@@ -53511,6 +54347,17 @@
    "kind": "theorem",
    "line": 101,
    "type": "\u2200 {k : Type u} [inst : Field k] (self : Singularity.LinkFrame k) (x : \u21a5self.X),\n  Singularity.IsGradedBy self.weight\n    (Singularity.sectionsToFunctionField (\u2191(self.stableOpen x)) x \u22ef).range.toAddSubgroup"
+  },
+  "Singularity.LinkFrame.idealNorm_pos": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Frames/FramePatching.lean",
+   "kind": "theorem",
+   "line": 69,
+   "type": "\u2200 {k : Type u} [inst : Field k] {A : Singularity.LinkFrame k} {J : A.X.IdealSheafData},\n  A.IsStable J \u2192 \u2200 (w : A.Link), 0 < w.idealNorm J"
   },
   "Singularity.LinkFrame.independent": {
    "axioms": [
@@ -53611,6 +54458,17 @@
    "line": 162,
    "type": "{k : Type u} \u2192 [inst : Field k] \u2192 (A : Singularity.LinkFrame k) \u2192 A.Link \u2192 Set A.Link"
   },
+  "Singularity.LinkFrame.m": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Statements/Codim.lean",
+   "kind": "def",
+   "line": 144,
+   "type": "{k : Type u} \u2192 [inst : Field k] \u2192 Singularity.LinkFrame k \u2192 \u2115"
+  },
   "Singularity.LinkFrame.mem_stableOpen": {
    "axioms": [
     "Classical.choice",
@@ -53655,6 +54513,39 @@
    "line": 0,
    "type": "\u2200 {k : Type u} [inst : Field k] [inst_1 : SizeOf k] (X : AlgebraicGeometry.Scheme)\n  (toBase : X \u27f6 AlgebraicGeometry.Spec \u21a7k) [isVariety : Singularity.IsVariety X toBase]\n  [isIntegral : AlgebraicGeometry.IsIntegral X]\n  (isIntegrallyClosed : \u2200 (x : \u21a5X), IsIntegrallyClosed \u2191(X.presheaf.stalk x)) (boundary : X.IdealSheafData)\n  (boundary_invertible :\n    \u2200 (x : \u21a5X), \u2203 a \u2208 nonZeroDivisors \u2191(X.presheaf.stalk x), Singularity.stalkIdeal boundary x = Ideal.span {a})\n  (regular_off_boundary : (\u2191boundary.support)\u1d9c \u2286 Singularity.regularLocus X) (rank : \u2115)\n  (weight : (Fin rank \u2192 \u2124) \u2192 AddSubgroup \u2191X.functionField)\n  (mul_mem_weight :\n    \u2200 (\u2113 m : Fin rank \u2192 \u2124) (a b : \u2191X.functionField), a \u2208 weight \u2113 \u2192 b \u2208 weight m \u2192 a * b \u2208 weight (\u2113 + m))\n  (inv_mem_weight : \u2200 (\u2113 : Fin rank \u2192 \u2124), \u2200 a \u2208 weight \u2113, a\u207b\u00b9 \u2208 weight (-\u2113))\n  (base_mem_weight : \u2200 (c : k), (Singularity.toFunctionField toBase) c \u2208 weight 0) (independent : iSupIndep weight)\n  (stableOpen : \u21a5X \u2192 \u2191X.affineOpens) (mem_stableOpen : \u2200 (x : \u21a5X), x \u2208 \u2191(stableOpen x))\n  (graded :\n    \u2200 (x : \u21a5X),\n      Singularity.IsGradedBy weight (Singularity.sectionsToFunctionField (\u2191(stableOpen x)) x \u22ef).range.toAddSubgroup)\n  (boundary_graded :\n    \u2200 (x : \u21a5X),\n      Singularity.IsGradedBy weight\n        (AddSubgroup.map (Singularity.sectionsToFunctionField (\u2191(stableOpen x)) x \u22ef).toAddMonoidHom\n          (Submodule.toAddSubgroup (boundary.ideal (stableOpen x)))))\n  (chainLength : \u2115) (flow : Fin chainLength \u2192 \u2191X.functionField \u2192+* PowerSeries \u2191X.functionField)\n  (radius : Fin chainLength \u2192 \u211d) (radius_pos : \u2200 (i : Fin chainLength), 0 < radius i)\n  (constantCoeff_flow : \u2200 (i : Fin chainLength) (g : \u2191X.functionField), PowerSeries.constantCoeff ((flow i) g) = g)\n  (flow_weight :\n    \u2200 (i : Fin chainLength),\n      \u2203 \u03c7,\n        \u2200 (\u2113 : Fin rank \u2192 \u2124) (g : \u2191X.functionField) (m : \u2115),\n          g \u2208 weight \u2113 \u2192 (PowerSeries.coeff m) ((flow i) g) \u2208 weight (\u2113 + \u2191m \u2022 \u03c7))\n  (flow_boundary :\n    \u2200 (i : Fin chainLength) (w : Singularity.LinkPoint X boundary),\n      \u2200 g \u2208 Singularity.stalkIdeal boundary w.centre,\n        \u2200 (m : \u2115),\n          0 < m \u2192\n            w.NormLE ((PowerSeries.coeff m) ((flow i) ((algebraMap \u2191(X.presheaf.stalk w.centre) \u2191X.functionField) g)))\n              (w.idealNorm boundary / radius i ^ m)),\n  sizeOf\n      { X := X, toBase := toBase, isVariety := isVariety, isIntegral := isIntegral,\n        isIntegrallyClosed := isIntegrallyClosed, boundary := boundary, boundary_invertible := boundary_invertible,\n        regular_off_boundary := regular_off_boundary, rank := rank, weight := weight, mul_mem_weight := mul_mem_weight,\n        inv_mem_weight := inv_mem_weight, base_mem_weight := base_mem_weight, independent := independent,\n        stableOpen := stableOpen, mem_stableOpen := mem_stableOpen, graded := graded,\n        boundary_graded := boundary_graded, chainLength := chainLength, flow := flow, radius := radius,\n        radius_pos := radius_pos, constantCoeff_flow := constantCoeff_flow, flow_weight := flow_weight,\n        flow_boundary := flow_boundary } =\n    1 + sizeOf X + sizeOf toBase + sizeOf isVariety + sizeOf isIntegral + sizeOf boundary + sizeOf rank +\n      sizeOf chainLength"
   },
+  "Singularity.LinkFrame.mu": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Statements/Codim.lean",
+   "kind": "def",
+   "line": 148,
+   "type": "{k : Type u} \u2192 [inst : Field k] \u2192 Singularity.LinkFrame k \u2192 Lex (\u2115 \u00d7 Lex (\u2115 \u00d7 \u2115))"
+  },
+  "Singularity.LinkFrame.mu_lt_of_mem_closureClass": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Frames/Reduction.lean",
+   "kind": "theorem",
+   "line": 43,
+   "type": "\u2200 {k : Type u} [inst : Field k] {A B : Singularity.LinkFrame k}, B \u2208 A.closureClass \u2192 B.mu < A.mu"
+  },
+  "Singularity.LinkFrame.mu_lt_of_mem_roundClass": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Frames/Reduction.lean",
+   "kind": "theorem",
+   "line": 37,
+   "type": "\u2200 {k : Type u} [inst : Field k] {A B : Singularity.LinkFrame k}, B \u2208 A.roundClass \u2192 B.mu < A.mu"
+  },
   "Singularity.LinkFrame.mul_mem_weight": {
    "axioms": [
     "Classical.choice",
@@ -53687,6 +54578,17 @@
    "kind": "def",
    "line": 0,
    "type": "Sort u_1 \u2192\n  {k : Type u} \u2192\n    [inst : Field k] \u2192\n      Singularity.LinkFrame k \u2192 {k' : Type u} \u2192 [inst' : Field k'] \u2192 Singularity.LinkFrame k' \u2192 Sort u_1"
+  },
+  "Singularity.LinkFrame.orbitTrdeg": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Statements/Codim.lean",
+   "kind": "def",
+   "line": 130,
+   "type": "{k : Type u} \u2192\n  [inst : Field k] \u2192\n    (A : Singularity.LinkFrame k) \u2192 {q : \u2115} \u2192 (Fin q \u2192 \u2191A.X.functionField \u2192+* PowerSeries \u2191A.X.functionField) \u2192 \u21a5A.X \u2192 \u2115"
   },
   "Singularity.LinkFrame.radius": {
    "axioms": [
@@ -53732,6 +54634,17 @@
    "line": 89,
    "type": "\u2200 {k : Type u} [inst : Field k] (self : Singularity.LinkFrame k),\n  (\u2191self.boundary.support)\u1d9c \u2286 Singularity.regularLocus self.X"
   },
+  "Singularity.LinkFrame.roundClass": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Statements/Reduction.lean",
+   "kind": "def",
+   "line": 55,
+   "type": "{k : Type u} \u2192 [inst : Field k] \u2192 Singularity.LinkFrame k \u2192 Set (Singularity.LinkFrame k)"
+  },
   "Singularity.LinkFrame.stableOpen": {
    "axioms": [
     "Classical.choice",
@@ -53743,6 +54656,17 @@
    "line": 99,
    "type": "{k : Type u} \u2192 [inst : Field k] \u2192 (self : Singularity.LinkFrame k) \u2192 \u21a5self.X \u2192 \u2191self.X.affineOpens"
   },
+  "Singularity.LinkFrame.stalkIdeal_boundary_le_radical": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Frames/FramePatching.lean",
+   "kind": "theorem",
+   "line": 56,
+   "type": "\u2200 {k : Type u} [inst : Field k] {A : Singularity.LinkFrame k} {J : A.X.IdealSheafData},\n  A.IsStable J \u2192 \u2200 (z : \u21a5A.X), Singularity.stalkIdeal A.boundary z \u2264 (Singularity.stalkIdeal J z).radical"
+  },
   "Singularity.LinkFrame.toBase": {
    "axioms": [
     "Classical.choice",
@@ -53753,6 +54677,28 @@
    "kind": "def",
    "line": 81,
    "type": "{k : Type u} \u2192 [inst : Field k] \u2192 (self : Singularity.LinkFrame k) \u2192 self.X \u27f6 AlgebraicGeometry.Spec \u21a7k"
+  },
+  "Singularity.LinkFrame.toStalk": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Statements/Codim.lean",
+   "kind": "def",
+   "line": 50,
+   "type": "{k : Type u} \u2192 [inst : Field k] \u2192 (A : Singularity.LinkFrame k) \u2192 (z : \u21a5A.X) \u2192 k \u2192+* \u2191(A.X.presheaf.stalk z)"
+  },
+  "Singularity.LinkFrame.trdeg_lt_aleph0": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Frames/RationalRank.lean",
+   "kind": "theorem",
+   "line": 185,
+   "type": "\u2200 {k : Type u} [inst : Field k] (A : Singularity.LinkFrame k), Algebra.trdeg k \u2191A.X.functionField < Cardinal.aleph0"
   },
   "Singularity.LinkFrame.weight": {
    "axioms": [
@@ -53820,6 +54766,17 @@
    "line": 50,
    "type": "\u2200 {p n : \u2115} [inst : Fact (Nat.Prime p)], Singularity.LinkInputsFFinite p n \u2192 Singularity.LinkInputsPerfect p n"
   },
+  "Singularity.LinkInputsGiveGlobalRFFiniteInDim": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Statements/LinkPatching.lean",
+   "kind": "def",
+   "line": 36,
+   "type": "(p : \u2115) \u2192 \u2115 \u2192 [Fact (Nat.Prime p)] \u2192 Prop"
+  },
   "Singularity.LinkInputsPerfect": {
    "axioms": [
     "Classical.choice",
@@ -53863,6 +54820,17 @@
    "kind": "theorem",
    "line": 44,
    "type": "\u2200 {p n : \u2115} [inst : Fact (Nat.Prime p)],\n  Singularity.LinkInputsPerfect p n \u2192 Singularity.RankOneMonomializationPerfectInDim p n"
+  },
+  "Singularity.LinkPatchingInDim": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Statements/LinkPatching.lean",
+   "kind": "def",
+   "line": 32,
+   "type": "(p : \u2115) \u2192 \u2115 \u2192 [Fact (Nat.Prime p)] \u2192 Prop"
   },
   "Singularity.LinkPoint": {
    "axioms": [
@@ -55425,6 +56393,390 @@
    "kind": "theorem",
    "line": 126,
    "type": "\u2200 {K : Type u_1} {\u0393\u2080 : Type u_2} {V : Type u_3} {\u03b9 : Type u_4} [inst : Field K]\n  [inst_1 : LinearOrderedCommGroupWithZero \u0393\u2080] [inst_2 : AddCommGroup V] [inst_3 : Module K V] {v : Valuation K \u0393\u2080}\n  {N : V \u2192 \u0393\u2080},\n  Singularity.ValuedNorm v N \u2192\n    \u2200 {x : \u03b9 \u2192 V}, Singularity.NormOrthogonal v N x \u2192 \u2200 (a : \u03b9 \u2192 K), Singularity.NormOrthogonal v N fun i => a i \u2022 x i"
+  },
+  "Singularity.OneBlowup.IsPrincipalRegular": {
+   "axioms": [
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Frames/Twist.lean",
+   "kind": "def",
+   "line": 34,
+   "type": "{R : Type u_1} \u2192 [inst : CommRing R] \u2192 Ideal R \u2192 Prop"
+  },
+  "Singularity.OneBlowup.IsPrincipalRegular.mul": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Frames/Twist.lean",
+   "kind": "theorem",
+   "line": 38,
+   "type": "\u2200 {R : Type u_1} [inst : CommRing R] {I J : Ideal R},\n  Singularity.OneBlowup.IsPrincipalRegular I \u2192\n    Singularity.OneBlowup.IsPrincipalRegular J \u2192 Singularity.OneBlowup.IsPrincipalRegular (I * J)"
+  },
+  "Singularity.OneBlowup.IsPrincipalRegular.of_mul_left": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Frames/Twist.lean",
+   "kind": "theorem",
+   "line": 45,
+   "type": "\u2200 {R : Type u_1} [inst : CommRing R] [IsLocalRing R] {I J : Ideal R},\n  Singularity.OneBlowup.IsPrincipalRegular (I * J) \u2192 Singularity.OneBlowup.IsPrincipalRegular I"
+  },
+  "Singularity.OneBlowup.IsPrincipalRegular.of_mul_right": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Frames/Twist.lean",
+   "kind": "theorem",
+   "line": 83,
+   "type": "\u2200 {R : Type u_1} [inst : CommRing R] [IsLocalRing R] {I J : Ideal R},\n  Singularity.OneBlowup.IsPrincipalRegular (I * J) \u2192 Singularity.OneBlowup.IsPrincipalRegular J"
+  },
+  "Singularity.OneBlowup.IsPrincipalRegular.pow": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Frames/Descent.lean",
+   "kind": "theorem",
+   "line": 53,
+   "type": "\u2200 {R : Type u_1} [inst : CommRing R] {I : Ideal R},\n  Singularity.OneBlowup.IsPrincipalRegular I \u2192 \u2200 (n : \u2115), Singularity.OneBlowup.IsPrincipalRegular (I ^ n)"
+  },
+  "Singularity.OneBlowup.coe_map_comap_of_le_map_conductor": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Frames/ConductorDescent.lean",
+   "kind": "theorem",
+   "line": 61,
+   "type": "\u2200 {R : Type u_1} {S : Type u_2} [inst : CommRing R] [inst_1 : CommRing S] [inst_2 : Algebra R S] {\ud835\udd1f : Ideal S},\n  \ud835\udd1f \u2264 Ideal.map (algebraMap R S) (Singularity.OneBlowup.conductor R S) \u2192\n    \u2191(Ideal.map (algebraMap R S) (Ideal.comap (algebraMap R S) \ud835\udd1f)) =\n      \u21d1(algebraMap R S) '' \u2191(Ideal.comap (algebraMap R S) \ud835\udd1f)"
+  },
+  "Singularity.OneBlowup.coe_map_conductor": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Frames/Conductor.lean",
+   "kind": "theorem",
+   "line": 69,
+   "type": "\u2200 {R : Type u_1} {S : Type u_2} [inst : CommRing R] [inst_1 : CommRing S] [inst_2 : Algebra R S],\n  \u2191(Ideal.map (algebraMap R S) (Singularity.OneBlowup.conductor R S)) =\n    \u21d1(algebraMap R S) '' \u2191(Singularity.OneBlowup.conductor R S)"
+  },
+  "Singularity.OneBlowup.coe_map_mul_of_coe_map": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Frames/ConductorDescent.lean",
+   "kind": "theorem",
+   "line": 30,
+   "type": "\u2200 {R : Type u_1} {S : Type u_2} [inst : CommRing R] [inst_1 : CommRing S] [inst_2 : Algebra R S] {\ud835\udd1e : Ideal R},\n  \u2191(Ideal.map (algebraMap R S) \ud835\udd1e) = \u21d1(algebraMap R S) '' \u2191\ud835\udd1e \u2192\n    \u2200 (\ud835\udd20 : Ideal R), \u2191(Ideal.map (algebraMap R S) (\ud835\udd1e * \ud835\udd20)) = \u21d1(algebraMap R S) '' \u2191(\ud835\udd1e * \ud835\udd20)"
+  },
+  "Singularity.OneBlowup.coe_map_pow_of_coe_map": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Frames/ConductorDescent.lean",
+   "kind": "theorem",
+   "line": 52,
+   "type": "\u2200 {R : Type u_1} {S : Type u_2} [inst : CommRing R] [inst_1 : CommRing S] [inst_2 : Algebra R S] {\ud835\udd1e : Ideal R},\n  \u2191(Ideal.map (algebraMap R S) \ud835\udd1e) = \u21d1(algebraMap R S) '' \u2191\ud835\udd1e \u2192\n    \u2200 {m : \u2115}, 1 \u2264 m \u2192 \u2191(Ideal.map (algebraMap R S) (\ud835\udd1e ^ m)) = \u21d1(algebraMap R S) '' \u2191(\ud835\udd1e ^ m)"
+  },
+  "Singularity.OneBlowup.coe_pow_of_le_map_conductor": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Frames/ConductorDescent.lean",
+   "kind": "theorem",
+   "line": 74,
+   "type": "\u2200 {R : Type u_1} {S : Type u_2} [inst : CommRing R] [inst_1 : CommRing S] [inst_2 : Algebra R S] {\ud835\udd1f : Ideal S},\n  \ud835\udd1f \u2264 Ideal.map (algebraMap R S) (Singularity.OneBlowup.conductor R S) \u2192\n    \u2200 {m : \u2115}, 1 \u2264 m \u2192 \u2191(\ud835\udd1f ^ m) = \u21d1(algebraMap R S) '' \u2191(Ideal.comap (algebraMap R S) \ud835\udd1f ^ m)"
+  },
+  "Singularity.OneBlowup.comap_le_conductor": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Frames/Conductor.lean",
+   "kind": "theorem",
+   "line": 83,
+   "type": "\u2200 {R : Type u_1} {S : Type u_2} [inst : CommRing R] [inst_1 : CommRing S] [inst_2 : Algebra R S] {\ud835\udd1f : Ideal S},\n  \u2191\ud835\udd1f \u2286 Set.range \u21d1(algebraMap R S) \u2192 Ideal.comap (algebraMap R S) \ud835\udd1f \u2264 Singularity.OneBlowup.conductor R S"
+  },
+  "Singularity.OneBlowup.comap_pow_of_le_map_conductor": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Frames/ConductorDescent.lean",
+   "kind": "theorem",
+   "line": 81,
+   "type": "\u2200 {R : Type u_1} {S : Type u_2} [inst : CommRing R] [inst_1 : CommRing S] [inst_2 : Algebra R S],\n  Function.Injective \u21d1(algebraMap R S) \u2192\n    \u2200 {\ud835\udd1f : Ideal S},\n      \ud835\udd1f \u2264 Ideal.map (algebraMap R S) (Singularity.OneBlowup.conductor R S) \u2192\n        \u2200 {m : \u2115}, 1 \u2264 m \u2192 Ideal.comap (algebraMap R S) (\ud835\udd1f ^ m) = Ideal.comap (algebraMap R S) \ud835\udd1f ^ m"
+  },
+  "Singularity.OneBlowup.conductor": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Frames/Conductor.lean",
+   "kind": "def",
+   "line": 33,
+   "type": "(R : Type u_1) \u2192 (S : Type u_2) \u2192 [inst : CommRing R] \u2192 [inst_1 : CommRing S] \u2192 [Algebra R S] \u2192 Ideal R"
+  },
+  "Singularity.OneBlowup.conductor_eq_top_iff": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Frames/Conductor.lean",
+   "kind": "theorem",
+   "line": 55,
+   "type": "\u2200 {R : Type u_1} {S : Type u_2} [inst : CommRing R] [inst_1 : CommRing S] [inst_2 : Algebra R S],\n  Singularity.OneBlowup.conductor R S = \u22a4 \u2194 Function.Surjective \u21d1(algebraMap R S)"
+  },
+  "Singularity.OneBlowup.eq_pow_mul_of_stable": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Frames/Veronese.lean",
+   "kind": "theorem",
+   "line": 28,
+   "type": "\u2200 {R : Type u_1} [inst : CommRing R] (J : Ideal R) (J' : \u2115 \u2192 Ideal R) {m\u2080 : \u2115},\n  (\u2200 (m : \u2115), m\u2080 \u2264 m \u2192 J' (m + 1) = J * J' m) \u2192 \u2200 {m : \u2115}, m\u2080 \u2264 m \u2192 \u2200 (k : \u2115), J' (m + k) = J ^ k * J' m"
+  },
+  "Singularity.OneBlowup.exists_mem_conductor_mul": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Frames/Conductor.lean",
+   "kind": "theorem",
+   "line": 61,
+   "type": "\u2200 {R : Type u_1} {S : Type u_2} [inst : CommRing R] [inst_1 : CommRing S] [inst_2 : Algebra R S] {c : R},\n  c \u2208 Singularity.OneBlowup.conductor R S \u2192\n    \u2200 (s : S), \u2203 c' \u2208 Singularity.OneBlowup.conductor R S, (algebraMap R S) c' = (algebraMap R S) c * s"
+  },
+  "Singularity.OneBlowup.exists_pow_le_conductor": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Frames/Conductor.lean",
+   "kind": "theorem",
+   "line": 153,
+   "type": "\u2200 {R : Type u_1} {S : Type u_2} [inst : CommRing R] [inst_1 : CommRing S] [inst_2 : Algebra R S] {I : Ideal R},\n  I.FG \u2192\n    PrimeSpectrum.zeroLocus \u2191(Singularity.OneBlowup.conductor R S) \u2286 PrimeSpectrum.zeroLocus \u2191I \u2192\n      \u2203 N, I ^ N \u2264 Singularity.OneBlowup.conductor R S"
+  },
+  "Singularity.OneBlowup.image_comap_zeroLocus": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Frames/ConductorDescent.lean",
+   "kind": "theorem",
+   "line": 92,
+   "type": "\u2200 {R : Type u_1} {S : Type u_2} [inst : CommRing R] [inst_1 : CommRing S] [inst_2 : Algebra R S]\n  [Algebra.IsIntegral R S] (\ud835\udd1f : Ideal S),\n  PrimeSpectrum.comap (algebraMap R S) '' PrimeSpectrum.zeroLocus \u2191\ud835\udd1f =\n    PrimeSpectrum.zeroLocus \u2191(Ideal.comap (algebraMap R S) \ud835\udd1f)"
+  },
+  "Singularity.OneBlowup.isInvertibleInverseImage_mul_iff": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Frames/BlowupTwist.lean",
+   "kind": "theorem",
+   "line": 29,
+   "type": "\u2200 {X T : AlgebraicGeometry.Scheme} (g : T \u27f6 X) {\ud835\udd20 \ud835\udd21 P : X.IdealSheafData},\n  (\u2200 (x : \u21a5X), Singularity.stalkIdeal P x = Singularity.stalkIdeal \ud835\udd20 x * Singularity.stalkIdeal \ud835\udd21 x) \u2192\n    (Singularity.IsInvertibleInverseImage g P \u2194\n      Singularity.IsInvertibleInverseImage g \ud835\udd20 \u2227 Singularity.IsInvertibleInverseImage g \ud835\udd21)"
+  },
+  "Singularity.OneBlowup.isInvertibleInverseImage_of_pow": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Frames/Descent.lean",
+   "kind": "theorem",
+   "line": 81,
+   "type": "\u2200 {Z T : AlgebraicGeometry.Scheme} (g : T \u27f6 Z) {\u03c0 Q : Z.IdealSheafData} {s : \u2115},\n  (\u2200 (z : \u21a5Z), Singularity.stalkIdeal Q z = Singularity.stalkIdeal \u03c0 z ^ s) \u2192\n    Singularity.IsInvertibleInverseImage g \u03c0 \u2192 Singularity.IsInvertibleInverseImage g Q"
+  },
+  "Singularity.OneBlowup.isLocalization_atPrime_of_mem_conductor": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Frames/Conductor.lean",
+   "kind": "theorem",
+   "line": 120,
+   "type": "\u2200 {R : Type u_1} {S : Type u_2} [inst : CommRing R] [inst_1 : CommRing S] [inst_2 : Algebra R S],\n  Function.Injective \u21d1(algebraMap R S) \u2192\n    \u2200 (P : Ideal S) [inst_3 : P.IsPrime] {c : R},\n      c \u2208 Singularity.OneBlowup.conductor R S \u2192\n        (algebraMap R S) c \u2209 P \u2192 IsLocalization.AtPrime (Localization.AtPrime P) (Ideal.comap (algebraMap R S) P)"
+  },
+  "Singularity.OneBlowup.isPrincipalRegular_map_mul_iff": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Frames/Twist.lean",
+   "kind": "theorem",
+   "line": 93,
+   "type": "\u2200 {R : Type u_1} [inst : CommRing R] {S : Type u_2} [inst_1 : CommRing S] [IsLocalRing S] (f : R \u2192+* S) (I J : Ideal R),\n  Singularity.OneBlowup.IsPrincipalRegular (Ideal.map f (I * J)) \u2194\n    Singularity.OneBlowup.IsPrincipalRegular (Ideal.map f I) \u2227 Singularity.OneBlowup.IsPrincipalRegular (Ideal.map f J)"
+  },
+  "Singularity.OneBlowup.isPrincipalRegular_mul_iff": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Frames/Twist.lean",
+   "kind": "theorem",
+   "line": 88,
+   "type": "\u2200 {R : Type u_1} [inst : CommRing R] [IsLocalRing R] {I J : Ideal R},\n  Singularity.OneBlowup.IsPrincipalRegular (I * J) \u2194\n    Singularity.OneBlowup.IsPrincipalRegular I \u2227 Singularity.OneBlowup.IsPrincipalRegular J"
+  },
+  "Singularity.OneBlowup.map_comap_eq_of_le_map_conductor": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Frames/Conductor.lean",
+   "kind": "theorem",
+   "line": 88,
+   "type": "\u2200 {R : Type u_1} {S : Type u_2} [inst : CommRing R] [inst_1 : CommRing S] [inst_2 : Algebra R S] {\ud835\udd1f : Ideal S},\n  \ud835\udd1f \u2264 Ideal.map (algebraMap R S) (Singularity.OneBlowup.conductor R S) \u2192\n    Ideal.comap (algebraMap R S) \ud835\udd1f \u2264 Singularity.OneBlowup.conductor R S \u2227\n      Ideal.map (algebraMap R S) (Ideal.comap (algebraMap R S) \ud835\udd1f) = \ud835\udd1f"
+  },
+  "Singularity.OneBlowup.mem_conductor_iff": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Frames/Conductor.lean",
+   "kind": "theorem",
+   "line": 47,
+   "type": "\u2200 {R : Type u_1} {S : Type u_2} [inst : CommRing R] [inst_1 : CommRing S] [inst_2 : Algebra R S] {c : R},\n  c \u2208 Singularity.OneBlowup.conductor R S \u2194 \u2200 (s : S), (algebraMap R S) c * s \u2208 Set.range \u21d1(algebraMap R S)"
+  },
+  "Singularity.OneBlowup.mul_eq_top_iff": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Frames/Descent.lean",
+   "kind": "theorem",
+   "line": 39,
+   "type": "\u2200 {R : Type u_1} [inst : CommRing R] {I J : Ideal R}, I * J = \u22a4 \u2194 I = \u22a4 \u2227 J = \u22a4"
+  },
+  "Singularity.OneBlowup.notMem_zeroLocus_conductor_iff": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Frames/Conductor.lean",
+   "kind": "theorem",
+   "line": 108,
+   "type": "\u2200 {R : Type u_1} {S : Type u_2} [inst : CommRing R] [inst_1 : CommRing S] [inst_2 : Algebra R S] [Module.Finite R S]\n  (p : PrimeSpectrum R),\n  p \u2209 PrimeSpectrum.zeroLocus \u2191(Singularity.OneBlowup.conductor R S) \u2194\n    \u2200 (s : S), \u2203 c \u2209 p.asIdeal, (algebraMap R S) c * s \u2208 Set.range \u21d1(algebraMap R S)"
+  },
+  "Singularity.OneBlowup.pow_eq_top_iff": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Frames/Descent.lean",
+   "kind": "theorem",
+   "line": 47,
+   "type": "\u2200 {R : Type u_1} [inst : CommRing R] {I : Ideal R} {s : \u2115}, 1 \u2264 s \u2192 (I ^ s = \u22a4 \u2194 I = \u22a4)"
+  },
+  "Singularity.OneBlowup.smul_mk_eq_zero_iff": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Frames/Conductor.lean",
+   "kind": "theorem",
+   "line": 39,
+   "type": "\u2200 {R : Type u_1} {S : Type u_2} [inst : CommRing R] [inst_1 : CommRing S] [inst_2 : Algebra R S] (c : R) (s : S),\n  c \u2022 Submodule.Quotient.mk s = 0 \u2194 (algebraMap R S) c * s \u2208 Set.range \u21d1(algebraMap R S)"
+  },
+  "Singularity.OneBlowup.strongResolution_of_resolution_X1": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Frames/Descent.lean",
+   "kind": "theorem",
+   "line": 90,
+   "type": "\u2200 {X X' W : AlgebraicGeometry.Scheme} {\u03bd : X' \u27f6 X} {g : W \u27f6 X'},\n  Function.Surjective \u21d1\u03bd \u2192\n    \u2200 {B : X.IdealSheafData} {\u03c0 Q J \ud835\udd1f : X'.IdealSheafData},\n      \u2191\u03c0.support = \u21d1\u03bd \u207b\u00b9' \u2191B.support \u2192\n        \u2200 {s : \u2115},\n          1 \u2264 s \u2192\n            (\u2200 (x : \u21a5X'), Singularity.stalkIdeal Q x = Singularity.stalkIdeal \u03c0 x ^ s) \u2192\n              (\u2200 (x : \u21a5X'), Singularity.stalkIdeal \ud835\udd1f x = Singularity.stalkIdeal Q x * Singularity.stalkIdeal J x) \u2192\n                (\u2200 (\ud835\udd1f' : X'.IdealSheafData),\n                    (\u2200 (x : \u21a5X'), Singularity.stalkIdeal \ud835\udd1f' x \u2264 Singularity.stalkIdeal Q x) \u2192\n                      \u2203 \ud835\udd1e,\n                        \u2191\ud835\udd1e.support = \u21d1\u03bd '' \u2191\ud835\udd1f'.support \u2227\n                          \u2200 {Y : AlgebraicGeometry.Scheme} (h : Y \u27f6 X'),\n                            Singularity.IsBlowup h \ud835\udd1f' \u2192\n                              Singularity.IsBlowup (CategoryTheory.CategoryStruct.comp h \u03bd) \ud835\udd1e) \u2192\n                  \u2191J.support \u2286 \u2191\u03c0.support \u2192\n                    Singularity.IsBlowup g J \u2192\n                      Singularity.IsInvertibleInverseImage g \u03c0 \u2192\n                        \u2203 \ud835\udd1e,\n                          \u2191\ud835\udd1e.support = \u2191B.support \u2227\n                            Singularity.IsBlowup (CategoryTheory.CategoryStruct.comp g \u03bd) \ud835\udd1e \u2227\n                              \u21d1(CategoryTheory.CategoryStruct.comp g \u03bd) \u207b\u00b9' \u2191B.support = \u21d1g \u207b\u00b9' \u2191\u03c0.support"
+  },
+  "Singularity.OneBlowup.support_eq_of_stalkIdeal_eq_pow": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Frames/Descent.lean",
+   "kind": "theorem",
+   "line": 74,
+   "type": "\u2200 {Z : AlgebraicGeometry.Scheme} {\u03c0 Q : Z.IdealSheafData} {s : \u2115},\n  1 \u2264 s \u2192 (\u2200 (z : \u21a5Z), Singularity.stalkIdeal Q z = Singularity.stalkIdeal \u03c0 z ^ s) \u2192 \u2191Q.support = \u2191\u03c0.support"
+  },
+  "Singularity.OneBlowup.support_eq_union_of_stalkIdeal_eq_mul": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Frames/Descent.lean",
+   "kind": "theorem",
+   "line": 65,
+   "type": "\u2200 {Z : AlgebraicGeometry.Scheme} {\ud835\udd20 \ud835\udd21 P : Z.IdealSheafData},\n  (\u2200 (z : \u21a5Z), Singularity.stalkIdeal P z = Singularity.stalkIdeal \ud835\udd20 z * Singularity.stalkIdeal \ud835\udd21 z) \u2192\n    \u2191P.support = \u2191\ud835\udd20.support \u222a \u2191\ud835\udd21.support"
+  },
+  "Singularity.OneBlowup.veronese_eq_pow": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Frames/Veronese.lean",
+   "kind": "theorem",
+   "line": 37,
+   "type": "\u2200 {R : Type u_1} [inst : CommRing R] (J : Ideal R) (J' : \u2115 \u2192 Ideal R),\n  (\u2200 (m : \u2115), J ^ m \u2264 J' m) \u2192\n    (\u2200 (m n : \u2115), J' m * J' n \u2264 J' (m + n)) \u2192\n      \u2200 {m\u2080 : \u2115},\n        (\u2200 (m : \u2115), m\u2080 \u2264 m \u2192 J' (m + 1) = J * J' m) \u2192 \u2200 {d : \u2115}, m\u2080 \u2264 d \u2192 \u2200 (m : \u2115), 1 \u2264 m \u2192 J' (d * m) = J' d ^ m"
+  },
+  "Singularity.OneBlowup.zeroLocus_conductor": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Frames/Conductor.lean",
+   "kind": "theorem",
+   "line": 102,
+   "type": "\u2200 {R : Type u_1} {S : Type u_2} [inst : CommRing R] [inst_1 : CommRing S] [inst_2 : Algebra R S] [Module.Finite R S],\n  PrimeSpectrum.zeroLocus \u2191(Singularity.OneBlowup.conductor R S) = Module.support R (S \u29f8 (Algebra.linearMap R S).range)"
+  },
+  "Singularity.OneBlowupMonomialInDim": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Statements/OneBlowup.lean",
+   "kind": "def",
+   "line": 43,
+   "type": "\u2115 \u2192 (k : Type u) \u2192 [Field k] \u2192 Prop"
   },
   "Singularity.OneRise.chartShift": {
    "axioms": [
@@ -58437,6 +59789,61 @@
    "line": 65,
    "type": "Type (max (u + 1) (v + 1))"
   },
+  "Singularity.Patching.PatchingSystem.BaseChange": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Statements/FramePatching.lean",
+   "kind": "def",
+   "line": 40,
+   "type": "Singularity.Patching.PatchingSystem \u2192 Prop"
+  },
+  "Singularity.Patching.PatchingSystem.ChartsNearFibreAt": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Statements/FramePatching.lean",
+   "kind": "def",
+   "line": 119,
+   "type": "(G : Singularity.Patching.PatchingSystem) \u2192 G.L \u2205 \u2192 Prop"
+  },
+  "Singularity.Patching.PatchingSystem.Extension": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Statements/FramePatching.lean",
+   "kind": "def",
+   "line": 68,
+   "type": "Singularity.Patching.PatchingSystem \u2192 Prop"
+  },
+  "Singularity.Patching.PatchingSystem.FamilyPrincipalization": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Statements/FramePatching.lean",
+   "kind": "def",
+   "line": 89,
+   "type": "Singularity.Patching.PatchingSystem \u2192 Prop"
+  },
+  "Singularity.Patching.PatchingSystem.FillInv": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Patching/PointFilling.lean",
+   "kind": "def",
+   "line": 167,
+   "type": "{G : Singularity.Patching.PatchingSystem} \u2192\n  (R : Finset Singularity.Patching.Var) \u2192\n    Set (G.L R) \u2192\n      Set (G.L R) \u2192\n        Set (G.L R) \u2192 G.M R \u2192 (G.L \u2205 \u2192 \u211d) \u2192 Finset Singularity.Patching.Var \u2192 (Singularity.Patching.Var \u2192 \u211d) \u2192 Prop"
+  },
   "Singularity.Patching.PatchingSystem.GlobalModels": {
    "axioms": [
     "Classical.choice",
@@ -58447,6 +59854,17 @@
    "kind": "def",
    "line": 82,
    "type": "Singularity.Patching.PatchingSystem \u2192 \u2115 \u2192 Prop"
+  },
+  "Singularity.Patching.PatchingSystem.Gluing": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Statements/FramePatching.lean",
+   "kind": "def",
+   "line": 45,
+   "type": "Singularity.Patching.PatchingSystem \u2192 Prop"
   },
   "Singularity.Patching.PatchingSystem.HasIndepLevels": {
    "axioms": [
@@ -58545,7 +59963,7 @@
    "file": "Singularity/Statements/Patching.lean",
    "kind": "theorem",
    "line": 245,
-   "type": "\u2200 {G : Singularity.Patching.PatchingSystem} {D : \u2115},\n  G.Hypotheses D \u2192\n    \u2200 (i : \u2115) (w : G.L \u2205) (\u039e : G.M (Singularity.Patching.cubeVars i)),\n      \u2200 f \u2208 G.\u03a6 \u2205,\n        \u2200 (Q : Set (Fin i \u2192 \u211d)) (B : Singularity.Patching.Box),\n          IsCompact Q \u2192\n            Q.Nonempty \u2192\n              (\u2200 r \u2208 Q, \u2200 (l : Fin i), -1 < r l \u2227 r l < 0) \u2192\n                (\u2200 (z : G.L (Singularity.Patching.cubeVars i)),\n                    G.base z \u2208 G.levelFibre w \u2192 G.cubeCoords i z \u2208 Q \u2192 z \u2208 interior (G.Val \u039e)) \u2192\n                  \u2203 U c W,\n                    (\u2200 u \u2208 U, u.IsAux) \u2227\n                      (\u2200 u \u2208 U, -u.bound < c u \u2227 c u < 0) \u2227\n                        \u2200 (z : G.L (Singularity.Patching.cubeVars i \u222a U)),\n                          G.base z \u2208 G.levelFibre w \u2192\n                            (\u2200 u \u2208 U, G.coord (Singularity.Patching.cubeVars i \u222a U) u z = c u) \u2192\n                              (\u2200 l < i,\n                                  G.coord (Singularity.Patching.cubeVars i \u222a U) (Singularity.Patching.Var.cube l) z \u2208\n                                    Set.Icc (B.lo l) (B.hi l)) \u2192\n                                (z \u2208 G.Vis W fun z => f (G.base z)) \u2227 (G.cubeCoords i z \u2208 Q \u2192 G.radius (G.res \u22ef \u039e) W z)"
+   "type": "\u2200 {G : Singularity.Patching.PatchingSystem} {D : \u2115},\n  G.Hypotheses D \u2192\n    \u2200 (i : \u2115) (w : G.L \u2205) (\u039e : G.M (Singularity.Patching.cubeVars i)),\n      \u2200 f \u2208 G.\u03a6 \u2205,\n        \u2200 (Q : Set (Fin i \u2192 \u211d)) (B : Singularity.Patching.Box),\n          IsCompact Q \u2192\n            Q.Nonempty \u2192\n              (\u2200 r \u2208 Q, \u2200 (l : Fin i), -1 < r l \u2227 r l < 0) \u2192\n                (\u2200 (z : G.L (Singularity.Patching.cubeVars i)),\n                    G.base z \u2208 G.levelFibre w \u2192 G.cubeCoords i z \u2208 Q \u2192 z \u2208 interior (G.Vis \u039e fun z => f (G.base z))) \u2192\n                  \u2203 U c W,\n                    (\u2200 u \u2208 U, u.IsAux) \u2227\n                      (\u2200 u \u2208 U, -u.bound < c u \u2227 c u < 0) \u2227\n                        \u2200 (z : G.L (Singularity.Patching.cubeVars i \u222a U)),\n                          G.base z \u2208 G.levelFibre w \u2192\n                            (\u2200 u \u2208 U, G.coord (Singularity.Patching.cubeVars i \u222a U) u z = c u) \u2192\n                              (\u2200 l < i,\n                                  G.coord (Singularity.Patching.cubeVars i \u222a U) (Singularity.Patching.Var.cube l) z \u2208\n                                    Set.Icc (B.lo l) (B.hi l)) \u2192\n                                (z \u2208 G.Vis W fun z => f (G.base z)) \u2227 (G.cubeCoords i z \u2208 Q \u2192 G.radius (G.res \u22ef \u039e) W z)"
   },
   "Singularity.Patching.PatchingSystem.Hypotheses.rationalRank": {
    "axioms": [
@@ -58610,7 +60028,7 @@
    ],
    "file": "Singularity/Patching/Collar.lean",
    "kind": "theorem",
-   "line": 188,
+   "line": 189,
    "type": "\u2200 {G : Singularity.Patching.PatchingSystem} {K : Set (G.L \u2205)},\n  G.IsSaturated K \u2192 \u2200 (i : \u2115) (B : Singularity.Patching.Box), G.IsSaturated (G.boxSet i K B)"
   },
   "Singularity.Patching.PatchingSystem.IsSaturated.boxSet_inter_le": {
@@ -58621,7 +60039,7 @@
    ],
    "file": "Singularity/Patching/Collar.lean",
    "kind": "theorem",
-   "line": 196,
+   "line": 197,
    "type": "\u2200 {G : Singularity.Patching.PatchingSystem} {K : Set (G.L \u2205)},\n  G.IsSaturated K \u2192\n    \u2200 (i : \u2115) (B : Singularity.Patching.Box) (\u03b8 : G.PLFun (Singularity.Patching.cubeVars i)) (f : \u211d),\n      G.IsSaturated (G.boxSet i K B \u2229 {z | \u03b8.eval z \u2264 f})"
   },
   "Singularity.Patching.PatchingSystem.IsSaturated.inter": {
@@ -58756,6 +60174,17 @@
    "line": 68,
    "type": "Singularity.Patching.PatchingSystem \u2192 Finset Singularity.Patching.Var \u2192 Type u"
   },
+  "Singularity.Patching.PatchingSystem.LocalBoxAt": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Statements/FramePatching.lean",
+   "kind": "def",
+   "line": 104,
+   "type": "(G : Singularity.Patching.PatchingSystem) \u2192 G.L \u2205 \u2192 Prop"
+  },
   "Singularity.Patching.PatchingSystem.M": {
    "axioms": [
     "Classical.choice",
@@ -58843,6 +60272,28 @@
    "kind": "theorem",
    "line": 342,
    "type": "\u2200 {G : Singularity.Patching.PatchingSystem} {S : Finset Singularity.Patching.Var} {\u03c8 : G.PLFun S} {lam : G.L S \u2192 \u211d},\n  \u03c8.IsDominated lam \u2192 \u03c8.negate.IsDominated lam"
+  },
+  "Singularity.Patching.PatchingSystem.PLFun.IsDominated.psum": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Patching/PointFilling.lean",
+   "kind": "theorem",
+   "line": 129,
+   "type": "\u2200 {G : Singularity.Patching.PatchingSystem} {S : Finset Singularity.Patching.Var} {\u03b9 : Type u_1} [inst : DecidableEq \u03b9]\n  {lam : G.L S \u2192 \u211d},\n  lam \u2208 G.\u03a6 S \u2192\n    \u2200 (F : Finset \u03b9) {\u03c6 : \u03b9 \u2192 G.PLFun S},\n      (\u2200 j \u2208 F, (\u03c6 j).IsDominated lam) \u2192 (Singularity.Patching.PatchingSystem.PLFun.psum F \u03c6).IsDominated lam"
+  },
+  "Singularity.Patching.PatchingSystem.PLFun.IsDominated.qsmul": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Patching/PointFilling.lean",
+   "kind": "theorem",
+   "line": 112,
+   "type": "\u2200 {G : Singularity.Patching.PatchingSystem} {S : Finset Singularity.Patching.Var} {\u03c8 : G.PLFun S} {lam : G.L S \u2192 \u211d},\n  lam \u2208 G.\u03a6 S \u2192 \u03c8.IsDominated lam \u2192 \u2200 (q : \u211a), (Singularity.Patching.PatchingSystem.PLFun.qsmul q \u03c8).IsDominated lam"
   },
   "Singularity.Patching.PatchingSystem.PLFun.IsDominated.smul": {
    "axioms": [
@@ -59020,6 +60471,17 @@
    "line": 82,
    "type": "{G : Singularity.Patching.PatchingSystem} \u2192 {S T : Finset Singularity.Patching.Var} \u2192 S \u2286 T \u2192 G.PLFun S \u2192 G.PLFun T"
   },
+  "Singularity.Patching.PatchingSystem.PLFun.comp.congr_simp": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Patching/PointFilling.lean",
+   "kind": "theorem",
+   "line": 0,
+   "type": "\u2200 {G : Singularity.Patching.PatchingSystem} {S T : Finset Singularity.Patching.Var} (h : S \u2286 T) (\u03c8 \u03c8_1 : G.PLFun S),\n  \u03c8 = \u03c8_1 \u2192 Singularity.Patching.PatchingSystem.PLFun.comp h \u03c8 = Singularity.Patching.PatchingSystem.PLFun.comp h \u03c8_1"
+  },
   "Singularity.Patching.PatchingSystem.PLFun.comp_comp": {
    "axioms": [
     "Classical.choice",
@@ -59085,6 +60547,17 @@
    "kind": "theorem",
    "line": 0,
    "type": "\u2200 {G : Singularity.Patching.PatchingSystem} {S : Finset Singularity.Patching.Var} (v v_1 : Singularity.Patching.Var)\n  (e_v : v = v_1) (hv : v \u2208 S),\n  Singularity.Patching.PatchingSystem.PLFun.coord v hv = Singularity.Patching.PatchingSystem.PLFun.coord v_1 \u22ef"
+  },
+  "Singularity.Patching.PatchingSystem.PLFun.coordPL": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Patching/PointFilling.lean",
+   "kind": "def",
+   "line": 139,
+   "type": "{G : Singularity.Patching.PatchingSystem} \u2192 (S : Finset Singularity.Patching.Var) \u2192 Singularity.Patching.Var \u2192 G.PLFun S"
   },
   "Singularity.Patching.PatchingSystem.PLFun.ctorIdx": {
    "axioms": [
@@ -59152,6 +60625,17 @@
    "line": 100,
    "type": "\u2200 {G : Singularity.Patching.PatchingSystem} {S : Finset Singularity.Patching.Var} (v : Singularity.Patching.Var)\n  (hv : v \u2208 S) (z : G.L S), (Singularity.Patching.PatchingSystem.PLFun.coord v hv).eval z = G.coord S v z"
   },
+  "Singularity.Patching.PatchingSystem.PLFun.eval_coordPL": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Patching/PointFilling.lean",
+   "kind": "theorem",
+   "line": 143,
+   "type": "\u2200 {G : Singularity.Patching.PatchingSystem} {S : Finset Singularity.Patching.Var} {y : Singularity.Patching.Var},\n  y \u2208 S \u2192 \u2200 (z : G.L S), (Singularity.Patching.PatchingSystem.PLFun.coordPL S y).eval z = G.coord S y z"
+  },
   "Singularity.Patching.PatchingSystem.PLFun.eval_eq_of_mem_levelFibre": {
    "axioms": [
     "Classical.choice",
@@ -59195,6 +60679,28 @@
    "kind": "theorem",
    "line": 87,
    "type": "\u2200 {G : Singularity.Patching.PatchingSystem} {S : Finset Singularity.Patching.Var} (f : G.L S \u2192 \u211d) (hf : f \u2208 G.\u03a6 S)\n  (z : G.L S), (Singularity.Patching.PatchingSystem.PLFun.ofLog f hf).eval z = f z"
+  },
+  "Singularity.Patching.PatchingSystem.PLFun.eval_psum": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Patching/PointFilling.lean",
+   "kind": "theorem",
+   "line": 125,
+   "type": "\u2200 {G : Singularity.Patching.PatchingSystem} {S : Finset Singularity.Patching.Var} {\u03b9 : Type u_1} [inst : DecidableEq \u03b9]\n  (F : Finset \u03b9) (\u03c6 : \u03b9 \u2192 G.PLFun S) (z : G.L S),\n  (Singularity.Patching.PatchingSystem.PLFun.psum F \u03c6).eval z = \u2211 j \u2208 F, (\u03c6 j).eval z"
+  },
+  "Singularity.Patching.PatchingSystem.PLFun.eval_qsmul": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Patching/PointFilling.lean",
+   "kind": "theorem",
+   "line": 100,
+   "type": "\u2200 {G : Singularity.Patching.PatchingSystem} {S : Finset Singularity.Patching.Var} (q : \u211a) (\u03c8 : G.PLFun S) (z : G.L S),\n  (Singularity.Patching.PatchingSystem.PLFun.qsmul q \u03c8).eval z = \u2191q * \u03c8.eval z"
   },
   "Singularity.Patching.PatchingSystem.PLFun.eval_smul": {
    "axioms": [
@@ -59272,6 +60778,17 @@
    "kind": "theorem",
    "line": 267,
    "type": "\u2200 {G : Singularity.Patching.PatchingSystem} {S : Finset Singularity.Patching.Var} {v : Singularity.Patching.Var}\n  (hv : v \u2208 S), (Singularity.Patching.PatchingSystem.PLFun.coord v hv).IsUnivSeen"
+  },
+  "Singularity.Patching.PatchingSystem.PLFun.isUnivSeen_coordPL": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Patching/PointFilling.lean",
+   "kind": "theorem",
+   "line": 147,
+   "type": "\u2200 {G : Singularity.Patching.PatchingSystem} (S : Finset Singularity.Patching.Var) (y : Singularity.Patching.Var),\n  (Singularity.Patching.PatchingSystem.PLFun.coordPL S y).IsUnivSeen"
   },
   "Singularity.Patching.PatchingSystem.PLFun.mk.congr_simp": {
    "axioms": [
@@ -59405,6 +60922,28 @@
    "line": 163,
    "type": "\u2200 {G : Singularity.Patching.PatchingSystem} {S : Finset Singularity.Patching.Var} (self : G.PLFun S), self.pos \u2208 G.\u03a6 S"
   },
+  "Singularity.Patching.PatchingSystem.PLFun.psum": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Patching/PointFilling.lean",
+   "kind": "def",
+   "line": 120,
+   "type": "{G : Singularity.Patching.PatchingSystem} \u2192\n  {S : Finset Singularity.Patching.Var} \u2192 {\u03b9 : Type u_1} \u2192 [DecidableEq \u03b9] \u2192 Finset \u03b9 \u2192 (\u03b9 \u2192 G.PLFun S) \u2192 G.PLFun S"
+  },
+  "Singularity.Patching.PatchingSystem.PLFun.qsmul": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Patching/PointFilling.lean",
+   "kind": "def",
+   "line": 95,
+   "type": "{G : Singularity.Patching.PatchingSystem} \u2192 {S : Finset Singularity.Patching.Var} \u2192 \u211a \u2192 G.PLFun S \u2192 G.PLFun S"
+  },
   "Singularity.Patching.PatchingSystem.PLFun.smul": {
    "axioms": [
     "Classical.choice",
@@ -59460,6 +60999,17 @@
    "line": 71,
    "type": "Singularity.Patching.PatchingSystem \u2192 \u2115 \u2192 \u2115 \u2192 Prop"
   },
+  "Singularity.Patching.PatchingSystem.SliceGluing": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Statements/FramePatching.lean",
+   "kind": "def",
+   "line": 52,
+   "type": "Singularity.Patching.PatchingSystem \u2192 Prop"
+  },
   "Singularity.Patching.PatchingSystem.SphereFilling": {
    "axioms": [
     "Classical.choice",
@@ -59470,6 +61020,17 @@
    "kind": "def",
    "line": 45,
    "type": "Singularity.Patching.PatchingSystem \u2192 \u2115 \u2192 \u2115 \u2192 Prop"
+  },
+  "Singularity.Patching.PatchingSystem.Thickening": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Statements/FramePatching.lean",
+   "kind": "def",
+   "line": 81,
+   "type": "Singularity.Patching.PatchingSystem \u2192 Prop"
   },
   "Singularity.Patching.PatchingSystem.Val": {
    "axioms": [
@@ -59534,7 +61095,7 @@
    ],
    "file": "Singularity/Patching/Collar.lean",
    "kind": "def",
-   "line": 71,
+   "line": 72,
    "type": "{G : Singularity.Patching.PatchingSystem} \u2192 (i : \u2115) \u2192 (\u2115 \u2192 \u211a) \u2192 (\u2115 \u2192 \u211a) \u2192 \u2115 \u2192 G.PLFun (Singularity.Patching.cubeVars i)"
   },
   "Singularity.Patching.PatchingSystem.base": {
@@ -59556,7 +61117,7 @@
    ],
    "file": "Singularity/Patching/Collar.lean",
    "kind": "theorem",
-   "line": 183,
+   "line": 184,
    "type": "\u2200 {G : Singularity.Patching.PatchingSystem} {S : Finset Singularity.Patching.Var} {z z' : G.L S},\n  z' \u2208 G.levelFibre z \u2192 G.base z' \u2208 G.levelFibre (G.base z)"
   },
   "Singularity.Patching.PatchingSystem.base_proj": {
@@ -59600,7 +61161,7 @@
    ],
    "file": "Singularity/Patching/Collar.lean",
    "kind": "theorem",
-   "line": 156,
+   "line": 157,
    "type": "\u2200 {G : Singularity.Patching.PatchingSystem} {i : \u2115} {K K' : Set (G.L \u2205)},\n  K \u2286 K' \u2192 \u2200 (B : Singularity.Patching.Box), G.boxBoundary i K B \u2286 G.boxBoundary i K' B"
   },
   "Singularity.Patching.PatchingSystem.boxBoundary_subset_boxSet": {
@@ -59611,7 +61172,7 @@
    ],
    "file": "Singularity/Patching/Collar.lean",
    "kind": "theorem",
-   "line": 148,
+   "line": 149,
    "type": "\u2200 {G : Singularity.Patching.PatchingSystem} (i : \u2115) (K : Set (G.L \u2205)) (B : Singularity.Patching.Box),\n  G.boxBoundary i K B \u2286 G.boxSet i K B"
   },
   "Singularity.Patching.PatchingSystem.boxBoundary_zero": {
@@ -59644,7 +61205,7 @@
    ],
    "file": "Singularity/Patching/Collar.lean",
    "kind": "theorem",
-   "line": 160,
+   "line": 161,
    "type": "\u2200 {G : Singularity.Patching.PatchingSystem} (i : \u2115) (K K' : Set (G.L \u2205)) (B : Singularity.Patching.Box),\n  G.boxSet i (K \u2229 K') B = G.boxSet i K B \u2229 G.base \u207b\u00b9' K'"
   },
   "Singularity.Patching.PatchingSystem.boxSet_mono": {
@@ -59655,7 +61216,7 @@
    ],
    "file": "Singularity/Patching/Collar.lean",
    "kind": "theorem",
-   "line": 152,
+   "line": 153,
    "type": "\u2200 {G : Singularity.Patching.PatchingSystem} {i : \u2115} {K K' : Set (G.L \u2205)},\n  K \u2286 K' \u2192 \u2200 (B : Singularity.Patching.Box), G.boxSet i K B \u2286 G.boxSet i K' B"
   },
   "Singularity.Patching.PatchingSystem.boxSet_zero": {
@@ -59677,7 +61238,7 @@
    ],
    "file": "Singularity/Patching/Collar.lean",
    "kind": "def",
-   "line": 85,
+   "line": 86,
    "type": "{G : Singularity.Patching.PatchingSystem} \u2192 (i : \u2115) \u2192 (\u2115 \u2192 \u211a) \u2192 (\u2115 \u2192 \u211a) \u2192 \u2115 \u2192 G.PLFun (Singularity.Patching.cubeVars i)"
   },
   "Singularity.Patching.PatchingSystem.collarFn.eq_def": {
@@ -59699,8 +61260,19 @@
    ],
    "file": "Singularity/Patching/Collar.lean",
    "kind": "theorem",
-   "line": 112,
+   "line": 113,
    "type": "\u2200 {G : Singularity.Patching.PatchingSystem} (i : \u2115) (a b : \u2115 \u2192 \u211a) (n : \u2115) (z : G.L (Singularity.Patching.cubeVars i))\n  (c : \u211d),\n  (Singularity.Patching.PatchingSystem.collarFn i a b n).eval z \u2264 c \u2194\n    \u2203 l \u2264 n, (Singularity.Patching.PatchingSystem.bandFn i a b l).eval z \u2264 c"
+  },
+  "Singularity.Patching.PatchingSystem.comp_base_mem": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Patching/PointFilling.lean",
+   "kind": "theorem",
+   "line": 79,
+   "type": "\u2200 {G : Singularity.Patching.PatchingSystem} {S : Finset Singularity.Patching.Var} {F : G.L \u2205 \u2192 \u211d},\n  F \u2208 G.\u03a6 \u2205 \u2192 (fun z => F (G.base z)) \u2208 G.\u03a6 S"
   },
   "Singularity.Patching.PatchingSystem.comp_mem": {
    "axioms": [
@@ -59864,7 +61436,7 @@
    ],
    "file": "Singularity/Patching/Collar.lean",
    "kind": "def",
-   "line": 57,
+   "line": 58,
    "type": "{G : Singularity.Patching.PatchingSystem} \u2192 (i : \u2115) \u2192 \u2115 \u2192 G.PLFun (Singularity.Patching.cubeVars i)"
   },
   "Singularity.Patching.PatchingSystem.cubeCoords": {
@@ -59897,7 +61469,7 @@
    ],
    "file": "Singularity/Patching/Collar.lean",
    "kind": "theorem",
-   "line": 75,
+   "line": 76,
    "type": "\u2200 {G : Singularity.Patching.PatchingSystem} {i l : \u2115} (a b : \u2115 \u2192 \u211a),\n  l < i \u2192\n    \u2200 (z : G.L (Singularity.Patching.cubeVars i)),\n      (Singularity.Patching.PatchingSystem.bandFn i a b l).eval z =\n        min (G.coord (Singularity.Patching.cubeVars i) (Singularity.Patching.Var.cube l) z - \u2191(a l))\n          (\u2191(b l) - G.coord (Singularity.Patching.cubeVars i) (Singularity.Patching.Var.cube l) z)"
   },
   "Singularity.Patching.PatchingSystem.eval_cubeCoordPL": {
@@ -59908,7 +61480,7 @@
    ],
    "file": "Singularity/Patching/Collar.lean",
    "kind": "theorem",
-   "line": 61,
+   "line": 62,
    "type": "\u2200 {G : Singularity.Patching.PatchingSystem} {i l : \u2115},\n  l < i \u2192\n    \u2200 (z : G.L (Singularity.Patching.cubeVars i)),\n      (Singularity.Patching.PatchingSystem.cubeCoordPL i l).eval z =\n        G.coord (Singularity.Patching.cubeVars i) (Singularity.Patching.Var.cube l) z"
   },
   "Singularity.Patching.PatchingSystem.exists_bump": {
@@ -59933,6 +61505,17 @@
    "line": 65,
    "type": "\u2200 {G : Singularity.Patching.PatchingSystem} {S : Finset Singularity.Patching.Var} (w : G.L S) {N : Set (G.L S)},\n  IsOpen N \u2192 G.levelFibre w \u2286 N \u2192 \u2203 \u03b2, \u2203 c < 0, (\u2200 z \u2208 G.levelFibre w, \u03b2.eval z < c) \u2227 {z | \u03b2.eval z \u2264 0} \u2286 N"
   },
+  "Singularity.Patching.PatchingSystem.exists_bump_of_subset": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Patching/SphereFilling.lean",
+   "kind": "theorem",
+   "line": 99,
+   "type": "\u2200 {G : Singularity.Patching.PatchingSystem} {S : Finset Singularity.Patching.Var} {Q Q' : Set (G.L S)},\n  IsCompact Q \u2192\n    IsCompact Q' \u2192\n      \u2200 {U\u2081 U\u2082 : Set (G.L S)},\n        IsOpen U\u2081 \u2192\n          IsOpen U\u2082 \u2192\n            \u2200 (w : G.L \u2205),\n              (\u2200 y \u2208 Q, G.base y \u2208 G.levelFibre w \u2192 y \u2208 U\u2081) \u2192\n                (\u2200 y \u2208 Q', G.base y \u2208 G.levelFibre w \u2192 y \u2208 U\u2082) \u2192\n                  \u2203 \u03b2,\n                    \u2203 c < 0,\n                      (\u2200 z \u2208 G.levelFibre w, \u03b2.eval z < c) \u2227\n                        (\u2200 y \u2208 Q, \u03b2.eval (G.base y) \u2264 0 \u2192 y \u2208 U\u2081) \u2227 \u2200 y \u2208 Q', \u03b2.eval (G.base y) \u2264 0 \u2192 y \u2208 U\u2082"
+  },
   "Singularity.Patching.PatchingSystem.exists_collar": {
    "axioms": [
     "Classical.choice",
@@ -59941,8 +61524,19 @@
    ],
    "file": "Singularity/Patching/Collar.lean",
    "kind": "theorem",
-   "line": 217,
+   "line": 370,
    "type": "\u2200 {G : Singularity.Patching.PatchingSystem} (i : \u2115) {K : Set (G.L \u2205)},\n  IsCompact K \u2192\n    \u2200 (B : Singularity.Patching.Box) {N : Set (G.L (Singularity.Patching.cubeVars (i + 1)))},\n      IsOpen N \u2192\n        G.boxBoundary (i + 1) K B \u2286 N \u2192\n          \u2203 \u03b8 f\u2080,\n            \u03b8.IsUnivSeen \u2227\n              0 < f\u2080 \u2227\n                (\u2200 (K' : Set (G.L \u2205)), \u2200 z \u2208 G.boxBoundary (i + 1) K' B, \u03b8.eval z \u2264 0) \u2227\n                  G.boxSet (i + 1) K B \u2229 {z | \u03b8.eval z \u2264 f\u2080} \u2286 N \u2227\n                    \u2200 (f : \u211d),\n                      0 < f \u2192\n                        f \u2264 f\u2080 \u2192\n                          \u2203 Bf,\n                            \u2200 (K' : Set (G.L \u2205)),\n                              G.boxSet (i + 1) K' B \u2229 {z | f \u2264 \u03b8.eval z} = G.boxSet (i + 1) K' Bf \u2227\n                                G.boxSet (i + 1) K' B \u2229 {z | \u03b8.eval z = f} = G.boxBoundary (i + 1) K' Bf"
+  },
+  "Singularity.Patching.PatchingSystem.exists_collarFn": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Patching/Collar.lean",
+   "kind": "theorem",
+   "line": 218,
+   "type": "\u2200 {G : Singularity.Patching.PatchingSystem} (i : \u2115) {K : Set (G.L \u2205)},\n  IsCompact K \u2192\n    \u2200 (B : Singularity.Patching.Box) {N : Set (G.L (Singularity.Patching.cubeVars (i + 1)))},\n      IsOpen N \u2192\n        G.boxBoundary (i + 1) K B \u2286 N \u2192\n          \u2203 a b f\u2080,\n            0 < f\u2080 \u2227\n              (\u2200 (l : \u2115), B.lo l < \u2191(a l) \u2227 \u2191(b l) < B.hi l) \u2227\n                (\u2200 (K' : Set (G.L \u2205)),\n                    \u2200 z \u2208 G.boxBoundary (i + 1) K' B,\n                      (Singularity.Patching.PatchingSystem.collarFn (i + 1) a b i).eval z \u2264 0) \u2227\n                  G.boxSet (i + 1) K B \u2229\n                        {z | (Singularity.Patching.PatchingSystem.collarFn (i + 1) a b i).eval z \u2264 f\u2080} \u2286\n                      N \u2227\n                    \u2200 (f : \u211d),\n                      0 < f \u2192\n                        f \u2264 f\u2080 \u2192\n                          \u2203 Bf,\n                            \u2200 (K' : Set (G.L \u2205)),\n                              G.boxSet (i + 1) K' B \u2229\n                                    {z | f \u2264 (Singularity.Patching.PatchingSystem.collarFn (i + 1) a b i).eval z} =\n                                  G.boxSet (i + 1) K' Bf \u2227\n                                G.boxSet (i + 1) K' B \u2229\n                                    {z | (Singularity.Patching.PatchingSystem.collarFn (i + 1) a b i).eval z = f} =\n                                  G.boxBoundary (i + 1) K' Bf"
   },
   "Singularity.Patching.PatchingSystem.exists_cutoff": {
    "axioms": [
@@ -59955,6 +61549,28 @@
    "line": 31,
    "type": "\u2200 {G : Singularity.Patching.PatchingSystem} {S : Finset Singularity.Patching.Var} {\u03b8 : G.PLFun S},\n  \u03b8.IsUnivSeen \u2192\n    \u2200 {lam : G.L S \u2192 \u211d},\n      lam \u2208 G.\u03a6 S \u2192\n        \u2200 {f\u2081 f\u2082 : \u211d},\n          f\u2081 < f\u2082 \u2192\n            \u2203 lamc \u2208 G.\u03a6 S,\n              \u2200 (s : G.M S) (z : G.L S),\n                (z \u2208 interior (G.Val s) \u2192 \u03b8.eval z < f\u2081 \u2192 z \u2208 interior (G.Vis s lamc)) \u2227\n                  (z \u2208 interior (G.Vis s lamc) \u2192 f\u2082 < \u03b8.eval z \u2192 z \u2208 interior (G.Vis s lam))"
   },
+  "Singularity.Patching.PatchingSystem.exists_fillInv_start": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Patching/PointFilling.lean",
+   "kind": "theorem",
+   "line": 177,
+   "type": "\u2200 {G : Singularity.Patching.PatchingSystem} {D : \u2115},\n  G.Hypotheses D \u2192\n    \u2200 {i : \u2115} {w : G.L \u2205} (B : Singularity.Patching.Box) (\u039e : G.M (Singularity.Patching.cubeVars (i + 1)))\n      {F : G.L \u2205 \u2192 \u211d},\n      F \u2208 G.\u03a6 \u2205 \u2192\n        G.boxBoundary (i + 1) (G.levelFibre w) B \u2286 interior (G.Vis \u039e fun z => F (G.base z)) \u2192\n          \u2203 U c,\n            (\u2200 u \u2208 U, u.IsAux) \u2227\n              (\u2200 u \u2208 U, -u.bound < c u \u2227 c u < 0) \u2227\n                Singularity.Patching.PatchingSystem.FillInv (Singularity.Patching.cubeVars (i + 1))\n                  (G.boxSet (i + 1) (G.levelFibre w) B) (G.boxBoundary (i + 1) (G.levelFibre w) B)\n                  (interior (G.Vis \u039e fun z => F (G.base z))) \u039e F U c"
+  },
+  "Singularity.Patching.PatchingSystem.exists_fill_of_fillInv": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Patching/PointFilling.lean",
+   "kind": "theorem",
+   "line": 523,
+   "type": "\u2200 {G : Singularity.Patching.PatchingSystem} {D : \u2115},\n  G.Hypotheses D \u2192\n    \u2200 {R : Finset Singularity.Patching.Var} {A A' N : Set (G.L R)} {\u039e : G.M R} {F : G.L \u2205 \u2192 \u211d},\n      F \u2208 G.\u03a6 \u2205 \u2192\n        IsCompact A \u2192\n          IsCompact A' \u2192\n            N \u2286 interior (G.Vis \u039e fun z => F (G.base z)) \u2192\n              A' \u2286 A \u2192\n                A' \u2286 N \u2192\n                  \u2200 {w : G.L \u2205},\n                    (\u2200 z \u2208 A, G.base z \u2208 G.levelFibre w) \u2192\n                      \u2200 {n : \u2115} {lam : Fin n \u2192 G.L \u2205 \u2192 \u211d} (hlam : \u2200 (l : Fin n), lam l \u2208 G.\u03a6 \u2205),\n                        (\u2200 (l : Fin n), (Singularity.Patching.PatchingSystem.PLFun.ofLog (lam l) \u22ef).IsDominated F) \u2192\n                          R.card + 1 = n \u2192\n                            \u2200 {V : Finset Singularity.Patching.Var},\n                              Disjoint R V \u2192\n                                \u2200 {c : Singularity.Patching.Var \u2192 \u211d},\n                                  (\u2200 y \u2208 V, -y.bound < c y \u2227 c y < 0) \u2192\n                                    LinearIndependent \u211a (Sum.elim (fun l => lam l w) fun y => c \u2191y) \u2192\n                                      Singularity.Patching.PatchingSystem.FillInv R A A' N \u039e F V c \u2192\n                                        \u2203 \u039e', A \u2286 interior (G.Vis \u039e' fun z => F (G.base z)) \u2227 A' \u2286 interior (G.Mt \u039e' \u039e)"
+  },
   "Singularity.Patching.PatchingSystem.exists_indep_values": {
    "axioms": [
     "Classical.choice",
@@ -59966,6 +61582,17 @@
    "line": 94,
    "type": "\u2200 {G : Singularity.Patching.PatchingSystem} {K : Set (G.L \u2205)} {k : \u2115},\n  G.HasIndepLevels K k \u2192\n    \u2200 {w : G.L \u2205}, w \u2208 K \u2192 \u2203 lam, (\u2200 (j : Fin (k + 1)), lam j \u2208 G.\u03a6 \u2205) \u2227 LinearIndependent \u211a fun j => lam j w"
   },
+  "Singularity.Patching.PatchingSystem.exists_join": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Patching/SphereFilling.lean",
+   "kind": "theorem",
+   "line": 174,
+   "type": "\u2200 {G : Singularity.Patching.PatchingSystem} {D : \u2115},\n  G.Hypotheses D \u2192\n    \u2200 {i k : \u2115},\n      G.HypersurfaceJoin (i + 1) k \u2192\n        \u2200 {K : Set (G.L \u2205)},\n          G.HasIndepLevels K k \u2192\n            \u2200 (B : Singularity.Patching.Box) {\u039b : G.L \u2205 \u2192 \u211d},\n              \u039b \u2208 G.\u03a6 \u2205 \u2192\n                \u2200 {\u03b9 : Type u_1} [DecidableEq \u03b9] (F : Finset \u03b9) (\u03b2 : \u03b9 \u2192 G.PLFun \u2205) (c : \u03b9 \u2192 \u211d),\n                  (\u2200 (u : \u03b9), c u < 0) \u2192\n                    (\u2200 u \u2208 F,\n                        \u2200 (s : G.M (Singularity.Patching.cubeVars (i + 1))),\n                          (G.Vis s fun z => \u039b (G.base z)) \u2286\n                            G.VisPL s (Singularity.Patching.PatchingSystem.PLFun.comp \u22ef (\u03b2 u))) \u2192\n                      \u2200 (t\u2080 : G.M (Singularity.Patching.cubeVars (i + 1)))\n                        (t : \u03b9 \u2192 G.M (Singularity.Patching.cubeVars (i + 1))),\n                        (\u2200 u \u2208 F,\n                            G.boxSet (i + 1) (K \u2229 {z | (\u03b2 u).eval z \u2264 0}) B \u2286\n                              interior (G.Vis (t u) fun z => \u039b (G.base z))) \u2192\n                          (\u2200 u \u2208 F, G.boxBoundary (i + 1) (K \u2229 {z | (\u03b2 u).eval z \u2264 0}) B \u2286 interior (G.Mt (t u) t\u2080)) \u2192\n                            \u2200 F' \u2286 F,\n                              \u2200 (K'' : Set (G.L \u2205)),\n                                G.IsSaturated K'' \u2192\n                                  K'' \u2286 K \u2192\n                                    (\u2200 z \u2208 K'', \u2203 u \u2208 F', (\u03b2 u).eval z < c u) \u2192\n                                      \u2203 r,\n                                        G.boxSet (i + 1) K'' B \u2286 interior (G.Vis r fun z => \u039b (G.base z)) \u2227\n                                          G.boxBoundary (i + 1) K'' B \u2286 interior (G.Mt r t\u2080)"
+  },
   "Singularity.Patching.PatchingSystem.exists_level_indep": {
    "axioms": [
     "Classical.choice",
@@ -59976,6 +61603,17 @@
    "kind": "theorem",
    "line": 74,
    "type": "\u2200 {G : Singularity.Patching.PatchingSystem} {K : Set (G.L \u2205)} {k : \u2115},\n  G.HasIndepLevels K k \u2192\n    \u2200 (\u03c8 : G.PLFun \u2205) {x y : \u211d}, x < y \u2192 \u2203 c \u2208 Set.Ioo x y, G.HasIndepLevels (K \u2229 {z | \u03c8.eval z = c}) (k + 1)"
+  },
+  "Singularity.Patching.PatchingSystem.exists_local_fill": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Patching/SphereFilling.lean",
+   "kind": "theorem",
+   "line": 121,
+   "type": "\u2200 {G : Singularity.Patching.PatchingSystem} {D : \u2115},\n  G.Hypotheses D \u2192\n    \u2200 {i k : \u2115},\n      G.PointFilling i k \u2192\n        \u2200 {K : Set (G.L \u2205)},\n          G.IsSaturated K \u2192\n            G.HasIndepLevels K k \u2192\n              \u2200 {w : G.L \u2205},\n                w \u2208 K \u2192\n                  \u2200 (B : Singularity.Patching.Box) (\u039e : G.M (Singularity.Patching.cubeVars (i + 1))),\n                    G.boxBoundary (i + 1) (G.levelFibre w) B \u2286 interior (G.Val \u039e) \u2192\n                      \u2203 s,\n                        G.boxSet (i + 1) (G.levelFibre w) B \u2286 interior (G.Val s) \u2227\n                          G.boxBoundary (i + 1) (G.levelFibre w) B \u2286 interior (G.Mt s \u039e)"
   },
   "Singularity.Patching.PatchingSystem.exists_model_of_hypersurfaceJoin": {
    "axioms": [
@@ -59996,7 +61634,7 @@
    ],
    "file": "Singularity/Patching/Collar.lean",
    "kind": "theorem",
-   "line": 202,
+   "line": 203,
    "type": "\u2200 {P : \u2115 \u2192 \u211d \u2192 Prop} (n : \u2115),\n  (\u2200 l < n, \u2203 d > 0, \u2200 (d' : \u211d), 0 < d' \u2192 d' \u2264 d \u2192 P l d') \u2192 \u2203 d > 0, \u2200 (d' : \u211d), 0 < d' \u2192 d' \u2264 d \u2192 \u2200 l < n, P l d'"
   },
   "Singularity.Patching.PatchingSystem.exists_principal": {
@@ -60009,6 +61647,50 @@
    "kind": "theorem",
    "line": 55,
    "type": "\u2200 {G : Singularity.Patching.PatchingSystem} {D : \u2115},\n  G.Hypotheses D \u2192\n    \u2200 {K\u2080 : Set (G.L \u2205)},\n      G.IsSaturated K\u2080 \u2192\n        \u2200 {s\u2080 : G.M \u2205}, K\u2080 \u2286 interior (G.Val s\u2080) \u2192 \u2200 {f : G.L \u2205 \u2192 \u211d}, f \u2208 G.\u03a6 \u2205 \u2192 \u2203 t, K\u2080 \u2286 interior (G.Vis t f)"
+  },
+  "Singularity.Patching.PatchingSystem.exists_reduction": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Patching/PointFilling.lean",
+   "kind": "theorem",
+   "line": 457,
+   "type": "\u2200 {G : Singularity.Patching.PatchingSystem} {R : Finset Singularity.Patching.Var} {A : Set (G.L R)} {w : G.L \u2205},\n  (\u2200 z \u2208 A, G.base z \u2208 G.levelFibre w) \u2192\n    \u2200 {n : \u2115} {lam : Fin n \u2192 G.L \u2205 \u2192 \u211d} (hlam : \u2200 (l : Fin n), lam l \u2208 G.\u03a6 \u2205),\n      (LinearIndependent \u211a fun l => lam l w) \u2192\n        \u2200 {F : G.L \u2205 \u2192 \u211d},\n          F \u2208 G.\u03a6 \u2205 \u2192\n            (\u2200 (l : Fin n), (Singularity.Patching.PatchingSystem.PLFun.ofLog (lam l) \u22ef).IsDominated F) \u2192\n              \u2200 {V : Finset Singularity.Patching.Var} {c : Singularity.Patching.Var \u2192 \u211d},\n                \u00acLinearIndependent \u211a (Sum.elim (fun l => lam l w) fun y => c \u2191y) \u2192\n                  \u2203 u \u2208 V,\n                    \u2203 m,\n                      (m.IsDominated fun z => F (G.base z)) \u2227\n                        \u2200 (z : G.L (R \u222a V.erase u)),\n                          G.proj \u22ef z \u2208 A \u2192 (\u2200 y \u2208 V.erase u, G.coord (R \u222a V.erase u) y z = c y) \u2192 m.eval z = c u"
+  },
+  "Singularity.Patching.PatchingSystem.familyPrincipalization_finset": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Patching/SphereFilling.lean",
+   "kind": "theorem",
+   "line": 74,
+   "type": "\u2200 {G : Singularity.Patching.PatchingSystem} {D : \u2115},\n  G.Hypotheses D \u2192\n    \u2200 (i : \u2115) {\u03b9 : Type u_1} (F : Finset \u03b9) (K\u2080 : Set (G.L (Singularity.Patching.cubeVars i)))\n      (K : \u03b9 \u2192 Set (G.L (Singularity.Patching.cubeVars i))) (\u03c8 : G.PLFun (Singularity.Patching.cubeVars i)) {a' a : \u211d}\n      {f : G.L (Singularity.Patching.cubeVars i) \u2192 \u211d} (s\u2080 : G.M (Singularity.Patching.cubeVars i))\n      (s : \u03b9 \u2192 G.M (Singularity.Patching.cubeVars i)),\n      a' < a \u2192\n        f \u2208 G.\u03a6 (Singularity.Patching.cubeVars i) \u2192\n          G.IsSaturated K\u2080 \u2192\n            (\u2200 u \u2208 F, G.IsSaturated (K u)) \u2192\n              K\u2080 \u2286 interior (G.VisPL s\u2080 \u03c8) \u2192\n                (\u2200 u \u2208 F, K u \u2286 interior (G.VisPL (s u) \u03c8)) \u2192\n                  (\u2200 u \u2208 F, K u \u2229 {z | \u03c8.eval z \u2264 a} \u2286 K\u2080 \u2229 interior (G.Mt (s u) s\u2080)) \u2192\n                    \u2203 t\u2080 t,\n                      (K\u2080 \u2286 interior (G.Vis t\u2080 f) \u2229 interior (G.Vis t\u2080 (G.logFn s\u2080)) \u2227\n                          K\u2080 \u2229 interior (G.Vis s\u2080 f) \u2286 interior (G.Vis s\u2080 (G.logFn t\u2080))) \u2227\n                        \u2200 u \u2208 F,\n                          K u \u2286 interior (G.Vis (t u) f) \u2229 interior (G.Vis (t u) (G.logFn (s u))) \u2227\n                            K u \u2229 interior (G.Vis (s u) f) \u2286 interior (G.Vis (s u) (G.logFn (t u))) \u2227\n                              K u \u2229 {z | \u03c8.eval z \u2264 a'} \u2286 interior (G.Mt (t u) t\u2080)"
+  },
+  "Singularity.Patching.PatchingSystem.fillInv_erase": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Patching/PointFilling.lean",
+   "kind": "theorem",
+   "line": 391,
+   "type": "\u2200 {G : Singularity.Patching.PatchingSystem} {D : \u2115},\n  G.Hypotheses D \u2192\n    \u2200 {R : Finset Singularity.Patching.Var} {A A' N : Set (G.L R)} {\u039e : G.M R} {F : G.L \u2205 \u2192 \u211d},\n      F \u2208 G.\u03a6 \u2205 \u2192\n        IsOpen N \u2192\n          N \u2286 interior (G.Vis \u039e fun z => F (G.base z)) \u2192\n            A' \u2286 A \u2192\n              A' \u2286 N \u2192\n                \u2200 {V : Finset Singularity.Patching.Var} {c : Singularity.Patching.Var \u2192 \u211d}\n                  {u : Singularity.Patching.Var},\n                  u \u2208 V \u2192\n                    u \u2209 R \u2192\n                      -u.bound < c u \u2227 c u < 0 \u2192\n                        \u2200 (m : G.PLFun (R \u222a V.erase u)),\n                          (m.IsDominated fun z => F (G.base z)) \u2192\n                            (\u2200 (z : G.L (R \u222a V.erase u)),\n                                G.proj \u22ef z \u2208 A \u2192\n                                  (\u2200 y \u2208 V.erase u, G.coord (R \u222a V.erase u) y z = c y) \u2192 m.eval z = c u) \u2192\n                              Singularity.Patching.PatchingSystem.FillInv R A A' N \u039e F V c \u2192\n                                Singularity.Patching.PatchingSystem.FillInv R A A' N \u039e F (V.erase u) c"
+  },
+  "Singularity.Patching.PatchingSystem.fun_base_proj": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Patching/PointFilling.lean",
+   "kind": "theorem",
+   "line": 82,
+   "type": "\u2200 {G : Singularity.Patching.PatchingSystem} {S T : Finset Singularity.Patching.Var} (h : S \u2286 T) (F : G.L \u2205 \u2192 \u211d),\n  (fun z => F (G.base (G.proj h z))) = fun z => F (G.base z)"
   },
   "Singularity.Patching.PatchingSystem.globalModels_of_hypersurfaceJoin": {
    "axioms": [
@@ -60029,7 +61711,7 @@
    ],
    "file": "Singularity/Patching/Main.lean",
    "kind": "theorem",
-   "line": 48,
+   "line": 51,
    "type": "\u2200 {G : Singularity.Patching.PatchingSystem} {D : \u2115},\n  G.Hypotheses D \u2192\n    (\u2200 (i k : \u2115), G.SphereFilling i (k + 1) \u2192 G.HypersurfaceJoin i k) \u2192\n      (\u2200 (i k : \u2115), G.PointFilling i k \u2192 G.HypersurfaceJoin (i + 1) k \u2192 G.SphereFilling i k) \u2192\n        (\u2200 (i k : \u2115), i + 1 \u2264 k \u2192 G.PointFilling i k) \u2192 G.GlobalModels 0"
   },
   "Singularity.Patching.PatchingSystem.glue_collar": {
@@ -60205,7 +61887,7 @@
    ],
    "file": "Singularity/Patching/Collar.lean",
    "kind": "theorem",
-   "line": 166,
+   "line": 167,
    "type": "\u2200 {G : Singularity.Patching.PatchingSystem} (i : \u2115) {K : Set (G.L \u2205)},\n  IsClosed K \u2192 \u2200 (B : Singularity.Patching.Box), IsClosed (G.boxBoundary i K B)"
   },
   "Singularity.Patching.PatchingSystem.isClosed_boxSet": {
@@ -60216,7 +61898,7 @@
    ],
    "file": "Singularity/Patching/Collar.lean",
    "kind": "theorem",
-   "line": 132,
+   "line": 133,
    "type": "\u2200 (G : Singularity.Patching.PatchingSystem) (i : \u2115) {K : Set (G.L \u2205)},\n  IsClosed K \u2192 \u2200 (B : Singularity.Patching.Box), IsClosed (G.boxSet i K B)"
   },
   "Singularity.Patching.PatchingSystem.isClosed_levelFibre": {
@@ -60238,7 +61920,7 @@
    ],
    "file": "Singularity/Patching/Collar.lean",
    "kind": "theorem",
-   "line": 179,
+   "line": 180,
    "type": "\u2200 {G : Singularity.Patching.PatchingSystem} (i : \u2115) {K : Set (G.L \u2205)},\n  IsCompact K \u2192 \u2200 (B : Singularity.Patching.Box), IsCompact (G.boxBoundary i K B)"
   },
   "Singularity.Patching.PatchingSystem.isCompact_boxSet": {
@@ -60249,8 +61931,19 @@
    ],
    "file": "Singularity/Patching/Collar.lean",
    "kind": "theorem",
-   "line": 142,
+   "line": 143,
    "type": "\u2200 (G : Singularity.Patching.PatchingSystem) (i : \u2115) {K : Set (G.L \u2205)},\n  IsCompact K \u2192 \u2200 (B : Singularity.Patching.Box), IsCompact (G.boxSet i K B)"
+  },
+  "Singularity.Patching.PatchingSystem.isDominated_ofLog_sum": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Patching/PointFilling.lean",
+   "kind": "theorem",
+   "line": 155,
+   "type": "\u2200 {G : Singularity.Patching.PatchingSystem} {S : Finset Singularity.Patching.Var} {n : \u2115} {lam\u2080 : G.L S \u2192 \u211d},\n  lam\u2080 \u2208 G.\u03a6 S \u2192\n    \u2200 {lam : Fin n \u2192 G.L S \u2192 \u211d} (hlam : \u2200 (l : Fin n), lam l \u2208 G.\u03a6 S) (l : Fin n),\n      (Singularity.Patching.PatchingSystem.PLFun.ofLog (lam l) \u22ef).IsDominated fun z => lam\u2080 z + \u2211 j, lam j z"
   },
   "Singularity.Patching.PatchingSystem.isFibreUnion_preimage": {
    "axioms": [
@@ -60326,7 +62019,7 @@
    ],
    "file": "Singularity/Patching/Collar.lean",
    "kind": "theorem",
-   "line": 80,
+   "line": 81,
    "type": "\u2200 {G : Singularity.Patching.PatchingSystem} (i : \u2115) (a b : \u2115 \u2192 \u211a) (l : \u2115),\n  (Singularity.Patching.PatchingSystem.bandFn i a b l).IsUnivSeen"
   },
   "Singularity.Patching.PatchingSystem.isUnivSeen_collarFn": {
@@ -60337,7 +62030,7 @@
    ],
    "file": "Singularity/Patching/Collar.lean",
    "kind": "theorem",
-   "line": 90,
+   "line": 91,
    "type": "\u2200 {G : Singularity.Patching.PatchingSystem} (i : \u2115) (a b : \u2115 \u2192 \u211a) (n : \u2115),\n  (Singularity.Patching.PatchingSystem.collarFn i a b n).IsUnivSeen"
   },
   "Singularity.Patching.PatchingSystem.isUnivSeen_cubeCoordPL": {
@@ -60348,7 +62041,7 @@
    ],
    "file": "Singularity/Patching/Collar.lean",
    "kind": "theorem",
-   "line": 65,
+   "line": 66,
    "type": "\u2200 {G : Singularity.Patching.PatchingSystem} (i l : \u2115), (Singularity.Patching.PatchingSystem.cubeCoordPL i l).IsUnivSeen"
   },
   "Singularity.Patching.PatchingSystem.le_collarFn_iff": {
@@ -60359,7 +62052,7 @@
    ],
    "file": "Singularity/Patching/Collar.lean",
    "kind": "theorem",
-   "line": 96,
+   "line": 97,
    "type": "\u2200 {G : Singularity.Patching.PatchingSystem} (i : \u2115) (a b : \u2115 \u2192 \u211a) (n : \u2115) (z : G.L (Singularity.Patching.cubeVars i))\n  (c : \u211d),\n  c \u2264 (Singularity.Patching.PatchingSystem.collarFn i a b n).eval z \u2194\n    \u2200 l \u2264 n, c \u2264 (Singularity.Patching.PatchingSystem.bandFn i a b l).eval z"
   },
   "Singularity.Patching.PatchingSystem.levelFibre": {
@@ -60450,6 +62143,17 @@
    "line": 52,
    "type": "\u2200 {G : Singularity.Patching.PatchingSystem} {i : \u2115}\n  (h : Singularity.Patching.cubeVars i \u2286 Singularity.Patching.cubeVars (i + 1)) {K : Set (G.L \u2205)}\n  {B : Singularity.Patching.Box} {z : G.L (Singularity.Patching.cubeVars (i + 1))},\n  z \u2208 G.boxSet (i + 1) K B \u2194\n    G.proj h z \u2208 G.boxSet i K B \u2227\n      G.coord (Singularity.Patching.cubeVars (i + 1)) (Singularity.Patching.Var.cube i) z \u2208 Set.Icc (B.lo i) (B.hi i)"
   },
+  "Singularity.Patching.PatchingSystem.mem_interior_mt_of": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Patching/SphereFilling.lean",
+   "kind": "theorem",
+   "line": 38,
+   "type": "\u2200 {G : Singularity.Patching.PatchingSystem} {S : Finset Singularity.Patching.Var} {s t : G.M S} {z : G.L S},\n  z \u2208 interior (G.Vis s (G.logFn t)) \u2192 z \u2208 interior (G.Vis t (G.logFn s)) \u2192 z \u2208 interior (G.Mt s t)"
+  },
   "Singularity.Patching.PatchingSystem.mem_interior_mt_res": {
    "axioms": [
     "Classical.choice",
@@ -60526,6 +62230,17 @@
    "kind": "theorem",
    "line": 101,
    "type": "\u2200 {G : Singularity.Patching.PatchingSystem} {S T : Finset Singularity.Patching.Var} (h : S \u2286 T) {s : G.M S}\n  {F : G.L \u2205 \u2192 \u211d},\n  F \u2208 G.\u03a6 \u2205 \u2192\n    \u2200 {z : G.L T},\n      G.proj h z \u2208 interior (G.Vis s fun z => F (G.base z)) \u2192 z \u2208 interior (G.Vis (G.res h s) fun z => F (G.base z))"
+  },
+  "Singularity.Patching.PatchingSystem.mem_interior_vis_trans": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Patching/SphereFilling.lean",
+   "kind": "theorem",
+   "line": 45,
+   "type": "\u2200 {G : Singularity.Patching.PatchingSystem} {S : Finset Singularity.Patching.Var} {s t : G.M S} {f : G.L S \u2192 \u211d},\n  f \u2208 G.\u03a6 S \u2192 \u2200 {z : G.L S}, z \u2208 interior (G.Vis t (G.logFn s)) \u2192 z \u2208 interior (G.Vis s f) \u2192 z \u2208 interior (G.Vis t f)"
   },
   "Singularity.Patching.PatchingSystem.mem_levelFibre_self": {
    "axioms": [
@@ -60758,6 +62473,17 @@
    "line": 81,
    "type": "\u2200 (self : Singularity.Patching.PatchingSystem) {S : Finset Singularity.Patching.Var} {f : self.L S \u2192 \u211d},\n  f \u2208 self.\u03a6 S \u2192 \u2200 (z : self.L S), f z \u2264 0"
   },
+  "Singularity.Patching.PatchingSystem.pointFilling": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Patching/PointFilling.lean",
+   "kind": "theorem",
+   "line": 630,
+   "type": "\u2200 {G : Singularity.Patching.PatchingSystem} {D : \u2115}, G.Hypotheses D \u2192 \u2200 {i k : \u2115}, i + 1 \u2264 k \u2192 G.PointFilling i k"
+  },
   "Singularity.Patching.PatchingSystem.preimage_interior_subset": {
    "axioms": [
     "Classical.choice",
@@ -60956,6 +62682,17 @@
    "line": 117,
    "type": "\u2200 {G : Singularity.Patching.PatchingSystem} {D : \u2115}, G.Hypotheses D \u2192 \u2200 {i k : \u2115}, D \u2264 k \u2192 G.SphereFilling i k"
   },
+  "Singularity.Patching.PatchingSystem.sphereFilling_of_pointFilling": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Patching/SphereFilling.lean",
+   "kind": "theorem",
+   "line": 268,
+   "type": "\u2200 {G : Singularity.Patching.PatchingSystem} {D : \u2115},\n  G.Hypotheses D \u2192 \u2200 {i k : \u2115}, G.PointFilling i k \u2192 G.HypersurfaceJoin (i + 1) k \u2192 G.SphereFilling i k"
+  },
   "Singularity.Patching.PatchingSystem.sphereFilling_of_steps": {
    "axioms": [
     "Classical.choice",
@@ -60964,8 +62701,19 @@
    ],
    "file": "Singularity/Patching/Main.lean",
    "kind": "theorem",
-   "line": 33,
+   "line": 36,
    "type": "\u2200 {G : Singularity.Patching.PatchingSystem} {D : \u2115},\n  G.Hypotheses D \u2192\n    (\u2200 (i k : \u2115), G.SphereFilling i (k + 1) \u2192 G.HypersurfaceJoin i k) \u2192\n      (\u2200 (i k : \u2115), G.PointFilling i k \u2192 G.HypersurfaceJoin (i + 1) k \u2192 G.SphereFilling i k) \u2192\n        (\u2200 (i k : \u2115), i + 1 \u2264 k \u2192 G.PointFilling i k) \u2192 \u2200 (n k i : \u2115), D \u2264 k + n \u2192 i + 1 \u2264 k \u2192 G.SphereFilling i k"
+  },
+  "Singularity.Patching.PatchingSystem.sum_mem": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Patching/PointFilling.lean",
+   "kind": "theorem",
+   "line": 48,
+   "type": "\u2200 {G : Singularity.Patching.PatchingSystem} {S : Finset Singularity.Patching.Var} {\u03b9 : Type u_1} [DecidableEq \u03b9]\n  (F : Finset \u03b9) {f : \u03b9 \u2192 G.L S \u2192 \u211d}, (\u2200 j \u2208 F, f j \u2208 G.\u03a6 S) \u2192 (fun z => \u2211 j \u2208 F, f j z) \u2208 G.\u03a6 S"
   },
   "Singularity.Patching.PatchingSystem.t2Space": {
    "axioms": [
@@ -61231,6 +62979,17 @@
    "line": 209,
    "type": "\u2200 {G : Singularity.Patching.PatchingSystem} {S : Finset Singularity.Patching.Var} (s : G.M S) {f g : G.L S \u2192 \u211d},\n  f \u2208 G.\u03a6 S \u2192 g \u2208 G.\u03a6 S \u2192 \u2200 {z : G.L S}, (z \u2208 G.Vis s fun z => f z + g z) \u2194 z \u2208 G.Vis s f \u2227 z \u2208 G.Vis s g"
   },
+  "Singularity.Patching.PatchingSystem.vis_lam_sum_subset": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Patching/SphereFilling.lean",
+   "kind": "theorem",
+   "line": 60,
+   "type": "\u2200 {G : Singularity.Patching.PatchingSystem} {S : Finset Singularity.Patching.Var} {\u03b9 : Type u_1} [DecidableEq \u03b9]\n  (s : G.M S) {lam : G.L \u2205 \u2192 \u211d},\n  lam \u2208 G.\u03a6 \u2205 \u2192\n    \u2200 (F : Finset \u03b9) (\u03b2 : \u03b9 \u2192 G.PLFun \u2205) {z : G.L S},\n      (z \u2208 G.Vis s fun z => lam (G.base z) + \u2211 w \u2208 F, ((\u03b2 w).pos (G.base z) + (\u03b2 w).neg (G.base z))) \u2192\n        (z \u2208 G.Vis s fun z => lam (G.base z)) \u2227\n          \u2200 u \u2208 F, z \u2208 G.VisPL s (Singularity.Patching.PatchingSystem.PLFun.comp \u22ef (\u03b2 u))"
+  },
   "Singularity.Patching.PatchingSystem.vis_local": {
    "axioms": [
     "Classical.choice",
@@ -61286,6 +63045,17 @@
    "line": 133,
    "type": "\u2200 {G : Singularity.Patching.PatchingSystem} {S T : Finset Singularity.Patching.Var} (h : S \u2286 T) (s : G.M S)\n  {f : G.L S \u2192 \u211d}, f \u2208 G.\u03a6 S \u2192 \u2200 {z : G.L T}, G.proj h z \u2208 G.Vis s f \u2192 z \u2208 G.Vis (G.res h s) fun z => f (G.proj h z)"
   },
+  "Singularity.Patching.PatchingSystem.vis_res_base": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Patching/PointFilling.lean",
+   "kind": "theorem",
+   "line": 86,
+   "type": "\u2200 {G : Singularity.Patching.PatchingSystem} {S T : Finset Singularity.Patching.Var} (h : S \u2286 T) (s : G.M S)\n  {F : G.L \u2205 \u2192 \u211d},\n  F \u2208 G.\u03a6 \u2205 \u2192 \u2200 {z : G.L T}, (G.proj h z \u2208 G.Vis s fun z => F (G.base z)) \u2192 z \u2208 G.Vis (G.res h s) fun z => F (G.base z)"
+  },
   "Singularity.Patching.PatchingSystem.vis_smul": {
    "axioms": [
     "Classical.choice",
@@ -61319,6 +63089,17 @@
    "line": 44,
    "type": "\u2200 {G : Singularity.Patching.PatchingSystem} {S : Finset Singularity.Patching.Var} (s : G.M S) {f : G.L S \u2192 \u211d},\n  f \u2208 G.\u03a6 S \u2192 G.Vis s f \u2286 G.Val s"
   },
+  "Singularity.Patching.PatchingSystem.vis_sum_iff": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Patching/PointFilling.lean",
+   "kind": "theorem",
+   "line": 60,
+   "type": "\u2200 {G : Singularity.Patching.PatchingSystem} {S : Finset Singularity.Patching.Var} (s : G.M S) {\u03b9 : Type u_1}\n  [DecidableEq \u03b9] (F : Finset \u03b9) {f : \u03b9 \u2192 G.L S \u2192 \u211d},\n  (\u2200 j \u2208 F, f j \u2208 G.\u03a6 S) \u2192\n    \u2200 {z : G.L S}, (z \u2208 G.Vis s fun z => \u2211 j \u2208 F, f j z) \u2194 z \u2208 G.Val s \u2227 \u2200 j \u2208 F, z \u2208 G.Vis s (f j)"
+  },
   "Singularity.Patching.PatchingSystem.vis_trans": {
    "axioms": [
     "Classical.choice",
@@ -61340,6 +63121,17 @@
    "kind": "theorem",
    "line": 228,
    "type": "\u2200 {G : Singularity.Patching.PatchingSystem} {S : Finset Singularity.Patching.Var} (s : G.M S) {lam : G.L S \u2192 \u211d},\n  lam \u2208 G.\u03a6 S \u2192\n    \u2200 (\u03c8 : G.PLFun S), G.Vis s (Singularity.Patching.PatchingSystem.weight lam \u03c8) = G.Vis s lam \u2229 G.VisPL s \u03c8"
+  },
+  "Singularity.Patching.PatchingSystem.vis_weight_base": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Patching/SphereFilling.lean",
+   "kind": "theorem",
+   "line": 54,
+   "type": "\u2200 {G : Singularity.Patching.PatchingSystem} {S : Finset Singularity.Patching.Var} (s : G.M S) {lam : G.L \u2205 \u2192 \u211d},\n  lam \u2208 G.\u03a6 \u2205 \u2192\n    \u2200 (\u03c8 : G.PLFun \u2205),\n      (G.Vis s fun z => Singularity.Patching.PatchingSystem.weight lam \u03c8 (G.base z)) =\n        (G.Vis s fun z => lam (G.base z)) \u2229 G.VisPL s (Singularity.Patching.PatchingSystem.PLFun.comp \u22ef \u03c8)"
   },
   "Singularity.Patching.PatchingSystem.weight": {
    "axioms": [
@@ -61510,6 +63302,17 @@
    "line": 0,
    "type": "Sort u \u2192 Singularity.Patching.Var \u2192 Singularity.Patching.Var \u2192 Sort u"
   },
+  "Singularity.Patching.abstractPatchingTheorem": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Patching/Main.lean",
+   "kind": "theorem",
+   "line": 64,
+   "type": "Singularity.Patching.AbstractPatchingTheorem"
+  },
   "Singularity.Patching.abstractPatchingTheorem_of_steps": {
    "axioms": [
     "Classical.choice",
@@ -61529,7 +63332,7 @@
    ],
    "file": "Singularity/Patching/Collar.lean",
    "kind": "theorem",
-   "line": 42,
+   "line": 43,
    "type": "\u2200 {i j e : \u2115}, Singularity.Patching.Var.aux j e \u2209 Singularity.Patching.cubeVars i"
   },
   "Singularity.Patching.cubeVars": {
@@ -61551,7 +63354,7 @@
    ],
    "file": "Singularity/Patching/Collar.lean",
    "kind": "theorem",
-   "line": 45,
+   "line": 46,
    "type": "\u2200 {i j : \u2115}, i \u2264 j \u2192 Singularity.Patching.cubeVars i \u2286 Singularity.Patching.cubeVars j"
   },
   "Singularity.Patching.cubeVars_zero": {
@@ -61573,7 +63376,7 @@
    ],
    "file": "Singularity/Patching/Collar.lean",
    "kind": "theorem",
-   "line": 33,
+   "line": 34,
    "type": "\u2200 {i l : \u2115}, Singularity.Patching.Var.cube l \u2208 Singularity.Patching.cubeVars i \u2194 l < i"
   },
   "Singularity.Patching.cube_not_mem_cubeVars": {
@@ -61633,6 +63436,39 @@
    "kind": "def",
    "line": 45,
    "type": "(x x_1 : Singularity.Patching.Var) \u2192 Decidable (x = x_1)"
+  },
+  "Singularity.Patching.not_mem_cubeVars_of_isAux": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Patching/PointFilling.lean",
+   "kind": "theorem",
+   "line": 37,
+   "type": "\u2200 {u : Singularity.Patching.Var}, u.IsAux \u2192 \u2200 (i : \u2115), u \u2209 Singularity.Patching.cubeVars i"
+  },
+  "Singularity.Patching.pointFillingHolds": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Patching/PointFilling.lean",
+   "kind": "theorem",
+   "line": 695,
+   "type": "Singularity.Patching.PointFillingHolds"
+  },
+  "Singularity.Patching.sphereFillingOfPointFilling": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Patching/SphereFilling.lean",
+   "kind": "theorem",
+   "line": 382,
+   "type": "Singularity.Patching.SphereFillingOfPointFilling"
   },
   "Singularity.PatchingAlgClosedFour": {
    "axioms": [
@@ -67409,6 +69245,28 @@
    "line": 174,
    "type": "\u2115 \u2192 \u2115 \u2192 Prop"
   },
+  "Singularity.PropertyRAtInDim": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Statements/PropertyR.lean",
+   "kind": "def",
+   "line": 117,
+   "type": "\u2115 \u2192 \u2115 \u2192 (k : Type u) \u2192 [Field k] \u2192 Prop"
+  },
+  "Singularity.PropertyRAtOfLinkInputsFFiniteInDim": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Statements/PropertyR.lean",
+   "kind": "def",
+   "line": 121,
+   "type": "(p : \u2115) \u2192 \u2115 \u2192 [Fact (Nat.Prime p)] \u2192 Prop"
+  },
   "Singularity.PseudoCauchyTranscendental": {
    "axioms": [
     "Classical.choice",
@@ -68214,6 +70072,17 @@
    "line": 148,
    "type": "\u2200 {\u03c3 : Type u} {X : AlgebraicGeometry.Scheme} {Y : \u03c3 \u2192 AlgebraicGeometry.Scheme} (g : (i : \u03c3) \u2192 Y i \u27f6 X),\n  (\u2200 (i : \u03c3), AlgebraicGeometry.ValuativeCriterion (g i)) \u2192\n    AlgebraicGeometry.ValuativeCriterion (CategoryTheory.Limits.Sigma.desc g)"
   },
+  "Singularity.ReductionFFiniteInDim": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Statements/Reduction.lean",
+   "kind": "def",
+   "line": 101,
+   "type": "(p : \u2115) \u2192 \u2115 \u2192 [Fact (Nat.Prime p)] \u2192 Prop"
+  },
   "Singularity.ReductionToIntegral": {
    "axioms": [
     "Classical.choice",
@@ -68279,6 +70148,17 @@
    "kind": "def",
    "line": 135,
    "type": "(p : \u2115) \u2192 \u2115 \u2192 (k : Type v) \u2192 [inst : Field k] \u2192 [CharP k p] \u2192 Prop"
+  },
+  "Singularity.RegularLocusOpenOverFields": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Statements/LinkPatching.lean",
+   "kind": "def",
+   "line": 41,
+   "type": "Prop"
   },
   "Singularity.RegularModificationInDim": {
    "axioms": [
@@ -70376,7 +72256,7 @@
    ],
    "file": "Singularity/Statements/OneBlowup.lean",
    "kind": "def",
-   "line": 42,
+   "line": 55,
    "type": "(p : \u2115) \u2192 \u2115 \u2192 [Fact (Nat.Prime p)] \u2192 Prop"
   },
   "Singularity.StrongResolutionOfGlobalRFFiniteInDim.isStrongResolution": {
@@ -100535,6 +102415,17 @@
    "line": 39,
    "type": "\u2200 {A : Type u_1} {K : Type u_2} {L : Type u_3} [inst : CommRing A] [inst_1 : IsDomain A] [inst_2 : IsIntegrallyClosed A]\n  [inst_3 : Field K] [inst_4 : Field L] [inst_5 : Algebra A K] [inst_6 : IsFractionRing A K] [inst_7 : Algebra K L]\n  [inst_8 : Algebra A L] [inst_9 : IsScalarTower A K L] [inst_10 : FiniteDimensional K L] {B : Subalgebra A L}\n  (hB : B \u2264 integralClosure A L) (b : \u21a5B), (algebraMap A K) (Singularity.traceToBaseFun hB b) = (Algebra.trace K L) \u2191b"
   },
+  "Singularity.algebraicIndependent_of_linearIndependent_log": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Frames/RationalRank.lean",
+   "kind": "theorem",
+   "line": 97,
+   "type": "\u2200 {R : Type u_1} [inst : CommRing R] (v : MulRingSeminorm R) {k : Type u_2} [inst_1 : Field k] [inst_2 : Algebra k R],\n  (\u2200 (x : R), v x \u2264 1) \u2192\n    \u2200 {\u03b9 : Type u_3} [Finite \u03b9] {g : \u03b9 \u2192 R},\n      (\u2200 (i : \u03b9), 0 < v (g i)) \u2192 (LinearIndependent \u211a fun i => Real.log (v (g i))) \u2192 AlgebraicIndependent k g"
+  },
   "Singularity.algebraicIndependent_of_residue": {
    "axioms": [
     "Classical.choice",
@@ -102226,6 +104117,17 @@
    "kind": "theorem",
    "line": 184,
    "type": "\u2200 {K : Type u_1} {\u0393\u2080 : Type u_2} {V : Type u_3} {\u03b9 : Type u_4} [inst : Field K]\n  [inst_1 : LinearOrderedCommGroupWithZero \u0393\u2080] [inst_2 : AddCommGroup V] [inst_3 : Module K V] {v : Valuation K \u0393\u2080}\n  {N : V \u2192 \u0393\u2080} [FiniteDimensional K V] [inst_5 : Fintype \u03b9],\n  Singularity.ValuedNorm v N \u2192\n    \u2200 {x : \u03b9 \u2192 V},\n      (\u2200 (i : \u03b9), x i \u2260 0) \u2192\n        (\u2200 (i j : \u03b9), i \u2260 j \u2192 \u2200 (c : K), c \u2260 0 \u2192 N (x i) \u2260 v c * N (x j)) \u2192 Fintype.card \u03b9 \u2264 Module.finrank K V"
+  },
+  "Singularity.card_le_of_linearIndependent_mem_span": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Frames/RationalRank.lean",
+   "kind": "theorem",
+   "line": 148,
+   "type": "\u2200 {T : Set \u211d} {D : \u2115},\n  (\u2200 (s : Finset \u211d), \u2191s \u2286 T \u2192 LinearIndepOn \u211a id \u2191s \u2192 s.card \u2264 D) \u2192\n    \u2200 {n : \u2115} {x : Fin n \u2192 \u211d}, LinearIndependent \u211a x \u2192 (\u2200 (j : Fin n), x j \u2208 Submodule.span \u211a T) \u2192 n \u2264 D"
   },
   "Singularity.card_mul_card_le_finrank_of_valuation": {
    "axioms": [
@@ -113714,6 +115616,17 @@
    "line": 151,
    "type": "\u2200 {\u03c3 : Type u_1} {k : Type u_2} [inst : CommRing k] [IsReduced k] (p : \u2115) [Fact (Nat.Prime p)] [CharP k p]\n  [PerfectRing k p] (h : MvPolynomial \u03c3 k) (v : \u03c3 \u2192 k),\n  (\u2203 z, z \u2260 0 \u2227 Singularity.IsSingularPoint (Singularity.purelyInseparable p h) fun o => o.elim z v) \u2194\n    (MvPolynomial.eval v) h \u2260 0 \u2227 Singularity.IsCriticalPoint h v"
   },
+  "Singularity.exists_isStrongResolution_of_globalR": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Frames/LinkPatching.lean",
+   "kind": "theorem",
+   "line": 46,
+   "type": "\u2200 {p n : \u2115} [inst : Fact (Nat.Prime p)],\n  Singularity.RegularLocusOpenOverFields \u2192\n    Singularity.StrongResolutionOfGlobalRFFiniteInDim p n \u2192\n      \u2200 (k : Type u) [inst_1 : Field k] [inst_2 : CharP k p],\n        Singularity.IsFFiniteField k p \u2192\n          Singularity.GlobalRTrivialInDim p n k \u2192\n            \u2200 (X : AlgebraicGeometry.Scheme) (f : X \u27f6 AlgebraicGeometry.Spec \u21a7k) [Singularity.IsVariety X f]\n              [AlgebraicGeometry.IsIntegral X],\n              topologicalKrullDim \u21a5X \u2264 \u2191n \u2192 \u2203 W \u03c0 J, Singularity.IsStrongResolution \u03c0 J"
+  },
   "Singularity.exists_isTranscendenceBasis_residue": {
    "axioms": [
     "Classical.choice",
@@ -115468,6 +117381,17 @@
    "kind": "theorem",
    "line": 204,
    "type": "\u2200 {K : Type u_1} [inst : CommRing K] {p : \u2115} [Fact (Nat.Prime p)] (f : Polynomial K) (a : K) {E : \u2115},\n  f.natDegree < p ^ (E + 1) \u2192\n    \u2200 (d : \u2115 \u2192 K),\n      (\u2200 k \u2208 Finset.Icc 1 f.natDegree, d k ^ p ^ E = Polynomial.eval a ((Polynomial.hasseDeriv k) f)) \u2192\n        \u2203 s,\n          (\u2200 k \u2208 Finset.Icc 1 f.natDegree, s k 0 = Polynomial.eval a ((Polynomial.hasseDeriv k) f)) \u2227\n            \u2200 k \u2208 Finset.Icc 1 f.natDegree, \u2200 i < k.factorization p, s k (i + 1) ^ p = s k i"
+  },
+  "Singularity.exists_seminormIdeal_eq": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Frames/RationalRank.lean",
+   "kind": "theorem",
+   "line": 74,
+   "type": "\u2200 {R : Type u_1} [inst : CommRing R] (v : MulRingSeminorm R),\n  (\u2200 (x : R), v x \u2264 1) \u2192 \u2200 {I : Ideal R}, I.FG \u2192 \u2203 g \u2208 I, Singularity.seminormIdeal v I = v g"
   },
   "Singularity.exists_smul_eq_of_comap_eq": {
    "axioms": [
@@ -118323,6 +120247,17 @@
    "line": 77,
    "type": "\u2200 {X : AlgebraicGeometry.Scheme} [inst : IrreducibleSpace \u21a5X] (U : X.Opens), (\u2191U).Nonempty \u2192 genericPoint \u21a5X \u2208 U"
   },
+  "Singularity.genericPoint_mem_regularLocus": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Frames/LinkPatching.lean",
+   "kind": "theorem",
+   "line": 31,
+   "type": "\u2200 (X : AlgebraicGeometry.Scheme) [inst : AlgebraicGeometry.IsIntegral X], genericPoint \u21a5X \u2208 Singularity.regularLocus X"
+  },
   "Singularity.gradedPBasis_fractionRing": {
    "axioms": [
     "Classical.choice",
@@ -119174,6 +121109,17 @@
    "kind": "theorem",
    "line": 168,
    "type": "\u2200 {K : Type u_1} {M : Type u_2} {L : Type u_3} [inst : Field K] [inst_1 : Field M] [inst_2 : Field L]\n  [inst_3 : Algebra K M] [inst_4 : Algebra M L] [inst_5 : Algebra K L] [IsScalarTower K M L] {\u0393 : Type u_4}\n  [inst_7 : LinearOrderedCommGroupWithZero \u0393] (w : Valuation L \u0393),\n  (Valuation.comap (algebraMap K L) w).HasExtension (Valuation.comap (algebraMap M L) w)"
+  },
+  "Singularity.hasGlobalR_of_hasPropertyRAt": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Frames/Reduction.lean",
+   "kind": "theorem",
+   "line": 56,
+   "type": "\u2200 {p n : \u2115} [inst : Fact (Nat.Prime p)],\n  Singularity.FramePatchingInDim p n \u2192 Singularity.GlobalROfPropertyRAtFFiniteInDim p n"
   },
   "Singularity.hasLocalUniformization_decompositionField": {
    "axioms": [
@@ -122164,6 +124110,17 @@
    "kind": "theorem",
    "line": 30,
    "type": "\u2200 {p n : \u2115}, Singularity.ResolutionInDim p n \u2192 Singularity.IntegralResolutionInDim p n"
+  },
+  "Singularity.interior_compl_regularLocus": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Frames/LinkPatching.lean",
+   "kind": "theorem",
+   "line": 37,
+   "type": "\u2200 (X : AlgebraicGeometry.Scheme) [AlgebraicGeometry.IsIntegral X], interior (Singularity.regularLocus X)\u1d9c = \u2205"
   },
   "Singularity.inv_le_valuation_sub_pow": {
    "axioms": [
@@ -127853,6 +129810,39 @@
    "kind": "theorem",
    "line": 62,
    "type": "\u2200 {L : Type u_1} [inst : Field L] (f : Polynomial L) (a t : L),\n  Polynomial.eval a ((Polynomial.hasseDeriv 1) f) \u2260 0 \u2192\n    a + (Polynomial.eval t f - Polynomial.eval a f) / Polynomial.eval a ((Polynomial.hasseDeriv 1) f) - t =\n      (\u2211 j \u2208 Finset.Ico 2 (f.natDegree + 1), Polynomial.eval a ((Polynomial.hasseDeriv j) f) * (t - a) ^ j) /\n        Polynomial.eval a ((Polynomial.hasseDeriv 1) f)"
+  },
+  "Singularity.linkInputsGiveGlobalR_of_propertyRAt": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Frames/Reduction.lean",
+   "kind": "theorem",
+   "line": 100,
+   "type": "\u2200 {p n : \u2115} [inst : Fact (Nat.Prime p)],\n  Singularity.PropertyRAtOfLinkInputsFFiniteInDim p n \u2192\n    Singularity.GlobalROfPropertyRAtFFiniteInDim p n \u2192 Singularity.LinkInputsGiveGlobalRFFiniteInDim p n"
+  },
+  "Singularity.linkPatchingInDim_of_globalR": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Frames/LinkPatching.lean",
+   "kind": "theorem",
+   "line": 59,
+   "type": "\u2200 {p n : \u2115} [inst : Fact (Nat.Prime p)],\n  Singularity.RegularLocusOpenOverFields \u2192\n    Singularity.LinkInputsGiveGlobalRFFiniteInDim p n \u2192\n      Singularity.StrongResolutionOfGlobalRFFiniteInDim p n \u2192 Singularity.LinkPatchingInDim p n"
+  },
+  "Singularity.linkPatchingInDim_of_propertyRAt": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Frames/Reduction.lean",
+   "kind": "theorem",
+   "line": 106,
+   "type": "\u2200 {p n : \u2115} [inst : Fact (Nat.Prime p)],\n  Singularity.RegularLocusOpenOverFields \u2192\n    Singularity.PropertyRAtOfLinkInputsFFiniteInDim p n \u2192\n      Singularity.FramePatchingInDim p n \u2192\n        Singularity.StrongResolutionOfGlobalRFFiniteInDim p n \u2192 Singularity.LinkPatchingInDim p n"
   },
   "Singularity.localPoint": {
    "axioms": [
@@ -136404,6 +138394,17 @@
    "line": 75,
    "type": "\u2200 {K : Type u_1} [inst : Field K] {V : ValuationSubring K} {A : Subring K} {P : Ideal \u21a5A} [inst_1 : P.IsPrime],\n  A \u2264 V.toSubring \u2192 (\u2200 (a : \u21a5A), a \u2208 P \u2194 V.valuation \u2191a < 1) \u2192 LocalSubring.ofPrime A P \u2264 V.toLocalSubring"
   },
+  "Singularity.oneBlowup_of_propertyRAt": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Frames/Reduction.lean",
+   "kind": "theorem",
+   "line": 94,
+   "type": "\u2200 {p n : \u2115} [inst : Fact (Nat.Prime p)],\n  Singularity.FramePatchingInDim p n \u2192\n    Singularity.StrongResolutionOfGlobalRFFiniteInDim p n \u2192 Singularity.ReductionFFiniteInDim p n"
+  },
   "Singularity.one_add_X_pow_pow_mul": {
    "axioms": [
     "Classical.choice",
@@ -141793,6 +143794,17 @@
    "line": 225,
    "type": "{k : Type u_1} \u2192\n  {\u0393 : Type u_4} \u2192\n    [inst : Field k] \u2192\n      (p : \u2115) \u2192\n        [Fact (Nat.Prime p)] \u2192\n          [CharP k p] \u2192 [PerfectRing k p] \u2192 [DecidableEq \u0393] \u2192 Finset \u0393 \u2192 (\u0393 \u2192 k) \u2192 (\u0393 \u2192 \u2115) \u2192 (\u0393 \u2192 \u0393) \u2192 \u0393 \u2192 k"
   },
+  "Singularity.reduction_of_globalR": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Frames/Reduction.lean",
+   "kind": "theorem",
+   "line": 89,
+   "type": "\u2200 {p n : \u2115} [inst : Fact (Nat.Prime p)],\n  Singularity.GlobalROfPropertyRAtFFiniteInDim p n \u2192\n    Singularity.StrongResolutionOfGlobalRFFiniteInDim p n \u2192 Singularity.ReductionFFiniteInDim p n"
+  },
   "Singularity.reesChartMap": {
    "axioms": [
     "Classical.choice",
@@ -143892,6 +145904,28 @@
    "kind": "def",
    "line": 42,
    "type": "{R : Type u_1} \u2192 [inst : CommRing R] \u2192 MulRingSeminorm R \u2192 Ideal R \u2192 \u211d"
+  },
+  "Singularity.seminorm_add_le_max": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Frames/RationalRank.lean",
+   "kind": "theorem",
+   "line": 59,
+   "type": "\u2200 {R : Type u_1} [inst : CommRing R] (v : MulRingSeminorm R),\n  (\u2200 (x : R), v x \u2264 1) \u2192 \u2200 (a b : R), v (a + b) \u2264 max (v a) (v b)"
+  },
+  "Singularity.seminorm_add_pow_le": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Frames/RationalRank.lean",
+   "kind": "theorem",
+   "line": 39,
+   "type": "\u2200 {R : Type u_1} [inst : CommRing R] (v : MulRingSeminorm R),\n  (\u2200 (x : R), v x \u2264 1) \u2192 \u2200 (a b : R) (m : \u2115), v (a + b) ^ m \u2264 (\u2191m + 1) * max (v a) (v b) ^ m"
   },
   "Singularity.sepDecompositionSubgroup": {
    "axioms": [
