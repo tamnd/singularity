@@ -4,7 +4,7 @@
   "record": "records/base-charzero.json"
  },
  "built": "2026-12-09",
- "commit": "6ab7c2021f103f3b8451193ee0daf3ac07d95c55",
+ "commit": "205f6305fb5916f51a0b543d0f59cf98f6e97a53",
  "decls": {
   "AlgebraicGeometry.Scheme.IdealSheafData.ofIdealTop_mono": {
    "axioms": [
@@ -63468,6 +63468,42 @@
    "kind": "def",
    "source": "formalization.yaml"
   },
+  "Singularity.IsPBasis.derivationEquiv": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "kind": "def",
+   "source": "formalization.yaml"
+  },
+  "Singularity.IsPBasis.derivationEquiv_apply": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "kind": "theorem",
+   "source": "formalization.yaml"
+  },
+  "Singularity.IsPBasis.existsUnique_derivation": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "kind": "theorem",
+   "source": "formalization.yaml"
+  },
+  "Singularity.IsPBasis.finrank_kaehlerDifferential": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "kind": "theorem",
+   "source": "formalization.yaml"
+  },
   "Singularity.IsPBasis.image_of_isSeparable_bot": {
    "axioms": [
     "Classical.choice",
@@ -63486,7 +63522,34 @@
    "kind": "theorem",
    "source": "formalization.yaml"
   },
+  "Singularity.IsPBasis.kaehlerBasis": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "kind": "def",
+   "source": "formalization.yaml"
+  },
+  "Singularity.IsPBasis.kaehlerBasis_apply": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "kind": "theorem",
+   "source": "formalization.yaml"
+  },
   "Singularity.IsPBasis.pDegree_eq": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "kind": "theorem",
+   "source": "formalization.yaml"
+  },
+  "Singularity.IsPBasis.pDegree_eq_finrank_kaehlerDifferential": {
    "axioms": [
     "Classical.choice",
     "Quot.sound",
@@ -71924,6 +71987,15 @@
    "kind": "theorem",
    "source": "formalization.yaml"
   },
+  "Singularity.LinkFrame.CubeFrame.j_eq": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "kind": "theorem",
+   "source": "formalization.yaml"
+  },
   "Singularity.LinkFrame.CubeFrame.lift": {
    "axioms": [
     "Classical.choice",
@@ -72025,6 +72097,15 @@
    "kind": "theorem",
    "line": 0,
    "type": "\u2200 {k : Type u} [inst : Field k] {A : Singularity.LinkFrame k} {S : Finset Singularity.Patching.Var} [inst_1 : SizeOf k]\n  (frame : Singularity.LinkFrame k) (proj : frame.X \u27f6 A.X) (coord : \u21a5S \u2192 \u2191(frame.X.presheaf.obj (Opposite.op \u22a4)))\n  (isIso_homOfVector : CategoryTheory.IsIso (AlgebraicGeometry.AffineSpace.homOfVector proj fun v => coord v.down))\n  (proj_toBase : CategoryTheory.CategoryStruct.comp proj A.toBase = frame.toBase)\n  (stalkIdeal_boundary :\n    \u2200 (z : \u21a5frame.X), Singularity.stalkIdeal frame.boundary z = Singularity.pullbackIdealAt proj A.boundary z)\n  (\u03b9 : \u2191A.X.functionField \u2192+* \u2191frame.X.functionField)\n  (\u03b9_comp_algebraMap :\n    \u2200 (z : \u21a5frame.X),\n      \u03b9.comp (algebraMap \u2191(A.X.presheaf.stalk (proj z)) \u2191A.X.functionField) =\n        (algebraMap \u2191(frame.X.presheaf.stalk z) \u2191frame.X.functionField).comp\n          (CommRingCat.Hom.hom (AlgebraicGeometry.Scheme.Hom.stalkMap proj z)))\n  (weightEquiv : (Fin frame.rank \u2192 \u2124) \u2243+ (Fin A.rank \u2192 \u2124) \u00d7 (\u21a5S \u2192 \u2124))\n  (map_mem_weight : \u2200 (\u2113 : Fin A.rank \u2192 \u2124), \u2200 g \u2208 A.weight \u2113, \u03b9 g \u2208 frame.weight (weightEquiv.symm (\u2113, 0)))\n  (coord_mem_weight :\n    \u2200 (v : \u21a5S),\n      (CategoryTheory.ConcreteCategory.hom (frame.X.presheaf.germ \u22a4 (genericPoint \u21a5frame.X) trivial)) (coord v) \u2208\n        frame.weight (weightEquiv.symm (0, Pi.single v 1)))\n  (chainLength_eq : frame.chainLength = A.chainLength + S.card) (order : \u21a5S \u2243 Fin S.card)\n  (flow_map :\n    \u2200 (i : Fin A.chainLength) (g : \u2191A.X.functionField),\n      (frame.flow (Fin.cast \u22ef (Fin.castAdd S.card i))) (\u03b9 g) = (PowerSeries.map \u03b9) ((A.flow i) g))\n  (flow_coord :\n    \u2200 (i : Fin A.chainLength) (v : \u21a5S),\n      (frame.flow (Fin.cast \u22ef (Fin.castAdd S.card i)))\n          ((CategoryTheory.ConcreteCategory.hom (frame.X.presheaf.germ \u22a4 (genericPoint \u21a5frame.X) trivial)) (coord v)) =\n        PowerSeries.C\n          ((CategoryTheory.ConcreteCategory.hom (frame.X.presheaf.germ \u22a4 (genericPoint \u21a5frame.X) trivial)) (coord v)))\n  (radius_eq : \u2200 (i : Fin A.chainLength), frame.radius (Fin.cast \u22ef (Fin.castAdd S.card i)) = A.radius i)\n  (translation_map :\n    \u2200 (v : \u21a5S) (g : \u2191A.X.functionField),\n      (frame.flow (Fin.cast \u22ef (Fin.natAdd A.chainLength (order v)))) (\u03b9 g) = PowerSeries.C (\u03b9 g))\n  (translation_coord :\n    \u2200 (v u : \u21a5S),\n      (frame.flow (Fin.cast \u22ef (Fin.natAdd A.chainLength (order v))))\n          ((CategoryTheory.ConcreteCategory.hom (frame.X.presheaf.germ \u22a4 (genericPoint \u21a5frame.X) trivial)) (coord u)) =\n        PowerSeries.C\n            ((CategoryTheory.ConcreteCategory.hom (frame.X.presheaf.germ \u22a4 (genericPoint \u21a5frame.X) trivial))\n              (coord u)) +\n          if u = v then PowerSeries.X else 0)\n  (translation_radius :\n    \u2200 (v : \u21a5S), frame.radius (Fin.cast \u22ef (Fin.natAdd A.chainLength (order v))) = Real.exp (-(\u2191v).bound)),\n  sizeOf\n      { frame := frame, proj := proj, coord := coord, isIso_homOfVector := isIso_homOfVector,\n        proj_toBase := proj_toBase, stalkIdeal_boundary := stalkIdeal_boundary, \u03b9 := \u03b9,\n        \u03b9_comp_algebraMap := \u03b9_comp_algebraMap, weightEquiv := weightEquiv, map_mem_weight := map_mem_weight,\n        coord_mem_weight := coord_mem_weight, chainLength_eq := chainLength_eq, order := order, flow_map := flow_map,\n        flow_coord := flow_coord, radius_eq := radius_eq, translation_map := translation_map,\n        translation_coord := translation_coord, translation_radius := translation_radius } =\n    1 + sizeOf frame + sizeOf proj + sizeOf isIso_homOfVector + sizeOf proj_toBase + sizeOf \u03b9 + sizeOf weightEquiv +\n        sizeOf chainLength_eq +\n      sizeOf order"
+  },
+  "Singularity.LinkFrame.CubeFrame.n_eq": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "kind": "theorem",
+   "source": "formalization.yaml"
   },
   "Singularity.LinkFrame.CubeFrame.noConfusionType": {
    "axioms": [
@@ -72325,6 +72406,15 @@
    "line": 72,
    "type": "{k : Type u} \u2192\n  [inst : Field k] \u2192\n    {A : Singularity.LinkFrame k} \u2192\n      {S : Finset Singularity.Patching.Var} \u2192\n        (self : A.CubeFrame S) \u2192 (Fin self.frame.rank \u2192 \u2124) \u2243+ (Fin A.rank \u2192 \u2124) \u00d7 (\u21a5S \u2192 \u2124)"
   },
+  "Singularity.LinkFrame.CubeFrame.weight_ne_bot_iff": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "kind": "theorem",
+   "source": "formalization.yaml"
+  },
   "Singularity.LinkFrame.CubeFrame.\u03b9": {
    "axioms": [
     "Classical.choice",
@@ -72346,6 +72436,15 @@
    "kind": "theorem",
    "line": 68,
    "type": "\u2200 {k : Type u} [inst : Field k] {A : Singularity.LinkFrame k} {S : Finset Singularity.Patching.Var}\n  (self : A.CubeFrame S) (z : \u21a5self.frame.X),\n  self.\u03b9.comp (algebraMap \u2191(A.X.presheaf.stalk (self.proj z)) \u2191A.X.functionField) =\n    (algebraMap \u2191(self.frame.X.presheaf.stalk z) \u2191self.frame.X.functionField).comp\n      (CommRingCat.Hom.hom (AlgebraicGeometry.Scheme.Hom.stalkMap self.proj z))"
+  },
+  "Singularity.LinkFrame.CubeFrame.\u03b9_toFunctionField": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "kind": "theorem",
+   "source": "formalization.yaml"
   },
   "Singularity.LinkFrame.FlowBounded": {
    "axioms": [
@@ -74289,6 +74388,15 @@
    "line": 143,
    "type": "{k : Type u} \u2192 [inst : Field k] \u2192 Singularity.LinkFrame k \u2192 \u2115"
   },
+  "Singularity.LinkFrame.j_roundFrame": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "kind": "theorem",
+   "source": "formalization.yaml"
+  },
   "Singularity.LinkFrame.laurentMap": {
    "axioms": [
     "Classical.choice",
@@ -74564,6 +74672,15 @@
    "type": "{k : Type u} \u2192 [inst : Field k] \u2192 Singularity.LinkFrame k \u2192 \u2115"
   },
   "Singularity.LinkFrame.n_le_of_topologicalKrullDim_le": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "kind": "theorem",
+   "source": "formalization.yaml"
+  },
+  "Singularity.LinkFrame.n_roundFrame": {
    "axioms": [
     "Classical.choice",
     "Quot.sound",
@@ -79157,6 +79274,42 @@
    "kind": "theorem",
    "source": "formalization.yaml"
   },
+  "Singularity.Monomialization.IsMonomialChart.absVal_mul_prod_zpow_eq_one_iff": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "kind": "theorem",
+   "source": "formalization.yaml"
+  },
+  "Singularity.Monomialization.IsMonomialChart.isAdapted_mul_prod_zpow_iff": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "kind": "theorem",
+   "source": "formalization.yaml"
+  },
+  "Singularity.Monomialization.IsMonomialChart.mul_prod_zpow_div_prod_mem_ring_iff": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "kind": "theorem",
+   "source": "formalization.yaml"
+  },
+  "Singularity.Monomialization.IsMonomialChart.mul_prod_zpow_mem_ring_iff": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "kind": "theorem",
+   "source": "formalization.yaml"
+  },
   "Singularity.Monomialization.IsMonomialChart.not_associated_z": {
    "axioms": [
     "Classical.choice",
@@ -81092,6 +81245,15 @@
    "kind": "theorem",
    "source": "formalization.yaml"
   },
+  "Singularity.Monomialization.absVal_mem_valueSet_rootExample": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "kind": "theorem",
+   "source": "formalization.yaml"
+  },
   "Singularity.Monomialization.absVal_mul_single_neg": {
    "axioms": [
     "Classical.choice",
@@ -81111,6 +81273,15 @@
    "source": "formalization.yaml"
   },
   "Singularity.Monomialization.absVal_normalizedVar": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "kind": "theorem",
+   "source": "formalization.yaml"
+  },
+  "Singularity.Monomialization.absVal_not_mem_valueSet_rootExample": {
    "axioms": [
     "Classical.choice",
     "Quot.sound",
@@ -81218,6 +81389,15 @@
    "kind": "theorem",
    "source": "formalization.yaml"
   },
+  "Singularity.Monomialization.absVal_rootExample": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "kind": "theorem",
+   "source": "formalization.yaml"
+  },
   "Singularity.Monomialization.absVal_secondCoord": {
    "axioms": [
     "Classical.choice",
@@ -81264,6 +81444,15 @@
    "source": "formalization.yaml"
   },
   "Singularity.Monomialization.absVal_sub_lt_of_lt": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "kind": "theorem",
+   "source": "formalization.yaml"
+  },
+  "Singularity.Monomialization.absVal_sub_single_inv_lt_rootExample": {
    "axioms": [
     "Classical.choice",
     "Quot.sound",
@@ -82244,6 +82433,15 @@
    "kind": "theorem",
    "source": "formalization.yaml"
   },
+  "Singularity.Monomialization.distance_eq_rpow_rootExample": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "kind": "theorem",
+   "source": "formalization.yaml"
+  },
   "Singularity.Monomialization.distance_henselizationIn": {
    "axioms": [
     "Classical.choice",
@@ -82343,7 +82541,34 @@
    "kind": "theorem",
    "source": "formalization.yaml"
   },
+  "Singularity.Monomialization.distance_not_mem_valueSet_rootExample": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "kind": "theorem",
+   "source": "formalization.yaml"
+  },
   "Singularity.Monomialization.distance_pow_le": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "kind": "theorem",
+   "source": "formalization.yaml"
+  },
+  "Singularity.Monomialization.distance_pow_rootExample": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "kind": "theorem",
+   "source": "formalization.yaml"
+  },
+  "Singularity.Monomialization.distance_rootExample": {
    "axioms": [
     "Classical.choice",
     "Quot.sound",
@@ -83991,6 +84216,15 @@
    "source": "formalization.yaml"
   },
   "Singularity.Monomialization.exists_nsmul_order_mem_valueGroup": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "kind": "theorem",
+   "source": "formalization.yaml"
+  },
+  "Singularity.Monomialization.exists_order_eq_intCast_of_mem_adjoinOne": {
    "axioms": [
     "Classical.choice",
     "Quot.sound",
@@ -85943,6 +86177,15 @@
    "kind": "theorem",
    "source": "formalization.yaml"
   },
+  "Singularity.Monomialization.isMinimalPowerApproximation_rootExample": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "kind": "theorem",
+   "source": "formalization.yaml"
+  },
   "Singularity.Monomialization.isMonomialChart_gaussChart": {
    "axioms": [
     "Classical.choice",
@@ -86240,6 +86483,15 @@
    "kind": "theorem",
    "source": "formalization.yaml"
   },
+  "Singularity.Monomialization.isOpenDiscWitness_rootExample": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "kind": "theorem",
+   "source": "formalization.yaml"
+  },
   "Singularity.Monomialization.isPBasis_gaussPBasis": {
    "axioms": [
     "Classical.choice",
@@ -86250,6 +86502,15 @@
    "source": "formalization.yaml"
   },
   "Singularity.Monomialization.isPGroup_quotient_valueGroup": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "kind": "theorem",
+   "source": "formalization.yaml"
+  },
+  "Singularity.Monomialization.isPowerApproximant_two_rootExample": {
    "axioms": [
     "Classical.choice",
     "Quot.sound",
@@ -86969,6 +87230,15 @@
    "kind": "theorem",
    "source": "formalization.yaml"
   },
+  "Singularity.Monomialization.map_rootExample": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "kind": "theorem",
+   "source": "formalization.yaml"
+  },
   "Singularity.Monomialization.map_top_residueField": {
    "axioms": [
     "Classical.choice",
@@ -87608,6 +87878,15 @@
    "kind": "theorem",
    "source": "formalization.yaml"
   },
+  "Singularity.Monomialization.not_isMinimalPowerApproximation_two_rootExample": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "kind": "theorem",
+   "source": "formalization.yaml"
+  },
   "Singularity.Monomialization.not_isOpenDiscWitness": {
    "axioms": [
     "Classical.choice",
@@ -87969,6 +88248,15 @@
    "source": "formalization.yaml"
   },
   "Singularity.Monomialization.pot_map_inclusion_le": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "kind": "theorem",
+   "source": "formalization.yaml"
+  },
+  "Singularity.Monomialization.pot_rootExample": {
    "axioms": [
     "Classical.choice",
     "Quot.sound",
@@ -89067,6 +89355,24 @@
    "source": "formalization.yaml"
   },
   "Singularity.Monomialization.setOf_isPowerApproximant_eq": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "kind": "theorem",
+   "source": "formalization.yaml"
+  },
+  "Singularity.Monomialization.single_inv_mem_disc_rootExample": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "kind": "theorem",
+   "source": "formalization.yaml"
+  },
+  "Singularity.Monomialization.single_inv_pow_rootExample": {
    "axioms": [
     "Classical.choice",
     "Quot.sound",
@@ -106642,6 +106948,24 @@
    "kind": "theorem",
    "source": "formalization.yaml"
   },
+  "Singularity.RatFuncTranslation.exists_le_translation_coeff": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "kind": "theorem",
+   "source": "formalization.yaml"
+  },
+  "Singularity.RatFuncTranslation.exists_le_valuation_coeff_taylor": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "kind": "theorem",
+   "source": "formalization.yaml"
+  },
   "Singularity.RatFuncTranslation.isDominated_taylor": {
    "axioms": [
     "Classical.choice",
@@ -106679,6 +107003,33 @@
    "source": "formalization.yaml"
   },
   "Singularity.RatFuncTranslation.isPBasis_image_union_X": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "kind": "theorem",
+   "source": "formalization.yaml"
+  },
+  "Singularity.RatFuncTranslation.tameCoordinate_isApproximateAdditiveFlow": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "kind": "theorem",
+   "source": "formalization.yaml"
+  },
+  "Singularity.RatFuncTranslation.tameCoordinate_isApproximateFlow": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "kind": "theorem",
+   "source": "formalization.yaml"
+  },
+  "Singularity.RatFuncTranslation.tameCoordinate_radius": {
    "axioms": [
     "Classical.choice",
     "Quot.sound",
