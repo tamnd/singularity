@@ -4,5 +4,8 @@ title: Gauss lemma
 statement: "The Gauss seminorm with radii $r$ built on a multiplicative seminorm $|\\cdot|$ of a $k$-algebra $A$ is a multiplicative seminorm on $A[T_1, \\dots, T_N]$ restricting to $|\\cdot|$ on $A$. The power series with $|a_\\beta| r^\\beta \\to 0$ form a subring $A\\langle T\\rangle_r$ of $A[[T]]$ on which the Gauss seminorm is multiplicative. It is bounded if $|\\cdot|$ is bounded and all $r_i \\le 1$."
 uses:
 - SG0V100707
+lean:
+  statement: Singularity.gaussNorm_mul_of_isGaussRestricted
+  proof: Singularity.gaussNorm_mul_of_isGaussRestricted
 tier: T1
-notes: "Handbook Volume 10, Theorem 7.2.4 (proposed name V10.LINK.GAUSSLEMMA). Lean proves the weaker form Singularity.gaussSeminorm_mul, for polynomials and not for restricted power series."
+notes: "Handbook Volume 10, Theorem 7.2.4 (proposed name V10.LINK.GAUSSLEMMA). In Lean the Gauss lemma for restricted power series is Singularity.gaussNorm_mul_of_isGaussRestricted, and Singularity.gaussRestrictedSeminorm_mul states it for the Gauss seminorm Singularity.gaussRestrictedSeminorm on the subring Singularity.gaussRestricted of the power series ring, which contains the polynomials by Singularity.coe_mem_gaussRestricted and is ultrametric by Singularity.isNonarchimedean_gaussRestrictedSeminorm. On polynomials the Gauss seminorm is Singularity.gaussSeminorm, multiplicative by Singularity.gaussSeminorm_mul, with restriction v to A by Singularity.gaussSeminorm_C, and it agrees with Singularity.gaussRestrictedSeminorm by Singularity.gaussRestrictedSeminorm_coe. Boundedness is Singularity.gaussNorm_le_one_of_le_one, and Singularity.gaussSeminorm_le_one for polynomials. Lean works over a commutative ring A without the field k, and the Gauss seminorm is trivial on k because its restriction to A is v."
