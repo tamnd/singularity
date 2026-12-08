@@ -4,5 +4,41 @@ title: The PL lattice
 statement: The functions defined by PL functions on $L_S$ form a $\mathbb Q$-vector lattice of continuous functions containing the rational constants, with the presentations $\max(\alpha - \beta, \alpha^\prime - \beta^\prime) = \max(\alpha + \beta^\prime, \alpha^\prime + \beta) - (\beta + \beta^\prime)$, $\min(\psi, \psi^\prime) = -\max(-\psi, -\psi^\prime)$, $q = 0 - q(-1)$ for $q > 0$; a model that sees $\psi$ and $\psi^\prime$ at $z$ sees these presentations of $\psi + \psi^\prime$, $q\psi$, $\max(\psi, \psi^\prime)$ and $\min(\psi, \psi^\prime)$ at $z$.
 uses:
 - SG0V101004
+lean:
+  parts:
+  - part: 'Q-vector space of functions'
+    proof: Singularity.Patching.PatchingSystem.plSubmodule
+  - part: 'maxima'
+    proof: Singularity.Patching.PatchingSystem.max_mem_plSubmodule
+  - part: 'minima'
+    proof: Singularity.Patching.PatchingSystem.min_mem_plSubmodule
+  - part: 'continuous'
+    proof: Singularity.Patching.PatchingSystem.continuous_of_mem_plSubmodule
+  - part: 'rational constants'
+    proof: Singularity.Patching.PatchingSystem.const_mem_plSubmodule
+  - part: 'value of the sum'
+    proof: Singularity.Patching.PatchingSystem.PLFun.eval_add
+  - part: 'value of a positive multiple'
+    proof: Singularity.Patching.PatchingSystem.PLFun.eval_smul
+  - part: 'value of the negative'
+    proof: Singularity.Patching.PatchingSystem.PLFun.eval_negate
+  - part: 'value of the maximum'
+    proof: Singularity.Patching.PatchingSystem.PLFun.eval_sup
+  - part: 'value of the minimum'
+    proof: Singularity.Patching.PatchingSystem.PLFun.eval_inf
+  - part: 'value of a constant'
+    proof: Singularity.Patching.PatchingSystem.PLFun.eval_const
+  - part: 'the sum is seen'
+    proof: Singularity.Patching.PatchingSystem.visPL_add
+  - part: 'a positive multiple is seen'
+    proof: Singularity.Patching.PatchingSystem.visPL_smul
+  - part: 'the negative is seen'
+    proof: Singularity.Patching.PatchingSystem.visPL_negate
+  - part: 'the maximum is seen'
+    proof: Singularity.Patching.PatchingSystem.visPL_sup
+  - part: 'the minimum is seen'
+    proof: Singularity.Patching.PatchingSystem.visPL_inf
+  - part: 'the constants are seen on the valid locus'
+    proof: Singularity.Patching.PatchingSystem.val_subset_visPL_const
 tier: T6
-notes: Handbook Volume 10, Lemma 10.1.5 (proposed name V10.PATCH.PL.LATTICE).
+notes: "Handbook Volume 10, Lemma 10.1.5 (proposed name V10.PATCH.PL.LATTICE). Lean proves every part (#2198, in Singularity/Patching/PL.lean): the functions defined by PL functions are a Q-subspace (Singularity.Patching.PatchingSystem.plSubmodule) closed under maxima and minima (max_mem_plSubmodule, min_mem_plSubmodule), of continuous functions (continuous_of_mem_plSubmodule), with the rational constants (const_mem_plSubmodule); the presentations have the indicated values (PLFun.eval_add, eval_smul, eval_negate, eval_sup, eval_inf, eval_const), and a model that sees the arguments sees them (visPL_add, visPL_sub, visPL_negate, visPL_smul, visPL_sup, visPL_inf), and the constants on its valid locus (val_subset_visPL_const). No named hypotheses. There is no one Lean statement of the lemma, and the lean block lists the declarations as parts."
