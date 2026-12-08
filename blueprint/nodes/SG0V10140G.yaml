@@ -4,5 +4,13 @@ title: Local monomialization in transcendence degree one
 statement: Every function field in $\Omega$ of transcendence degree $1$ has LM, and so does every field of transcendence degree at most $1$ over $k$ with a real absolute value trivial on $k$.
 uses:
 - SG0V10140F
+- SG0V10130T
+- SG0V101309
+hypotheses:
+- SG0V10130T
+- SG0V101309
+lean:
+  statement: Singularity.Monomialization.lmInDim_one
+  proof: Singularity.Monomialization.exists_hasLM_of_trdeg_le_one
 tier: T1
-notes: "Handbook Volume 10, Corollary 14.4.3. Lean proves the first sentence, LM_1(Omega) for the big field algebraically closed, as Singularity.Monomialization.lmInDim_one, from Theorem 13.4.5, with Theorem 13.4.3 (Singularity.Monomialization.GeneralizedStability) as its only hypothesis. For the second sentence Lean reads LM of a field outside Omega through an isometric embedding into Omega whose image has LM, since Proposition 13.1.10(b) is not stated, and gets it, in transcendence degree at most two, as Singularity.Monomialization.exists_hasLM_of_trdeg_le_two, which also takes Proposition 13.1.10(a) (Singularity.Monomialization.HasIsometricEmbeddings) and the cited inputs A.7.1 and A.7.2 as hypotheses."
+notes: "Handbook Volume 10, Corollary 14.4.3. Lean proves the first sentence, LM_1(Omega) for the big field algebraically closed, as Singularity.Monomialization.lmInDim_one, from Theorem 13.4.5, with Theorem 13.4.3 (Singularity.Monomialization.GeneralizedStability) as its only hypothesis. Lean proves the second sentence as Singularity.Monomialization.exists_hasLM_of_trdeg_le_one (#2087), the last sentence of Theorem 14.4.1 for n = 1: a function field K/k of transcendence degree at most 1 with a real absolute value trivial on k has an isometric k-embedding into Omega whose image has LM, which is how Proposition 13.1.10(b) reads LM of K. It also takes Proposition 13.1.10(a) (Singularity.Monomialization.HasIsometricEmbeddings), which Lean does not prove, as a hypothesis. In transcendence degree at most two the same holds by Singularity.Monomialization.exists_hasLM_of_trdeg_le_two, and LM_1(Omega) and LM_2(Omega) together are Singularity.Monomialization.lmInDim_le_two."
