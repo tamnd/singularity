@@ -5,5 +5,15 @@ statement: "In the situation of the maximality of monomial points, if $\\alpha_1
 uses:
 - SG0V10070A
 - SG0V100708
+lean:
+  parts:
+  - part: '|f|_w = |f|_alpha'
+    proof: Singularity.apply_eq_monomialNorm_of_linearIndependent
+  - part: 'the only such seminorm'
+    proof: Singularity.eq_of_linearIndependent
+  - part: 'p_alpha = m'
+    proof: Singularity.weightPrime_eq_maximalIdeal_of_linearIndependent
+  - part: 'centre m'
+    proof: Singularity.apply_lt_one_iff_of_linearIndependent
 tier: T1
-notes: "Handbook Volume 10, Proposition 7.2.6 (proposed name V10.LINK.MONOMIAL.UNIQUE). The spec's hypothesis that $\\mathfrak p_\\alpha$ is the maximal ideal follows from linear independence."
+notes: "Handbook Volume 10, Proposition 7.2.6 (proposed name V10.LINK.MONOMIAL.UNIQUE). The spec's hypothesis that $\\mathfrak p_\\alpha$ is the maximal ideal follows from linear independence. Lean proves the proposition in parts (#2211, Singularity/Link/MonomialUnique.lean), for bounded ultrametric multiplicative seminorms as in Proposition 7.2.5, with the power series expansion of the completion (Singularity.exists_hasPowerSeriesExpansion): Singularity.apply_eq_monomialNorm_of_linearIndependent, Singularity.eq_of_linearIndependent, Singularity.weightPrime_eq_maximalIdeal_of_linearIndependent and Singularity.apply_lt_one_iff_of_linearIndependent, with the steps Singularity.exponentWeight_injective and Singularity.exists_constantCoeff_eq."
