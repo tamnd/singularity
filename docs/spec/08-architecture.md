@@ -64,6 +64,19 @@ status: computed       # never written by hand; see below
 math2: RZ66X0NAM5      # the Math 2.0 node, when there is one
 ```
 
+A result that Lean proves in parts, with no one declaration of the whole, lists the parts in place of `statement` and `proof`, one labelled declaration for each part:
+
+```yaml
+lean:
+  parts:
+    - part: (a)
+      proof: Singularity.Monomialization.IsRegularLocalChart.isRegularSystemOfParameters
+    - part: (b)
+      proof: Singularity.Monomialization.isUnitIn_localRing_iff
+```
+
+Such a node is `proved` when the proof of every part depends on the three standard axioms only, and `planned` while a part is not in the records. A `lean` block has `statement` or `parts`, not both.
+
 The status is computed by `sing index` from the Lean environment and the records, never written by hand:
 
 | Status | Meaning |
