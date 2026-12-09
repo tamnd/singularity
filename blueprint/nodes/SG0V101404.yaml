@@ -6,5 +6,33 @@ sources:
 - paper: EP
 - paper: Mat
 - paper: BGR
+lean:
+  parts:
+  - part: '(H4) alpha in E(beta)^h'
+    proof: Singularity.Monomialization.mem_henselizationIn_of_absVal_sub_lt
+  - part: '(H4) beta algebraic'
+    proof: Singularity.Monomialization.mem_sup_adjoin_of_absVal_sub_lt
+  - part: '(H6) existence and the bound'
+    proof: Singularity.Monomialization.exists_newton
+  - part: '(H6) uniqueness'
+    proof: Singularity.Monomialization.existsUnique_newton
+  - part: '(H6) the root lies in the henselization'
+    proof: Singularity.Monomialization.newton_mem_henselizationIn
+  - part: '(H7)'
+    proof: Singularity.Monomialization.exists_isSeparable_valuation_sub_lt
+  - part: '(H9)'
+    proof: Singularity.Monomialization.exists_isRoot_valuation_sub_pow_le
+  - part: '(H10) Gauss norm of a product'
+    proof: Singularity.Monomialization.gaussNorm_mul
+  - part: '(H10) index of a product'
+    proof: Singularity.Monomialization.gaussIndex_mul
+  - part: '(H10) Gauss norm from the zeros'
+    proof: Singularity.Monomialization.gaussNorm_C_mul_prod
+  - part: '(H10) the zero count'
+    proof: Singularity.Monomialization.gaussIndex_C_mul_prod
+  - part: '(H10) the value at u'
+    proof: Singularity.Monomialization.valuation_eval_eq_gaussNorm
+  - part: '(H11)'
+    proof: Singularity.Monomialization.inertiaField_of_isHenselian
 tier: T1
-notes: "Handbook Volume 10, Proposition 14.1.4 (proposed name V10.MON.HENS2). Items (H4), (H6), (H7), (H9) and (H10) are proved in the text; (H11) is cited from Engler-Prestel, Section 5.2. Lean proves the existence and uniqueness half of (H6), Newton's lemma in the big field, as Singularity.Monomialization.exists_newton and Singularity.Monomialization.existsUnique_newton, without the claim that the root lies in the henselization, and the multiplicativity of Gauss norms and additivity of the index of (H10) as Singularity.Monomialization.gaussNorm_mul and Singularity.Monomialization.gaussIndex_mul, with the zero count Singularity.Monomialization.gaussIndex_C_mul_prod. Of (H11) Lean proves, for E henselian in Omega and N finite Galois over E, the description of the inertia group, Singularity.Monomialization.mem_inertiaGroup_iff_absVal, that it is normal, Singularity.Monomialization.inertiaGroup_normal, and that the residue field of the inertia field T is separable over that of E with [kappa_T : kappa_E] = [T : E], Singularity.Monomialization.isSeparable_and_finrank_residueField_inertiaField_of_isHenselian. The claim that kappa_T is the separable closure of kappa_E in kappa_N is Singularity.Monomialization.fieldRange_residueField_inertiaField_eq_separableClosure_of_isHenselian, from the general form Singularity.fieldRange_residueField_inertiaField_eq_separableClosure, with kappa_N purely inseparable over kappa_T, Singularity.isPurelyInseparable_residueField_inertiaField. Lean proves (H4), Krasner's lemma, as Singularity.Monomialization.mem_henselizationIn_of_absVal_sub_lt, with the case of beta algebraic Singularity.Monomialization.mem_sup_adjoin_of_absVal_sub_lt and the form over any henselian field containing E and beta Singularity.Monomialization.mem_of_absVal_sub_lt, and (H9), continuity of roots, as Singularity.Monomialization.exists_isRoot_valuation_sub_pow_le, for a field with a valuation to the nonnegative reals and h split, in the form with the m-th power. The equality of value groups in (H11) is Singularity.Monomialization.range_absVal_inertiaField_of_isHenselian, and all of (H11) together is Singularity.Monomialization.inertiaField_of_isHenselian. (H7) is Singularity.Monomialization.exists_isSeparable_valuation_sub_lt (#2397), with Singularity.Monomialization.gaussNorm_C_mul_X_le, for F in an algebraically closed K with an absolute value nontrivial on F. The henselization claim of (H6) is not in Lean, so the node stays partial."
+notes: "Handbook Volume 10, Proposition 14.1.4 (proposed name V10.MON.HENS2). Items (H4), (H6), (H7), (H9) and (H10) are proved in the text; (H11) is cited from Engler-Prestel, Section 5.2. Lean proves (H6), Newton's lemma in the big field: the existence of the root with its bound is Singularity.Monomialization.exists_newton, its uniqueness is Singularity.Monomialization.existsUnique_newton, and the claim that the root lies in the henselization is Singularity.Monomialization.newton_mem_henselizationIn, through Singularity.Monomialization.exists_newton_limit and Singularity.Monomialization.isSeparable_of_det_ne_zero, as in the book. Lean proves the multiplicativity of Gauss norms and additivity of the index of (H10) as Singularity.Monomialization.gaussNorm_mul and Singularity.Monomialization.gaussIndex_mul, with the norm of a product of linear factors Singularity.Monomialization.gaussNorm_C_mul_prod, the zero count Singularity.Monomialization.gaussIndex_C_mul_prod and the value |P(u)| Singularity.Monomialization.valuation_eval_eq_gaussNorm. Of (H11) Lean proves, for E henselian in Omega and N finite Galois over E, the description of the inertia group, Singularity.Monomialization.mem_inertiaGroup_iff_absVal, that it is normal, Singularity.Monomialization.inertiaGroup_normal, and that the residue field of the inertia field T is separable over that of E with [kappa_T : kappa_E] = [T : E], Singularity.Monomialization.isSeparable_and_finrank_residueField_inertiaField_of_isHenselian. The claim that kappa_T is the separable closure of kappa_E in kappa_N is Singularity.Monomialization.fieldRange_residueField_inertiaField_eq_separableClosure_of_isHenselian, from the general form Singularity.fieldRange_residueField_inertiaField_eq_separableClosure, with kappa_N purely inseparable over kappa_T, Singularity.isPurelyInseparable_residueField_inertiaField. Lean proves (H4), Krasner's lemma, as Singularity.Monomialization.mem_henselizationIn_of_absVal_sub_lt, with the case of beta algebraic Singularity.Monomialization.mem_sup_adjoin_of_absVal_sub_lt and the form over any henselian field containing E and beta Singularity.Monomialization.mem_of_absVal_sub_lt, and (H9), continuity of roots, as Singularity.Monomialization.exists_isRoot_valuation_sub_pow_le, for a field with a valuation to the nonnegative reals and h split, in the form with the m-th power. The equality of value groups in (H11) is Singularity.Monomialization.range_absVal_inertiaField_of_isHenselian, and all of (H11) together is Singularity.Monomialization.inertiaField_of_isHenselian. (H7) is Singularity.Monomialization.exists_isSeparable_valuation_sub_lt (#2397), with Singularity.Monomialization.gaussNorm_C_mul_X_le, for F in an algebraically closed K with an absolute value nontrivial on F."
