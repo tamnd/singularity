@@ -9,5 +9,13 @@ uses:
 - SG0V101804
 - SG0V101805
 - SG0V10030H
+lean:
+  parts:
+  - part: '(a)'
+    proof: Singularity.IsRingPBasis.taylor_comp
+  - part: '(b)'
+    proof: Singularity.HasseSchmidtMap.isIterative_of_isRingPBasis
+  - part: '(c)'
+    proof: Singularity.IsRingPBasis.coeff_single_taylor_eq_derivationBasis
 tier: T1
-notes: "Handbook Volume 10, Corollary 18.2.6 (proposed name V10.FLOW.TAYLOR.LAW). Lean proves the composition law (a) as Singularity.IsRingPBasis.taylor_comp and Singularity.IsRingPBasis.coeff_taylor_coeff_taylor, the iterativity (b) as Singularity.HasseSchmidtMap.isIterative_of_isRingPBasis, and the first half of (c), that the coefficient of X_b is the derivation along b, as Singularity.IsRingPBasis.coeff_single_taylor. These derivations are Singularity.IsRingPBasis.derivation, dual to B by Singularity.IsRingPBasis.derivation_coord, and the differentials db form a basis of the absolute differentials of K by Singularity.IsRingPBasis.kaehlerBasis; that the derivations form a basis of Der(K) is not stated in Lean."
+notes: "Handbook Volume 10, Corollary 18.2.6 (proposed name V10.FLOW.TAYLOR.LAW). Lean proves the composition law (a) as Singularity.IsRingPBasis.taylor_comp, with the binomial form Singularity.IsRingPBasis.coeff_taylor_coeff_taylor, and the iterativity (b) as Singularity.HasseSchmidtMap.isIterative_of_isRingPBasis. Part (c) is Singularity.IsRingPBasis.coeff_single_taylor_eq_derivationBasis (#2323): the coefficient of X_b in the Taylor map is the member at b of Singularity.IsRingPBasis.derivationBasis, a basis of Der(K), and that member is the derivation along b, Singularity.IsRingPBasis.derivationBasis_apply. The basis is dual to B, Singularity.IsRingPBasis.derivationBasis_repr, and is the dual of the basis (db) of the differentials, Singularity.IsRingPBasis.kaehlerBasis. So the corollary is proved in parts."
