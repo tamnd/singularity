@@ -5,5 +5,15 @@ statement: Let $\theta$ satisfy (F1) at $\Lambda$. (a) $\lVert\theta(g)\rVert_\L
 uses:
 - SG0V101807
 - SG0V10180A
+lean:
+  parts:
+  - part: '(a), the Gauss norm of theta(g)'
+    proof: Singularity.HasseSchmidtMap.IsIsometricAt.gaussNorm_eq
+  - part: '(a), the coefficientwise extension'
+    proof: Singularity.HasseSchmidtMap.IsIsometricAt.gaussNorm_extendCoeffwise_eq
+  - part: '(b)'
+    proof: Singularity.HasseSchmidtMap.gaussNorm_sub_C_lt
+  - part: '(c)'
+    proof: Singularity.HasseSchmidtMap.IsIsometricAt.approxFlow_groupLaw_iff
 tier: T1
-notes: "Handbook Volume 10, Proposition 18.3.6 (proposed name V10.FLOW.LAW). Lean proves the parts under the bound Singularity.HasseSchmidtMap.IsIsometricAt: (a) as Singularity.HasseSchmidtMap.IsIsometricAt.gaussNorm_eq, with Singularity.HasseSchmidtMap.IsIsometricAt.hasGaussNorm for the finiteness of the Gauss norm of theta(g), and Singularity.HasseSchmidtMap.IsIsometricAt.gaussNorm_extendCoeffwise, (b) as Singularity.HasseSchmidtMap.gaussNorm_sub_C_lt, and (c) as Singularity.HasseSchmidtMap.IsIsometricAt.approxFlow_groupLaw_iff. The coefficientwise extension in (a) is proved only for series of finite Gauss norm, so the node stays partial."
+notes: "Handbook Volume 10, Proposition 18.3.6 (proposed name V10.FLOW.LAW). Lean proves the parts under the bound Singularity.HasseSchmidtMap.IsIsometricAt: (a) as Singularity.HasseSchmidtMap.IsIsometricAt.gaussNorm_eq, with Singularity.HasseSchmidtMap.IsIsometricAt.hasGaussNorm for the finiteness of the Gauss norm of theta(g), and Singularity.HasseSchmidtMap.IsIsometricAt.gaussNorm_extendCoeffwise, (b) as Singularity.HasseSchmidtMap.gaussNorm_sub_C_lt, and (c) as Singularity.HasseSchmidtMap.IsIsometricAt.approxFlow_groupLaw_iff. The coefficientwise extension keeps the Gauss norm of every series, Singularity.HasseSchmidtMap.IsIsometricAt.gaussNorm_extendCoeffwise_eq (#2253), and the extension of a series has finite Gauss norm exactly when the series does, Singularity.HasseSchmidtMap.IsIsometricAt.hasGaussNorm_extendCoeffwise_iff. So every part is in Lean, and the lean block lists the declarations as parts."
