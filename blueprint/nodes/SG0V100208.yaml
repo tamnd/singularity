@@ -1,0 +1,22 @@
+tag: SG0V100208
+kind: theorem
+title: Resolution gives local uniformization
+statement: "Let $X$ be an integral separated scheme of finite type over $k$ with function field $K$, and let $\\pi \\colon Y \\to X$ be a resolution in the sense of Section 1.1. Then $Y$ is integral with function field $K$, and every valuation $v$ of $K$ that has a centre on $X$ has a centre on $Y$, which is a regular point. In particular, if $X$ is proper over $k$, every valuation of $K/k$ is uniformized on $Y$."
+sources:
+- paper: Zar40
+- paper: Har
+uses:
+- SG00000004
+- SG0V100201
+lean:
+  parts:
+  - part: 'Y is integral'
+    proof: Singularity.IsResolution.isIntegral
+  - part: 'the function field of Y is K'
+    proof: Singularity.IsResolution.isIso_functionFieldMap
+  - part: 'a centre on Y, which is a regular point'
+    proof: Singularity.IsResolution.exists_isCenter_of_isCenter
+  - part: 'X proper over k'
+    proof: Singularity.IsResolution.exists_isCenter_of_isProper
+tier: T6
+notes: "Handbook Volume 10, Proposition 2.1.3 (proposed name V10.TOUR.RES.LU). The node SG0000004E is the form of Volume 5, Proposition 1.4.5 and Corollary 1.4.6. Lean proves the proposition in parts (#2212), for a resolution of an integral scheme X, without separatedness or finite type: Y is integral, Singularity.IsResolution.isIntegral; its function field is K, Singularity.IsResolution.isIso_functionFieldMap; a valuation with a centre on X has a centre on Y, which is a regular point, Singularity.IsResolution.exists_isCenter_of_isCenter, stated for the valuations of K(Y), which correspond to the valuations of K through the function field map (Singularity.IsResolution.bijective_comap_functionFieldMap); and if X is proper over k every valuation of K/k is uniformized on Y, Singularity.IsResolution.exists_isCenter_of_isProper."
