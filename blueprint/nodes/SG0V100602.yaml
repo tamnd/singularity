@@ -7,5 +7,14 @@ sources:
 - paper: Stacks
 uses:
 - SG0000000S
+lean:
+  parts:
+  - part: '(1), for X locally Noetherian'
+    proof: Singularity.isBlowup_schemeBlowupTo
+  - part: '(2), for X and Y locally Noetherian'
+    proof: Singularity.isBlowup_schemeBlowupTo
+  - part: '(3), for X and the source of u locally Noetherian'
+    proof: Singularity.IsBlowup.pullback_snd
+  - part: '(1) to (3), for X not locally Noetherian'
 tier: T1
-notes: "Handbook Volume 10, Theorem 6.1.3 (proposed name V10.BLOW.UNIV). Lean has the theorem for locally Noetherian X: parts 1 and 2, for Y locally Noetherian, are the definition Singularity.IsBlowup, which the blowup satisfies, Singularity.isBlowup_schemeBlowupTo, so that it exists, Singularity.exists_isBlowup. Part 3 is proved only for an open immersion u, Singularity.IsBlowup.isBlowup_morphismRestrict (#2259). Part 3 for a flat u and schemes that are not locally Noetherian are not in Lean, so the node stays partial."
+notes: "Handbook Volume 10, Theorem 6.1.3 (proposed name V10.BLOW.UNIV). Lean has the theorem for locally Noetherian X: parts 1 and 2, for Y locally Noetherian, are the definition Singularity.IsBlowup, which the blowup satisfies, Singularity.isBlowup_schemeBlowupTo, so that it exists, Singularity.exists_isBlowup. Part 3 is Singularity.IsBlowup.pullback_snd (#2339), for a flat u whose source X' is locally Noetherian, through Singularity.IsInvertibleInverseImage.comp_of_flat, which says that an invertible inverse image stays invertible under a flat morphism; the proof uses the universal property in place of the Rees algebra. The case of an open immersion was Singularity.IsBlowup.isBlowup_morphismRestrict (#2259). The theorem for schemes that are not locally Noetherian is not in Lean, so the node stays partial."
