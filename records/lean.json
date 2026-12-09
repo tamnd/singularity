@@ -4,7 +4,7 @@
   "record": "records/base-charzero.json"
  },
  "built": "2026-12-09",
- "commit": "e2fa4a4918305bbbf65239302f3355348d49aca2",
+ "commit": "caf5505eb9e764b0bbecaaf6c74a9101e3075941",
  "decls": {
   "AlgebraicGeometry.Scheme.IdealSheafData.ofIdealTop_mono": {
    "axioms": [
@@ -3066,6 +3066,15 @@
    "line": 47,
    "type": "\u2200 {A B : Type u} [inst : CommRing A] [inst_1 : CommRing B],\n  Singularity.Algebra.IsJ2 A \u2192 \u2200 (f : A \u2192+* B), Function.Surjective \u21d1f \u2192 Singularity.Algebra.IsJ2 B"
   },
+  "Singularity.Algebra.IsJapanese": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "kind": "def",
+   "source": "formalization.yaml"
+  },
   "Singularity.Algebra.IsLechIndependent": {
    "axioms": [
     "Classical.choice",
@@ -3131,6 +3140,15 @@
    "kind": "theorem",
    "line": 115,
    "type": "\u2200 {R : Type u} [inst : CommRing R] {n : \u2115} {f : Fin n \u2192 R},\n  Singularity.Algebra.IsLechIndependent f \u2192\n    \u2200 {j : Fin n} {g h : R}, f j = g * h \u2192 Singularity.Algebra.IsLechIndependent (Function.update f j g)"
+  },
+  "Singularity.Algebra.IsNagataRing": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "kind": "def",
+   "source": "formalization.yaml"
   },
   "Singularity.Algebra.IsPBasis": {
    "axioms": [
@@ -10164,6 +10182,15 @@
    "line": 868,
    "type": "\u2200 {K : Type u_1} [inst : Field K] (p : \u2115) [CharP K p] [Fact (Nat.Prime p)] {a t : K},\n  a ^ p = t \u2192\n    MvPolynomial.X 1 ^ 2 - MvPolynomial.X 0 ^ p + MvPolynomial.C t \u2208\n      Ideal.span {MvPolynomial.X 0 - MvPolynomial.C a, MvPolynomial.X 1} ^ 2"
   },
+  "Singularity.Algebra.excellent_isNagataRing": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "kind": "def",
+   "source": "formalization.yaml"
+  },
   "Singularity.Algebra.exceptionalComp": {
    "axioms": [
     "Classical.choice",
@@ -13979,6 +14006,15 @@
    "line": 63,
    "type": "\u2200 {S : Type u_1} [inst : CommRing S] (P : Ideal S) [hP : P.IsPrime], \u2191P.height + ringKrullDim (S \u29f8 P) \u2264 ringKrullDim S"
   },
+  "Singularity.Algebra.height_add_ringKrullDim_quotient_mvPolynomial": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "kind": "theorem",
+   "source": "formalization.yaml"
+  },
   "Singularity.Algebra.height_add_trdeg_residueField": {
    "axioms": [
     "Classical.choice",
@@ -13989,6 +14025,15 @@
    "kind": "theorem",
    "line": 450,
    "type": "\u2200 (k : Type u) [inst : Field k] {R : Type v} [inst_1 : CommRing R] [IsDomain R] [inst_3 : Algebra k R]\n  [Algebra.EssFiniteType k R] (P : Ideal R) [inst_5 : P.IsPrime],\n  \u2191P.height + \u2191(Cardinal.toENat (Algebra.trdeg k P.ResidueField)) = \u2191(Cardinal.toENat (Algebra.trdeg k R))"
+  },
+  "Singularity.Algebra.height_eq_card_sub_of_ringKrullDim_quotient": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "kind": "theorem",
+   "source": "formalization.yaml"
   },
   "Singularity.Algebra.height_eq_height_add_one_of_covBy": {
    "axioms": [
@@ -14044,6 +14089,15 @@
    "kind": "theorem",
    "line": 79,
    "type": "\u2200 {R : Type u} [inst : CommRing R] [IsNoetherianRing R] {x : R},\n  IsSMulRegular R x \u2192\n    \u2200 {P : Ideal R} [P.IsPrime], x \u2208 P \u2192 (Ideal.map (Ideal.Quotient.mk (Ideal.span {x})) P).height + 1 \u2264 P.height"
+  },
+  "Singularity.Algebra.height_map_localization_eq_card_sub": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "kind": "theorem",
+   "source": "formalization.yaml"
   },
   "Singularity.Algebra.height_originIdeal": {
    "axioms": [
@@ -47159,6 +47213,15 @@
    "line": 464,
    "type": "\u2200 (k : \u2115), Singularity.RhoStep 2 3 (Singularity.CurveRuns.isolatedPoint k) (Singularity.CurveRuns.isolatedPoint (k + 1))"
   },
+  "Singularity.Curves.HasFiniteNormalization": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "kind": "def",
+   "source": "formalization.yaml"
+  },
   "Singularity.Curves.NormalOpen": {
    "axioms": [
     "Classical.choice",
@@ -47204,6 +47267,24 @@
    "type": "\u2200 {k : Type u} [inst : Field k] {X : AlgebraicGeometry.Scheme} [AlgebraicGeometry.IsIntegral X]\n  (f : X \u27f6 AlgebraicGeometry.Spec \u21a7k) [AlgebraicGeometry.LocallyOfFiniteType f],\n  topologicalKrullDim \u21a5X \u2264 1 \u2192\n    \u2200 {x : \u21a5X},\n      x \u2208 Singularity.regularLocus X \u2192\n        \u2203 V, AlgebraicGeometry.IsAffineOpen V \u2227 x \u2208 V \u2227 IsIntegrallyClosed \u2191(X.presheaf.obj (Opposite.op V))"
   },
   "Singularity.Curves.exists_resolution_of_dim_le_one": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "kind": "theorem",
+   "source": "formalization.yaml"
+  },
+  "Singularity.Curves.exists_resolution_of_hasFiniteNormalization": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "kind": "theorem",
+   "source": "formalization.yaml"
+  },
+  "Singularity.Curves.exists_resolution_of_isExcellent": {
    "axioms": [
     "Classical.choice",
     "Quot.sound",
@@ -47299,6 +47380,15 @@
    "kind": "theorem",
    "line": 51,
    "type": "\u2200 (X : AlgebraicGeometry.Scheme) [inst : AlgebraicGeometry.IsIntegral X] (U : X.Opens) [h : Nonempty \u21a5\u2191U],\n  genericPoint \u21a5X \u2208 U"
+  },
+  "Singularity.Curves.hasFiniteNormalization_of_isNagataRing": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "kind": "theorem",
+   "source": "formalization.yaml"
   },
   "Singularity.Curves.integralResolutionInDim_one": {
    "axioms": [
@@ -47431,6 +47521,24 @@
    "kind": "theorem",
    "line": 321,
    "type": "\u2200 {k : Type u} [inst : Field k] {X : AlgebraicGeometry.Scheme} [inst_1 : AlgebraicGeometry.IsIntegral X]\n  (f : X \u27f6 AlgebraicGeometry.Spec \u21a7k) [AlgebraicGeometry.LocallyOfFiniteType f],\n  topologicalKrullDim \u21a5X \u2264 1 \u2192 Singularity.IsResolution (Singularity.Curves.normalizationHom X)"
+  },
+  "Singularity.Curves.isResolution_normalizationHom_of_isExcellent": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "kind": "theorem",
+   "source": "formalization.yaml"
+  },
+  "Singularity.Curves.isResolution_normalizationHom_of_isFinite": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "kind": "theorem",
+   "source": "formalization.yaml"
   },
   "Singularity.Curves.mem_regularLocus_of_isIntegrallyClosed": {
    "axioms": [
@@ -54636,6 +54744,17 @@
    "kind": "def",
    "source": "formalization.yaml"
   },
+  "Singularity.Fan.exists_isBlowup_of_isNormalizedBlowup": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Link/ToricResolutionBlowup.lean",
+   "kind": "theorem",
+   "line": 100,
+   "type": "\u2200 {r : \u2115} (k : Type u) [inst : Field k] (Fs : \u2115 \u2192 Singularity.Fan r)\n  (hsub : \u2200 (i : \u2115), \u2200 \u03c4 \u2208 (Fs (i + 1)).cones, \u2203 \u03c3 \u2208 (Fs i).cones, \u03c4 \u2264 \u03c3) (v : \u2115 \u2192 Fin r \u2192 \u2124) (n : \u2115),\n  (\u2200 i \u2264 n, \u2200 \u03c3 \u2208 (Fs 0).cones, Singularity.Toric.IsRegular \u03c3 \u2192 \u03c3 \u2208 (Fs i).cones) \u2192\n    (\u2200 i < n, \u2200 \u03c3 \u2208 (Fs i).cones, Singularity.Toric.toReal (v i) \u2208 \u03c3 \u2192 \u00acSingularity.Toric.IsRegular \u03c3) \u2192\n      (\u2200 i \u2264 n,\n          \u2200 x \u2208 Singularity.regularLocus ((Fs i).toricVariety k),\n            \u2203 \u03c3, Singularity.Toric.IsRegular \u2191\u03c3 \u2227 x \u2208 Set.range \u21d1((Fs i).\u03b9 k \u03c3)) \u2192\n        \u2200 (s : (i : \u2115) \u2192 (Fs i).toricVariety k \u27f6 AlgebraicGeometry.Spec \u21a7k),\n          (\u2200 i \u2264 n,\n              AlgebraicGeometry.IsIntegral ((Fs i).toricVariety k) \u2227\n                AlgebraicGeometry.IsNoetherian ((Fs i).toricVariety k) \u2227\n                  AlgebraicGeometry.LocallyOfFiniteType (s i) \u2227\n                    \u2200 (x : \u21a5((Fs i).toricVariety k)), IsIntegrallyClosed \u2191(((Fs i).toricVariety k).presheaf.stalk x)) \u2192\n            \u2200 (I : (i : \u2115) \u2192 ((Fs i).toricVariety k).IdealSheafData),\n              (\u2200 i < n, Singularity.IsNormalizedBlowup (Singularity.Fan.subdivisionMorphism k \u22ef) (I i)) \u2192\n                (\u2200 i < n,\n                    \u2200 (\u03c3 : \u2191(Fs i).cones),\n                      Singularity.Toric.toReal (v i) \u2209 \u2191\u03c3 \u2192 Disjoint (\u2191(I i).support) (Set.range \u21d1((Fs i).\u03b9 k \u03c3))) \u2192\n                  \u2203 K,\n                    Disjoint (\u2191K.support) (Singularity.regularLocus ((Fs 0).toricVariety k)) \u2227\n                      Singularity.IsBlowup (Singularity.Fan.subdivisionMorphism k \u22ef) K"
+  },
   "Singularity.Fan.faceHom_comp_\u03b9": {
    "axioms": [
     "Classical.choice",
@@ -54788,6 +54907,17 @@
    "line": 301,
    "type": "\u2200 {r : \u2115} (F : Singularity.Fan r) {\u03c4 \u03c3 : \u2191F.cones}, \u03c4 \u2264 \u03c3 \u2192 Singularity.Toric.IsLatticeFace \u2191\u03c4 \u2191\u03c3"
   },
+  "Singularity.Fan.isNowhereDense_support": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Link/ToricResolutionBlowup.lean",
+   "kind": "theorem",
+   "line": 83,
+   "type": "\u2200 {r : \u2115} (k : Type u) [inst : Field k] (F : Singularity.Fan r) [AlgebraicGeometry.IsIntegral (F.toricVariety k)]\n  {v : Fin r \u2192 \u211d},\n  (\u2200 \u03c3 \u2208 F.cones, v \u2208 \u03c3 \u2192 \u00acSingularity.Toric.IsRegular \u03c3) \u2192\n    \u2200 {J : (F.toricVariety k).IdealSheafData},\n      (\u2200 (\u03c3 : \u2191F.cones), v \u2209 \u2191\u03c3 \u2192 Disjoint (\u2191J.support) (Set.range \u21d1(F.\u03b9 k \u03c3))) \u2192 IsNowhereDense \u2191J.support"
+  },
   "Singularity.Fan.isRationalPolyhedral": {
    "axioms": [
     "Classical.choice",
@@ -54816,6 +54946,17 @@
    ],
    "kind": "theorem",
    "source": "formalization.yaml"
+  },
+  "Singularity.Fan.isRegular_bot": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Link/ToricResolutionBlowup.lean",
+   "kind": "theorem",
+   "line": 79,
+   "type": "\u2200 {r : \u2115}, Singularity.Toric.IsRegular \u22a5"
   },
   "Singularity.Fan.mk.inj": {
    "axioms": [
@@ -54942,6 +55083,39 @@
    ],
    "kind": "def",
    "source": "formalization.yaml"
+  },
+  "Singularity.Fan.subdivisionMorphism_comp": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Link/ToricResolutionBlowup.lean",
+   "kind": "theorem",
+   "line": 60,
+   "type": "\u2200 {r : \u2115} (k : Type u) [inst : Field k] {F F' F'' : Singularity.Fan r} (h : \u2200 \u03c4 \u2208 F'.cones, \u2203 \u03c3 \u2208 F.cones, \u03c4 \u2264 \u03c3)\n  (h' : \u2200 \u03c4 \u2208 F''.cones, \u2203 \u03c3 \u2208 F'.cones, \u03c4 \u2264 \u03c3),\n  CategoryTheory.CategoryStruct.comp (Singularity.Fan.subdivisionMorphism k h')\n      (Singularity.Fan.subdivisionMorphism k h) =\n    Singularity.Fan.subdivisionMorphism k \u22ef"
+  },
+  "Singularity.Fan.subdivision_trans": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Link/ToricResolutionBlowup.lean",
+   "kind": "theorem",
+   "line": 43,
+   "type": "\u2200 {r : \u2115} {F F' F'' : Singularity.Fan r},\n  (\u2200 \u03c4 \u2208 F'.cones, \u2203 \u03c3 \u2208 F.cones, \u03c4 \u2264 \u03c3) \u2192\n    (\u2200 \u03c4 \u2208 F''.cones, \u2203 \u03c3 \u2208 F'.cones, \u03c4 \u2264 \u03c3) \u2192 \u2200 \u03c4 \u2208 F''.cones, \u2203 \u03c3 \u2208 F.cones, \u03c4 \u2264 \u03c3"
+  },
+  "Singularity.Fan.subdivision_zero": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Link/ToricResolutionBlowup.lean",
+   "kind": "theorem",
+   "line": 51,
+   "type": "\u2200 {r : \u2115} (Fs : \u2115 \u2192 Singularity.Fan r),\n  (\u2200 (i : \u2115), \u2200 \u03c4 \u2208 (Fs (i + 1)).cones, \u2203 \u03c3 \u2208 (Fs i).cones, \u03c4 \u2264 \u03c3) \u2192\n    \u2200 (i : \u2115), \u2200 \u03c4 \u2208 (Fs i).cones, \u2203 \u03c3 \u2208 (Fs 0).cones, \u03c4 \u2264 \u03c3"
   },
   "Singularity.Fan.toricMorphism": {
    "axioms": [
@@ -69580,6 +69754,17 @@
    "kind": "def",
    "source": "formalization.yaml"
   },
+  "Singularity.IsBlowupSequenceIn.comp_isNormalizedBlowup": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Scheme/NormalizedBlowupSequence.lean",
+   "kind": "theorem",
+   "line": 28,
+   "type": "\u2200 {X : AlgebraicGeometry.Scheme} {S : Set \u21a5X} {Y : AlgebraicGeometry.Scheme} {\u03c0 : Y \u27f6 X},\n  Singularity.IsBlowupSequenceIn S \u03c0 \u2192\n    \u2200 {k : Type u} [inst : Field k] [AlgebraicGeometry.IsIntegral Y] [AlgebraicGeometry.IsNoetherian Y]\n      (s : Y \u27f6 AlgebraicGeometry.Spec \u21a7k) [AlgebraicGeometry.LocallyOfFiniteType s],\n      (\u2200 (y : \u21a5Y), IsIntegrallyClosed \u2191(Y.presheaf.stalk y)) \u2192\n        \u2200 {J : Y.IdealSheafData},\n          IsNowhereDense \u2191J.support \u2192\n            \u21d1\u03c0 '' \u2191J.support \u2286 S \u2192\n              \u2200 {Z : AlgebraicGeometry.Scheme} {\u03c1 : Z \u27f6 Y},\n                Singularity.IsNormalizedBlowup \u03c1 J \u2192\n                  Singularity.IsBlowupSequenceIn S (CategoryTheory.CategoryStruct.comp \u03c1 \u03c0)"
+  },
   "Singularity.IsBlowupSequenceIn.exists_isBlowup": {
    "axioms": [
     "Classical.choice",
@@ -71633,6 +71818,15 @@
    "source": "formalization.yaml"
   },
   "Singularity.IsLocalEquations.exists_isRegularSystemOfParameters": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "kind": "theorem",
+   "source": "formalization.yaml"
+  },
+  "Singularity.IsLocalEquations.isRegularSystemOfParameters_of_isStratumPoint": {
    "axioms": [
     "Classical.choice",
     "Quot.sound",
@@ -74780,6 +74974,15 @@
    "kind": "theorem",
    "source": "formalization.yaml"
   },
+  "Singularity.IsRegularSystemOfParameters.height_span": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "kind": "theorem",
+   "source": "formalization.yaml"
+  },
   "Singularity.IsRegularSystemOfParameters.image_changeParam": {
    "axioms": [
     "Classical.choice",
@@ -75108,6 +75311,24 @@
    "kind": "def",
    "source": "formalization.yaml"
   },
+  "Singularity.IsRingPBasis.absoluteJacobianIdeal_baseChange": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "kind": "theorem",
+   "source": "formalization.yaml"
+  },
+  "Singularity.IsRingPBasis.absoluteJacobianIdeal_eq_minorIdeal_card_sub": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "kind": "theorem",
+   "source": "formalization.yaml"
+  },
   "Singularity.IsRingPBasis.absoluteJacobianMatrix": {
    "axioms": [
     "Classical.choice",
@@ -75190,6 +75411,15 @@
    "source": "formalization.yaml"
   },
   "Singularity.IsRingPBasis.comp_equiv": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "kind": "theorem",
+   "source": "formalization.yaml"
+  },
+  "Singularity.IsRingPBasis.compl_regularLocus_baseChange": {
    "axioms": [
     "Classical.choice",
     "Quot.sound",
@@ -75554,6 +75784,15 @@
    "kind": "theorem",
    "source": "formalization.yaml"
   },
+  "Singularity.IsRingPBasis.isRegularLocalRing_quotient_iff_rank_eq_card_sub": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "kind": "theorem",
+   "source": "formalization.yaml"
+  },
   "Singularity.IsRingPBasis.kaehlerBasis": {
    "axioms": [
     "Classical.choice",
@@ -75583,6 +75822,15 @@
    "line": 266,
    "type": "\u2200 {R : Type u_1} {\u03b9 : Type u_2} [inst : CommRing R] [inst_1 : Fintype \u03b9] [inst_2 : DecidableEq \u03b9] {p : \u2115}\n  [inst_3 : Fact (Nat.Prime p)] [inst_4 : CharP R p] {x : \u03b9 \u2192 R},\n  Singularity.IsRingPBasis p x \u2192 \u2200 (f : R), f \u2208 Singularity.frobeniusAdjoin p x"
   },
+  "Singularity.IsRingPBasis.mem_regularLocus_baseChange_iff": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "kind": "theorem",
+   "source": "formalization.yaml"
+  },
   "Singularity.IsRingPBasis.minorIdeal_absoluteJacobianMatrix_map": {
    "axioms": [
     "Classical.choice",
@@ -75610,7 +75858,25 @@
    "kind": "theorem",
    "source": "formalization.yaml"
   },
+  "Singularity.IsRingPBasis.rank_absoluteJacobianMatrix_map_le_card_sub": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "kind": "theorem",
+   "source": "formalization.yaml"
+  },
   "Singularity.IsRingPBasis.rank_absoluteJacobianMatrix_map_le_height": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "kind": "theorem",
+   "source": "formalization.yaml"
+  },
+  "Singularity.IsRingPBasis.regularLocus_baseChange": {
    "axioms": [
     "Classical.choice",
     "Quot.sound",
@@ -75700,6 +75966,15 @@
    "type": "\u2200 {R : Type u_1} {\u03b9 : Type u_2} [inst : CommRing R] [inst_1 : Fintype \u03b9] [inst_2 : DecidableEq \u03b9] {p : \u2115}\n  [inst_3 : Fact (Nat.Prime p)] [inst_4 : CharP R p] {x : \u03b9 \u2192 R},\n  Singularity.IsRingPBasis p x \u2192\n    \u2200 (g g' : (\u03b9 \u2192 Fin p) \u2192 R),\n      ((\u2211 c, g c ^ p * Singularity.taylorMonomial x fun l => \u2191(c l)) =\n          \u2211 c, g' c ^ p * Singularity.taylorMonomial x fun l => \u2191(c l)) \u2192\n        \u2200 (c : \u03b9 \u2192 Fin p), g c ^ p = g' c ^ p"
   },
   "Singularity.IsRingPBasis.zeroLocus_absoluteJacobianIdeal": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "kind": "theorem",
+   "source": "formalization.yaml"
+  },
+  "Singularity.IsRingPBasis.zeroLocus_minorIdeal_card_sub": {
    "axioms": [
     "Classical.choice",
     "Quot.sound",
@@ -89586,6 +89861,24 @@
    "kind": "theorem",
    "source": "formalization.yaml"
   },
+  "Singularity.LinkPoint.exists_isMonomialAt_of_isStratumPoint": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "kind": "theorem",
+   "source": "formalization.yaml"
+  },
+  "Singularity.LinkPoint.exists_isMonomialAt_of_isStratumPoint_of_hom": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "kind": "theorem",
+   "source": "formalization.yaml"
+  },
   "Singularity.LinkPoint.idealNorm_boundary": {
    "axioms": [
     "Classical.choice",
@@ -93835,15 +94128,6 @@
    "source": "formalization.yaml"
   },
   "Singularity.Monomialization.HenselizationInvariance": {
-   "axioms": [
-    "Classical.choice",
-    "Quot.sound",
-    "propext"
-   ],
-   "kind": "def",
-   "source": "formalization.yaml"
-  },
-  "Singularity.Monomialization.HenselizationProperties": {
    "axioms": [
     "Classical.choice",
     "Quot.sound",
@@ -98732,6 +99016,17 @@
    "kind": "theorem",
    "source": "formalization.yaml"
   },
+  "Singularity.Monomialization.absVal_artinSchreierRoot_not_mem_valueSet": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Monomialization/OneVariable/Regimes.lean",
+   "kind": "theorem",
+   "line": 84,
+   "type": "\u2200 {k : Type u} [inst : Field k] {\u03ba : Type u} [inst_1 : Field \u03ba] [inst_2 : Algebra k \u03ba] {p : \u2115} [hp : Fact (Nat.Prime p)]\n  {x : HahnSeries \u211d \u03ba},\n  x = (HahnSeries.single 1) 1 \u2192\n    Singularity.Charts.absVal (Singularity.Monomialization.artinSchreierRoot \u03ba p) \u2209\n      Singularity.Monomialization.valueSet (Singularity.Monomialization.adjoinOne \u22a5 x)"
+  },
   "Singularity.Monomialization.absVal_coeff_C_mul_prod_le": {
    "axioms": [
     "Classical.choice",
@@ -99228,6 +99523,15 @@
    "kind": "theorem",
    "source": "formalization.yaml"
   },
+  "Singularity.Monomialization.absVal_lt_absVal_pow_sub_defectExample": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "kind": "theorem",
+   "source": "formalization.yaml"
+  },
   "Singularity.Monomialization.absVal_lt_absVal_sub_defectExample": {
    "axioms": [
     "Classical.choice",
@@ -99399,6 +99703,15 @@
    "kind": "theorem",
    "source": "formalization.yaml"
   },
+  "Singularity.Monomialization.absVal_pow_le_of_one_le_order": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "kind": "theorem",
+   "source": "formalization.yaml"
+  },
   "Singularity.Monomialization.absVal_pow_normalizedVar_sub_lt_iff": {
    "axioms": [
     "Classical.choice",
@@ -99472,6 +99785,15 @@
    "source": "formalization.yaml"
   },
   "Singularity.Monomialization.absVal_pow_sub_self_mul_single_neg": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "kind": "theorem",
+   "source": "formalization.yaml"
+  },
+  "Singularity.Monomialization.absVal_pow_succ_defectExample": {
    "axioms": [
     "Classical.choice",
     "Quot.sound",
@@ -99627,6 +99949,15 @@
    "source": "formalization.yaml"
   },
   "Singularity.Monomialization.absVal_sub_root_lt_defectExample": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "kind": "theorem",
+   "source": "formalization.yaml"
+  },
+  "Singularity.Monomialization.absVal_sub_root_pow_le_defectExample": {
    "axioms": [
     "Classical.choice",
     "Quot.sound",
@@ -100297,6 +100628,15 @@
    "kind": "theorem",
    "source": "formalization.yaml"
   },
+  "Singularity.Monomialization.algebraMap_stalk_toStalk": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "kind": "theorem",
+   "source": "formalization.yaml"
+  },
   "Singularity.Monomialization.algebraicIndependent_artinSchreierExample": {
    "axioms": [
     "Classical.choice",
@@ -100583,6 +100923,15 @@
    "source": "formalization.yaml"
   },
   "Singularity.Monomialization.card_roots_filter_le": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "kind": "theorem",
+   "source": "formalization.yaml"
+  },
+  "Singularity.Monomialization.card_roots_filter_le_defectExample": {
    "axioms": [
     "Classical.choice",
     "Quot.sound",
@@ -101239,6 +101588,15 @@
    "kind": "def",
    "source": "formalization.yaml"
   },
+  "Singularity.Monomialization.defectExamplePoly_ne_zero": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "kind": "theorem",
+   "source": "formalization.yaml"
+  },
   "Singularity.Monomialization.defectExchangePoly": {
    "axioms": [
     "Classical.choice",
@@ -101619,6 +101977,17 @@
    "kind": "theorem",
    "source": "formalization.yaml"
   },
+  "Singularity.Monomialization.distance_henselizationIn_artinSchreierRoot": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Monomialization/OneVariable/Regimes.lean",
+   "kind": "theorem",
+   "line": 107,
+   "type": "\u2200 {k : Type u} [inst : Field k] {\u03ba : Type u} [inst_1 : Field \u03ba] [inst_2 : Algebra k \u03ba] {p : \u2115} [hp : Fact (Nat.Prime p)]\n  {x : HahnSeries \u211d \u03ba} [IsAlgClosed (HahnSeries \u211d \u03ba)],\n  x = (HahnSeries.single 1) 1 \u2192\n    Singularity.Monomialization.distance\n        (Singularity.Monomialization.henselizationIn (Singularity.Monomialization.adjoinOne \u22a5 x))\n        (Singularity.Monomialization.artinSchreierRoot \u03ba p) =\n      Singularity.Charts.absVal (Singularity.Monomialization.artinSchreierRoot \u03ba p)"
+  },
   "Singularity.Monomialization.distance_le": {
    "axioms": [
     "Classical.choice",
@@ -101719,6 +102088,15 @@
    "source": "formalization.yaml"
   },
   "Singularity.Monomialization.distance_not_mem_valueSet_rootExample": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "kind": "theorem",
+   "source": "formalization.yaml"
+  },
+  "Singularity.Monomialization.distance_pow_defectExample": {
    "axioms": [
     "Classical.choice",
     "Quot.sound",
@@ -103340,6 +103718,15 @@
    "source": "formalization.yaml"
   },
   "Singularity.Monomialization.exists_isHenselRootNear_of_subset_henselizationIn": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "kind": "theorem",
+   "source": "formalization.yaml"
+  },
+  "Singularity.Monomialization.exists_isImmediate_isHenselian": {
    "axioms": [
     "Classical.choice",
     "Quot.sound",
@@ -106425,6 +106812,33 @@
    "kind": "theorem",
    "source": "formalization.yaml"
   },
+  "Singularity.Monomialization.isCenter_spec_comap_iff": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "kind": "theorem",
+   "source": "formalization.yaml"
+  },
+  "Singularity.Monomialization.isCenter_spec_iff": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "kind": "theorem",
+   "source": "formalization.yaml"
+  },
+  "Singularity.Monomialization.isCenter_spec_iff_valuationCenter": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "kind": "theorem",
+   "source": "formalization.yaml"
+  },
   "Singularity.Monomialization.isDedekindDomain_integralClosure": {
    "axioms": [
     "Classical.choice",
@@ -108431,6 +108845,15 @@
    "kind": "theorem",
    "source": "formalization.yaml"
   },
+  "Singularity.Monomialization.macLaneDegree_defectExample": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "kind": "theorem",
+   "source": "formalization.yaml"
+  },
   "Singularity.Monomialization.macLaneWeight": {
    "axioms": [
     "Classical.choice",
@@ -108450,6 +108873,15 @@
    "source": "formalization.yaml"
   },
   "Singularity.Monomialization.map_comp_X_add_C_eq_sum": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "kind": "theorem",
+   "source": "formalization.yaml"
+  },
+  "Singularity.Monomialization.map_defectExamplePoly": {
    "axioms": [
     "Classical.choice",
     "Quot.sound",
@@ -109174,6 +109606,15 @@
    "kind": "theorem",
    "source": "formalization.yaml"
   },
+  "Singularity.Monomialization.monomializationRatRank_of_isFunctionField_of_perfect": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "kind": "theorem",
+   "source": "formalization.yaml"
+  },
   "Singularity.Monomialization.monomializationRatRank_of_perfect": {
    "axioms": [
     "Classical.choice",
@@ -109660,6 +110101,17 @@
    ],
    "kind": "theorem",
    "source": "formalization.yaml"
+  },
+  "Singularity.Monomialization.not_isArtinSchreierDefect_artinSchreierRoot": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Monomialization/OneVariable/Regimes.lean",
+   "kind": "theorem",
+   "line": 119,
+   "type": "\u2200 {k : Type u} [inst : Field k] {\u03ba : Type u} [inst_1 : Field \u03ba] [inst_2 : Algebra k \u03ba] {p : \u2115} [hp : Fact (Nat.Prime p)]\n  [CharP \u03ba p] {x : HahnSeries \u211d \u03ba} [IsAlgClosed (HahnSeries \u211d \u03ba)],\n  x = (HahnSeries.single 1) 1 \u2192\n    Singularity.Monomialization.artinSchreierRoot \u03ba p \u2209\n        Singularity.Monomialization.henselizationIn (Singularity.Monomialization.adjoinOne \u22a5 x) \u2227\n      Singularity.Monomialization.artinSchreierRoot \u03ba p ^ p - Singularity.Monomialization.artinSchreierRoot \u03ba p \u2208\n          Singularity.Monomialization.henselizationIn (Singularity.Monomialization.adjoinOne \u22a5 x) \u2227\n        \u00acSingularity.Monomialization.IsImmediate\n              (\u21a5(Singularity.Monomialization.henselizationIn (Singularity.Monomialization.adjoinOne \u22a5 x)))\n              (Singularity.Charts.absVal.valuationSubring.comap\n                (\u21a5(Singularity.Monomialization.henselizationIn\n                          (Singularity.Monomialization.adjoinOne \u22a5\n                            x)))\u27eeSingularity.Monomialization.artinSchreierRoot \u03ba p\u27ef.val.toRingHom) \u2227\n          \u00acSingularity.Monomialization.IsArtinSchreierDefect p\n              (Singularity.Monomialization.henselizationIn (Singularity.Monomialization.adjoinOne \u22a5 x))\n              (Singularity.Monomialization.artinSchreierRoot \u03ba p)"
   },
   "Singularity.Monomialization.not_isMinimalPowerApproximation_two_rootExample": {
    "axioms": [
@@ -110284,6 +110736,15 @@
    "kind": "theorem",
    "source": "formalization.yaml"
   },
+  "Singularity.Monomialization.pot_eq_mul_macLaneDegree_defectExample": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "kind": "theorem",
+   "source": "formalization.yaml"
+  },
   "Singularity.Monomialization.pot_eq_mul_rootMultiplicity": {
    "axioms": [
     "Classical.choice",
@@ -110822,6 +111283,24 @@
    "source": "formalization.yaml"
   },
   "Singularity.Monomialization.range_optionElim_unit": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "kind": "theorem",
+   "source": "formalization.yaml"
+  },
+  "Singularity.Monomialization.range_stalk_eq_centerLocalRing": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "kind": "theorem",
+   "source": "formalization.yaml"
+  },
+  "Singularity.Monomialization.rankOneMonomializationFFiniteInDim_of_question": {
    "axioms": [
     "Classical.choice",
     "Quot.sound",
@@ -112396,6 +112875,15 @@
    "kind": "theorem",
    "source": "formalization.yaml"
   },
+  "Singularity.Monomialization.specFunctionFieldEquiv": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "kind": "def",
+   "source": "formalization.yaml"
+  },
   "Singularity.Monomialization.stalkToFunctionFieldAlong_eq": {
    "axioms": [
     "Classical.choice",
@@ -113476,6 +113964,15 @@
    "kind": "theorem",
    "line": 306,
    "type": "\u2200 {L : Type u} [inst : Field L] {A : Type u_1} [inst_1 : Field A] (W : ValuationSubring L) (f : A \u2192+* L) (a b : A),\n  (W.comap f).valuation a \u2264 (W.comap f).valuation b \u2194 W.valuation (f a) \u2264 W.valuation (f b)"
+  },
+  "Singularity.Monomialization.valuation_comap_lt_one_iff": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "kind": "theorem",
+   "source": "formalization.yaml"
   },
   "Singularity.Monomialization.valuation_composite": {
    "axioms": [
@@ -130347,6 +130844,15 @@
    "kind": "def",
    "source": "formalization.yaml"
   },
+  "Singularity.QuestionMonomializationFFinite": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "kind": "def",
+   "source": "formalization.yaml"
+  },
   "Singularity.QuestionNonSeparated": {
    "axioms": [
     "Classical.choice",
@@ -130490,6 +130996,15 @@
     "propext"
    ],
    "kind": "def",
+   "source": "formalization.yaml"
+  },
+  "Singularity.RankOneMonomializationRatRankOver.mono": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "kind": "theorem",
    "source": "formalization.yaml"
   },
   "Singularity.RankOneMonomializationRatRankOver.rankOneMonomializationOver": {
@@ -244400,6 +244915,69 @@
    "line": 684,
    "type": "\u2200 {\u03c3 : Type u_1} {k : Type u_2} [inst : Field k] [inst_1 : Fintype \u03c3] [inst_2 : DecidableEq \u03c3]\n  {a : \u03c3 \u2192 MvPowerSeries \u03c3 k} {l : \u03c3} {u : MvPowerSeries \u03c3 k},\n  a l = u * MvPowerSeries.X l \u2192\n    (Singularity.seriesLinearPart a).det \u2260 0 \u2192\n      (Singularity.seriesLinearPart (Singularity.restrictParamsSeries a l)).det \u2260 0"
   },
+  "Singularity.diagRees": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "kind": "def",
+   "source": "formalization.yaml"
+  },
+  "Singularity.diagReesGrade": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "kind": "def",
+   "source": "formalization.yaml"
+  },
+  "Singularity.diagReesGrade_le_diagRees": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "kind": "theorem",
+   "source": "formalization.yaml"
+  },
+  "Singularity.diagReesGrade_le_span_pow": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "kind": "theorem",
+   "source": "formalization.yaml"
+  },
+  "Singularity.diagReesGrading": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "kind": "def",
+   "source": "formalization.yaml"
+  },
+  "Singularity.diagReesGrading_isInternal": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "kind": "theorem",
+   "source": "formalization.yaml"
+  },
+  "Singularity.diagRees_eq_adjoin": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "kind": "theorem",
+   "source": "formalization.yaml"
+  },
   "Singularity.diag_eq_of_isPrincipalRelation": {
    "axioms": [
     "Classical.choice",
@@ -250296,6 +250874,15 @@
    "source": "formalization.yaml"
   },
   "Singularity.exists_isPIndependent_card": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "kind": "theorem",
+   "source": "formalization.yaml"
+  },
+  "Singularity.exists_isPrimeDivisorPoint_comap_eq": {
    "axioms": [
     "Classical.choice",
     "Quot.sound",
@@ -261092,6 +261679,17 @@
    "line": 186,
    "type": "\u2200 {k : Type u_1} {R : Type u_2} {\u03b9 : Type u_3} [inst : CommRing k] [inst_1 : CommRing R] [inst_2 : Algebra k R]\n  {D : \u03b9 \u2192 Derivation k R R} {x : \u03b9 \u2192 R} (p : \u2115) [CharP R p] (\u0394 : Finset \u03b9) {f d t : R} {s : Finset \u2115} {c : \u2115 \u2192 R},\n  d ^ p * f = \u2211 i \u2208 s, c i ^ p * t ^ i \u2192\n    Ideal.span ((fun x => d ^ p * x) '' ((fun i => x i * (D i) f) '' \u2191\u0394 \u222a (fun j => (D j) f) '' (\u2191\u0394)\u1d9c)) =\n      Ideal.span\n        ((fun x => (\u2211 i \u2208 s, \u2191i * c i ^ p * t ^ (i - 1)) * x) ''\n          ((fun i => x i * (D i) t) '' \u2191\u0394 \u222a (fun j => (D j) t) '' (\u2191\u0394)\u1d9c))"
   },
+  "Singularity.image_subset_compl_regularLocus": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Scheme/NormalizedBlowupSequence.lean",
+   "kind": "theorem",
+   "line": 40,
+   "type": "\u2200 {X Y : AlgebraicGeometry.Scheme} (\u03c0 : Y \u27f6 X) (U : X.Opens) [CategoryTheory.IsIso (\u03c0 \u2223_ U)],\n  Singularity.regularLocus X \u2286 \u2191U \u2192\n    \u2200 {Z : Set \u21a5Y}, Disjoint Z (Singularity.regularLocus Y) \u2192 \u21d1\u03c0 '' Z \u2286 (Singularity.regularLocus X)\u1d9c"
+  },
   "Singularity.image_valuation_sub_range": {
    "axioms": [
     "Classical.choice",
@@ -264055,6 +264653,15 @@
    "kind": "theorem",
    "source": "formalization.yaml"
   },
+  "Singularity.isIdealOfDivisor_of_monomial": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "kind": "theorem",
+   "source": "formalization.yaml"
+  },
   "Singularity.isImmediateIn_adjoin_of_limit_root": {
    "axioms": [
     "Classical.choice",
@@ -264742,6 +265349,15 @@
    "kind": "theorem",
    "line": 178,
    "type": "\u2200 {O : Type u_1} {K : Type u_2} [inst : CommRing O] [inst_1 : Field K] [inst_2 : Algebra O K] {q : \u2115} {g : O}\n  {f : Fin q \u2192 O} {v : Valuation K NNReal} {hO : \u2200 (a : O), v ((algebraMap O K) a) \u2264 1}\n  {hf : \u2200 (l : Fin q), v ((algebraMap O K) (f l) / (algebraMap O K) g) \u2264 1} [inst_3 : IsFractionRing O K]\n  [inst_4 : IsLocalRing O],\n  (\u2200 a \u2208 IsLocalRing.maximalIdeal O, v ((algebraMap O K) a) < 1) \u2192 IsLocalHom (Singularity.toChartRing hO hf)"
+  },
+  "Singularity.isLocalization_atPrime_of_specializes": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "kind": "theorem",
+   "source": "formalization.yaml"
   },
   "Singularity.isLocalization_centerSubring": {
    "axioms": [
@@ -265899,6 +266515,15 @@
    "source": "formalization.yaml"
   },
   "Singularity.isProjOver_blowupSchemeToSpec_of_fg": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "kind": "theorem",
+   "source": "formalization.yaml"
+  },
+  "Singularity.isProjOver_diagRees": {
    "axioms": [
     "Classical.choice",
     "Quot.sound",
@@ -275372,6 +275997,33 @@
    "line": 139,
    "type": "\u2200 {k : Type u_1} {B : Type u_2} [inst : CommRing k] [inst_1 : CommRing B] [inst_2 : Algebra k B]\n  {M : Submodule B (Derivation k B B)} {f x : B}, x \u2208 Singularity.derivationIdeal k M f \u2194 \u2203 \u03b4 \u2208 M, \u03b4 f = x"
   },
+  "Singularity.mem_diagRees": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "kind": "theorem",
+   "source": "formalization.yaml"
+  },
+  "Singularity.mem_diagReesGrade": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "kind": "theorem",
+   "source": "formalization.yaml"
+  },
+  "Singularity.mem_diagReesGrading": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "kind": "theorem",
+   "source": "formalization.yaml"
+  },
   "Singularity.mem_directrixPolys_iff": {
    "axioms": [
     "Classical.choice",
@@ -279254,6 +279906,15 @@
    "line": 63,
    "type": "\u2200 {k : Type u_1} {R : Type u_2} {\u03b9 : Type u_3} [inst : CommRing k] [inst_1 : CommRing R] [inst_2 : Algebra k R]\n  (D : \u03b9 \u2192 Derivation k R R) (x : \u03b9 \u2192 R) {\u0394 : Finset \u03b9} {i : \u03b9},\n  i \u2208 \u0394 \u2192 \u2200 (f : R), x i * (D i) f \u2208 Singularity.derivLogJacobian D x \u0394 f"
   },
+  "Singularity.mul_mem_diagReesGrade": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "kind": "theorem",
+   "source": "formalization.yaml"
+  },
   "Singularity.mul_mem_map_logJacobian": {
    "axioms": [
     "Classical.choice",
@@ -281739,6 +282400,15 @@
    "line": 658,
    "type": "\u2200 {k : Type u_1} {R : Type u_2} {\u03b9 : Type u_3} [inst : CommRing k] [inst_1 : CommRing R] [inst_2 : Algebra k R] {p : \u2115}\n  [inst_3 : Fact (Nat.Prime p)] (\u03b4 : \u03b9 \u2192 Derivation k R R), 1 \u2208 Singularity.commonWeightSpace \u03b4 0"
   },
+  "Singularity.one_mem_diagReesGrade": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "kind": "theorem",
+   "source": "formalization.yaml"
+  },
   "Singularity.one_mem_weightSpace_zero": {
    "axioms": [
     "Classical.choice",
@@ -282079,6 +282749,24 @@
    "kind": "theorem",
    "line": 98,
    "type": "\u2200 {\u03c3 : Type u_1} {k : Type u_2} [inst : Field k] (f : MvPolynomial \u03c3 k), Singularity.ordAtPoint 0 f = Singularity.ord f"
+  },
+  "Singularity.ordAt_eq_of_stalkIdeal_eq_monomial": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "kind": "theorem",
+   "source": "formalization.yaml"
+  },
+  "Singularity.ordAt_eq_zero_of_stalkIdeal_eq_monomial": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "kind": "theorem",
+   "source": "formalization.yaml"
   },
   "Singularity.ordExp": {
    "axioms": [
@@ -286110,6 +286798,15 @@
    "line": 155,
    "type": "\u2200 {F : Type u_1} [inst : Field F] {p : \u2115} {A D \u03b8 z : F},\n  D \u2260 0 \u2192 \u03b8 ^ p - \u03b8 = A + D * (z ^ p - z) \u2192 z ^ p - z = -A / D - 1 / D * \u03b8 + 1 / D * \u03b8 ^ p"
   },
+  "Singularity.pow_subset_grade": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "kind": "theorem",
+   "source": "formalization.yaml"
+  },
   "Singularity.pow_succ_ne_pow_of_prime": {
    "axioms": [
     "Classical.choice",
@@ -287793,6 +288490,15 @@
    "kind": "theorem",
    "source": "formalization.yaml"
   },
+  "Singularity.questionMonomializationFFinite_of_le_two": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "kind": "theorem",
+   "source": "formalization.yaml"
+  },
   "Singularity.questionRadiusPos_of_stableChartFFiniteInDim": {
    "axioms": [
     "Classical.choice",
@@ -287848,6 +288554,24 @@
    "source": "formalization.yaml"
   },
   "Singularity.quotientGrading.mk_mem": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "kind": "theorem",
+   "source": "formalization.yaml"
+  },
+  "Singularity.quotientMapBaseChange": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "kind": "def",
+   "source": "formalization.yaml"
+  },
+  "Singularity.quotientMapBaseChange_comp_mk": {
    "axioms": [
     "Classical.choice",
     "Quot.sound",
@@ -293156,6 +293880,15 @@
    "line": 381,
    "type": "\u2200 (p : \u2115) [hp : Fact (Nat.Prime p)],\n  Ideal.span\n      {(AdjoinRoot.of (Singularity.inseparableCurvePoly p)) (Singularity.inseparablePoly p),\n        AdjoinRoot.root (Singularity.inseparableCurvePoly p)} =\n    Ideal.span {AdjoinRoot.root (Singularity.inseparableCurvePoly p)}"
   },
+  "Singularity.span_le_span_mul_iUnion_pow": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "kind": "theorem",
+   "source": "formalization.yaml"
+  },
   "Singularity.span_liftMonomial_completion": {
    "axioms": [
     "Classical.choice",
@@ -296700,6 +297433,15 @@
    "kind": "theorem",
    "line": 93,
    "type": "\u2200 {K : Type u_1} {A : Type u_2} {\u03b9 : Type u_3} [inst : Field K] [inst_1 : CommRing A] [inst_2 : Algebra K A]\n  [inst_3 : Fintype \u03b9] {n : \u2115},\n  n \u2260 0 \u2192\n    \u2200 (y : \u03b9 \u2192 A),\n      (\u2200 (i : \u03b9), y i ^ n \u2208 Set.range \u21d1(algebraMap K A)) \u2192\n        Subalgebra.toSubmodule (Algebra.adjoin K (Set.range y)) =\n          Submodule.span K (Set.range (Singularity.kummerMonomial y))"
+  },
+  "Singularity.top_le_span_iUnion_pow": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "kind": "theorem",
+   "source": "formalization.yaml"
   },
   "Singularity.topologicalKrullDim_add_one_le_of_isClosedEmbedding": {
    "axioms": [
