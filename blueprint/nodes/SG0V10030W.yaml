@@ -4,5 +4,7 @@ title: Artin-Schreier extension
 statement: Let $K$ be a field of characteristic $p$ with algebraic closure $\overline K$. The *Artin-Schreier map* is $\wp(x) = x^p - x$. For $a \in K$, an *Artin-Schreier extension* of $K$ is an extension $K(\vartheta)/K$ with $\vartheta \in \overline K$ and $\wp(\vartheta) = a$, that is, $\vartheta^p - \vartheta = a$.
 sources:
 - paper: Lan02
+lean:
+  statement: Singularity.IsArtinSchreierExtension
 tier: T1
-notes: Handbook Volume 10, Definition 3.6.1 (proposed name V10.FROB.AS).
+notes: "Handbook Volume 10, Definition 3.6.1 (proposed name V10.FROB.AS). Lean defines the Artin-Schreier map as Singularity.artinSchreierMap and Artin-Schreier extensions as Singularity.IsArtinSchreierExtension (#2475, in Singularity/Algebra/ArtinSchreierExtension.lean), with theta in any extension field of K in place of an algebraic closure. The map is additive, Singularity.artinSchreierMap_add, linear over F_p, Singularity.artinSchreierMap_natCast_mul, with kernel F_p, Singularity.artinSchreierMap_eq_zero_iff, and K(theta) is an Artin-Schreier extension, Singularity.isArtinSchreierExtension_adjoin. The example F_p(theta) of degree p is Singularity.finrank_adjoin_artinSchreier_one_zmod, and the non-example a = b^p - b is Singularity.adjoin_eq_bot_of_artinSchreierMap_eq. By Theorem 3.6.2, an Artin-Schreier extension is trivial or of degree p, Singularity.IsArtinSchreierExtension.finrank_eq_one_or, and an extension of degree p is one exactly when it is Galois, Singularity.isArtinSchreierExtension_iff_isGalois."
