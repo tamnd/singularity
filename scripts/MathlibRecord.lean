@@ -58,7 +58,7 @@ unsafe def main (args : List String) : IO UInt32 := do
     | _ => do
       IO.eprintln "usage: lean --run MathlibRecord.lean <mathlib version> <mathlib commit> <date> <names file>"
       return 2
-  let names := ((← IO.FS.readFile file).splitOn "\n").map String.trim |>.filter (· ≠ "")
+  let names := ((← IO.FS.readFile file).splitOn "\n").map (fun s => ((s.replace " " "").replace "\t" "").replace "\r" "") |>.filter (· ≠ "")
   enableInitializersExecution
   initSearchPath (← findSysroot)
   let env ← importModules #[{ module := `Mathlib }] {} (loadExts := true)
