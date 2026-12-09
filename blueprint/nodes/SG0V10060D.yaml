@@ -9,5 +9,15 @@ uses:
 - SG0V10060A
 - SG0V100602
 - SG0V100605
+lean:
+  parts:
+  - part: '(1) and (2)'
+    proof: Singularity.IsNormalizedBlowup.universalProperty
+  - part: '(3) V(J O_{X_1}) is nowhere dense'
+    proof: Singularity.IsNormalizedBlowup.isNowhereDense_support_comap
+  - part: '(3) Bl_{IJ} X'
+    proof: Singularity.IsNormalizedBlowup.exists_iso_comp
+  - part: '(3) Bl_{LK} X for X normal'
+    proof: Singularity.IsNormalizedBlowup.mul_left
 tier: T1
-notes: "Handbook Volume 10, Proposition 6.2.5 (proposed name V10.BLOW.NORMUNIV). The handbook also derives the action of a smooth group scheme on the normalized blowup of a stable ideal. Lean proves parts (1) and (2) over a locally Noetherian scheme as Singularity.IsNormalizedBlowup.universalProperty, and the first two claims of part (3) over a locally Noetherian scheme as Singularity.IsNormalizedBlowup.isNowhereDense_support_comap and Singularity.IsNormalizedBlowup.exists_iso_comp. For X normal and L invertible it proves that the identity of X is the normalized blowup along L as Singularity.isNormalizedBlowup_id, and the claim for L K only for integral X, as Singularity.IsNormalizedBlowup.mul_left. Toward the claim for L K over a normal X, Lean proves that a locally Noetherian scheme with domain local rings is locally integral, Singularity.exists_isIntegral_open_of_isDomain (#2258), that the restriction of a blowup to an open set U is the blowup of U, Singularity.IsBlowup.isBlowup_morphismRestrict, and that the preimage of an integral open set on which the support is nowhere dense is integral, Singularity.IsBlowup.isIntegral_preimage (#2259). The group action remark is not in Lean."
+notes: "Handbook Volume 10, Proposition 6.2.5 (proposed name V10.BLOW.NORMUNIV). The handbook also derives the action of a smooth group scheme on the normalized blowup of a stable ideal. Lean proves parts (1) and (2) over a locally Noetherian scheme as Singularity.IsNormalizedBlowup.universalProperty, and the first two claims of part (3) over a locally Noetherian scheme as Singularity.IsNormalizedBlowup.isNowhereDense_support_comap and Singularity.IsNormalizedBlowup.exists_iso_comp. For X normal and L invertible it proves that the identity of X is the normalized blowup along L as Singularity.isNormalizedBlowup_id, and the claim for L K as Singularity.IsNormalizedBlowup.mul_left, which since #2280 needs only a locally Noetherian X whose local rings are domains, such as a normal one, in place of an integral X. The proof shows that the local rings of the blowup are domains, Singularity.IsBlowup.isDomain_stalk, through the local integrality of X, Singularity.exists_isIntegral_open_of_isDomain (#2258), the restriction of a blowup to an open set U, Singularity.IsBlowup.isBlowup_morphismRestrict, the integrality of the preimage of an integral open set, Singularity.IsBlowup.isIntegral_preimage (#2259), and Singularity.isNowhereDense_preimage_ι. So the proposition is proved in parts. The group action remark is not in Lean."

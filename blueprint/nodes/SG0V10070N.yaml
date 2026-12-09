@@ -6,5 +6,25 @@ uses:
 - SG0V100204
 - SG0V100702
 - SG0V10070F
+lean:
+  parts:
+  - part: '(1) Sigma is closed'
+    proof: Singularity.isClosed_range_coe_boundedSeminorm
+  - part: '(1) Sigma is compact'
+    proof: Singularity.isCompact_range_coe_boundedSeminorm
+  - part: '(1) Sigma_pi is closed'
+    proof: Singularity.isClosed_affineNormalizedLink
+  - part: '(1) Sigma_pi is compact'
+    proof: Singularity.isCompact_affineNormalizedLink
+  - part: '(1) Sigma_pi is Hausdorff'
+    proof: Singularity.t2Space_affineNormalizedLink
+  - part: '(2) Phi is an embedding'
+    proof: Singularity.BethPoint.isEmbedding_sectionValue_top
+  - part: '(2) the image of Phi is Sigma'
+    proof: Singularity.BethPoint.range_sectionValue_top
+  - part: '(2) Phi on the link is an embedding'
+    proof: Singularity.LinkPoint.isEmbedding_sectionValue_top
+  - part: '(2) the image of the link is Sigma_pi'
+    proof: Singularity.LinkPoint.range_sectionValue_top
 tier: T1
-notes: "Handbook Volume 10, Lemma 7.4.2 (proposed name V10.LINK.TYCHONOFF). Lean proves part (1) as Singularity.isCompact_range_coe_boundedSeminorm. Lean proves that the bounded seminorms form a closed subset of the cube, Singularity.isClosed_range_coe_boundedSeminorm. It proves part (2) for an affine locally Noetherian scheme X: the map w to (|f|_w) is an embedding of X^beth into the functions on A with the topology of pointwise convergence, Singularity.BethPoint.isEmbedding_sectionValue_top, with image the bounded multiplicative seminorms, Singularity.BethPoint.range_sectionValue_top, and the image of the link is the set of bounded seminorms with max_i |pi_i| = e^-1, Singularity.LinkPoint.range_sectionValue_top, with Singularity.LinkPoint.isEmbedding_sectionValue_top. Here X^beth has the topology defined by the norms of ideal sheaves, and the embedding shows that on an affine X it is the topology of pointwise convergence, which is the topology of Definition 7.1.2 there. That Sigma_pi is closed is not stated in Lean."
+notes: "Handbook Volume 10, Lemma 7.4.2 (proposed name V10.LINK.TYCHONOFF). Lean proves part (1) as Singularity.isCompact_range_coe_boundedSeminorm. Lean proves that the bounded seminorms form a closed subset of the cube, Singularity.isClosed_range_coe_boundedSeminorm. It proves part (2) for an affine locally Noetherian scheme X: the map w to (|f|_w) is an embedding of X^beth into the functions on A with the topology of pointwise convergence, Singularity.BethPoint.isEmbedding_sectionValue_top, with image the bounded multiplicative seminorms, Singularity.BethPoint.range_sectionValue_top, and the image of the link is the set of bounded seminorms with max_i |pi_i| = e^-1, Singularity.LinkPoint.range_sectionValue_top, with Singularity.LinkPoint.isEmbedding_sectionValue_top. Here X^beth has the topology defined by the norms of ideal sheaves, and the embedding shows that on an affine X it is the topology of pointwise convergence, which is the topology of Definition 7.1.2 there. That Sigma_pi is closed is Singularity.isClosed_affineNormalizedLink, and it is compact and Hausdorff, Singularity.isCompact_affineNormalizedLink and Singularity.t2Space_affineNormalizedLink; Lean defines Sigma_pi with the condition |c| = 1 on k^x, which holds for every bounded seminorm, Singularity.affineNormalizedLink_eq. A of finite type over k is Noetherian, so the lemma is proved in parts."

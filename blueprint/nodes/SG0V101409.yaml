@@ -5,5 +5,13 @@ statement: If $(l, T)$ is a terminal pair for $K$, there is $c \in l$ with $0 < 
 uses:
 - SG0V101406
 - SG0V101408
+lean:
+  parts:
+  - part: 'c in l with 0 < |c| < 1'
+    proof: Singularity.Monomialization.IsTerminalPair.exists_absVal_lt_one
+  - part: '|c|^N |T| < 1 for N large'
+    proof: Singularity.Monomialization.IsTerminalPair.exists_pow_mul_absVal_lt_one
+  - part: 'U = c^N T'
+    proof: Singularity.Monomialization.IsTerminalPair.zpow_mul
 tier: T1
-notes: "Handbook Volume 10, Lemma 14.2.4 (proposed name V10.MON.NORMALIZE). Lean proves that a terminal pair (l, T) gives a state (l, U) with |U| < 1 and l(U) = l(T) as Singularity.Monomialization.IsTerminalPair.exists_isState, where U is c^N T in the proof."
+notes: "Handbook Volume 10, Lemma 14.2.4 (proposed name V10.MON.NORMALIZE). Lean proves that a terminal pair (l, T) gives a state (l, U) with |U| < 1 and l(U) = l(T) as Singularity.Monomialization.IsTerminalPair.exists_isState, where U is c^N T in the proof. Lean proves each claim in the form of the lemma (#2294): the element c is Singularity.Monomialization.IsTerminalPair.exists_absVal_lt_one, |c|^N |T| < 1 for all large N is Singularity.Monomialization.IsTerminalPair.exists_pow_mul_absVal_lt_one, and for every such integer N the element U = c^N T has |U| < 1, l(U) = l(T), and (l, U) is a terminal pair, Singularity.Monomialization.IsTerminalPair.zpow_mul. So the lemma is proved in parts."
