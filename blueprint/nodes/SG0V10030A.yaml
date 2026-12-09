@@ -4,5 +4,15 @@ title: Separable algebraic extensions
 statement: Let $L/M$ be a separable algebraic extension of fields of characteristic $p$. Then $M$ and $L^p$ are linearly disjoint over $M^p$, $L = L^p(M)$, and every $p$-basis of $M$ is a $p$-basis of $L$. In particular $\operatorname{pdeg}L = \operatorname{pdeg}M$ and $L/M$ is separable in the sense of Definition 3.2.2.
 sources:
 - paper: Mat
+lean:
+  parts:
+  - part: 'M and L^p linearly disjoint over M^p'
+    proof: Singularity.preservesPIndep_iff_isTranscendentalSeparable
+  - part: 'L = L^p(M)'
+    proof: Singularity.Algebra.pSubring_eq_top_of_isSeparable
+  - part: 'every p-basis of M is a p-basis of L'
+    proof: Singularity.IsPBasisSet.image_of_isSeparable
+  - part: 'pdeg L = pdeg M'
+    proof: Singularity.pDegree_eq_of_isSeparable
 tier: T1
-notes: "Handbook Volume 10, Lemma 3.2.6 (proposed name V10.FROB.SEPALG). Lean proves that a finite p-basis of M is a p-basis of L as Singularity.IsPBasis.image_of_isSeparable_bot, and pdeg L = pdeg M as Singularity.pDegree_eq_of_isSeparable."
+notes: "Handbook Volume 10, Lemma 3.2.6 (proposed name V10.FROB.SEPALG). Lean proves that every p-basis of M, finite or not, is a p-basis of L as Singularity.IsPBasisSet.image_of_isSeparable (#2298), with the finite case as Singularity.IsPBasis.image_of_isSeparable_bot, L = L^p(M) as Singularity.Algebra.pSubring_eq_top_of_isSeparable, and pdeg L = pdeg M as Singularity.pDegree_eq_of_isSeparable. The linear disjointness of M and L^p over M^p, which is separability in the sense of Definition 3.2.2, is Singularity.preservesPIndep_iff_isTranscendentalSeparable, since a separable algebraic extension is separable in the sense of Mathlib. So the lemma is proved in parts."
