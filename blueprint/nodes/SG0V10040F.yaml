@@ -7,5 +7,15 @@ sources:
 - paper: Ser79
 uses:
 - SG0V10040E
+lean:
+  parts:
+  - part: 'finitely many extensions'
+    proof: Singularity.Monomialization.finite_setOf_isExtension
+  - part: 'the fundamental inequality'
+    proof: Singularity.Monomialization.sum_ramificationIndex_mul_inertiaDegree_le_finrank
+  - part: 'equality for v discrete of rank one with finite integral closure'
+    proof: Singularity.Monomialization.sum_ramificationIndex_mul_inertiaDegree_eq_finrank
+  - part: 'equality for v discrete of rank one and L/K separable'
+    proof: Singularity.Monomialization.sum_ramificationIndex_mul_inertiaDegree_eq_finrank_of_isSeparable
 tier: T2
-notes: "Handbook Volume 10, Theorem 4.4.3 (proposed name V10.VAL.FUNDINEQ). Cited from [EP, Theorem 3.3.4] and [Ser79, Chapter I, Section 4, Propositions 8 and 10]; the text proves the case of one extension. Lean proves the finiteness and the fundamental inequality as Singularity.Monomialization.finite_setOf_isExtension and Singularity.Monomialization.sum_ramificationIndex_mul_inertiaDegree_le_finrank. The case of equality is the cited input Singularity.Monomialization.FundamentalEquality, and the separable case with it as a hypothesis is Singularity.Monomialization.sum_ramificationIndex_mul_inertiaDegree_eq_finrank_of_isSeparable."
+notes: "Handbook Volume 10, Theorem 4.4.3 (proposed name V10.VAL.FUNDINEQ). Cited from [EP, Theorem 3.3.4] and [Ser79, Chapter I, Section 4, Propositions 8 and 10]; the text proves the case of one extension. Lean proves the finiteness and the fundamental inequality as Singularity.Monomialization.finite_setOf_isExtension and Singularity.Monomialization.sum_ramificationIndex_mul_inertiaDegree_le_finrank. The case of equality, for v discrete of rank one with the integral closure B of O_v in L finite over O_v, is Singularity.Monomialization.sum_ramificationIndex_mul_inertiaDegree_eq_finrank (#2396), and the separable case, with no hypothesis, is Singularity.Monomialization.sum_ramificationIndex_mul_inertiaDegree_eq_finrank_of_isSeparable. The proof is Serre's: the maximal ideals q of B give the extensions w_q, with e_q at most e(w_q/v) and f_q at most f(w_q/v), and Mathlib's Ideal.sum_ramification_inertia_eq_finrank with the fundamental inequality gives equality. The named input Singularity.Monomialization.FundamentalEquality is gone (#2396)."
