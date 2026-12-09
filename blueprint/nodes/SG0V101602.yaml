@@ -4,5 +4,12 @@ title: 'Kuhlmann''s base field of transcendence degree 2'
 statement: 'Let $k$ be algebraically closed of characteristic $p$, $H = k((u^{\mathbb Z[1/p]}))$, $a_0 = -u^{-1}$, $a_i = \sum_{j \ge 1}(-a_{i-1})^{1/p^j}$, $w = \sum_{i \ge 1}u^ia_i$ and $E_0 = k(u, w)$. Then $E_0$ has transcendence degree 2, value group $\mathbb Z[1/p]$ and residue field $k$; $E_0^h \subseteq H$; and $\eta = u^{-1/p}$ generates a purely inseparable immediate extension of $E_0^h$ of degree $p$ with $\nu(\eta - c) < 0$ for all $c \in E_0^h$ and $\sup\nu(\eta - E_0^h) = 0$.'
 sources:
 - paper: Kuh10b
+lean:
+  parts:
+  - part: 'w lies in H'
+    proof: Singularity.Monomialization.KuhlmannBase.mapCoeff_kuhlmannW_mem
+  - part: 'E_0 has transcendence degree 2, value group Z[1/p] and residue field k'
+  - part: 'the henselization of E_0 lies in H'
+  - part: 'eta generates an immediate purely inseparable extension of degree p'
 tier: T2
-notes: 'Handbook Volume 10, Example 16.1.2 (proposed name V10.MON.KUHLMANNBASE). Cited from Handbook Volume 9, Example 14.27.3, which realizes [Kuh10b, Example 4.20] inside a function field. The section explains why no Artin-Schreier defect example lives over a function field of corank 0 [Kuh10, Theorem 1.1]. Not in Lean.'
+notes: "Handbook Volume 10, Example 16.1.2 (proposed name V10.MON.KUHLMANNBASE). Cited from Handbook Volume 9, Example 14.27.3, which realizes [Kuh10b, Example 4.20] inside a function field. The section explains why no Artin-Schreier defect example lives over a function field of corank 0 [Kuh10, Theorem 1.1]. Lean proves fact 1 of the book, for k perfect of characteristic p: a_i lies in H, Singularity.Monomialization.KuhlmannBase.mapCoeff_kuhlmannA_mem, nu(a_i) = -p^{-i}, Singularity.Monomialization.KuhlmannBase.order_kuhlmannA, and a_i^p - a_i = -a_{i-1}, Singularity.Monomialization.KuhlmannBase.kuhlmannA_succ_pow_sub; and w lies in H, Singularity.Monomialization.KuhlmannBase.mapCoeff_kuhlmannW_mem. The rest of facts 2 to 4, which make up the statement of this node, are stated as the named hypotheses Singularity.Monomialization.KuhlmannBase.KuhlmannBaseInvariants, Singularity.Monomialization.KuhlmannBase.KuhlmannBaseHenselization and Singularity.Monomialization.KuhlmannBase.KuhlmannBaseDefect, and not proved: Volume 9 proves them with Krasner's lemma and the ramification index, which are not formalized for Omega. So the node is partial."
