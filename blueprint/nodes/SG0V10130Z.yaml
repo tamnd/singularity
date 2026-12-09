@@ -13,9 +13,9 @@ uses:
 - SG0V10050A
 - SG0V10A40E
 lean:
-  statement: Singularity.Monomialization.localUniformization_of_lm
-  proof: Singularity.Monomialization.localUniformization_of_lm
-hypotheses:
-- SG0V10130Y
+  parts:
+  - part: 'local uniformization'
+    proof: Singularity.Monomialization.localUniformization_of_lm
+  - part: 'local uniformization with monomial data'
 tier: T6
-notes: "Handbook Volume 10, Corollary 13.5.3 (proposed name V10.MON.LUALL). Lean proves the corollary as Singularity.Monomialization.localUniformization_of_lm, with Theorem 13.5.2(b) as the hypothesis Singularity.Monomialization.ReductionToRankOne and Proposition 13.1.10(a) as the named input Singularity.Monomialization.HasIsometricEmbeddings. The rank one case is Singularity.Monomialization.hasMonomialLocalUniformization_of_lmInDim. As for Corollary 13.1.12, Lean proves Singularity.Monomialization.HasIsometricEmbeddings for k of characteristic p from A.4.15 (SG0V10050A) and A.4.14 (SG0V10A40E), both proved in Lean (#2596, #2493), as Singularity.Monomialization.IsBigFieldConstants.hasIsometricEmbeddings, so the only hypothesis is Theorem 13.5.2."
+notes: "Handbook Volume 10, Corollary 13.5.3 (proposed name V10.MON.LUALL). Since #2726 Lean proves the conclusion of local uniformization as Singularity.Monomialization.localUniformization_of_lm, through Theorem 13.5.2(a), which it proves as Singularity.Monomialization.hasLocalUniformization_of_rankOne, with Proposition 13.1.10(a) as the named input Singularity.Monomialization.HasIsometricEmbeddings; Theorem 13.5.2(b), Singularity.Monomialization.ReductionToRankOne, is no longer a hypothesis. The conclusion with monomial data in every rank needs Theorem 13.5.2(b), whose cited proof has a gap, and it is not in Lean. The rank one case is Singularity.Monomialization.hasMonomialLocalUniformization_of_lmInDim. As for Corollary 13.1.12, Lean proves Singularity.Monomialization.HasIsometricEmbeddings for k of characteristic p from A.4.15 (SG0V10050A) and A.4.14 (SG0V10A40E), both proved in Lean (#2596, #2493), as Singularity.Monomialization.IsBigFieldConstants.hasIsometricEmbeddings, so the conclusion of local uniformization has no hypothesis beyond the book's own. The node is partial."
