@@ -7,5 +7,21 @@ uses:
 - SG0V100307
 - SG0V101905
 - SG0V101906
+lean:
+  parts:
+  - part: '(a)'
+    proof: Singularity.exists_isInitialFormPBasis
+  - part: '(b)'
+    proof: Singularity.valuation_sum_initialMonomial
+  - part: '(c), p-independence'
+    proof: Singularity.linearIndependent_initialMonomial
+  - part: '(c), extension to a p-basis'
+    proof: Singularity.exists_isPBasisSet_superset_initialForm
+  - part: '(d)'
+    proof: Singularity.exists_valuation_sub_sum_initialMonomial_lt
+  - part: '(e)'
+    proof: Singularity.exists_isOrthogonalPBasis_iff
+  - part: '(e), positive corank'
+    proof: Singularity.not_isOrthogonalPBasis_of_corank_pos
 tier: T2
-notes: "Handbook Volume 10, Proposition 19.3.2 (proposed name V10.FLOW.PBASIS.INITIAL). Lean proves (a), (b) and the first claim of (c) (#2181), for the initial-form p-bases Singularity.IsInitialFormPBasis: (a) is Singularity.exists_isInitialFormPBasis, (b) is Singularity.valuation_sum_initialMonomial, and the p-independence in (c) is Singularity.linearIndependent_initialMonomial. The extension to a p-basis of K in (c), and parts (d) and (e), are not in Lean, so the node stays partial."
+notes: "Handbook Volume 10, Proposition 19.3.2 (proposed name V10.FLOW.PBASIS.INITIAL). Lean proves the proposition for the initial-form p-bases Singularity.IsInitialFormPBasis, in Singularity/Flows/PBasis.lean (#2181) and Singularity/Flows/OrthogonalPBasis.lean (#2341). (a) is Singularity.exists_isInitialFormPBasis, (b) is Singularity.valuation_sum_initialMonomial, the p-independence in (c) is Singularity.linearIndependent_initialMonomial, and the extension to a p-basis of K in (c) is Singularity.exists_isPBasisSet_superset_initialForm. (d) is Singularity.exists_valuation_sub_sum_initialMonomial_lt. For (e), Singularity.IsOrthogonalPBasis is a finite orthogonal p-basis, Singularity.exists_isOrthogonalPBasis_iff says that one exists if and only if delta(v) = 0, through Singularity.exists_isOrthogonalPBasis_of_frobeniusDefect_eq_zero and Singularity.frobeniusDefect_eq_zero_of_isOrthogonalPBasis, and Singularity.not_isOrthogonalPBasis_of_corank_pos says that no p-basis is orthogonal when cork(v) > 0."
