@@ -7,5 +7,15 @@ sources:
 uses:
 - SG0000000M
 - SG0000002B
+lean:
+  parts:
+  - part: 'e is a coherent ideal of O_X'
+    proof: Singularity.OneBlowup.ideal_conductorSheaf
+  - part: 'e is the largest ideal of nu_* O contained in O_X, and so an ideal of nu_* O'
+    proof: Singularity.OneBlowup.le_comap_conductorSheaf_iff
+  - part: 'V(e) is the non-normal locus of X'
+    proof: Singularity.OneBlowup.mem_support_conductorSheaf_iff
+  - part: 'a power of I_B lies in e for B containing Sing X'
+    proof: Singularity.OneBlowup.exists_pow_le_conductorSheaf
 tier: T1
-notes: "Handbook Volume 10, Lemma 12.2.1 (proposed name V10.BLOW.CONDUCTOR). Lean proves that the support of the conductor lies in the boundary as Singularity.OneBlowup.support_conductorSheaf_subset, that a power of the boundary ideal lies in the conductor as Singularity.OneBlowup.exists_pow_le_conductorSheaf, and the localization and coherence of the conductor as Singularity.OneBlowup.conductor_eq_map_conductor and Singularity.OneBlowup.ideal_conductorSheaf. For nu finite, the conductor is the largest ideal of nu_* O contained in O_X, and so an ideal of nu_* O, as Singularity.OneBlowup.le_comap_conductorSheaf_iff (#2315). That V(e) is the non-normal locus of X, and so lies in Sing X, is not in Lean, so the node stays partial."
+notes: "Handbook Volume 10, Lemma 12.2.1 (proposed name V10.BLOW.CONDUCTOR). Lean proves the lemma for X reduced and locally Noetherian, which covers a reduced scheme of finite type over a field, with a normalization nu, which is finite in Lean as in the book. The conductor is coherent by Singularity.OneBlowup.conductor_eq_map_conductor and Singularity.OneBlowup.ideal_conductorSheaf. It is the largest ideal of nu_* O contained in O_X, and so an ideal of nu_* O, by Singularity.OneBlowup.le_comap_conductorSheaf_iff (#2315). V(e) is the non-normal locus of X by Singularity.OneBlowup.mem_support_conductorSheaf_iff (#2330), through a pointwise argument that does not use the openness of the normal locus. The support of the conductor lies in every closed B containing Sing X by Singularity.OneBlowup.support_conductorSheaf_subset, and a power of the ideal of B lies in the conductor by Singularity.OneBlowup.exists_pow_le_conductorSheaf, for X quasi-compact, with the pullback form Singularity.OneBlowup.exists_pow_comap_le_comap_conductorSheaf."
