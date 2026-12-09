@@ -7,5 +7,17 @@ sources:
 - paper: Mat
 uses:
 - SG0000000P
+lean:
+  parts:
+  - part: '(a)'
+    proof: Singularity.IsPBasisSet.existsUnique_isCoefficientField
+  - part: '(b)'
+    proof: Singularity.IsPBasisSet.coefficientFieldEquiv
+  - part: '(c), a coefficient field exists'
+    proof: Singularity.Algebra.exists_ringHom_residue_section_of_perfectRing
+  - part: '(c), it is unique'
+    proof: Singularity.Algebra.IsCoefficientField.eq
+  - part: '(d)'
+    proof: Singularity.Algebra.exists_ringEquiv_coefficientField_change
 tier: T1
-notes: "Handbook Volume 10, Theorem 3.5.3 (proposed name V10.FROB.COEFF.LIFTS). Lean proves parts (a) and (b) for a finite p-basis of the residue field as Singularity.IsRingPBasis.existsUnique_isCoefficientField and Singularity.IsRingPBasis.coefficientFieldEquiv. Part (c) is Volume 1, Theorem 4.4.4: a coefficient field exists by Singularity.Algebra.exists_ringHom_residue_section_of_perfectRing and is unique by Singularity.Algebra.IsCoefficientField.eq. Part (d) is Singularity.Algebra.exists_ringEquiv_coefficientField_change (#2300), with Singularity.Algebra.residue_apply_eq_constantCoeff: the automorphism theta of A with theta(sum c_gamma u^gamma) = sum sigma(c_gamma) u^gamma fixes each u_i, maps C onto C' through sigma and induces the identity on the residue field. The node stays partial, because parts (a) and (b) are in Lean only for a finite p-basis."
+notes: "Handbook Volume 10, Theorem 3.5.3 (proposed name V10.FROB.COEFF.LIFTS). Lean proves parts (a) and (b) for a p-basis of the residue field of any cardinality, for a local ring of characteristic p that is complete and separated for the m-adic topology: part (a) is Singularity.IsPBasisSet.existsUnique_isCoefficientField, from the section of Singularity.IsPBasisSet.existsUnique_section, and part (b) is the bijection Singularity.IsPBasisSet.coefficientFieldEquiv, whose field for beta contains beta(B) by Singularity.IsPBasisSet.mem_coefficientFieldEquiv. The forms for a finite p-basis are Singularity.IsRingPBasis.existsUnique_isCoefficientField and Singularity.IsRingPBasis.coefficientFieldEquiv. Part (c) is Volume 1, Theorem 4.4.4: a coefficient field exists by Singularity.Algebra.exists_ringHom_residue_section_of_perfectRing and is unique by Singularity.Algebra.IsCoefficientField.eq. Part (d) is Singularity.Algebra.exists_ringEquiv_coefficientField_change (#2300), with Singularity.Algebra.residue_apply_eq_constantCoeff: the automorphism theta of A with theta(sum c_gamma u^gamma) = sum sigma(c_gamma) u^gamma fixes each u_i, maps C onto C' through sigma and induces the identity on the residue field."
