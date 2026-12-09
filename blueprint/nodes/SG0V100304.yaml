@@ -5,5 +5,49 @@ statement: Let $A$ be a ring of characteristic $p$ and $K$ a field of characteri
 sources:
 - paper: Lan02
 - paper: Mat
+lean:
+  parts:
+  - part: '(a), a ring homomorphism'
+    proof: frobenius
+    mathlib: true
+  - part: '(a), injective if and only if A is reduced'
+    proof: Singularity.Algebra.injective_frobenius_iff_isReduced
+  - part: '(b), K = K^p makes every irreducible polynomial separable'
+    proof: PerfectRing.toPerfectField
+    mathlib: true
+  - part: '(b), and conversely'
+    proof: PerfectField.toPerfectRing
+    mathlib: true
+  - part: '(b), every algebraic extension of a perfect field is separable'
+    proof: Algebra.IsAlgebraic.isSeparable_of_perfectField
+    mathlib: true
+  - part: '(b), K is perfect if its algebraic closure is separable over K'
+    proof: perfectField_iff_isSeparable_algebraicClosure
+    mathlib: true
+  - part: '(b), T^p - a is irreducible'
+    proof: X_pow_sub_C_irreducible_of_prime
+    mathlib: true
+  - part: '(c), K^perf is perfect'
+    proof: perfectClosure.perfectRing
+    mathlib: true
+  - part: '(c), K^perf is purely inseparable over K'
+    proof: perfectClosure.isPurelyInseparable
+    mathlib: true
+  - part: '(c), the unique extension to K^perf'
+    proof: PerfectRing.liftEquiv
+    mathlib: true
+  - part: '(d), the minimal polynomial is T^(p^f) minus a constant'
+    proof: IsPurelyInseparable.minpoly_eq'
+    mathlib: true
+  - part: '(d), the constant is alpha^(p^f)'
+    proof: IsPurelyInseparable.algebraMap_elemReduct_eq'
+    mathlib: true
+  - part: '(d), f is the least such integer'
+    proof: IsPurelyInseparable.elemExponent_le_of_pow_mem'
+    mathlib: true
+  - part: '(d), a finite purely inseparable extension has degree a power of p'
+    proof: IsPurelyInseparable.finrank_eq_pow
+    mathlib: true
+  - part: '(d), [L:K] = p^m for a minimal generating set of an extension of exponent at most 1'
 tier: T1
-notes: "Handbook Volume 10, Proposition 3.1.4 (proposed name V10.FROB.BASIC). Lean proves part (a) as Singularity.Algebra.injective_frobenius_iff_isReduced. Parts (b) and (c) and the minimal polynomial of part (d) are in Mathlib (PerfectField with X_pow_sub_C_irreducible_of_prime; perfectClosure.perfectRing with PerfectClosure.lift; IsPurelyInseparable.minpoly_eq), as Singularity/Monomialization/PBasis/Basic.lean records. The Lean records list only declarations of the Lean project, and the Lean files name no declaration for the degree claims of part (d), so the node has no Lean field and the book row reads partial."
+notes: "Handbook Volume 10, Proposition 3.1.4 (proposed name V10.FROB.BASIC). Lean proves part (a) as Singularity.Algebra.injective_frobenius_iff_isReduced, for the ring map frobenius of Mathlib. Parts (b) and (c) and all of part (d) but its last claim are in Mathlib, and the parts cite those declarations (mathlib: true). In part (b) a perfect field is one with K = K^p, PerfectRing K p in Mathlib; PerfectRing.toPerfectField and PerfectField.toPerfectRing compare it with PerfectField, every irreducible polynomial separable. In part (c) K^perf is perfectClosure K of an algebraic closure of K, the elements with a p^n-th power in K, and the extension of a ring map to a perfect field is PerfectRing.liftEquiv, a bijection whose inverse is restriction to K. In part (d) the exponent f is IsPurelyInseparable.elemExponent and the constant is IsPurelyInseparable.elemReduct. The last claim of part (d), [L:K] = p^m for a minimal generating set of an extension of exponent at most 1, is not in Lean or in Mathlib, so the node is planned and the book row reads partial."
