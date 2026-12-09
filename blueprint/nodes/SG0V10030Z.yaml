@@ -4,5 +4,19 @@ title: Artin-Schreier extensions of a discretely valued field
 statement: 'Let $(K, v)$ be a discretely valued field of characteristic $p$. (a) Let $a \in K$ with $v(a) = -m < 0$ and $p \nmid m$, and let $\vartheta \in \overline K$ with $\wp(\vartheta) = a$. Then $[K(\vartheta) : K] = p$, and for every valuation $w$ of $K(\vartheta)$ extending $v$ we have $w(\vartheta) = -m/p$, $w(K(\vartheta)^\times) = \frac1p\mathbb Z$, $e = p$ and $f = 1$. So $K(\vartheta)/K$ is totally ramified at $w$. (b) If $\kappa_v$ is perfect, every $a \in K$ is congruent modulo $\wp(K)$ to an element $a''$ with $v(a'') \ge 0$ or with $v(a'') < 0$ prime to $p$.'
 sources:
 - paper: Lan02
+lean:
+  parts:
+  - part: '(a) [K(theta):K] = p'
+    proof: Singularity.finrank_adjoin_artinSchreier_of_valuation
+  - part: '(a) w(theta) = -m/p'
+    proof: Singularity.valuation_artinSchreier_root
+  - part: '(a) the values of K(theta) lie in (1/p)Z'
+    proof: Singularity.exists_valuation_eq_of_mem_adjoin_artinSchreier
+  - part: '(a) 1/p is a value, so e = p'
+    proof: Singularity.exists_valuation_eq_inv_of_adjoin_artinSchreier
+  - part: '(a) f = 1'
+    proof: Singularity.exists_valuation_sub_lt_one_of_mem_adjoin_artinSchreier
+  - part: '(b)'
+    proof: Singularity.exists_artinSchreier_reduction
 tier: T2
-notes: "Handbook Volume 10, Proposition 3.6.4 (proposed name V10.FROB.AS.VAL). Lean proves the claims of the proposition (Singularity/Algebra/ArtinSchreierDiscrete.lean, #2237), with valuations written multiplicatively with values in Q^{m0}. In part (a), for theta in a field L with a valuation w extending v: w(theta) = -m/p is Singularity.valuation_artinSchreier_root; the values of K(theta) lie in (1/p)Z, Singularity.exists_valuation_eq_of_mem_adjoin_artinSchreier, and 1/p is one of them, Singularity.exists_valuation_eq_inv_of_adjoin_artinSchreier, so e = p; and every element of K(theta) of value at least 0 is congruent modulo the maximal ideal to an element of O_v, Singularity.exists_valuation_sub_lt_one_of_mem_adjoin_artinSchreier, so f = 1. The irreducibility of X^p - X - a, Singularity.irreducible_artinSchreierPoly_of_valuation, and [K(theta):K] = p, Singularity.finrank_adjoin_artinSchreier_of_valuation, are proved under the same hypothesis that a valuation w with values in Q of a field containing theta extends v. That such a w exists is not in Lean, so the node stays partial. Part (b) is Singularity.exists_artinSchreier_reduction, with the perfectness of the residue field written as: every unit is a p-th power modulo the maximal ideal."
+notes: "Handbook Volume 10, Proposition 3.6.4 (proposed name V10.FROB.AS.VAL). Lean proves the claims of the proposition (Singularity/Algebra/ArtinSchreierDiscrete.lean, #2237), with valuations written multiplicatively with values in Q^{m0}. In part (a), for theta in a field L with a valuation w extending v: w(theta) = -m/p is Singularity.valuation_artinSchreier_root; the values of K(theta) lie in (1/p)Z, Singularity.exists_valuation_eq_of_mem_adjoin_artinSchreier, and 1/p is one of them, Singularity.exists_valuation_eq_inv_of_adjoin_artinSchreier, so e = p; and every element of K(theta) of value at least 0 is congruent modulo the maximal ideal to an element of O_v, Singularity.exists_valuation_sub_lt_one_of_mem_adjoin_artinSchreier, so f = 1. The irreducibility of X^p - X - a, Singularity.irreducible_artinSchreierPoly_of_valuation, and [K(theta):K] = p, Singularity.finrank_adjoin_artinSchreier_of_valuation, need no hypothesis on w (#2267). Lean also proves that v extends to K(theta) with values in Q, Singularity.exists_valuation_adjoin_artinSchreier, through Singularity.exists_valuation_rat_extension. So the proposition is proved in parts. Part (b) is Singularity.exists_artinSchreier_reduction, with the perfectness of the residue field written as: every unit is a p-th power modulo the maximal ideal."
