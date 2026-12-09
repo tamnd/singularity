@@ -6,5 +6,23 @@ uses:
 - SG0V10110D
 - SG0V101106
 - SG0V101102
+lean:
+  parts:
+  - part: '1 n(A_S) = n(A)'
+    proof: Singularity.LinkFrame.CubeFrame.n_eq
+  - part: '1 j(A_S) = j(A) + |S|'
+    proof: Singularity.LinkFrame.CubeFrame.j_eq
+  - part: '2 j(Z) <= j(A)'
+    proof: Singularity.LinkFrame.closedJ_le
+  - part: '2 n(Z) <= n(A)'
+    proof: Singularity.LinkFrame.closedN_le
+  - part: '2 dim Z = n(Z) + j(Z)'
+    proof: Singularity.LinkFrame.topologicalKrullDim_subscheme_eq
+  - part: '2 n(Z) + j(Z) < n(A) + j(A)'
+    proof: Singularity.LinkFrame.closedN_add_closedJ_lt
+  - part: '3 first case'
+    proof: Singularity.LinkFrame.mu_lt_of_mem_roundClass
+  - part: '3 second case'
+    proof: Singularity.LinkFrame.mu_lt_of_mem_closureClass
 tier: T1
-notes: "Handbook Volume 10, Proposition 11.2.3 (proposed name V10.FRAME.ACCOUNT). The codimension counts for round and closure frames are not part of this statement. Lean proves part 3 as Singularity.LinkFrame.mu_lt_of_mem_roundClass and Singularity.LinkFrame.mu_lt_of_mem_closureClass, and part 2 for a closure frame Z of A (Definition 11.4.8, Singularity.LinkFrame.ClosureFrame), with n(Z) and j(Z) the invariants of the frame Z: n(Z) <= n(A) is Singularity.LinkFrame.ClosureFrame.n_le (#2186) and n(Z) + j(Z) < n(A) + j(A) is Singularity.LinkFrame.ClosureFrame.n_add_j_lt. Lean proves part 1 (#2193, in Singularity/Frames/CubeInvariants.lean): a cube frame A_S, with any chain, has n(A_S) = n(A) and j(A_S) = j(A) + |S| (Singularity.LinkFrame.CubeFrame.n_eq, Singularity.LinkFrame.CubeFrame.j_eq), and a round frame has n = n(A) and j = j(A) + 1 (Singularity.LinkFrame.n_roundFrame, Singularity.LinkFrame.j_roundFrame). Lean proves j(Z) <= j(A) for a closure frame Z (#2196, Singularity.LinkFrame.ClosureFrame.j_le, in Singularity/Frames/ClosureFrame.lean). Part 2 for a general integral T-stable closed subset is not in Lean, so the node stays partial. The codimension count m(Z) <= m(A) for closure frames is not part of this proposition and stays open."
+notes: "Handbook Volume 10, Proposition 11.2.3 (proposed name V10.FRAME.ACCOUNT). The codimension counts for round and closure frames are not part of this statement. Lean proves part 3 as Singularity.LinkFrame.mu_lt_of_mem_roundClass and Singularity.LinkFrame.mu_lt_of_mem_closureClass, and part 2 for a closure frame Z of A (Definition 11.4.8, Singularity.LinkFrame.ClosureFrame), with n(Z) and j(Z) the invariants of the frame Z: n(Z) <= n(A) is Singularity.LinkFrame.ClosureFrame.n_le (#2186) and n(Z) + j(Z) < n(A) + j(A) is Singularity.LinkFrame.ClosureFrame.n_add_j_lt. Lean proves part 1 (#2193, in Singularity/Frames/CubeInvariants.lean): a cube frame A_S, with any chain, has n(A_S) = n(A) and j(A_S) = j(A) + |S| (Singularity.LinkFrame.CubeFrame.n_eq, Singularity.LinkFrame.CubeFrame.j_eq), and a round frame has n = n(A) and j = j(A) + 1 (Singularity.LinkFrame.n_roundFrame, Singularity.LinkFrame.j_roundFrame). Lean proves j(Z) <= j(A) for a closure frame Z (#2196, Singularity.LinkFrame.ClosureFrame.j_le, in Singularity/Frames/ClosureFrame.lean). Part 2 for a general integral closed subscheme Z (#2416), with n(Z) and j(Z) computed from k(Z) through the weight subgroups k(Z)_l (Singularity.LinkFrame.closedWeight): j(Z) <= j(A) is Singularity.LinkFrame.closedJ_le and n(Z) <= n(A) is Singularity.LinkFrame.closedN_le, for every integral Z, and for Z torus stable dim Z = n(Z) + j(Z) is Singularity.LinkFrame.topologicalKrullDim_subscheme_eq and, if Z is not X, n(Z) + j(Z) < n(A) + j(A) is Singularity.LinkFrame.closedN_add_closedJ_lt. So the proposition is proved. The codimension count m(Z) <= m(A) for closure frames is not part of this proposition and stays open."
