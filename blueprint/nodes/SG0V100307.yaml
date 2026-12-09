@@ -6,5 +6,21 @@ sources:
 - paper: Mat
 uses:
 - SG0V100305
+lean:
+  parts:
+  - part: '(a)'
+    proof: Singularity.IsPIndependentSet.exists_isPBasisSet_superset
+  - part: '(a), K has a p-basis'
+    proof: Singularity.exists_isPBasisSet
+  - part: '(b)'
+    proof: Singularity.IsPBasisSet.cardinalMk_eq
+  - part: '(c), the monomials are linearly independent over K^(p^e)'
+    proof: Singularity.IsPIndependent.linearIndependent_iterateFrobenius
+  - part: '(c), the monomials span K over K^(p^e)'
+    proof: Singularity.IsPBasisSet.exists_mem_span_pMonomial
+  - part: '(c), K = K^(p^e)(B)'
+    proof: Singularity.IsPBasisSet.adjoin_iterateFrobenius_eq_top
+  - part: '(c), [K : K^p] for finite B'
+    proof: Singularity.finrank_frobenius_range_eq
 tier: T1
-notes: "Handbook Volume 10, Theorem 3.2.3 (proposed name V10.FROB.PBASIS.EXIST). Lean proves parts (a) and (b) in full as Singularity.IsPIndependentSet.exists_isPBasisSet_superset, Singularity.exists_isPBasisSet and Singularity.IsPBasisSet.cardinalMk_eq, and part (c) only for e = 1 and a finite p-basis as Singularity.finrank_frobenius_range_eq."
+notes: "Handbook Volume 10, Theorem 3.2.3 (proposed name V10.FROB.PBASIS.EXIST). Lean proves parts (a) and (b) in full as Singularity.IsPIndependentSet.exists_isPBasisSet_superset, Singularity.exists_isPBasisSet and Singularity.IsPBasisSet.cardinalMk_eq. Part (c) is proved for every e and every p-basis, finite or not (#2361): the monomials with exponents below p^e in a finite p-independent set are linearly independent over K^(p^e), Singularity.IsPIndependent.linearIndependent_iterateFrobenius, every element of K is a K^(p^e)-linear combination of the monomials of a finite subset of B, Singularity.IsPBasisSet.exists_mem_span_pMonomial, and K = K^(p^e)[B], Singularity.IsPBasisSet.adjoin_iterateFrobenius_eq_top. The degree for a finite p-basis is Singularity.finrank_frobenius_range_eq, and for each e the basis and the degree p^(e|B|) are Singularity.IsPBasis.iterateFrobeniusBasis and Singularity.IsPBasis.finrank_iterateFrobenius_range_eq."
