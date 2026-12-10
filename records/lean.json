@@ -4,7 +4,7 @@
   "record": "records/base-charzero.json"
  },
  "built": "2026-12-10",
- "commit": "8ada236524b8d0f106e3671d2bf30fd7173272a5",
+ "commit": "954cbd48d7c3ae853625dab0df8f5237f29d3e7e",
  "decls": {
   "AlgebraicGeometry.Scheme.IdealSheafData.ofIdealTop_mono": {
    "axioms": [
@@ -4451,6 +4451,15 @@
    "line": 295,
    "type": "\u2200 {A : Type u} [inst : CommRing A] [inst_1 : IsLocalRing A],\n  Singularity.Algebra.IsGRing A \u2192 Singularity.Algebra.IsRegularAlgebra A (AdicCompletion (IsLocalRing.maximalIdeal A) A)"
   },
+  "Singularity.Algebra.IsGRing.isRegularAlgebra_localization_polynomial_adicCompletion": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "kind": "theorem",
+   "source": "formalization.yaml"
+  },
   "Singularity.Algebra.IsGRing.localization": {
    "axioms": [
     "Classical.choice",
@@ -5397,6 +5406,15 @@
    "line": 144,
    "type": "(A : Type u) \u2192 (B : Type v) \u2192 [inst : CommRing A] \u2192 [inst_1 : CommRing B] \u2192 [Algebra A B] \u2192 Prop"
   },
+  "Singularity.Algebra.IsRegularAlgebra.baseChange_of_charZero": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "kind": "theorem",
+   "source": "formalization.yaml"
+  },
   "Singularity.Algebra.IsRegularAlgebra.isReduced": {
    "axioms": [
     "Classical.choice",
@@ -5454,6 +5472,15 @@
    "kind": "theorem",
    "line": 230,
    "type": "\u2200 {A A' : Type u} {B : Type v} {B' : Type w} [inst : CommRing A] [inst_1 : CommRing A'] [inst_2 : CommRing B]\n  [inst_3 : CommRing B'] [inst_4 : Algebra A B] [inst_5 : Algebra A' B'] (e : A \u2243+* A') (f : B \u2243+* B'),\n  (\u2200 (a : A), f ((algebraMap A B) a) = (algebraMap A' B') (e a)) \u2192\n    Singularity.Algebra.IsRegularAlgebra A B \u2192 Singularity.Algebra.IsRegularAlgebra A' B'"
+  },
+  "Singularity.Algebra.IsRegularAlgebra.polynomial_of_charZero": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "kind": "theorem",
+   "source": "formalization.yaml"
   },
   "Singularity.Algebra.IsRegularAlgebra.quotient": {
    "axioms": [
@@ -8468,8 +8495,10 @@
     "Quot.sound",
     "propext"
    ],
+   "file": "Singularity/Algebra/DerivationCompletion.lean",
    "kind": "def",
-   "source": "formalization.yaml"
+   "line": 110,
+   "type": "{k : Type u_1} \u2192\n  {A : Type u_2} \u2192\n    [inst : CommRing k] \u2192\n      [inst_1 : CommRing A] \u2192\n        [inst_2 : Algebra k A] \u2192\n          (I : Ideal A) \u2192 Derivation k A A \u2192 Derivation k (AdicCompletion I A) (AdicCompletion I A)"
   },
   "Singularity.Algebra.adicCompletionDerivationAux": {
    "axioms": [
@@ -8477,8 +8506,10 @@
     "Quot.sound",
     "propext"
    ],
+   "file": "Singularity/Algebra/DerivationCompletion.lean",
    "kind": "def",
-   "source": "formalization.yaml"
+   "line": 81,
+   "type": "{k : Type u_1} \u2192\n  {A : Type u_2} \u2192\n    [inst : CommRing k] \u2192\n      [inst_1 : CommRing A] \u2192\n        [inst_2 : Algebra k A] \u2192 (I : Ideal A) \u2192 Derivation k A A \u2192 AdicCompletion I A \u2192 (n : \u2115) \u2192 A \u29f8 I ^ n \u2022 \u22a4"
   },
   "Singularity.Algebra.adicCompletionDerivationAux_eq": {
    "axioms": [
@@ -8486,8 +8517,10 @@
     "Quot.sound",
     "propext"
    ],
+   "file": "Singularity/Algebra/DerivationCompletion.lean",
    "kind": "theorem",
-   "source": "formalization.yaml"
+   "line": 86,
+   "type": "\u2200 {k : Type u_1} {A : Type u_2} [inst : CommRing k] [inst_1 : CommRing A] [inst_2 : Algebra k A] (I : Ideal A)\n  (D : Derivation k A A) (x : AdicCompletion I A) (n : \u2115) (a : A),\n  (Ideal.Quotient.mk (I ^ (n + 1) \u2022 \u22a4)) a = \u2191x (n + 1) \u2192\n    Singularity.Algebra.adicCompletionDerivationAux I D x n = (Ideal.Quotient.mk (I ^ n \u2022 \u22a4)) (D a)"
   },
   "Singularity.Algebra.adicCompletionDerivationFun": {
    "axioms": [
@@ -8495,8 +8528,10 @@
     "Quot.sound",
     "propext"
    ],
+   "file": "Singularity/Algebra/DerivationCompletion.lean",
    "kind": "def",
-   "source": "formalization.yaml"
+   "line": 97,
+   "type": "{k : Type u_1} \u2192\n  {A : Type u_2} \u2192\n    [inst : CommRing k] \u2192\n      [inst_1 : CommRing A] \u2192\n        [inst_2 : Algebra k A] \u2192 (I : Ideal A) \u2192 Derivation k A A \u2192 AdicCompletion I A \u2192 AdicCompletion I A"
   },
   "Singularity.Algebra.adicCompletionDerivationFun_val": {
    "axioms": [
@@ -8504,8 +8539,10 @@
     "Quot.sound",
     "propext"
    ],
+   "file": "Singularity/Algebra/DerivationCompletion.lean",
    "kind": "theorem",
-   "source": "formalization.yaml"
+   "line": 105,
+   "type": "\u2200 {k : Type u_1} {A : Type u_2} [inst : CommRing k] [inst_1 : CommRing A] [inst_2 : Algebra k A] (I : Ideal A)\n  (D : Derivation k A A) (x : AdicCompletion I A) (n : \u2115) (a : A),\n  (Ideal.Quotient.mk (I ^ (n + 1) \u2022 \u22a4)) a = \u2191x (n + 1) \u2192\n    \u2191(Singularity.Algebra.adicCompletionDerivationFun I D x) n = (Ideal.Quotient.mk (I ^ n \u2022 \u22a4)) (D a)"
   },
   "Singularity.Algebra.adicCompletionDerivation_algebraMap": {
    "axioms": [
@@ -8513,8 +8550,10 @@
     "Quot.sound",
     "propext"
    ],
+   "file": "Singularity/Algebra/DerivationCompletion.lean",
    "kind": "theorem",
-   "source": "formalization.yaml"
+   "line": 165,
+   "type": "\u2200 {k : Type u_1} {A : Type u_2} [inst : CommRing k] [inst_1 : CommRing A] [inst_2 : Algebra k A] (I : Ideal A)\n  (D : Derivation k A A) (a : A),\n  (Singularity.Algebra.adicCompletionDerivation I D) ((algebraMap A (AdicCompletion I A)) a) =\n    (algebraMap A (AdicCompletion I A)) (D a)"
   },
   "Singularity.Algebra.adicCompletionDerivation_of": {
    "axioms": [
@@ -8522,8 +8561,10 @@
     "Quot.sound",
     "propext"
    ],
+   "file": "Singularity/Algebra/DerivationCompletion.lean",
    "kind": "theorem",
-   "source": "formalization.yaml"
+   "line": 158,
+   "type": "\u2200 {k : Type u_1} {A : Type u_2} [inst : CommRing k] [inst_1 : CommRing A] [inst_2 : Algebra k A] (I : Ideal A)\n  (D : Derivation k A A) (a : A),\n  (Singularity.Algebra.adicCompletionDerivation I D) ((AdicCompletion.of I A) a) = (AdicCompletion.of I A) (D a)"
   },
   "Singularity.Algebra.adicCompletionDerivation_val": {
    "axioms": [
@@ -8531,8 +8572,10 @@
     "Quot.sound",
     "propext"
    ],
+   "file": "Singularity/Algebra/DerivationCompletion.lean",
    "kind": "theorem",
-   "source": "formalization.yaml"
+   "line": 152,
+   "type": "\u2200 {k : Type u_1} {A : Type u_2} [inst : CommRing k] [inst_1 : CommRing A] [inst_2 : Algebra k A] (I : Ideal A)\n  (D : Derivation k A A) (x : AdicCompletion I A) (n : \u2115) (a : A),\n  (Ideal.Quotient.mk (I ^ (n + 1) \u2022 \u22a4)) a = \u2191x (n + 1) \u2192\n    \u2191((Singularity.Algebra.adicCompletionDerivation I D) x) n = (Ideal.Quotient.mk (I ^ n \u2022 \u22a4)) (D a)"
   },
   "Singularity.Algebra.adicCompletionLocalPolynomialRingEquiv": {
    "axioms": [
@@ -9198,6 +9241,17 @@
    "kind": "theorem",
    "line": 37,
    "type": "\u2200 {A : Type u_1} [inst : CommRing A] (M : Ideal A) [inst_1 : M.IsMaximal] {e : \u2115},\n  e \u2260 0 \u2192\n    \u2200 (a : A),\n      (algebraMap A (Localization.AtPrime M)) a \u2208 IsLocalRing.maximalIdeal (Localization.AtPrime M) ^ e \u2194 a \u2208 M ^ e"
+  },
+  "Singularity.Algebra.algebraMap_mem_maximalIdeal_sq_of_pderiv_mem": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/GRingCharZeroJacobian.lean",
+   "kind": "theorem",
+   "line": 55,
+   "type": "\u2200 {k : Type u_1} [inst : Field k] {\u03c3 : Type u_2} [Fintype \u03c3] [PerfectField k] (Q : Ideal (MvPolynomial \u03c3 k))\n  [inst_3 : Q.IsPrime] {h : MvPolynomial \u03c3 k},\n  h \u2208 Q \u2192\n    (\u2200 (i : \u03c3), (MvPolynomial.pderiv i) h \u2208 Q) \u2192\n      (algebraMap (MvPolynomial \u03c3 k) (Localization.AtPrime Q)) h \u2208 IsLocalRing.maximalIdeal (Localization.AtPrime Q) ^ 2"
   },
   "Singularity.Algebra.algebraMap_mem_nonZeroDivisors_tensor": {
    "axioms": [
@@ -11977,8 +12031,10 @@
     "Quot.sound",
     "propext"
    ],
+   "file": "Singularity/Algebra/DerivationCompletion.lean",
    "kind": "def",
-   "source": "formalization.yaml"
+   "line": 191,
+   "type": "{k : Type u_1} \u2192\n  [inst : CommRing k] \u2192\n    {\u03c3 : Type u_3} \u2192\n      (P : Ideal (MvPolynomial \u03c3 k)) \u2192\n        [inst_1 : P.IsPrime] \u2192\n          \u03c3 \u2192\n            Derivation k (AdicCompletion (IsLocalRing.maximalIdeal (Localization.AtPrime P)) (Localization.AtPrime P))\n              (AdicCompletion (IsLocalRing.maximalIdeal (Localization.AtPrime P)) (Localization.AtPrime P))"
   },
   "Singularity.Algebra.completionPDeriv_algebraMap": {
    "axioms": [
@@ -11986,8 +12042,10 @@
     "Quot.sound",
     "propext"
    ],
+   "file": "Singularity/Algebra/DerivationCompletion.lean",
    "kind": "theorem",
-   "source": "formalization.yaml"
+   "line": 200,
+   "type": "\u2200 {k : Type u_1} [inst : CommRing k] {\u03c3 : Type u_3} (P : Ideal (MvPolynomial \u03c3 k)) [inst_1 : P.IsPrime] (i : \u03c3)\n  (f : MvPolynomial \u03c3 k),\n  (Singularity.Algebra.completionPDeriv P i)\n      ((algebraMap (MvPolynomial \u03c3 k)\n          (AdicCompletion (IsLocalRing.maximalIdeal (Localization.AtPrime P)) (Localization.AtPrime P)))\n        f) =\n    (algebraMap (MvPolynomial \u03c3 k)\n        (AdicCompletion (IsLocalRing.maximalIdeal (Localization.AtPrime P)) (Localization.AtPrime P)))\n      ((MvPolynomial.pderiv i) f)"
   },
   "Singularity.Algebra.compsMap": {
    "axioms": [
@@ -13755,6 +13813,17 @@
    "line": 876,
    "type": "\u2200 {K : Type u} [inst : Field K] {A B T : LocalSubring K},\n  A \u2264 T \u2192\n    B \u2264 T \u2192\n      A.toSubring \u2264 B.toSubring \u2192\n        \u2200 {x : \u21a5A.toSubring},\n          x \u2208 IsLocalRing.maximalIdeal \u21a5A.toSubring \u2192\n            \u2191x \u2260 0 \u2192\n              (\u2200 a \u2208 IsLocalRing.maximalIdeal \u21a5A.toSubring, \u2191a / \u2191x \u2208 B.toSubring) \u2192\n                \u2200 {u b : \u21a5T.toSubring},\n                  u \u2208 IsLocalRing.maximalIdeal \u21a5T.toSubring \u2192\n                    \u2191b \u2208 A.toSubring \u2192\n                      \u2191(u * b) \u2208 A.toSubring \u2192\n                        \u2200 {k : \u2115},\n                          b \u2209 IsLocalRing.maximalIdeal \u21a5T.toSubring ^ (k + 1) \u2192\n                            \u2203 b' k',\n                              \u2191b' \u2208 B.toSubring \u2227\n                                \u2191(u * b') \u2208 B.toSubring \u2227\n                                  b' \u2209 IsLocalRing.maximalIdeal \u21a5T.toSubring ^ (k' + 1) \u2227\n                                    k' \u2264 k \u2227 (\u2191u \u2209 A.toSubring \u2192 k' + 1 \u2264 k)"
   },
+  "Singularity.Algebra.exists_derivationMatrix_det_not_mem": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/GRingCharZeroJacobian.lean",
+   "kind": "theorem",
+   "line": 133,
+   "type": "\u2200 {k : Type u_1} [inst : Field k] {\u03c3 : Type u_2} [inst_1 : Fintype \u03c3] [PerfectField k] (Q : Ideal (MvPolynomial \u03c3 k))\n  [Q.IsPrime],\n  \u2203 r f N s,\n    (\u2200 (j : Fin r), f j \u2208 Q) \u2227\n      s \u2209 Q \u2227\n        (\u2200 x \u2208 Q, s * x \u2208 Ideal.span (Set.range f)) \u2227\n          (Singularity.Algebra.derivationMatrix (fun l => \u2211 i, N i l \u2022 MvPolynomial.pderiv i) f).det \u2209 Q"
+  },
   "Singularity.Algebra.exists_eq_algebraMap_add_mul_of_mem_adjoin": {
    "axioms": [
     "Classical.choice",
@@ -15299,6 +15368,17 @@
    ],
    "kind": "theorem",
    "source": "formalization.yaml"
+  },
+  "Singularity.Algebra.exists_not_mem_mul_mem_span_of_map_le": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/GRingCharZeroJacobian.lean",
+   "kind": "theorem",
+   "line": 100,
+   "type": "\u2200 {A : Type u_3} [inst : CommRing A] [IsNoetherianRing A] (Q : Ideal A) [inst_2 : Q.IsPrime] {r : \u2115} (f : Fin r \u2192 A),\n  Ideal.map (algebraMap A (Localization.AtPrime Q)) Q \u2264\n      Ideal.map (algebraMap A (Localization.AtPrime Q)) (Ideal.span (Set.range f)) \u2192\n    \u2203 s \u2209 Q, \u2200 x \u2208 Q, s * x \u2208 Ideal.span (Set.range f)"
   },
   "Singularity.Algebra.exists_of_flat_of_mul_add_mul_eq_zero": {
    "axioms": [
@@ -20775,8 +20855,10 @@
     "Quot.sound",
     "propext"
    ],
+   "file": "Singularity/Algebra/GRingCharZero.lean",
    "kind": "theorem",
-   "source": "formalization.yaml"
+   "line": 122,
+   "type": "\u2200 {K A : Type u} [inst : Field K] [CharZero K] [inst_2 : CommRing A] [inst_3 : Algebra K A] [Algebra.FiniteType K A],\n  Singularity.Algebra.IsGRing A"
   },
   "Singularity.Algebra.isGRing_of_finiteType_of_formalFibre": {
    "axioms": [
@@ -20784,8 +20866,10 @@
     "Quot.sound",
     "propext"
    ],
+   "file": "Singularity/Algebra/GRingCharZeroFiniteType.lean",
    "kind": "theorem",
-   "source": "formalization.yaml"
+   "line": 119,
+   "type": "\u2200 {K A : Type u} [inst : Field K] [CharZero K] [inst_2 : CommRing A] [inst_3 : Algebra K A] [Algebra.FiniteType K A],\n  (\u2200 (n : \u2115) (P : Ideal (MvPolynomial (Fin n) K)) [inst_5 : P.IsPrime]\n      (\ud835\udd14 : Ideal (AdicCompletion (IsLocalRing.maximalIdeal (Localization.AtPrime P)) (Localization.AtPrime P)))\n      [inst_6 : \ud835\udd14.IsPrime],\n      IsRegularLocalRing\n        (Localization.AtPrime \ud835\udd14 \u29f8\n          Ideal.map (algebraMap (Localization.AtPrime P) (Localization.AtPrime \ud835\udd14))\n            (Ideal.comap\n              (algebraMap (Localization.AtPrime P)\n                (AdicCompletion (IsLocalRing.maximalIdeal (Localization.AtPrime P)) (Localization.AtPrime P)))\n              \ud835\udd14))) \u2192\n    Singularity.Algebra.IsGRing A"
   },
   "Singularity.Algebra.isGRing_of_finiteType_of_isLocalRing": {
    "axioms": [
@@ -20811,8 +20895,10 @@
     "Quot.sound",
     "propext"
    ],
+   "file": "Singularity/Algebra/GRingCharZeroFiniteType.lean",
    "kind": "theorem",
-   "source": "formalization.yaml"
+   "line": 102,
+   "type": "\u2200 {k A : Type u} [inst : Field k] [CharZero k] [inst_2 : CommRing A] [Algebra k A] [IsNoetherianRing A],\n  (\u2200 (P : Ideal A) [inst : P.IsPrime]\n      (\ud835\udd14 : Ideal (AdicCompletion (IsLocalRing.maximalIdeal (Localization.AtPrime P)) (Localization.AtPrime P)))\n      [inst_3 : \ud835\udd14.IsPrime],\n      IsRegularLocalRing\n        (Localization.AtPrime \ud835\udd14 \u29f8\n          Ideal.map (algebraMap (Localization.AtPrime P) (Localization.AtPrime \ud835\udd14))\n            (Ideal.comap\n              (algebraMap (Localization.AtPrime P)\n                (AdicCompletion (IsLocalRing.maximalIdeal (Localization.AtPrime P)) (Localization.AtPrime P)))\n              \ud835\udd14))) \u2192\n    Singularity.Algebra.IsGRing A"
   },
   "Singularity.Algebra.isGRing_of_isDedekindDomain": {
    "axioms": [
@@ -20924,8 +21010,10 @@
     "Quot.sound",
     "propext"
    ],
+   "file": "Singularity/Algebra/GRingCharZeroFiniteType.lean",
    "kind": "theorem",
-   "source": "formalization.yaml"
+   "line": 43,
+   "type": "\u2200 {K B : Type u} [inst : Field K] [CharZero K] [inst_2 : CommRing B] [inst_3 : Algebra K B] [IsRegularRing B],\n  Singularity.Algebra.IsGeometricallyRegular K B"
   },
   "Singularity.Algebra.isGeometricallyRegular_self": {
    "axioms": [
@@ -21999,8 +22087,10 @@
     "Quot.sound",
     "propext"
    ],
+   "file": "Singularity/Algebra/GRingCharZeroFiniteType.lean",
    "kind": "theorem",
-   "source": "formalization.yaml"
+   "line": 55,
+   "type": "\u2200 {A B : Type u} [inst : CommRing A] [inst_1 : CommRing B] [inst_2 : Algebra A B] [IsNoetherianRing B] (p : Ideal A)\n  [inst_4 : p.IsPrime], IsNoetherianRing (p.Fiber B)"
   },
   "Singularity.Algebra.isNoetherianRing_of_essFiniteType": {
    "axioms": [
@@ -22600,8 +22690,10 @@
     "Quot.sound",
     "propext"
    ],
+   "file": "Singularity/Algebra/GRingCharZeroFiniteType.lean",
    "kind": "theorem",
-   "source": "formalization.yaml"
+   "line": 82,
+   "type": "\u2200 {k A B : Type u} [inst : Field k] [CharZero k] [inst_2 : CommRing A] [Algebra k A] [inst : CommRing B]\n  [inst_3 : Algebra A B] [IsNoetherianRing B] [Module.Flat A B],\n  (\u2200 (Q : Ideal B) [inst_6 : Q.IsPrime],\n      IsRegularLocalRing\n        (Localization.AtPrime Q \u29f8 Ideal.map (algebraMap A (Localization.AtPrime Q)) (Ideal.comap (algebraMap A B) Q))) \u2192\n    Singularity.Algebra.IsRegularAlgebra A B"
   },
   "Singularity.Algebra.isRegularLocalRing_adicCompletion_iff": {
    "axioms": [
@@ -22723,6 +22815,17 @@
    "kind": "theorem",
    "line": 169,
    "type": "\u2200 {k : Type u_1} [inst : Field k] (p : \u2115) [CharP k p],\n  p \u2260 0 \u2192\n    \u2200 (a b c : k),\n      c ^ p = a ^ (p + 1) + b ^ (p + 1) \u2192\n        (IsRegularLocalRing\n            (Localization.AtPrime (Singularity.pointIdeal fun o => o.elim c ![a, b]) \u29f8\n              Ideal.span\n                {(algebraMap (MvPolynomial (Option (Fin 2)) k)\n                      (Localization.AtPrime (Singularity.pointIdeal fun o => o.elim c ![a, b])))\n                    (MvPolynomial.X none ^ p -\n                      (MvPolynomial.rename some) (MvPolynomial.X 0 ^ (p + 1) + MvPolynomial.X 1 ^ (p + 1)))}) \u2194\n          a \u2260 0 \u2228 b \u2260 0)"
+  },
+  "Singularity.Algebra.isRegularLocalRing_formalFibre_mvPolynomial": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/GRingCharZero.lean",
+   "kind": "theorem",
+   "line": 53,
+   "type": "\u2200 {k : Type u_1} [inst : Field k] [PerfectField k] {\u03c3 : Type u_2} [Fintype \u03c3] (P : Ideal (MvPolynomial \u03c3 k))\n  [inst_3 : P.IsPrime]\n  (\ud835\udd14 : Ideal (AdicCompletion (IsLocalRing.maximalIdeal (Localization.AtPrime P)) (Localization.AtPrime P)))\n  [inst_4 : \ud835\udd14.IsPrime],\n  IsRegularLocalRing\n    (Localization.AtPrime \ud835\udd14 \u29f8\n      Ideal.map (algebraMap (Localization.AtPrime P) (Localization.AtPrime \ud835\udd14))\n        (Ideal.comap\n          (algebraMap (Localization.AtPrime P)\n            (AdicCompletion (IsLocalRing.maximalIdeal (Localization.AtPrime P)) (Localization.AtPrime P)))\n          \ud835\udd14))"
   },
   "Singularity.Algebra.isRegularLocalRing_iff_exists_hasProjectiveDimensionLT": {
    "axioms": [
@@ -23369,8 +23472,10 @@
     "Quot.sound",
     "propext"
    ],
+   "file": "Singularity/Algebra/GRingCharZeroFiniteType.lean",
    "kind": "theorem",
-   "source": "formalization.yaml"
+   "line": 63,
+   "type": "\u2200 {A B : Type u} [inst : CommRing A] [inst_1 : CommRing B] [inst_2 : Algebra A B] [IsNoetherianRing B] (p : Ideal A)\n  [inst_4 : p.IsPrime],\n  (\u2200 (Q : Ideal B) [inst_5 : Q.IsPrime] [Q.LiesOver p],\n      IsRegularLocalRing (Localization.AtPrime Q \u29f8 Ideal.map (algebraMap A (Localization.AtPrime Q)) p)) \u2192\n    IsRegularRing (p.Fiber B)"
   },
   "Singularity.Algebra.isRegularRing_idealChart_maximalIdeal": {
    "axioms": [
@@ -24181,6 +24286,17 @@
    "line": 225,
    "type": "{k : Type u_1} \u2192\n  [inst : Field k] \u2192\n    {\u03c3 : Type u_2} \u2192 {r : \u2115} \u2192 (Fin r \u2192 MvPolynomial \u03c3 k) \u2192 (Fin r \u2192 \u03c3) \u2192 Matrix (Fin r) (Fin r) (MvPolynomial \u03c3 k)"
   },
+  "Singularity.Algebra.kaehlerD_eq_sum_pderiv": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Algebra/GRingCharZeroJacobian.lean",
+   "kind": "theorem",
+   "line": 47,
+   "type": "\u2200 {k : Type u_1} [inst : Field k] {\u03c3 : Type u_2} [inst_1 : Fintype \u03c3] (h : MvPolynomial \u03c3 k),\n  (KaehlerDifferential.D k (MvPolynomial \u03c3 k)) h =\n    \u2211 i, (MvPolynomial.pderiv i) h \u2022 (KaehlerDifferential.D k (MvPolynomial \u03c3 k)) (MvPolynomial.X i)"
+  },
   "Singularity.Algebra.kerGrading": {
    "axioms": [
     "Quot.sound",
@@ -24891,8 +25007,10 @@
     "Quot.sound",
     "propext"
    ],
+   "file": "Singularity/Algebra/DerivationCompletion.lean",
    "kind": "def",
-   "source": "formalization.yaml"
+   "line": 45,
+   "type": "{k : Type u_1} \u2192\n  {A : Type u_2} \u2192\n    [inst : CommRing k] \u2192\n      [inst_1 : CommRing A] \u2192\n        [inst_2 : Algebra k A] \u2192\n          (M : Submonoid A) \u2192\n            (S : Type u_3) \u2192\n              [inst_3 : CommRing S] \u2192\n                [inst_4 : Algebra A S] \u2192\n                  [inst_5 : Algebra k S] \u2192\n                    [IsScalarTower k A S] \u2192 [IsLocalization M S] \u2192 Derivation k A A \u2192 Derivation k S S"
   },
   "Singularity.Algebra.localizationDerivation_algebraMap": {
    "axioms": [
@@ -24900,8 +25018,10 @@
     "Quot.sound",
     "propext"
    ],
+   "file": "Singularity/Algebra/DerivationCompletion.lean",
    "kind": "theorem",
-   "source": "formalization.yaml"
+   "line": 52,
+   "type": "\u2200 {k : Type u_1} {A : Type u_2} [inst : CommRing k] [inst_1 : CommRing A] [inst_2 : Algebra k A] (M : Submonoid A)\n  (S : Type u_3) [inst_3 : CommRing S] [inst_4 : Algebra A S] [inst_5 : Algebra k S] [inst_6 : IsScalarTower k A S]\n  [inst_7 : IsLocalization M S] (D : Derivation k A A) (a : A),\n  (Singularity.Algebra.localizationDerivation M S D) ((algebraMap A S) a) = (algebraMap A S) (D a)"
   },
   "Singularity.Algebra.localizationPDeriv": {
    "axioms": [
@@ -24909,8 +25029,10 @@
     "Quot.sound",
     "propext"
    ],
+   "file": "Singularity/Algebra/DerivationCompletion.lean",
    "kind": "def",
-   "source": "formalization.yaml"
+   "line": 180,
+   "type": "{k : Type u_1} \u2192\n  [inst : CommRing k] \u2192\n    {\u03c3 : Type u_3} \u2192\n      (P : Ideal (MvPolynomial \u03c3 k)) \u2192\n        [inst_1 : P.IsPrime] \u2192 \u03c3 \u2192 Derivation k (Localization.AtPrime P) (Localization.AtPrime P)"
   },
   "Singularity.Algebra.localizationPDeriv_algebraMap": {
    "axioms": [
@@ -24918,8 +25040,10 @@
     "Quot.sound",
     "propext"
    ],
+   "file": "Singularity/Algebra/DerivationCompletion.lean",
    "kind": "theorem",
-   "source": "formalization.yaml"
+   "line": 185,
+   "type": "\u2200 {k : Type u_1} [inst : CommRing k] {\u03c3 : Type u_3} (P : Ideal (MvPolynomial \u03c3 k)) [inst_1 : P.IsPrime] (i : \u03c3)\n  (f : MvPolynomial \u03c3 k),\n  (Singularity.Algebra.localizationPDeriv P i) ((algebraMap (MvPolynomial \u03c3 k) (Localization.AtPrime P)) f) =\n    (algebraMap (MvPolynomial \u03c3 k) (Localization.AtPrime P)) ((MvPolynomial.pderiv i) f)"
   },
   "Singularity.Algebra.localizationQuotientEquiv": {
    "axioms": [
@@ -26217,8 +26341,10 @@
     "Quot.sound",
     "propext"
    ],
+   "file": "Singularity/Algebra/DerivationCompletion.lean",
    "kind": "theorem",
-   "source": "formalization.yaml"
+   "line": 70,
+   "type": "\u2200 {A : Type u_2} [inst : CommRing A] (I : Ideal A) {n : \u2115} {a : A}, a \u2208 I ^ n \u2022 \u22a4 \u2194 a \u2208 I ^ n"
   },
   "Singularity.Algebra.mem_pow_smul_top_of_mem_pow": {
    "axioms": [
@@ -26520,8 +26646,10 @@
     "Quot.sound",
     "propext"
    ],
+   "file": "Singularity/Algebra/DerivationCompletion.lean",
    "kind": "theorem",
-   "source": "formalization.yaml"
+   "line": 74,
+   "type": "\u2200 {A : Type u_2} [inst : CommRing A] (I : Ideal A) {x : AdicCompletion I A} {m n : \u2115},\n  m \u2264 n \u2192 \u2200 {a : A}, (Ideal.Quotient.mk (I ^ n \u2022 \u22a4)) a = \u2191x n \u2192 (Ideal.Quotient.mk (I ^ m \u2022 \u22a4)) a = \u2191x m"
   },
   "Singularity.Algebra.mk_frobeniusQuotient": {
    "axioms": [
@@ -117304,6 +117432,28 @@
    "line": 298,
    "type": "\u2200 {R : Type u} [inst : CommRing R] [inst_1 : IsLocalRing R] {P : Ideal R} (C : Singularity.LogChart R P) (p : \u2115)\n  [inst_2 : Fact (Nat.Prime p)] [inst_3 : CharP R p] [IsNoetherianRing R],\n  Singularity.IsFFinite R p \u2192\n    \u2200 (\ud835\udd2d : Ideal R) [inst_5 : \ud835\udd2d.IsPrime],\n      Singularity.IsFaceChart (fun a => (algebraMap R (Localization.AtPrime \ud835\udd2d)) (C.mono a)) (C.face \ud835\udd2d)\n        (Ideal.map (algebraMap R (Localization.AtPrime \ud835\udd2d)) P)"
   },
+  "Singularity.LogChart.isFaceChart_localization_of_charZero": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Control/LogChartFaceLocalCharZero.lean",
+   "kind": "theorem",
+   "line": 61,
+   "type": "\u2200 {R : Type u} [inst : CommRing R] [inst_1 : IsLocalRing R] {P : Ideal R} (C : Singularity.LogChart R P) [Algebra \u211a R]\n  [IsNoetherianRing R] (\ud835\udd2d : Ideal R) [inst_4 : \ud835\udd2d.IsPrime],\n  Singularity.IsFaceChart (fun a => (algebraMap R (Localization.AtPrime \ud835\udd2d)) (C.mono a)) (C.face \ud835\udd2d)\n    (Ideal.map (algebraMap R (Localization.AtPrime \ud835\udd2d)) P)"
+  },
+  "Singularity.LogChart.isFaceChart_localization_of_charZero_residueField": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Control/LogChartFaceLocalCharZero.lean",
+   "kind": "theorem",
+   "line": 110,
+   "type": "\u2200 {R : Type u} [inst : CommRing R] [inst_1 : IsLocalRing R] {P : Ideal R} (C : Singularity.LogChart R P)\n  [IsNoetherianRing R] [CharZero (IsLocalRing.ResidueField R)] (\ud835\udd2d : Ideal R) [inst_4 : \ud835\udd2d.IsPrime],\n  Singularity.IsFaceChart (fun a => (algebraMap R (Localization.AtPrime \ud835\udd2d)) (C.mono a)) (C.face \ud835\udd2d)\n    (Ideal.map (algebraMap R (Localization.AtPrime \ud835\udd2d)) P)"
+  },
   "Singularity.LogChart.isFaceOf_bot_of_addEquiv": {
    "axioms": [
     "Classical.choice",
@@ -117468,6 +117618,28 @@
    "kind": "theorem",
    "line": 238,
    "type": "\u2200 {R : Type u} [inst : CommRing R] [inst_1 : IsLocalRing R] {P : Ideal R} (C : Singularity.LogChart R P) (p : \u2115)\n  [inst_2 : Fact (Nat.Prime p)] [inst_3 : CharP R p] [IsNoetherianRing R],\n  Singularity.IsFFinite R p \u2192\n    \u2200 (\ud835\udd2d : Ideal R) [inst_5 : \ud835\udd2d.IsPrime],\n      (\u2200 (a : \u21a5C.monoid), C.mono a \u2209 \ud835\udd2d) \u2192 IsRegularLocalRing (Localization.AtPrime \ud835\udd2d)"
+  },
+  "Singularity.LogChart.isRegularLocalRing_localization_of_forall_mono_notMem_of_charZero": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Control/LogChartFaceLocalCharZero.lean",
+   "kind": "theorem",
+   "line": 45,
+   "type": "\u2200 {R : Type u} [inst : CommRing R] [inst_1 : IsLocalRing R] {P : Ideal R} (C : Singularity.LogChart R P) [Algebra \u211a R]\n  [IsNoetherianRing R] (\ud835\udd2d : Ideal R) [inst_4 : \ud835\udd2d.IsPrime],\n  (\u2200 (a : \u21a5C.monoid), C.mono a \u2209 \ud835\udd2d) \u2192 IsRegularLocalRing (Localization.AtPrime \ud835\udd2d)"
+  },
+  "Singularity.LogChart.isRegularLocalRing_localization_of_forall_mono_notMem_of_charZero_residueField": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Control/LogChartFaceLocalCharZero.lean",
+   "kind": "theorem",
+   "line": 98,
+   "type": "\u2200 {R : Type u} [inst : CommRing R] [inst_1 : IsLocalRing R] {P : Ideal R} (C : Singularity.LogChart R P)\n  [IsNoetherianRing R] [CharZero (IsLocalRing.ResidueField R)] (\ud835\udd2d : Ideal R) [inst_4 : \ud835\udd2d.IsPrime],\n  (\u2200 (a : \u21a5C.monoid), C.mono a \u2209 \ud835\udd2d) \u2192 IsRegularLocalRing (Localization.AtPrime \ud835\udd2d)"
   },
   "Singularity.LogChart.isRegularLocalRing_localization_of_forall_mono_notMem_of_isGRing": {
    "axioms": [
@@ -230785,6 +230957,15 @@
    "kind": "theorem",
    "source": "formalization.yaml"
   },
+  "Singularity.T5Ostrowski.ostrowskiDvdCase_holds": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "kind": "theorem",
+   "source": "formalization.yaml"
+  },
   "Singularity.T5Ostrowski.ostrowskiImmediate_of_charZero": {
    "axioms": [
     "Classical.choice",
@@ -235380,6 +235561,15 @@
    "kind": "theorem",
    "source": "formalization.yaml"
   },
+  "Singularity.T5SettingS.isImmediate_of_isImmediateOver": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "kind": "theorem",
+   "source": "formalization.yaml"
+  },
   "Singularity.T5SettingS.isPseudoLimit_add": {
    "axioms": [
     "Classical.choice",
@@ -235399,6 +235589,15 @@
    "source": "formalization.yaml"
   },
   "Singularity.T5SettingS.not_hasFiniteDistance_of_mem_henselization": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "kind": "theorem",
+   "source": "formalization.yaml"
+  },
+  "Singularity.T5SettingS.ostrowskiImmediate_holds": {
    "axioms": [
     "Classical.choice",
     "Quot.sound",
