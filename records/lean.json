@@ -4,7 +4,7 @@
   "record": "records/base-charzero.json"
  },
  "built": "2026-12-10",
- "commit": "19f6e39fdc8fed80a60874dffb09ff01af7a45fa",
+ "commit": "8ada236524b8d0f106e3671d2bf30fd7173272a5",
  "decls": {
   "AlgebraicGeometry.Scheme.IdealSheafData.ofIdealTop_mono": {
    "axioms": [
@@ -231037,6 +231037,15 @@
    "kind": "theorem",
    "source": "formalization.yaml"
   },
+  "Singularity.T5PerfectDensity.targetT5HR_of_sep_of_closureCoordinateIn": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "kind": "theorem",
+   "source": "formalization.yaml"
+  },
   "Singularity.T5PerfectDensity.targetT5HR_of_sep_of_completion": {
    "axioms": [
     "Classical.choice",
@@ -231047,6 +231056,15 @@
    "source": "formalization.yaml"
   },
   "Singularity.T5PerfectDensity.targetT5HR_of_sep_of_coordinateStep": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "kind": "theorem",
+   "source": "formalization.yaml"
+  },
+  "Singularity.T5PerfectDensity.targetT5_of_sep_of_closureCoordinateIn": {
    "axioms": [
     "Classical.choice",
     "Quot.sound",
@@ -304016,6 +304034,17 @@
    "line": 236,
    "type": "\u2200 {W : AlgebraicGeometry.Scheme} {p : \u2115} [inst : Fact (Nat.Prime p)],\n  Singularity.KatoChartNear p \u2192\n    \u2200 (k : Type u) [inst_1 : Field k] [inst_2 : CharP k p],\n      Singularity.IsFFiniteField k p \u2192\n        \u2200 (f : W \u27f6 AlgebraicGeometry.Spec \u21a7k) [AlgebraicGeometry.LocallyOfFiniteType f]\n          [AlgebraicGeometry.QuasiCompact f],\n          (\u2200 (x : \u21a5W), IsDomain \u2191(W.presheaf.stalk x)) \u2192\n            (\u2200 (x : \u21a5W), IsIntegrallyClosed \u2191(W.presheaf.stalk x)) \u2192\n              \u2200 {\u03c0 : W.IdealSheafData},\n                \u03c0 \u2260 \u22a5 \u2192\n                  \u2200 (J : W.IdealSheafData) {z : \u21a5W},\n                    Singularity.IsLogRegularAt \u03c0 z \u2192\n                      \u2203 V,\n                        z \u2208 \u2191V \u2227\n                          \u2203 I,\n                            \u2200 (v : \u21a5W) (hv : v \u2208 \u2191V)\n                              (C : Singularity.LogChart (\u2191(W.presheaf.stalk v)) (Singularity.stalkIdeal \u03c0 v)) (n : \u2115)\n                              (b : Fin n \u2192 \u2191(W.presheaf.stalk v)),\n                              (\u2203 (x : ExpChar (IsLocalRing.ResidueField \u2191(W.presheaf.stalk v)) p),\n                                  Singularity.IsAbsolutePBasis p fun m =>\n                                    (IsLocalRing.residue \u2191(W.presheaf.stalk v)) (b m)) \u2192\n                                \u2200\n                                  (\u03c4 :\n                                    \u2191(W.presheaf.stalk v) \u2192+*\n                                      MvPowerSeries (Fin C.rank \u2295 Fin C.dim \u2295 Fin n) \u2191(W.presheaf.stalk v)),\n                                  Singularity.IsLogTaylorMap C b \u03c4 \u2192\n                                    Ideal.map (CommRingCat.Hom.hom (W.presheaf.germ (\u2191V) v hv)) I =\n                                      Singularity.taylorCoeffIdeal \u03c4 (Singularity.stalkIdeal J v)"
   },
+  "Singularity.exists_affineOpen_taylorCoeffIdeal_charP": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Control/KatoChartNearCharP.lean",
+   "kind": "theorem",
+   "line": 53,
+   "type": "\u2200 {W : AlgebraicGeometry.Scheme} {p : \u2115} [inst : Fact (Nat.Prime p)] (k : Type u) [inst_1 : Field k]\n  [inst_2 : CharP k p],\n  Singularity.IsFFiniteField k p \u2192\n    \u2200 (f : W \u27f6 AlgebraicGeometry.Spec \u21a7k) [AlgebraicGeometry.LocallyOfFiniteType f] [AlgebraicGeometry.QuasiCompact f],\n      (\u2200 (x : \u21a5W), IsDomain \u2191(W.presheaf.stalk x)) \u2192\n        (\u2200 (x : \u21a5W), IsIntegrallyClosed \u2191(W.presheaf.stalk x)) \u2192\n          \u2200 {\u03c0 : W.IdealSheafData},\n            \u03c0 \u2260 \u22a5 \u2192\n              \u2200 (J : W.IdealSheafData) {z : \u21a5W},\n                Singularity.IsLogRegularAt \u03c0 z \u2192\n                  \u2203 V,\n                    z \u2208 \u2191V \u2227\n                      \u2203 I,\n                        \u2200 (v : \u21a5W) (hv : v \u2208 \u2191V)\n                          (C : Singularity.LogChart (\u2191(W.presheaf.stalk v)) (Singularity.stalkIdeal \u03c0 v)) (n : \u2115)\n                          (b : Fin n \u2192 \u2191(W.presheaf.stalk v)),\n                          (\u2203 (x : ExpChar (IsLocalRing.ResidueField \u2191(W.presheaf.stalk v)) p),\n                              Singularity.IsAbsolutePBasis p fun m =>\n                                (IsLocalRing.residue \u2191(W.presheaf.stalk v)) (b m)) \u2192\n                            \u2200\n                              (\u03c4 :\n                                \u2191(W.presheaf.stalk v) \u2192+*\n                                  MvPowerSeries (Fin C.rank \u2295 Fin C.dim \u2295 Fin n) \u2191(W.presheaf.stalk v)),\n                              Singularity.IsLogTaylorMap C b \u03c4 \u2192\n                                Ideal.map (CommRingCat.Hom.hom (W.presheaf.germ (\u2191V) v hv)) I =\n                                  Singularity.taylorCoeffIdeal \u03c4 (Singularity.stalkIdeal J v)"
+  },
   "Singularity.exists_affineOpens_mem": {
    "axioms": [
     "Classical.choice",
@@ -307589,7 +307618,7 @@
    ],
    "file": "Singularity/Control/KatoChartNearCharP.lean",
    "kind": "theorem",
-   "line": 67,
+   "line": 131,
    "type": "\u2200 {X : AlgebraicGeometry.Scheme} [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsNoetherian X],\n  (\u2200 (x : \u21a5X), IsDomain \u2191(X.presheaf.stalk x) \u2227 IsIntegrallyClosed \u2191(X.presheaf.stalk x)) \u2192\n    \u2200 {p : \u2115} [inst : Fact (Nat.Prime p)] {\u03c0 s J : X.IdealSheafData},\n      IsNowhereDense \u2191\u03c0.support \u2192\n        Singularity.IsAdmissible \u03c0 s \u2192\n          Singularity.IsAdmissible \u03c0 J \u2192\n            \u2200 (k : Type u) [inst_1 : Field k] [inst_2 : CharP k p],\n              Singularity.IsFFiniteField k p \u2192\n                \u2200 (h : X \u27f6 AlgebraicGeometry.Spec \u21a7k) [AlgebraicGeometry.LocallyOfFiniteType h],\n                  \u2203 s',\n                    Singularity.IsAdmissible \u03c0 s' \u2227\n                      \u2200 (Y : AlgebraicGeometry.Scheme) (f : Y \u27f6 X),\n                        Singularity.IsNormalizedBlowup f s' \u2192\n                          \u2200 (w : Singularity.LinkPoint X \u03c0), Singularity.IsStepAt p f \u03c0 s J w.toBethPoint"
   },
   "Singularity.exists_isStrongResolution_of_globalR": {
@@ -310884,7 +310913,7 @@
    ],
    "file": "Singularity/Control/KatoChartNearCharP.lean",
    "kind": "theorem",
-   "line": 48,
+   "line": 94,
    "type": "\u2200 {p : \u2115} [inst : Fact (Nat.Prime p)] (k : Type u) [inst_1 : Field k] [inst_2 : CharP k p],\n  Singularity.IsFFiniteField k p \u2192\n    \u2200 {Z : AlgebraicGeometry.Scheme} [AlgebraicGeometry.IsNoetherian Z] (f : Z \u27f6 AlgebraicGeometry.Spec \u21a7k)\n      [AlgebraicGeometry.LocallyOfFiniteType f],\n      (\u2200 (x : \u21a5Z), IsDomain \u2191(Z.presheaf.stalk x)) \u2192\n        (\u2200 (x : \u21a5Z), IsIntegrallyClosed \u2191(Z.presheaf.stalk x)) \u2192\n          \u2200 (\u03c0 J : Z.IdealSheafData),\n            \u2203 U,\n              \u2191U = Singularity.logRegularLocus \u03c0 \u2227\n                \u2203 T,\n                  \u2200 (z : \u21a5\u2191U)\n                    (C : Singularity.LogChart (\u2191((\u2191U).presheaf.stalk z)) (Singularity.stalkIdeal (\u03c0.comap U.\u03b9) z))\n                    (n : \u2115) (b : Fin n \u2192 \u2191((\u2191U).presheaf.stalk z)),\n                    (\u2203 (x : ExpChar (IsLocalRing.ResidueField \u2191((\u2191U).presheaf.stalk z)) p),\n                        Singularity.IsAbsolutePBasis p fun m => (IsLocalRing.residue \u2191((\u2191U).presheaf.stalk z)) (b m)) \u2192\n                      \u2200\n                        (\u03c4 :\n                          \u2191((\u2191U).presheaf.stalk z) \u2192+*\n                            MvPowerSeries (Fin C.rank \u2295 Fin C.dim \u2295 Fin n) \u2191((\u2191U).presheaf.stalk z)),\n                        Singularity.IsLogTaylorMap C b \u03c4 \u2192\n                          Singularity.stalkIdeal T z =\n                            Singularity.taylorCoeffIdeal \u03c4 (Singularity.stalkIdeal (J.comap U.\u03b9) z)"
   },
   "Singularity.exists_taylorIdeal_of_forall_isLogRegularAt": {
@@ -310897,6 +310926,17 @@
    "kind": "theorem",
    "line": 355,
    "type": "\u2200 {W : AlgebraicGeometry.Scheme} {p : \u2115} [inst : Fact (Nat.Prime p)],\n  Singularity.KatoChartNear p \u2192\n    \u2200 (k : Type u) [inst_1 : Field k] [inst_2 : CharP k p],\n      Singularity.IsFFiniteField k p \u2192\n        \u2200 [AlgebraicGeometry.IsNoetherian W] (f : W \u27f6 AlgebraicGeometry.Spec \u21a7k)\n          [AlgebraicGeometry.LocallyOfFiniteType f] [AlgebraicGeometry.QuasiCompact f],\n          (\u2200 (x : \u21a5W), IsDomain \u2191(W.presheaf.stalk x)) \u2192\n            (\u2200 (x : \u21a5W), IsIntegrallyClosed \u2191(W.presheaf.stalk x)) \u2192\n              \u2200 (\u03c0 J : W.IdealSheafData),\n                (\u2200 (z : \u21a5W), Singularity.IsLogRegularAt \u03c0 z) \u2192\n                  \u2203 T,\n                    \u2200 (z : \u21a5W) (C : Singularity.LogChart (\u2191(W.presheaf.stalk z)) (Singularity.stalkIdeal \u03c0 z)) (n : \u2115)\n                      (b : Fin n \u2192 \u2191(W.presheaf.stalk z)),\n                      (\u2203 (x : ExpChar (IsLocalRing.ResidueField \u2191(W.presheaf.stalk z)) p),\n                          Singularity.IsAbsolutePBasis p fun m => (IsLocalRing.residue \u2191(W.presheaf.stalk z)) (b m)) \u2192\n                        \u2200\n                          (\u03c4 :\n                            \u2191(W.presheaf.stalk z) \u2192+*\n                              MvPowerSeries (Fin C.rank \u2295 Fin C.dim \u2295 Fin n) \u2191(W.presheaf.stalk z)),\n                          Singularity.IsLogTaylorMap C b \u03c4 \u2192\n                            Singularity.stalkIdeal T z = Singularity.taylorCoeffIdeal \u03c4 (Singularity.stalkIdeal J z)"
+  },
+  "Singularity.exists_taylorIdeal_of_forall_isLogRegularAt_charP": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Control/KatoChartNearCharP.lean",
+   "kind": "theorem",
+   "line": 74,
+   "type": "\u2200 {W : AlgebraicGeometry.Scheme} {p : \u2115} [inst : Fact (Nat.Prime p)] (k : Type u) [inst_1 : Field k]\n  [inst_2 : CharP k p],\n  Singularity.IsFFiniteField k p \u2192\n    \u2200 [AlgebraicGeometry.IsNoetherian W] (f : W \u27f6 AlgebraicGeometry.Spec \u21a7k) [AlgebraicGeometry.LocallyOfFiniteType f]\n      [AlgebraicGeometry.QuasiCompact f],\n      (\u2200 (x : \u21a5W), IsDomain \u2191(W.presheaf.stalk x)) \u2192\n        (\u2200 (x : \u21a5W), IsIntegrallyClosed \u2191(W.presheaf.stalk x)) \u2192\n          \u2200 (\u03c0 J : W.IdealSheafData),\n            (\u2200 (z : \u21a5W), Singularity.IsLogRegularAt \u03c0 z) \u2192\n              \u2203 T,\n                \u2200 (z : \u21a5W) (C : Singularity.LogChart (\u2191(W.presheaf.stalk z)) (Singularity.stalkIdeal \u03c0 z)) (n : \u2115)\n                  (b : Fin n \u2192 \u2191(W.presheaf.stalk z)),\n                  (\u2203 (x : ExpChar (IsLocalRing.ResidueField \u2191(W.presheaf.stalk z)) p),\n                      Singularity.IsAbsolutePBasis p fun m => (IsLocalRing.residue \u2191(W.presheaf.stalk z)) (b m)) \u2192\n                    \u2200\n                      (\u03c4 :\n                        \u2191(W.presheaf.stalk z) \u2192+* MvPowerSeries (Fin C.rank \u2295 Fin C.dim \u2295 Fin n) \u2191(W.presheaf.stalk z)),\n                      Singularity.IsLogTaylorMap C b \u03c4 \u2192\n                        Singularity.stalkIdeal T z = Singularity.taylorCoeffIdeal \u03c4 (Singularity.stalkIdeal J z)"
   },
   "Singularity.exists_taylor_X_pow_add_C_eq_seriesPCleanPart": {
    "axioms": [
@@ -323110,7 +323150,7 @@
    ],
    "file": "Singularity/Control/KatoChartNearCharP.lean",
    "kind": "theorem",
-   "line": 94,
+   "line": 158,
    "type": "\u2200 {X : AlgebraicGeometry.Scheme} {p : \u2115} [inst : Fact (Nat.Prime p)] (k : Type u) [inst_1 : Field k]\n  [inst_2 : CharP k p],\n  Singularity.IsFFiniteField k p \u2192\n    \u2200 (h : X \u27f6 AlgebraicGeometry.Spec \u21a7k) [AlgebraicGeometry.LocallyOfFiniteType h] [AlgebraicGeometry.QuasiCompact h]\n      [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsLocallyNoetherian X],\n      (\u2200 (x : \u21a5X), IsIntegrallyClosed \u2191(X.presheaf.stalk x)) \u2192\n        \u2200 {\u03c0 I : X.IdealSheafData},\n          IsNowhereDense \u2191\u03c0.support \u2192 Singularity.IsAdmissible \u03c0 I \u2192 IsClosed (Singularity.validLocus p \u03c0 I)"
   },
   "Singularity.isCompact_affineNormalizedLink": {
@@ -326442,7 +326482,7 @@
    ],
    "file": "Singularity/Control/KatoChartNearCharP.lean",
    "kind": "theorem",
-   "line": 37,
+   "line": 42,
    "type": "\u2200 {W : AlgebraicGeometry.Scheme} {p : \u2115} [inst : Fact (Nat.Prime p)] (k : Type u) [inst_1 : Field k]\n  [inst_2 : CharP k p],\n  Singularity.IsFFiniteField k p \u2192\n    \u2200 (f : W \u27f6 AlgebraicGeometry.Spec \u21a7k) [AlgebraicGeometry.LocallyOfFiniteType f] [AlgebraicGeometry.QuasiCompact f],\n      (\u2200 (x : \u21a5W), IsDomain \u2191(W.presheaf.stalk x)) \u2192\n        (\u2200 (x : \u21a5W), IsIntegrallyClosed \u2191(W.presheaf.stalk x)) \u2192\n          \u2200 {\u03c0 : W.IdealSheafData}, \u03c0 \u2260 \u22a5 \u2192 IsOpen (Singularity.logRegularLocus \u03c0)"
   },
   "Singularity.isOpen_logRegularLocus_comap": {
@@ -326464,7 +326504,7 @@
    ],
    "file": "Singularity/Control/KatoChartNearCharP.lean",
    "kind": "theorem",
-   "line": 82,
+   "line": 146,
    "type": "\u2200 {X : AlgebraicGeometry.Scheme} {p : \u2115} [inst : Fact (Nat.Prime p)] (k : Type u) [inst_1 : Field k]\n  [inst_2 : CharP k p],\n  Singularity.IsFFiniteField k p \u2192\n    \u2200 (h : X \u27f6 AlgebraicGeometry.Spec \u21a7k) [AlgebraicGeometry.LocallyOfFiniteType h] [AlgebraicGeometry.QuasiCompact h]\n      [AlgebraicGeometry.IsLocallyNoetherian X] {\u03c0 I : X.IdealSheafData},\n      IsNowhereDense \u2191\u03c0.support \u2192\n        \u2200 {Z : AlgebraicGeometry.Scheme} {g : Z \u27f6 X},\n          Singularity.IsNormalizedBlowup g I \u2192 IsOpen (Singularity.logRegularLocus (\u03c0.comap g))"
   },
   "Singularity.isOpen_of_mem_irreducibleComponents_of_isDomain": {
@@ -363557,6 +363597,17 @@
    "kind": "theorem",
    "line": 432,
    "type": "\u2200 {X : AlgebraicGeometry.Scheme} [AlgebraicGeometry.IsNoetherian X] {p : \u2115} [inst : Fact (Nat.Prime p)],\n  Singularity.KatoChartNear p \u2192\n    \u2200 (k : Type u) [inst_1 : Field k] [inst_2 : CharP k p],\n      Singularity.IsFFiniteField k p \u2192\n        \u2200 (h : X \u27f6 AlgebraicGeometry.Spec \u21a7k) [AlgebraicGeometry.LocallyOfFiniteType h] (\u03c0 s J : X.IdealSheafData)\n          (Z : AlgebraicGeometry.Scheme) (g : Z \u27f6 X),\n          Singularity.IsNormalizedBlowup g s \u2192\n            \u2203 T,\n              (\u2200 (z : \u21a5Z), Singularity.pullbackIdealAt g J z \u2264 Singularity.stalkIdeal T z) \u2227\n                \u2200 (z : \u21a5Z) (C : Singularity.LogChart (\u2191(Z.presheaf.stalk z)) (Singularity.pullbackIdealAt g \u03c0 z))\n                  (n : \u2115) (b : Fin n \u2192 \u2191(Z.presheaf.stalk z)),\n                  (\u2203 (x : ExpChar (IsLocalRing.ResidueField \u2191(Z.presheaf.stalk z)) p),\n                      Singularity.IsAbsolutePBasis p fun m => (IsLocalRing.residue \u2191(Z.presheaf.stalk z)) (b m)) \u2192\n                    \u2200\n                      (\u03c4 :\n                        \u2191(Z.presheaf.stalk z) \u2192+* MvPowerSeries (Fin C.rank \u2295 Fin C.dim \u2295 Fin n) \u2191(Z.presheaf.stalk z)),\n                      Singularity.IsLogTaylorMap C b \u03c4 \u2192\n                        Singularity.stalkIdeal T z = Singularity.taylorCoeffIdeal \u03c4 (Singularity.pullbackIdealAt g J z)"
+  },
+  "Singularity.taylorIdealSheaf_of_finiteType_charP": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Control/KatoChartNearCharP.lean",
+   "kind": "theorem",
+   "line": 113,
+   "type": "\u2200 {X : AlgebraicGeometry.Scheme} [AlgebraicGeometry.IsNoetherian X] {p : \u2115} [inst : Fact (Nat.Prime p)] (k : Type u)\n  [inst_1 : Field k] [inst_2 : CharP k p],\n  Singularity.IsFFiniteField k p \u2192\n    \u2200 (h : X \u27f6 AlgebraicGeometry.Spec \u21a7k) [AlgebraicGeometry.LocallyOfFiniteType h] (\u03c0 s J : X.IdealSheafData)\n      (Z : AlgebraicGeometry.Scheme) (g : Z \u27f6 X),\n      Singularity.IsNormalizedBlowup g s \u2192\n        \u2203 T,\n          (\u2200 (z : \u21a5Z), Singularity.pullbackIdealAt g J z \u2264 Singularity.stalkIdeal T z) \u2227\n            \u2200 (z : \u21a5Z) (C : Singularity.LogChart (\u2191(Z.presheaf.stalk z)) (Singularity.pullbackIdealAt g \u03c0 z)) (n : \u2115)\n              (b : Fin n \u2192 \u2191(Z.presheaf.stalk z)),\n              (\u2203 (x : ExpChar (IsLocalRing.ResidueField \u2191(Z.presheaf.stalk z)) p),\n                  Singularity.IsAbsolutePBasis p fun m => (IsLocalRing.residue \u2191(Z.presheaf.stalk z)) (b m)) \u2192\n                \u2200 (\u03c4 : \u2191(Z.presheaf.stalk z) \u2192+* MvPowerSeries (Fin C.rank \u2295 Fin C.dim \u2295 Fin n) \u2191(Z.presheaf.stalk z)),\n                  Singularity.IsLogTaylorMap C b \u03c4 \u2192\n                    Singularity.stalkIdeal T z = Singularity.taylorCoeffIdeal \u03c4 (Singularity.pullbackIdealAt g J z)"
   },
   "Singularity.taylorIdealSheaf_of_locus": {
    "axioms": [
