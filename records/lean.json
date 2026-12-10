@@ -4,7 +4,7 @@
   "record": "records/base-charzero.json"
  },
  "built": "2026-12-10",
- "commit": "5a27b7000db43673304b014b66e428e0fb67ee9a",
+ "commit": "96139ef2362af6d6754f2de4e03449d95be62030",
  "decls": {
   "AlgebraicGeometry.Scheme.IdealSheafData.ofIdealTop_mono": {
    "axioms": [
@@ -8221,7 +8221,7 @@
    ],
    "file": "Singularity/Scheme/FiniteNormalization.lean",
    "kind": "def",
-   "line": 34,
+   "line": 33,
    "type": "(A : Type u) \u2192 [CommRing A] \u2192 Prop"
   },
   "Singularity.Algebra.UniversallyFiniteNormalization.of_field": {
@@ -8232,7 +8232,7 @@
    ],
    "file": "Singularity/Scheme/FiniteNormalization.lean",
    "kind": "theorem",
-   "line": 49,
+   "line": 48,
    "type": "\u2200 (k : Type u) [inst : Field k], Singularity.Algebra.UniversallyFiniteNormalization k"
   },
   "Singularity.Algebra.UniversallyFiniteNormalization.of_finiteType": {
@@ -8243,7 +8243,7 @@
    ],
    "file": "Singularity/Scheme/FiniteNormalization.lean",
    "kind": "theorem",
-   "line": 39,
+   "line": 38,
    "type": "\u2200 {A C : Type u} [inst : CommRing A] [inst_1 : CommRing C],\n  Singularity.Algebra.UniversallyFiniteNormalization A \u2192\n    \u2200 (f : A \u2192+* C), f.FiniteType \u2192 Singularity.Algebra.UniversallyFiniteNormalization C"
   },
   "Singularity.Algebra.UniversallyFiniteNormalization.of_isFFinite": {
@@ -8256,17 +8256,6 @@
    "source": "formalization.yaml"
   },
   "Singularity.Algebra.UniversallyFiniteNormalization.of_isQuasiExcellent": {
-   "axioms": [
-    "Classical.choice",
-    "Quot.sound",
-    "propext"
-   ],
-   "file": "Singularity/Scheme/FiniteNormalization.lean",
-   "kind": "theorem",
-   "line": 60,
-   "type": "Singularity.FiniteNormalizationOverQuasiExcellent \u2192\n  \u2200 {A : Type u} [inst : CommRing A],\n    Singularity.Algebra.IsQuasiExcellent A \u2192 Singularity.Algebra.UniversallyFiniteNormalization A"
-  },
-  "Singularity.Algebra.UniversallyFiniteNormalization.of_isQuasiExcellent_of_charP": {
    "axioms": [
     "Classical.choice",
     "Quot.sound",
@@ -19414,7 +19403,7 @@
    ],
    "file": "Singularity/Scheme/NormalizedBlowupIntegralClosureNormal.lean",
    "kind": "theorem",
-   "line": 83,
+   "line": 82,
    "type": "\u2200 {A : Type u_1} {B : Type u_2} [inst : CommRing A] [inst_1 : CommRing B] (\u03c6 : A \u2192+* B) (\u03c8 : B \u2192+* A),\n  (\u2200 (b : B), \u03c6 (\u03c8 b) = b) \u2192\n    (\u2200 (a : A), \u03c8 (\u03c6 a) = a) \u2192\n      \u2200 (I : Ideal B) (n : \u2115),\n        Singularity.Algebra.integralClosurePow (Ideal.comap \u03c6 I) n =\n          Ideal.comap \u03c6 (Singularity.Algebra.integralClosurePow I n)"
   },
   "Singularity.Algebra.integralClosurePow_integralClosurePow_eq_pow": {
@@ -22641,6 +22630,15 @@
    "line": 171,
    "type": "\u2200 (K : Type u_4) [inst : Field K] (n : \u2115), IsRegularLocalRing (MvPowerSeries (Fin n) K)"
   },
+  "Singularity.Algebra.isRegularLocalRing_mvPowerSeries_of_isRegularLocalRing": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "kind": "theorem",
+   "source": "formalization.yaml"
+  },
   "Singularity.Algebra.isRegularLocalRing_mvPowerSeries_of_maximalIdeal_eq_span": {
    "axioms": [
     "Classical.choice",
@@ -22861,6 +22859,15 @@
    "line": 160,
    "type": "\u2200 {\u03c3 A : Type u} [inst : CommRing A] [inst_1 : IsLocalRing A] (i j : \u03c3) [IsRegularLocalRing (MvPowerSeries \u03c3 A)]\n  {h : A},\n  h \u2208 IsLocalRing.maximalIdeal A \u2192\n    (IsRegularLocalRing (MvPowerSeries \u03c3 A \u29f8 Ideal.span {MvPowerSeries.X i * MvPowerSeries.X j - MvPowerSeries.C h}) \u2194\n      h \u2209 IsLocalRing.maximalIdeal A ^ 2)"
   },
+  "Singularity.Algebra.isRegularLocalRing_quotient_X_mul_X_sub_C_iff_of_isRegularLocalRing": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "kind": "theorem",
+   "source": "formalization.yaml"
+  },
   "Singularity.Algebra.isRegularLocalRing_quotient_X_mul_X_sub_C_monomial_iff": {
    "axioms": [
     "Classical.choice",
@@ -22871,6 +22878,15 @@
    "kind": "theorem",
    "line": 170,
    "type": "\u2200 {\u03c3 A : Type u} [inst : CommRing A] [inst_1 : IsLocalRing A] [IsNoetherianRing A] (i j : \u03c3)\n  [IsRegularLocalRing (MvPowerSeries \u03c3 A)] {r : \u2115} (t : Fin r \u2192 A),\n  Ideal.span (Set.range t) = IsLocalRing.maximalIdeal A \u2192\n    Submodule.spanFinrank (IsLocalRing.maximalIdeal A) = r \u2192\n      \u2200 {\u03b5 : A},\n        IsUnit \u03b5 \u2192\n          \u2200 (n : Fin r \u2192 \u2115),\n            \u2211 k, n k \u2260 0 \u2192\n              (IsRegularLocalRing\n                  (MvPowerSeries \u03c3 A \u29f8\n                    Ideal.span {MvPowerSeries.X i * MvPowerSeries.X j - MvPowerSeries.C (\u03b5 * \u220f k, t k ^ n k)}) \u2194\n                \u2211 k, n k = 1)"
+  },
+  "Singularity.Algebra.isRegularLocalRing_quotient_X_mul_X_sub_C_monomial_iff_of_isRegularLocalRing": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "kind": "theorem",
+   "source": "formalization.yaml"
   },
   "Singularity.Algebra.isRegularLocalRing_quotient_binomials": {
    "axioms": [
@@ -26550,15 +26566,6 @@
    "kind": "def",
    "line": 470,
    "type": "{\u03c3 : Type u_1} \u2192\n  {L : Type u_2} \u2192\n    {K : Type u_3} \u2192\n      {\u03b9 : Type u_4} \u2192\n        [inst : CommRing L] \u2192\n          [inst_1 : CommRing K] \u2192\n            [inst_2 : Algebra L K] \u2192\n              [Fintype \u03b9] \u2192 Module.Basis \u03b9 L K \u2192 MvPowerSeries \u03c3 K \u2243\u2097[MvPowerSeries \u03c3 L] \u03b9 \u2192 MvPowerSeries \u03c3 L"
-  },
-  "Singularity.Algebra.nagataBirationalN1_of_prime": {
-   "axioms": [
-    "Classical.choice",
-    "Quot.sound",
-    "propext"
-   ],
-   "kind": "theorem",
-   "source": "formalization.yaml"
   },
   "Singularity.Algebra.nagataRing": {
    "axioms": [
@@ -73024,7 +73031,7 @@
    ],
    "file": "Singularity/Scheme/FiniteNormalization.lean",
    "kind": "def",
-   "line": 54,
+   "line": 53,
    "type": "Prop"
   },
   "Singularity.FoliatedLogMonomialization": {
@@ -88295,7 +88302,7 @@
    ],
    "file": "Singularity/Scheme/NormalizedBlowupIntegralClosureNormal.lean",
    "kind": "theorem",
-   "line": 217,
+   "line": 204,
    "type": "\u2200 {X : AlgebraicGeometry.Scheme} [AlgebraicGeometry.IsLocallyNoetherian X],\n  (\u2200 (x : \u21a5X), IsDomain \u2191(X.presheaf.stalk x)) \u2192\n    (\u2200 (x : \u21a5X), IsIntegrallyClosed \u2191(X.presheaf.stalk x)) \u2192\n      \u2200 {J : X.IdealSheafData},\n        IsNowhereDense \u2191J.support \u2192\n          (\u2200 (x : \u21a5X), \u2203 U, x \u2208 \u2191U \u2227 \u2200 (n : \u2115), Singularity.Algebra.integralClosurePow (J.ideal U) n \u2264 J.ideal U ^ n) \u2192\n            \u2200 {B : AlgebraicGeometry.Scheme} {b : B \u27f6 X}, Singularity.IsBlowup b J \u2192 Singularity.IsNormalizedBlowup b J"
   },
   "Singularity.IsBlowup.isNormalizedBlowup_of_isIntegrallyClosed": {
@@ -88834,7 +88841,7 @@
    ],
    "file": "Singularity/Scheme/NormalizedBlowupIntegralClosureNormal.lean",
    "kind": "theorem",
-   "line": 40,
+   "line": 39,
    "type": "\u2200 {X Y Y' : AlgebraicGeometry.Scheme} {f : Y \u27f6 X} {f' : Y' \u27f6 X} {D : X.IdealSheafData} {U : X.Opens},\n  Singularity.IsBlowupOver f D U \u2192\n    Singularity.IsBlowupOver f' D U \u2192\n      \u2200 (k : Y \u27f6 Y'), CategoryTheory.CategoryStruct.comp k f' = f \u2192 CategoryTheory.IsIso k"
   },
   "Singularity.IsBlowupOver.isProper_of_top": {
@@ -93113,7 +93120,7 @@
    ],
    "file": "Singularity/Scheme/NormalizedBlowupCompositeNormal.lean",
    "kind": "theorem",
-   "line": 157,
+   "line": 156,
    "type": "\u2200 {X X\u2081 X\u2082 : AlgebraicGeometry.Scheme} [AlgebraicGeometry.IsNoetherian X],\n  Singularity.LocallyUniversallyFiniteNormalization X \u2192\n    (\u2200 (x : \u21a5X), IsDomain \u2191(X.presheaf.stalk x)) \u2192\n      (\u2200 (x : \u21a5X), IsIntegrallyClosed \u2191(X.presheaf.stalk x)) \u2192\n        \u2200 {J : X.IdealSheafData},\n          IsNowhereDense \u2191J.support \u2192\n            \u2200 {p : X\u2081 \u27f6 X},\n              Singularity.IsNormalizedBlowup p J \u2192\n                \u2200 {J' : X\u2081.IdealSheafData},\n                  IsNowhereDense \u2191J'.support \u2192\n                    \u2200 {J'' : X.IdealSheafData} {d : \u2115},\n                      J''.comap p = J.comap p ^ d * J' \u2192\n                        \u2191J''.support \u2286 \u2191J.support \u222a \u21d1p '' \u2191J'.support \u2192\n                          \u2200 {q : X\u2082 \u27f6 X\u2081},\n                            Singularity.IsNormalizedBlowup q J' \u2192\n                              Singularity.IsNormalizedBlowup (CategoryTheory.CategoryStruct.comp q p) (J * J'')"
   },
   "Singularity.IsNormalizedBlowup.exists_comp_of_support_subset": {
@@ -93146,7 +93153,7 @@
    ],
    "file": "Singularity/Scheme/NormalizedBlowupIntegralClosureNormal.lean",
    "kind": "theorem",
-   "line": 145,
+   "line": 144,
    "type": "\u2200 {X : AlgebraicGeometry.Scheme} [AlgebraicGeometry.IsNoetherian X],\n  Singularity.LocallyUniversallyFiniteNormalization X \u2192\n    (\u2200 (x : \u21a5X), IsDomain \u2191(X.presheaf.stalk x)) \u2192\n      (\u2200 (x : \u21a5X), IsIntegrallyClosed \u2191(X.presheaf.stalk x)) \u2192\n        \u2200 {J : X.IdealSheafData},\n          IsNowhereDense \u2191J.support \u2192\n            \u2200 {Y : AlgebraicGeometry.Scheme} {\u03c1 : Y \u27f6 X},\n              Singularity.IsNormalizedBlowup \u03c1 J \u2192\n                \u2203 e,\n                  0 < e \u2227\n                    \u2200 d \u2265 e,\n                      Singularity.IsBlowup \u03c1 (Singularity.integralClosurePowSheaf J d) \u2227\n                        (Singularity.integralClosurePowSheaf J d).comap \u03c1 = J.comap \u03c1 ^ d"
   },
   "Singularity.IsNormalizedBlowup.exists_isBlowup_integralClosurePowSheaf_of_isFFinite": {
@@ -93159,17 +93166,6 @@
    "source": "formalization.yaml"
   },
   "Singularity.IsNormalizedBlowup.exists_isBlowup_integralClosurePowSheaf_of_isQuasiExcellent": {
-   "axioms": [
-    "Classical.choice",
-    "Quot.sound",
-    "propext"
-   ],
-   "file": "Singularity/Scheme/NormalizedBlowupIntegralClosureNormal.lean",
-   "kind": "theorem",
-   "line": 172,
-   "type": "\u2200 {X : AlgebraicGeometry.Scheme} [AlgebraicGeometry.IsNoetherian X],\n  Singularity.FiniteNormalizationOverQuasiExcellent \u2192\n    (\u2200 (x : \u21a5X), \u2203 U, x \u2208 \u2191U \u2227 Singularity.Algebra.IsQuasiExcellent \u2191(X.presheaf.obj (Opposite.op \u2191U))) \u2192\n      (\u2200 (x : \u21a5X), IsDomain \u2191(X.presheaf.stalk x)) \u2192\n        (\u2200 (x : \u21a5X), IsIntegrallyClosed \u2191(X.presheaf.stalk x)) \u2192\n          \u2200 {J : X.IdealSheafData},\n            IsNowhereDense \u2191J.support \u2192\n              \u2200 {Y : AlgebraicGeometry.Scheme} {\u03c1 : Y \u27f6 X},\n                Singularity.IsNormalizedBlowup \u03c1 J \u2192\n                  \u2203 e,\n                    0 < e \u2227\n                      \u2200 d \u2265 e,\n                        Singularity.IsBlowup \u03c1 (Singularity.integralClosurePowSheaf J d) \u2227\n                          (Singularity.integralClosurePowSheaf J d).comap \u03c1 = J.comap \u03c1 ^ d"
-  },
-  "Singularity.IsNormalizedBlowup.exists_isBlowup_integralClosurePowSheaf_of_isQuasiExcellent_of_charP": {
    "axioms": [
     "Classical.choice",
     "Quot.sound",
@@ -93230,7 +93226,7 @@
    ],
    "file": "Singularity/Scheme/NormalizedBlowupCompositeNormal.lean",
    "kind": "theorem",
-   "line": 184,
+   "line": 183,
    "type": "\u2200 {X Z : AlgebraicGeometry.Scheme} [AlgebraicGeometry.IsNoetherian X],\n  Singularity.LocallyUniversallyFiniteNormalization X \u2192\n    (\u2200 (x : \u21a5X), IsDomain \u2191(X.presheaf.stalk x)) \u2192\n      (\u2200 (x : \u21a5X), IsIntegrallyClosed \u2191(X.presheaf.stalk x)) \u2192\n        \u2200 {J : X.IdealSheafData},\n          IsNowhereDense \u2191J.support \u2192\n            \u2200 {g : Z \u27f6 X},\n              Singularity.IsNormalizedBlowup g J \u2192\n                \u2200 {J' : Z.IdealSheafData},\n                  IsNowhereDense \u2191J'.support \u2192\n                    \u2203 d\u2080,\n                      \u2200 d \u2265 d\u2080,\n                        (\u2200 (z : \u21a5Z),\n                            Singularity.pullbackIdealAt g (Singularity.compositeIdeal g J J' d) z =\n                              Singularity.pullbackIdealAt g J z ^ d * Singularity.stalkIdeal J' z) \u2227\n                          \u2191(Singularity.compositeIdeal g J J' d).support \u2286 \u2191J.support \u222a \u21d1g '' \u2191J'.support \u2227\n                            \u2200 (Y' : AlgebraicGeometry.Scheme) (q : Y' \u27f6 Z),\n                              Singularity.IsNormalizedBlowup q J' \u2192\n                                Singularity.IsNormalizedBlowup (CategoryTheory.CategoryStruct.comp q g)\n                                  (Singularity.compositeIdeal g J J' d)"
   },
   "Singularity.IsNormalizedBlowup.exists_isNormalizedBlowup_comp_of_isFFinite": {
@@ -93243,17 +93239,6 @@
    "source": "formalization.yaml"
   },
   "Singularity.IsNormalizedBlowup.exists_isNormalizedBlowup_comp_of_isQuasiExcellent": {
-   "axioms": [
-    "Classical.choice",
-    "Quot.sound",
-    "propext"
-   ],
-   "file": "Singularity/Scheme/NormalizedBlowupCompositeNormal.lean",
-   "kind": "theorem",
-   "line": 230,
-   "type": "\u2200 {X Z : AlgebraicGeometry.Scheme} [AlgebraicGeometry.IsNoetherian X],\n  Singularity.FiniteNormalizationOverQuasiExcellent \u2192\n    (\u2200 (x : \u21a5X), \u2203 U, x \u2208 \u2191U \u2227 Singularity.Algebra.IsQuasiExcellent \u2191(X.presheaf.obj (Opposite.op \u2191U))) \u2192\n      (\u2200 (x : \u21a5X), IsDomain \u2191(X.presheaf.stalk x)) \u2192\n        (\u2200 (x : \u21a5X), IsIntegrallyClosed \u2191(X.presheaf.stalk x)) \u2192\n          \u2200 {J : X.IdealSheafData},\n            IsNowhereDense \u2191J.support \u2192\n              \u2200 {g : Z \u27f6 X},\n                Singularity.IsNormalizedBlowup g J \u2192\n                  \u2200 {J' : Z.IdealSheafData},\n                    IsNowhereDense \u2191J'.support \u2192\n                      \u2203 d\u2080,\n                        \u2200 d \u2265 d\u2080,\n                          (\u2200 (z : \u21a5Z),\n                              Singularity.pullbackIdealAt g (Singularity.compositeIdeal g J J' d) z =\n                                Singularity.pullbackIdealAt g J z ^ d * Singularity.stalkIdeal J' z) \u2227\n                            \u2191(Singularity.compositeIdeal g J J' d).support \u2286 \u2191J.support \u222a \u21d1g '' \u2191J'.support \u2227\n                              \u2200 (Y' : AlgebraicGeometry.Scheme) (q : Y' \u27f6 Z),\n                                Singularity.IsNormalizedBlowup q J' \u2192\n                                  Singularity.IsNormalizedBlowup (CategoryTheory.CategoryStruct.comp q g)\n                                    (Singularity.compositeIdeal g J J' d)"
-  },
-  "Singularity.IsNormalizedBlowup.exists_isNormalizedBlowup_comp_of_isQuasiExcellent_of_charP": {
    "axioms": [
     "Classical.choice",
     "Quot.sound",
@@ -93358,7 +93343,7 @@
    ],
    "file": "Singularity/Scheme/NormalizedBlowupCompositeNormal.lean",
    "kind": "theorem",
-   "line": 125,
+   "line": 124,
    "type": "\u2200 {X Z : AlgebraicGeometry.Scheme} [AlgebraicGeometry.IsLocallyNoetherian X],\n  (\u2200 (x : \u21a5X), IsIntegrallyClosed \u2191(X.presheaf.stalk x)) \u2192\n    \u2200 {J : X.IdealSheafData},\n      IsNowhereDense \u2191J.support \u2192\n        \u2200 {g : Z \u27f6 X},\n          Singularity.IsNormalizedBlowup g J \u2192\n            \u2200 {J' : Z.IdealSheafData} {J'' : X.IdealSheafData} {d : \u2115},\n              (\u2200 (z : \u21a5Z),\n                  Singularity.pullbackIdealAt g J'' z =\n                    Singularity.pullbackIdealAt g J z ^ d * Singularity.stalkIdeal J' z) \u2192\n                \u2200 (V : X.Opens) [inst : AlgebraicGeometry.IsIntegral \u2191V] (x : \u21a5\u2191V)\n                  (O : ValuationSubring \u2191(\u2191V).functionField)\n                  (hO :\n                    \u2200 (r : \u2191((\u2191V).presheaf.stalk x)), (algebraMap \u2191((\u2191V).presheaf.stalk x) \u2191(\u2191V).functionField) r \u2208 O),\n                  IsLocalHom ((algebraMap \u2191((\u2191V).presheaf.stalk x) \u2191(\u2191V).functionField).codRestrict O.toSubring hO) \u2192\n                    \u2203 z \u03c8,\n                      (g \u2223_ V) z = x \u2227\n                        IsLocalHom (CommRingCat.Hom.hom \u03c8) \u2227\n                          Ideal.map\n                              (((algebraMap \u2191((\u2191V).presheaf.stalk x) \u2191(\u2191V).functionField).codRestrict O.toSubring\n                                    hO).comp\n                                (CommRingCat.Hom.hom (AlgebraicGeometry.Scheme.Hom.stalkMap V.\u03b9 x)))\n                              (Singularity.stalkIdeal J'' (V.\u03b9 x)) =\n                            Ideal.map\n                                  (((algebraMap \u2191((\u2191V).presheaf.stalk x) \u2191(\u2191V).functionField).codRestrict O.toSubring\n                                        hO).comp\n                                    (CommRingCat.Hom.hom (AlgebraicGeometry.Scheme.Hom.stalkMap V.\u03b9 x)))\n                                  (Singularity.stalkIdeal J (V.\u03b9 x)) ^\n                                d *\n                              Ideal.map\n                                ((CommRingCat.Hom.hom \u03c8).comp\n                                  (CommRingCat.Hom.hom\n                                    (AlgebraicGeometry.Scheme.Hom.stalkMap ((TopologicalSpace.Opens.map g.base).obj V).\u03b9\n                                      z)))\n                                (Singularity.stalkIdeal J' (((TopologicalSpace.Opens.map g.base).obj V).\u03b9 z))"
   },
   "Singularity.IsNormalizedBlowup.exists_oneNormalizedBlowup": {
@@ -93506,7 +93491,7 @@
    ],
    "file": "Singularity/Scheme/NormalizedBlowupCompositeNormal.lean",
    "kind": "theorem",
-   "line": 101,
+   "line": 100,
    "type": "\u2200 {X Z : AlgebraicGeometry.Scheme} [AlgebraicGeometry.IsNoetherian X],\n  Singularity.LocallyUniversallyFiniteNormalization X \u2192\n    (\u2200 (x : \u21a5X), IsDomain \u2191(X.presheaf.stalk x)) \u2192\n      (\u2200 (x : \u21a5X), IsIntegrallyClosed \u2191(X.presheaf.stalk x)) \u2192\n        \u2200 {J : X.IdealSheafData},\n          IsNowhereDense \u2191J.support \u2192 \u2200 {g : Z \u27f6 X}, Singularity.IsNormalizedBlowup g J \u2192 CategoryTheory.IsIso g.c"
   },
   "Singularity.IsNormalizedBlowup.isIso_of_top": {
@@ -93724,7 +93709,7 @@
    ],
    "file": "Singularity/Scheme/NormalizedBlowupCompositeNormal.lean",
    "kind": "theorem",
-   "line": 113,
+   "line": 112,
    "type": "\u2200 {X Z : AlgebraicGeometry.Scheme} [AlgebraicGeometry.IsNoetherian X],\n  Singularity.LocallyUniversallyFiniteNormalization X \u2192\n    (\u2200 (x : \u21a5X), IsDomain \u2191(X.presheaf.stalk x)) \u2192\n      (\u2200 (x : \u21a5X), IsIntegrallyClosed \u2191(X.presheaf.stalk x)) \u2192\n        \u2200 {J : X.IdealSheafData},\n          IsNowhereDense \u2191J.support \u2192\n            \u2200 {g : Z \u27f6 X},\n              Singularity.IsNormalizedBlowup g J \u2192\n                \u2200 (J' : Z.IdealSheafData) (d : \u2115) (U : \u2191X.affineOpens),\n                  Ideal.map (CommRingCat.Hom.hom (AlgebraicGeometry.Scheme.Hom.app g \u2191U))\n                      ((Singularity.compositeIdeal g J J' d).ideal U) =\n                    Singularity.idealSections (J.comap g ^ d * J') ((TopologicalSpace.Opens.map g.base).obj \u2191U)"
   },
   "Singularity.IsNormalizedBlowup.mem_pullbackIdealAt_pow_of_forall_isReesPoint": {
@@ -113908,7 +113893,7 @@
    ],
    "file": "Singularity/Scheme/FiniteNormalization.lean",
    "kind": "def",
-   "line": 66,
+   "line": 59,
    "type": "AlgebraicGeometry.Scheme \u2192 Prop"
   },
   "Singularity.LocallyUniversallyFiniteNormalization.exists_isNormalization": {
@@ -113950,7 +113935,7 @@
    ],
    "file": "Singularity/Scheme/FiniteNormalization.lean",
    "kind": "theorem",
-   "line": 89,
+   "line": 82,
    "type": "\u2200 {X : AlgebraicGeometry.Scheme} {k : Type u} [inst : Field k] (s : X \u27f6 AlgebraicGeometry.Spec \u21a7k)\n  [AlgebraicGeometry.LocallyOfFiniteType s], Singularity.LocallyUniversallyFiniteNormalization X"
   },
   "Singularity.LocallyUniversallyFiniteNormalization.of_isFFinite": {
@@ -113968,17 +113953,6 @@
     "Quot.sound",
     "propext"
    ],
-   "file": "Singularity/Scheme/FiniteNormalization.lean",
-   "kind": "theorem",
-   "line": 94,
-   "type": "\u2200 {X : AlgebraicGeometry.Scheme},\n  Singularity.FiniteNormalizationOverQuasiExcellent \u2192\n    (\u2200 (x : \u21a5X), \u2203 U, x \u2208 \u2191U \u2227 Singularity.Algebra.IsQuasiExcellent \u2191(X.presheaf.obj (Opposite.op \u2191U))) \u2192\n      Singularity.LocallyUniversallyFiniteNormalization X"
-  },
-  "Singularity.LocallyUniversallyFiniteNormalization.of_isQuasiExcellent_of_charP": {
-   "axioms": [
-    "Classical.choice",
-    "Quot.sound",
-    "propext"
-   ],
    "kind": "theorem",
    "source": "formalization.yaml"
   },
@@ -113990,7 +113964,7 @@
    ],
    "file": "Singularity/Scheme/FiniteNormalization.lean",
    "kind": "theorem",
-   "line": 70,
+   "line": 63,
    "type": "\u2200 {X Y : AlgebraicGeometry.Scheme} (f : X \u27f6 Y) [AlgebraicGeometry.LocallyOfFiniteType f],\n  Singularity.LocallyUniversallyFiniteNormalization Y \u2192 Singularity.LocallyUniversallyFiniteNormalization X"
   },
   "Singularity.LocallyUniversallyFiniteNormalization.spec_field": {
@@ -114001,7 +113975,7 @@
    ],
    "file": "Singularity/Scheme/FiniteNormalization.lean",
    "kind": "theorem",
-   "line": 81,
+   "line": 74,
    "type": "\u2200 (k : Type u) [inst : Field k], Singularity.LocallyUniversallyFiniteNormalization (AlgebraicGeometry.Spec \u21a7k)"
   },
   "Singularity.LocallyUniversallyFiniteNormalization.spec_isFFinite": {
@@ -286693,6 +286667,17 @@
    "line": 87,
    "type": "{k : Type u_1} \u2192\n  {K : Type u_2} \u2192\n    [inst : Field k] \u2192\n      [inst_1 : Field K] \u2192\n        [inst_2 : Algebra k K] \u2192\n          (V : ValuationSubring K) \u2192 (A : Subalgebra k K) \u2192 Algebra k \u21a5(Singularity.centerSubring V A.toSubring)"
   },
+  "Singularity.algebraMap_X_eq_functionFieldX": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/AllFields/WeierstrassPlaceTranslation.lean",
+   "kind": "theorem",
+   "line": 109,
+   "type": "\u2200 {F : Type u} [inst : Field F] {E : WeierstrassCurve F},\n  (algebraMap (Polynomial F) E.toAffine.FunctionField) Polynomial.X = Singularity.functionFieldX E.toAffine"
+  },
   "Singularity.algebraMap_X_mem_maximalIdeal": {
    "axioms": [
     "Classical.choice",
@@ -294719,7 +294704,7 @@
    ],
    "file": "Singularity/Scheme/NormalizedBlowupIntegralClosureNormal.lean",
    "kind": "theorem",
-   "line": 97,
+   "line": 96,
    "type": "\u2200 {X : AlgebraicGeometry.Scheme} (J : X.IdealSheafData) (d : \u2115) (V : X.Opens),\n  (Singularity.integralClosurePowSheaf J d).comap V.\u03b9 = Singularity.integralClosurePowSheaf (J.comap V.\u03b9) d"
   },
   "Singularity.comap_inv_comap_hom": {
@@ -294787,6 +294772,17 @@
    "kind": "theorem",
    "line": 38,
    "type": "\u2200 {X Y : AlgebraicGeometry.Scheme} [AlgebraicGeometry.IsAffine X] [AlgebraicGeometry.IsAffine Y] (f : Y \u27f6 X)\n  (J : Ideal \u2191(X.presheaf.obj (Opposite.op \u22a4))),\n  (AlgebraicGeometry.Scheme.IdealSheafData.ofIdealTop J).comap f =\n    AlgebraicGeometry.Scheme.IdealSheafData.ofIdealTop\n      (Ideal.map (CommRingCat.Hom.hom (AlgebraicGeometry.Scheme.Hom.appTop f)) J)"
+  },
+  "Singularity.comap_placeAt_eq_placeAtInfinity": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/AllFields/WeierstrassPlaceTranslation.lean",
+   "kind": "theorem",
+   "line": 192,
+   "type": "\u2200 {F : Type u} [inst : Field F] {E : WeierstrassCurve F} {x\u2080 y\u2080 : F} [inst_1 : IsAlgClosed F] [inst_2 : E.IsElliptic]\n  (h : E.toAffine.Nonsingular x\u2080 y\u2080) (hQ : (E.toAffine.baseChange F).Nonsingular x\u2080 (E.toAffine.negY x\u2080 y\u2080)),\n  (Singularity.placeAt h).comap\n      \u2191(Singularity.translateFunctionField E.toAffine\n          (WeierstrassCurve.Affine.Point.some x\u2080 (E.toAffine.negY x\u2080 y\u2080) hQ)) =\n    Singularity.placeAtInfinity E"
   },
   "Singularity.comap_pointwise_smul": {
    "axioms": [
@@ -296058,6 +296054,17 @@
    "kind": "theorem",
    "line": 229,
    "type": "\u2200 {k : Type u_1} {R : Type u_2} {\u03b9 : Type u_3} [inst : CommRing k] [inst_1 : CommRing R] [inst_2 : Algebra k R]\n  [inst_3 : DecidableEq \u03b9] {D : \u03b9 \u2192 Derivation k R R} {x : \u03b9 \u2192 R} [Nontrivial R],\n  (\u2200 (i j : \u03b9), (D i) (x j) = if i = j then 1 else 0) \u2192 \u2200 (i : \u03b9), x i \u2260 0"
+  },
+  "Singularity.coordinateRing_mk_C_C": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/AllFields/WeierstrassPlaceTranslation.lean",
+   "kind": "theorem",
+   "line": 45,
+   "type": "\u2200 {F : Type u} [inst : Field F] {E : WeierstrassCurve F} (a : F),\n  (WeierstrassCurve.Affine.CoordinateRing.mk E.toAffine) (Polynomial.C (Polynomial.C a)) =\n    (algebraMap F E.toAffine.CoordinateRing) a"
   },
   "Singularity.coprime_of_dvd_pow_sub_one": {
    "axioms": [
@@ -301842,6 +301849,17 @@
    "line": 612,
    "type": "\u2200 {k : Type u_1} {R : Type u_2} [inst : CommRing k] [inst_1 : CommRing R] [inst_2 : Algebra k R] {p : \u2115}\n  [inst_3 : Fact (Nat.Prime p)] [CharP R p] (\u03b4 : Derivation k R R) {c : ZMod p \u2192 R},\n  (\u2200 (i : ZMod p), c i \u2208 Singularity.weightSpace \u03b4 i) \u2192 \u2211 i, c i = 0 \u2192 \u2200 (i : ZMod p), c i = 0"
   },
+  "Singularity.equation_coordinateRing_mk": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/AllFields/WeierstrassPlaceTranslation.lean",
+   "kind": "theorem",
+   "line": 50,
+   "type": "\u2200 {F : Type u} [inst : Field F] (E : WeierstrassCurve F),\n  (WeierstrassCurve.Affine.CoordinateRing.mk E.toAffine) Polynomial.X ^ 2 +\n        (algebraMap F E.toAffine.CoordinateRing) E.a\u2081 *\n            (WeierstrassCurve.Affine.CoordinateRing.mk E.toAffine) (Polynomial.C Polynomial.X) *\n          (WeierstrassCurve.Affine.CoordinateRing.mk E.toAffine) Polynomial.X +\n      (algebraMap F E.toAffine.CoordinateRing) E.a\u2083 *\n        (WeierstrassCurve.Affine.CoordinateRing.mk E.toAffine) Polynomial.X =\n    (WeierstrassCurve.Affine.CoordinateRing.mk E.toAffine) (Polynomial.C Polynomial.X) ^ 3 +\n          (algebraMap F E.toAffine.CoordinateRing) E.a\u2082 *\n            (WeierstrassCurve.Affine.CoordinateRing.mk E.toAffine) (Polynomial.C Polynomial.X) ^ 2 +\n        (algebraMap F E.toAffine.CoordinateRing) E.a\u2084 *\n          (WeierstrassCurve.Affine.CoordinateRing.mk E.toAffine) (Polynomial.C Polynomial.X) +\n      (algebraMap F E.toAffine.CoordinateRing) E.a\u2086"
+  },
   "Singularity.equation_functionFieldXY": {
    "axioms": [
     "Classical.choice",
@@ -302105,6 +302123,17 @@
    "kind": "def",
    "line": 170,
    "type": "{F : Type u} \u2192\n  [inst : Field F] \u2192\n    {E : WeierstrassCurve F} \u2192 {x\u2080 y\u2080 : F} \u2192 E.toAffine.Nonsingular x\u2080 y\u2080 \u2192 E.toAffine.CoordinateRing \u2192+* F"
+  },
+  "Singularity.evalAt.congr_simp": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/AllFields/WeierstrassPlaceTranslation.lean",
+   "kind": "theorem",
+   "line": 0,
+   "type": "\u2200 {F : Type u} [inst : Field F] {E : WeierstrassCurve F} {x\u2080 x\u2080_1 : F} (e_x\u2080 : x\u2080 = x\u2080_1) {y\u2080 y\u2080_1 : F}\n  (e_y\u2080 : y\u2080 = y\u2080_1) (h : E.toAffine.Nonsingular x\u2080 y\u2080), Singularity.evalAt h = Singularity.evalAt \u22ef"
   },
   "Singularity.evalAt_algebraMap": {
    "axioms": [
@@ -303747,6 +303776,17 @@
    "kind": "theorem",
    "line": 255,
    "type": "\u2200 {F : Type u} [inst : Field F] {E E' : WeierstrassCurve F} [IsAlgClosed F] [E.IsElliptic] [E'.IsElliptic]\n  (\u03c6 : E.toAffine.FunctionField \u2243\u2090[F] E'.toAffine.FunctionField),\n  (\u2200 (f : E.toAffine.FunctionField), \u03c6 f \u2208 Singularity.placeAtInfinity E' \u2194 f \u2208 Singularity.placeAtInfinity E) \u2192\n    \u2203 b a c e d,\n      b \u2260 0 \u2227\n        \u03c6\n              ((algebraMap E.toAffine.CoordinateRing E.toAffine.FunctionField)\n                ((WeierstrassCurve.Affine.CoordinateRing.mk E.toAffine) (Polynomial.C Polynomial.X))) =\n            (algebraMap E'.toAffine.CoordinateRing E'.toAffine.FunctionField)\n              ((WeierstrassCurve.Affine.CoordinateRing.mk E'.toAffine)\n                (Polynomial.C (Polynomial.C b * Polynomial.X + Polynomial.C a))) \u2227\n          \u03c6\n              ((algebraMap E.toAffine.CoordinateRing E.toAffine.FunctionField)\n                ((WeierstrassCurve.Affine.CoordinateRing.mk E.toAffine) Polynomial.X)) =\n            (algebraMap E'.toAffine.CoordinateRing E'.toAffine.FunctionField)\n              ((WeierstrassCurve.Affine.CoordinateRing.mk E'.toAffine)\n                (Polynomial.C (Polynomial.C c) * Polynomial.X +\n                  Polynomial.C (Polynomial.C e * Polynomial.X + Polynomial.C d)))"
+  },
+  "Singularity.exists_algEquiv_placeAt": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/AllFields/WeierstrassPlaceTranslation.lean",
+   "kind": "theorem",
+   "line": 205,
+   "type": "\u2200 {F : Type u} [inst : Field F] {E : WeierstrassCurve F} {x\u2080 y\u2080 : F} [IsAlgClosed F] [E.IsElliptic]\n  (h : E.toAffine.Nonsingular x\u2080 y\u2080),\n  \u2203 \u03c4, \u2200 (f : E.toAffine.FunctionField), \u03c4 f \u2208 Singularity.placeAtInfinity E \u2194 f \u2208 Singularity.placeAt h"
   },
   "Singularity.exists_algHom_forall_eq_zero_iff": {
    "axioms": [
@@ -305623,7 +305663,7 @@
    ],
    "file": "Singularity/Scheme/NormalizedBlowupCompositeNormal.lean",
    "kind": "theorem",
-   "line": 69,
+   "line": 68,
    "type": "\u2200 {X : AlgebraicGeometry.Scheme} [AlgebraicGeometry.IsNoetherian X],\n  (\u2200 (x : \u21a5X), IsDomain \u2191(X.presheaf.stalk x)) \u2192\n    \u2203 V t, (\u2200 (x : \u21a5X), AlgebraicGeometry.IsIntegral \u2191(V x)) \u2227 \u2a06 x, V \u2191x = \u22a4"
   },
   "Singularity.exists_finset_isPushout_modelSubring": {
@@ -306193,7 +306233,7 @@
    ],
    "file": "Singularity/Scheme/NormalizedBlowupIntegralClosureNormal.lean",
    "kind": "theorem",
-   "line": 106,
+   "line": 105,
    "type": "\u2200 {X : AlgebraicGeometry.Scheme} [AlgebraicGeometry.IsNoetherian X],\n  Singularity.LocallyUniversallyFiniteNormalization X \u2192\n    (\u2200 (x : \u21a5X), IsDomain \u2191(X.presheaf.stalk x)) \u2192\n      (\u2200 (x : \u21a5X), IsIntegrallyClosed \u2191(X.presheaf.stalk x)) \u2192\n        \u2200 {J : X.IdealSheafData},\n          IsNowhereDense \u2191J.support \u2192\n            \u2203 e \u2265 1,\n              \u2200 (x : \u21a5X),\n                \u2203 U,\n                  x \u2208 \u2191U \u2227\n                    \u2200 n \u2265 e,\n                      Singularity.Algebra.integralClosurePow (J.ideal U) (n + 1) =\n                        J.ideal U * Singularity.Algebra.integralClosurePow (J.ideal U) n"
   },
   "Singularity.exists_integralClosurePow_succ_eq_of_isNowhereDense": {
@@ -312504,6 +312544,17 @@
    "line": 372,
    "type": "\u2200 {K : Type u_1} [inst : Field K] {p : \u2115} (f : Polynomial K),\n  \u2200 k \u2208 Finset.Icc 1 f.natDegree, k.factorization p \u2264 f.natDegree"
   },
+  "Singularity.false_of_mul_eq_negY": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/AllFields/WeierstrassPlaceTranslation.lean",
+   "kind": "theorem",
+   "line": 61,
+   "type": "\u2200 {F : Type u} [inst : Field F] {E : WeierstrassCurve F} {x\u2080 y\u2080 : F} (h : E.toAffine.Nonsingular x\u2080 y\u2080)\n  {a b : E.toAffine.CoordinateRing},\n  b \u2209 Singularity.affinePointIdeal h \u2192\n    ((WeierstrassCurve.Affine.CoordinateRing.mk E.toAffine) Polynomial.X -\n            (algebraMap F E.toAffine.CoordinateRing) (E.toAffine.negY x\u2080 y\u2080)) *\n          b =\n        ((WeierstrassCurve.Affine.CoordinateRing.mk E.toAffine) (Polynomial.C Polynomial.X) -\n            (algebraMap F E.toAffine.CoordinateRing) x\u2080) *\n          a \u2192\n      False"
+  },
   "Singularity.false_of_strictAnti": {
    "axioms": [
     "Classical.choice",
@@ -313828,6 +313879,15 @@
    "kind": "theorem",
    "line": 207,
    "type": "\u2200 {X : AlgebraicGeometry.Scheme} [AlgebraicGeometry.IsNoetherian X],\n  topologicalKrullDim \u21a5X \u2264 2 \u2192\n    (\u2200 (x : \u21a5X), IsDomain \u2191(X.presheaf.stalk x)) \u2192\n      (\u2200 (x : \u21a5X), IsIntegrallyClosed \u2191(X.presheaf.stalk x)) \u2192\n        IsOpen (Singularity.regularLocus X) \u2192\n          (Singularity.regularLocus X)\u1d9c.Finite \u2227\n            (\u2200 x \u2208 (Singularity.regularLocus X)\u1d9c, IsClosed {x}) \u2227\n              \u2200 x \u2208 (Singularity.regularLocus X)\u1d9c, ringKrullDim \u2191(X.presheaf.stalk x) = 2"
+  },
+  "Singularity.finite_isClosed_compl_regularLocus_of_isExcellentScheme": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "kind": "theorem",
+   "source": "formalization.yaml"
   },
   "Singularity.finite_isClosed_of_ringKrullDim_stalk_eq_two": {
    "axioms": [
@@ -315545,6 +315605,17 @@
    "line": 58,
    "type": "{X : AlgebraicGeometry.Scheme} \u2192\n  [inst : AlgebraicGeometry.IsIntegral X] \u2192\n    (U : X.Opens) \u2192\n      [inst_1 : Nonempty \u21a5\u2191U] \u2192\n        \u2191X.functionField \u2243\u2090[\u2191(X.presheaf.obj (Opposite.op U))]\n          \u2191((AlgebraicGeometry.Spec X.functionField).presheaf.obj\n              (Opposite.op ((TopologicalSpace.Opens.map (X.fromSpecStalk (genericPoint \u21a5X)).base).obj U)))"
   },
+  "Singularity.functionFieldAlgEquivOfIso": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/AllFields/WeierstrassProjFunctionField.lean",
+   "kind": "def",
+   "line": 214,
+   "type": "{F : Type u} \u2192\n  [inst : Field F] \u2192\n    {E E' : WeierstrassCurve F} \u2192\n      (e : Singularity.weierstrassProj E \u2245 Singularity.weierstrassProj E') \u2192\n        CategoryTheory.CategoryStruct.comp e.hom (Singularity.weierstrassToSpec E') = Singularity.weierstrassToSpec E \u2192\n          E.toAffine.FunctionField \u2243\u2090[F] E'.toAffine.FunctionField"
+  },
   "Singularity.functionFieldAlgebra": {
    "axioms": [
     "Classical.choice",
@@ -315555,6 +315626,39 @@
    "kind": "def",
    "line": 110,
    "type": "{k : Type u} \u2192\n  [inst : Field k] \u2192\n    {X : AlgebraicGeometry.Scheme} \u2192\n      [inst_1 : AlgebraicGeometry.IsIntegral X] \u2192 (X \u27f6 AlgebraicGeometry.Spec \u21a7k) \u2192 Algebra k \u2191X.functionField"
+  },
+  "Singularity.functionFieldEquivOfIsOpenImmersion": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/AllFields/WeierstrassProjFunctionField.lean",
+   "kind": "def",
+   "line": 42,
+   "type": "{X Y : AlgebraicGeometry.Scheme} \u2192\n  (f : X \u27f6 Y) \u2192\n    [AlgebraicGeometry.IsOpenImmersion f] \u2192\n      [inst : IrreducibleSpace \u21a5X] \u2192 [inst_1 : IrreducibleSpace \u21a5Y] \u2192 \u2191Y.functionField \u2243+* \u2191X.functionField"
+  },
+  "Singularity.functionFieldEquivOfIsOpenImmersion_appTop": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/AllFields/WeierstrassProjFunctionField.lean",
+   "kind": "theorem",
+   "line": 61,
+   "type": "\u2200 {X Y : AlgebraicGeometry.Scheme} (f : X \u27f6 Y) [inst : AlgebraicGeometry.IsOpenImmersion f]\n  [inst_1 : IrreducibleSpace \u21a5X] [inst_2 : IrreducibleSpace \u21a5Y] {S : AlgebraicGeometry.Scheme} (\u03c0X : X \u27f6 S)\n  (\u03c0Y : Y \u27f6 S),\n  CategoryTheory.CategoryStruct.comp f \u03c0Y = \u03c0X \u2192\n    \u2200 (c : \u2191(S.presheaf.obj (Opposite.op \u22a4))),\n      (Singularity.functionFieldEquivOfIsOpenImmersion f)\n          ((CategoryTheory.ConcreteCategory.hom (Y.presheaf.germ \u22a4 (genericPoint \u21a5Y) trivial))\n            ((CategoryTheory.ConcreteCategory.hom (AlgebraicGeometry.Scheme.Hom.appTop \u03c0Y)) c)) =\n        (CategoryTheory.ConcreteCategory.hom (X.presheaf.germ \u22a4 (genericPoint \u21a5X) trivial))\n          ((CategoryTheory.ConcreteCategory.hom (AlgebraicGeometry.Scheme.Hom.appTop \u03c0X)) c)"
+  },
+  "Singularity.functionFieldEquivOfIsOpenImmersion_germ": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/AllFields/WeierstrassProjFunctionField.lean",
+   "kind": "theorem",
+   "line": 47,
+   "type": "\u2200 {X Y : AlgebraicGeometry.Scheme} (f : X \u27f6 Y) [inst : AlgebraicGeometry.IsOpenImmersion f]\n  [inst_1 : IrreducibleSpace \u21a5X] [inst_2 : IrreducibleSpace \u21a5Y] (U : Y.Opens) (hU : genericPoint \u21a5Y \u2208 U)\n  (s : \u2191(Y.presheaf.obj (Opposite.op U))),\n  (Singularity.functionFieldEquivOfIsOpenImmersion f)\n      ((CategoryTheory.ConcreteCategory.hom (Y.presheaf.germ U (genericPoint \u21a5Y) hU)) s) =\n    (CategoryTheory.ConcreteCategory.hom\n        (X.presheaf.germ ((TopologicalSpace.Opens.map f.base).obj U) (genericPoint \u21a5X) \u22ef))\n      ((CategoryTheory.ConcreteCategory.hom (AlgebraicGeometry.Scheme.Hom.app f U)) s)"
   },
   "Singularity.functionFieldX": {
    "axioms": [
@@ -321158,6 +321262,17 @@
    "line": 97,
    "type": "\u2200 {R A : Type u} [inst : CommRing R] [inst_1 : CommRing A] [inst_2 : Algebra R A] (\ud835\udc9c : \u2115 \u2192 Submodule R A)\n  [inst_3 : GradedAlgebra \ud835\udc9c] (I : Ideal A) (d : \u2115), SetLike.GradedMonoid (Singularity.diagReesGrading \ud835\udc9c I d)"
   },
+  "Singularity.instIsDomainCarrierWeierstrassChartRing": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/AllFields/WeierstrassProjFunctionField.lean",
+   "kind": "theorem",
+   "line": 171,
+   "type": "\u2200 {F : Type u} [inst : Field F] (E : WeierstrassCurve F), IsDomain \u2191(Singularity.weierstrassChartRing E)"
+  },
   "Singularity.instIsDomainQuotientMvPolynomialFinOfNatNatIdealToIdealSubmoduleWeierstrassIdeal": {
    "axioms": [
     "Classical.choice",
@@ -321267,6 +321382,17 @@
    "kind": "theorem",
    "line": 166,
    "type": "\u2200 {O : Type u_1} {K : Type u_2} [inst : CommRing O] [inst_1 : Field K] [inst_2 : Algebra O K] {q : \u2115} {g : O}\n  {f : Fin q \u2192 O} {v : Valuation K NNReal} {hO : \u2200 (a : O), v ((algebraMap O K) a) \u2264 1}\n  {hf : \u2200 (l : Fin q), v ((algebraMap O K) (f l) / (algebraMap O K) g) \u2264 1} [inst_3 : IsFractionRing O K]\n  [IsNoetherianRing O], IsNoetherianRing \u21a5(Singularity.chartRing v hO hf)"
+  },
+  "Singularity.instIsOpenImmersionWeierstrassChart": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/AllFields/WeierstrassProjFunctionField.lean",
+   "kind": "theorem",
+   "line": 178,
+   "type": "\u2200 {F : Type u} [inst : Field F] (E : WeierstrassCurve F),\n  AlgebraicGeometry.IsOpenImmersion (Singularity.weierstrassChart E)"
   },
   "Singularity.instIsPrimeMvPolynomialSuppWithTopMonomialAddValuation": {
    "axioms": [
@@ -321397,7 +321523,7 @@
    ],
    "file": "Singularity/Scheme/NormalizedBlowupIntegralClosureNormal.lean",
    "kind": "theorem",
-   "line": 184,
+   "line": 171,
    "type": "\u2200 {X : AlgebraicGeometry.Scheme} {J : X.IdealSheafData} {U : \u2191X.affineOpens},\n  (\u2200 (n : \u2115), Singularity.Algebra.integralClosurePow (J.ideal U) n \u2264 J.ideal U ^ n) \u2192\n    \u2200 (f : \u2191(X.presheaf.obj (Opposite.op \u2191U))) (n : \u2115),\n      Singularity.Algebra.integralClosurePow (J.ideal (X.affineBasicOpen f)) n \u2264 J.ideal (X.affineBasicOpen f) ^ n"
   },
   "Singularity.integralClosurePow_le_pow_comap_\u03b9": {
@@ -321408,7 +321534,7 @@
    ],
    "file": "Singularity/Scheme/NormalizedBlowupIntegralClosureNormal.lean",
    "kind": "theorem",
-   "line": 197,
+   "line": 184,
    "type": "\u2200 {X : AlgebraicGeometry.Scheme} {J : X.IdealSheafData} {V : X.Opens} {W : \u2191X.affineOpens},\n  (\u2200 (n : \u2115), Singularity.Algebra.integralClosurePow (J.ideal W) n \u2264 J.ideal W ^ n) \u2192\n    \u2200 (W' : \u2191(\u2191V).affineOpens),\n      (AlgebraicGeometry.Scheme.Hom.opensFunctor V.\u03b9).obj \u2191W' = \u2191W \u2192\n        \u2200 (n : \u2115), Singularity.Algebra.integralClosurePow ((J.comap V.\u03b9).ideal W') n \u2264 (J.comap V.\u03b9).ideal W' ^ n"
   },
   "Singularity.integralResolutionInDim_of_resolutionInDim": {
@@ -322232,7 +322358,7 @@
    ],
    "file": "Singularity/Scheme/NormalizedBlowupIntegralClosureNormal.lean",
    "kind": "theorem",
-   "line": 49,
+   "line": 48,
    "type": "\u2200 {X : AlgebraicGeometry.Scheme} [AlgebraicGeometry.IsLocallyNoetherian X] {W : AlgebraicGeometry.Scheme} {\u03c1 : W \u27f6 X}\n  {D : X.IdealSheafData} {\u03b9 : Type u_1} (U : \u03b9 \u2192 X.Opens),\n  iSup U = \u22a4 \u2192 (\u2200 (i : \u03b9), Singularity.IsBlowup (\u03c1 \u2223_ U i) (D.comap (U i).\u03b9)) \u2192 Singularity.IsBlowup \u03c1 D"
   },
   "Singularity.isBlowup_schemeBlowupTo": {
@@ -324612,7 +324738,7 @@
    ],
    "file": "Singularity/Scheme/NormalizedBlowupCompositeNormal.lean",
    "kind": "theorem",
-   "line": 40,
+   "line": 39,
    "type": "\u2200 {X Y : AlgebraicGeometry.Scheme} (f : Y \u27f6 X) {\u03b9 : Type u_1} (U : \u03b9 \u2192 X.Opens),\n  iSup U = \u22a4 \u2192 (\u2200 (i : \u03b9), CategoryTheory.IsIso (f \u2223_ U i).c) \u2192 CategoryTheory.IsIso f.c"
   },
   "Singularity.isIso_morphismRestrict_of_comp_eq_\u03b9": {
@@ -325680,7 +325806,7 @@
    ],
    "file": "Singularity/Scheme/NormalizedBlowupCompositeNormal.lean",
    "kind": "theorem",
-   "line": 80,
+   "line": 79,
    "type": "\u2200 {X : AlgebraicGeometry.Scheme} {J : X.IdealSheafData},\n  IsNowhereDense \u2191J.support \u2192 \u2200 (V : X.Opens), IsNowhereDense \u2191(J.comap V.\u03b9).support"
   },
   "Singularity.isNowhereDense_support_mul": {
@@ -340215,6 +340341,17 @@
    "line": 106,
    "type": "\u2200 {F : Type u} [inst : Field F] {E : WeierstrassCurve F},\n  (WeierstrassCurve.Affine.CoordinateRing.mk E.toAffine) (Polynomial.C Polynomial.X) \u2260 0"
   },
+  "Singularity.mk_X_two_mem": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/AllFields/WeierstrassProjFunctionField.lean",
+   "kind": "theorem",
+   "line": 132,
+   "type": "\u2200 {F : Type u} [inst : Field F] (E : WeierstrassCurve F),\n  (Ideal.Quotient.mk (Singularity.weierstrassIdeal E).toIdeal) (MvPolynomial.X 2) \u2208\n    Singularity.quotientGrading (MvPolynomial.homogeneousSubmodule (Fin 3) F) (Singularity.weierstrassIdeal E) 1"
+  },
   "Singularity.mk_Y_ne_zero": {
    "axioms": [
     "Classical.choice",
@@ -343533,6 +343670,17 @@
    "line": 38,
    "type": "\u2200 {r : \u2115} {s : Set (Fin r \u2192 \u2124)} {m : Fin r \u2192 \u2124},\n  (\u2200 g \u2208 s, 0 \u2264 m \u2b1d\u1d65 g) \u2192 \u2200 {a : Fin r \u2192 \u2124}, a \u2208 AddSubmonoid.closure s \u2192 0 \u2264 m \u2b1d\u1d65 a"
   },
+  "Singularity.nonsingular_baseChange_negY": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/AllFields/WeierstrassPlaceTranslation.lean",
+   "kind": "theorem",
+   "line": 115,
+   "type": "\u2200 {F : Type u} [inst : Field F] {E : WeierstrassCurve F} {x\u2080 y\u2080 : F},\n  E.toAffine.Nonsingular x\u2080 y\u2080 \u2192 (E.toAffine.baseChange F).Nonsingular x\u2080 (E.toAffine.negY x\u2080 y\u2080)"
+  },
   "Singularity.nonsingular_pointX": {
    "axioms": [
     "Classical.choice",
@@ -343750,7 +343898,7 @@
    ],
    "file": "Singularity/Scheme/NormalizedBlowupCompositeNormal.lean",
    "kind": "theorem",
-   "line": 88,
+   "line": 87,
    "type": "\u2200 {X : AlgebraicGeometry.Scheme} [AlgebraicGeometry.IsNoetherian X],\n  Singularity.LocallyUniversallyFiniteNormalization X \u2192\n    (\u2200 (x : \u21a5X), IsIntegrallyClosed \u2191(X.presheaf.stalk x)) \u2192\n      \u2200 {J : X.IdealSheafData},\n        IsNowhereDense \u2191J.support \u2192\n          \u2200 (V : X.Opens),\n            AlgebraicGeometry.IsNoetherian \u2191V \u2227\n              Singularity.LocallyUniversallyFiniteNormalization \u2191V \u2227\n                (\u2200 (v : \u21a5\u2191V), IsIntegrallyClosed \u2191((\u2191V).presheaf.stalk v)) \u2227 IsNowhereDense \u2191(J.comap V.\u03b9).support"
   },
   "Singularity.notMem_charPolyhedron_of_isSolvable": {
@@ -353761,6 +353909,15 @@
    "line": 57,
    "type": "\u2200 {k : Type u} [inst : Field k] (X : AlgebraicGeometry.Scheme) (f : X \u27f6 AlgebraicGeometry.Spec \u21a7k)\n  [AlgebraicGeometry.LocallyOfFiniteType f], IsOpen (Singularity.regularLocus X)"
   },
+  "Singularity.regularLocus_isOpen_of_isExcellentScheme": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "kind": "theorem",
+   "source": "formalization.yaml"
+  },
   "Singularity.regularLocus_isOpen_of_isJ1_cover": {
    "axioms": [
     "Classical.choice",
@@ -359222,6 +359379,17 @@
    "line": 82,
    "type": "\u2200 {B : Type u_1} [inst : CommRing B] {U T c d e : B} (z : B),\n  d * e = 1 \u2192 Ideal.span {U, c + d * T + U * z} = Ideal.span {U, T + e * c}"
   },
+  "Singularity.span_polynomial_eq_map_weierstrassIdeal": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/AllFields/WeierstrassProjFunctionField.lean",
+   "kind": "theorem",
+   "line": 142,
+   "type": "\u2200 {F : Type u} [inst : Field F] (E : WeierstrassCurve F),\n  Ideal.span {E.toAffine.polynomial} =\n    Ideal.map (\u2191Singularity.weierstrassChartPolyEquiv)\n      (Ideal.map (Singularity.projDehomogenize 2) (Singularity.weierstrassIdeal E).toIdeal)"
+  },
   "Singularity.span_pow_le_span_pow": {
    "axioms": [
     "Quot.sound",
@@ -361893,6 +362061,17 @@
    "line": 37,
    "type": "\u2200 {K : Type u_1} {L : Type u_2} [inst : Field K] [inst_1 : Field L] {p : \u2115} [inst_2 : ExpChar K p]\n  [inst_3 : ExpChar L p] (\u03c3 : K \u2243+* L) {x : L}, x \u2208 (frobenius L p).fieldRange \u2192 \u03c3.symm x \u2208 (frobenius K p).fieldRange"
   },
+  "Singularity.symm_mem_iff_of_comap_eq": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/AllFields/WeierstrassPlaceTranslation.lean",
+   "kind": "theorem",
+   "line": 121,
+   "type": "\u2200 {F : Type u} [inst : Field F] {K : Type u_1} [inst_1 : Field K] [inst_2 : Algebra F K] (T : Gal(K/F))\n  {A B : ValuationSubring K}, A.comap \u2191T = B \u2192 \u2200 (f : K), T.symm f \u2208 B \u2194 f \u2208 A"
+  },
   "Singularity.t1Algebra": {
    "axioms": [
     "Classical.choice",
@@ -363551,6 +363730,16 @@
    "line": 472,
    "type": "\u2200 {K : Type u_1} {L : Type u_2} [inst : Field K] [inst_1 : Field L] [inst_2 : Algebra K L] {W : ValuationSubring L}\n  [MulArchimedean W.ValueGroup] {k : Type u_3} [inst_4 : Field k] [IsAlgClosed k] {p : \u2115} [Fact (Nat.Prime p)]\n  [CharP K p] [CharP k p] [HenselianLocalRing \u21a5W] {F : IntermediateField K L},\n  Singularity.ImmediateOver (Valuation.comap (algebraMap K L) W.valuation)\n      (Valuation.comap (algebraMap (\u21a5F) L) W.valuation) \u2192\n    \u2200 {t : L},\n      t \u2208 F \u2192\n        t \u2209 Set.range \u21d1(algebraMap K L) \u2192\n          \u2200 {\u03c6 : W.ValueGroup \u2192*\u2080 NNReal},\n            StrictMono \u21d1\u03c6 \u2192\n              \u2200 {E : NNReal},\n                Singularity.realEndpoint \u03c6 (Set.range fun a => W.valuation (t - (algebraMap K L) a)) = E \u2192\n                  E \u2260 0 \u2192\n                    \u2200 {y : L} {d : \u2115},\n                      0 < d \u2192\n                        \u2200 {c\u2080 : K},\n                          y ^ d = (algebraMap K L) c\u2080 \u2192\n                            \u03c6 (W.valuation ((algebraMap K L) c\u2080)) = E ^ d \u2192\n                              (\u2200 (i : \u2115), 0 < i \u2192 i < d \u2192 \u2200 (b : K), \u03c6 (W.valuation ((algebraMap K L) b)) \u2260 E ^ i) \u2192\n                                (\u21a5F)\u27eey\u27ef = \u22a4 \u2192\n                                  Singularity.PseudoCauchyTranscendental\n                                      (Valuation.comap (algebraMap (\u21a5K\u27eey\u27ef) L) W.valuation) \u2192\n                                    \u2200 (f : Polynomial K),\n                                      (\u2200 j \u2208 Finset.Icc 1 f.natDegree,\n                                          \u03c6 (W.valuation ((Polynomial.aeval t) ((Polynomial.hasseDeriv j) f))) * E ^ j \u2264\n                                            \u03c6 (W.valuation ((Polynomial.aeval t) ((Polynomial.hasseDeriv 1) f))) * E) \u2192\n                                        \u2200 {J : \u2115},\n                                          1 < J \u2192\n                                            J \u2264 f.natDegree \u2192\n                                              \u03c6 (W.valuation ((Polynomial.aeval t) ((Polynomial.hasseDeriv J) f))) *\n                                                    E ^ J =\n                                                  \u03c6 (W.valuation ((Polynomial.aeval t) ((Polynomial.hasseDeriv 1) f))) *\n                                                    E \u2192\n                                                \u2200 (\u03b9 : k \u2192+* L),\n                                                  (\u2200 (e : k), e \u2260 0 \u2192 W.valuation (\u03b9 e) = 1) \u2192\n                                                    (\u2200 (x : L), W.valuation x \u2264 1 \u2192 \u2203 e, W.valuation (x - \u03b9 e) < 1) \u2192\n                                                      Singularity.TieObstruction W.valuation \u03b9 p\n                                                          (Polynomial.map (algebraMap K L) f) t\n                                                          ((Polynomial.aeval t) ((Polynomial.hasseDeriv 1) f) * y)\n                                                          \u2191K\u27eey\u27ef \u2192\n                                                        \u2203 b,\n                                                          W.valuation\n                                                              ((Polynomial.aeval t) ((Polynomial.hasseDeriv J) f)) =\n                                                            W.valuation ((algebraMap K L) b) ^ p"
   },
+  "Singularity.toAffine_baseChange_self": {
+   "axioms": [
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/AllFields/WeierstrassPlaceTranslation.lean",
+   "kind": "theorem",
+   "line": 105,
+   "type": "\u2200 {F : Type u} [inst : Field F] (E : WeierstrassCurve F), E.toAffine.baseChange F = E.toAffine"
+  },
   "Singularity.toChartRing": {
    "axioms": [
     "Classical.choice",
@@ -364795,6 +364984,17 @@
    "line": 256,
    "type": "\u2200 {F : Type u_1} [inst : Field F] (W : WeierstrassCurve.Affine F) [inst_1 : WeierstrassCurve.IsElliptic W]\n  [inst_2 : IsAlgClosed F] (P : (W.baseChange F).Point),\n  (Singularity.translateFunctionField W P) (Singularity.functionFieldX W) =\n    Singularity.pointX (Singularity.translatePoint W P)"
   },
+  "Singularity.translateFunctionField_functionFieldX_notMem_placeAt": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/AllFields/WeierstrassPlaceTranslation.lean",
+   "kind": "theorem",
+   "line": 152,
+   "type": "\u2200 {F : Type u} [inst : Field F] {E : WeierstrassCurve F} {x\u2080 y\u2080 : F} [inst_1 : IsAlgClosed F] [inst_2 : E.IsElliptic]\n  (h : E.toAffine.Nonsingular x\u2080 y\u2080) (hQ : (E.toAffine.baseChange F).Nonsingular x\u2080 (E.toAffine.negY x\u2080 y\u2080)),\n  (Singularity.translateFunctionField E.toAffine (WeierstrassCurve.Affine.Point.some x\u2080 (E.toAffine.negY x\u2080 y\u2080) hQ))\n      (Singularity.functionFieldX E.toAffine) \u2209\n    Singularity.placeAt h"
+  },
   "Singularity.translateFunctionField_functionFieldY": {
    "axioms": [
     "Classical.choice",
@@ -364805,6 +365005,17 @@
    "kind": "theorem",
    "line": 260,
    "type": "\u2200 {F : Type u_1} [inst : Field F] (W : WeierstrassCurve.Affine F) [inst_1 : WeierstrassCurve.IsElliptic W]\n  [inst_2 : IsAlgClosed F] (P : (W.baseChange F).Point),\n  (Singularity.translateFunctionField W P) (Singularity.functionFieldY W) =\n    Singularity.pointY (Singularity.translatePoint W P)"
+  },
+  "Singularity.translateFunctionField_some_functionFieldX": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/AllFields/WeierstrassPlaceTranslation.lean",
+   "kind": "theorem",
+   "line": 131,
+   "type": "\u2200 {F : Type u} [inst : Field F] {E : WeierstrassCurve F} [inst_1 : IsAlgClosed F] [inst_2 : E.IsElliptic] {x\u2081 y\u2081 : F}\n  (h\u2081 : (E.toAffine.baseChange F).Nonsingular x\u2081 y\u2081),\n  (Singularity.translateFunctionField E.toAffine (WeierstrassCurve.Affine.Point.some x\u2081 y\u2081 h\u2081))\n      (Singularity.functionFieldX E.toAffine) =\n    ((Singularity.functionFieldY E.toAffine - (algebraMap F E.toAffine.FunctionField) y\u2081) /\n                (Singularity.functionFieldX E.toAffine - (algebraMap F E.toAffine.FunctionField) x\u2081)) ^\n              2 +\n            (algebraMap F E.toAffine.FunctionField) E.a\u2081 *\n              ((Singularity.functionFieldY E.toAffine - (algebraMap F E.toAffine.FunctionField) y\u2081) /\n                (Singularity.functionFieldX E.toAffine - (algebraMap F E.toAffine.FunctionField) x\u2081)) -\n          (algebraMap F E.toAffine.FunctionField) E.a\u2082 -\n        Singularity.functionFieldX E.toAffine -\n      (algebraMap F E.toAffine.FunctionField) x\u2081"
   },
   "Singularity.translatePoint": {
    "axioms": [
@@ -368651,6 +368862,105 @@
    "line": 223,
    "type": "{F : Type u} \u2192\n  [inst : Field F] \u2192\n    (E : WeierstrassCurve F) \u2192\n      (S : Type u) \u2192\n        [inst_1 : Field S] \u2192\n          [inst_2 : Algebra F S] \u2192 Singularity.weierstrassProj (E.map (algebraMap F S)) \u27f6 Singularity.weierstrassProj E"
   },
+  "Singularity.weierstrassChart": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/AllFields/WeierstrassProjFunctionField.lean",
+   "kind": "def",
+   "line": 174,
+   "type": "{F : Type u} \u2192\n  [inst : Field F] \u2192\n    (E : WeierstrassCurve F) \u2192\n      AlgebraicGeometry.Spec (Singularity.weierstrassChartRing E) \u27f6 Singularity.weierstrassProj E"
+  },
+  "Singularity.weierstrassChartAeval": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/AllFields/WeierstrassProjFunctionField.lean",
+   "kind": "def",
+   "line": 76,
+   "type": "{F : Type u} \u2192 [inst : Field F] \u2192 MvPolynomial { j // j \u2260 2 } F \u2192\u2090[F] Polynomial (Polynomial F)"
+  },
+  "Singularity.weierstrassChartAeval_projDehomogenize": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/AllFields/WeierstrassProjFunctionField.lean",
+   "kind": "theorem",
+   "line": 82,
+   "type": "\u2200 {F : Type u} [inst : Field F] (p : MvPolynomial (Fin 3) F),\n  Singularity.weierstrassChartAeval ((Singularity.projDehomogenize 2) p) = Singularity.weierstrassDehomogenize p"
+  },
+  "Singularity.weierstrassChartEquiv": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/AllFields/WeierstrassProjFunctionField.lean",
+   "kind": "def",
+   "line": 152,
+   "type": "{F : Type u} \u2192\n  [inst : Field F] \u2192\n    (E : WeierstrassCurve F) \u2192\n      HomogeneousLocalization.Away\n          (Singularity.quotientGrading (MvPolynomial.homogeneousSubmodule (Fin 3) F) (Singularity.weierstrassIdeal E))\n          ((Ideal.Quotient.mk (Singularity.weierstrassIdeal E).toIdeal) (MvPolynomial.X 2)) \u2243+*\n        E.toAffine.CoordinateRing"
+  },
+  "Singularity.weierstrassChartEquiv_algebraMap": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/AllFields/WeierstrassProjFunctionField.lean",
+   "kind": "theorem",
+   "line": 160,
+   "type": "\u2200 {F : Type u} [inst : Field F] (E : WeierstrassCurve F) (c : F),\n  (Singularity.weierstrassChartEquiv E)\n      ((HomogeneousLocalization.fromZeroRingHom\n          (Singularity.quotientGrading (MvPolynomial.homogeneousSubmodule (Fin 3) F) (Singularity.weierstrassIdeal E))\n          (Submonoid.powers ((Ideal.Quotient.mk (Singularity.weierstrassIdeal E).toIdeal) (MvPolynomial.X 2))))\n        ((algebraMap F\n            \u21a5(Singularity.quotientGrading (MvPolynomial.homogeneousSubmodule (Fin 3) F) (Singularity.weierstrassIdeal E)\n                0))\n          c)) =\n    (algebraMap F E.toAffine.CoordinateRing) c"
+  },
+  "Singularity.weierstrassChartPolyEquiv": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/AllFields/WeierstrassProjFunctionField.lean",
+   "kind": "def",
+   "line": 105,
+   "type": "{F : Type u} \u2192 [inst : Field F] \u2192 MvPolynomial { j // j \u2260 2 } F \u2243+* Polynomial (Polynomial F)"
+  },
+  "Singularity.weierstrassChartPolyEquiv_C": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/AllFields/WeierstrassProjFunctionField.lean",
+   "kind": "theorem",
+   "line": 121,
+   "type": "\u2200 {F : Type u} [inst : Field F] (c : F),\n  Singularity.weierstrassChartPolyEquiv (MvPolynomial.C c) = Polynomial.C (Polynomial.C c)"
+  },
+  "Singularity.weierstrassChartPolyEquiv_projDehomogenize": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/AllFields/WeierstrassProjFunctionField.lean",
+   "kind": "theorem",
+   "line": 126,
+   "type": "\u2200 {F : Type u} [inst : Field F] (p : MvPolynomial (Fin 3) F),\n  Singularity.weierstrassChartPolyEquiv ((Singularity.projDehomogenize 2) p) = Singularity.weierstrassDehomogenize p"
+  },
+  "Singularity.weierstrassChartRing": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/AllFields/WeierstrassProjFunctionField.lean",
+   "kind": "def",
+   "line": 137,
+   "type": "{F : Type u} \u2192 [Field F] \u2192 WeierstrassCurve F \u2192 CommRingCat"
+  },
   "Singularity.weierstrassDehomogenize": {
    "axioms": [
     "Classical.choice",
@@ -368716,6 +369026,28 @@
    "kind": "theorem",
    "line": 75,
    "type": "\u2200 {F : Type u} [inst : Field F] (E : WeierstrassCurve F),\n  Singularity.weierstrassDehomogenize E.toProjective.polynomial = E.toAffine.polynomial"
+  },
+  "Singularity.weierstrassFunctionFieldEquiv": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/AllFields/WeierstrassProjFunctionField.lean",
+   "kind": "def",
+   "line": 181,
+   "type": "{F : Type u} \u2192\n  [inst : Field F] \u2192\n    (E : WeierstrassCurve F) \u2192 \u2191(Singularity.weierstrassProj E).functionField \u2243+* E.toAffine.FunctionField"
+  },
+  "Singularity.weierstrassFunctionFieldEquiv_appTop": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/AllFields/WeierstrassProjFunctionField.lean",
+   "kind": "theorem",
+   "line": 187,
+   "type": "\u2200 {F : Type u} [inst : Field F] (E : WeierstrassCurve F) (c : F),\n  (Singularity.weierstrassFunctionFieldEquiv E)\n      ((CategoryTheory.ConcreteCategory.hom\n          ((Singularity.weierstrassProj E).presheaf.germ \u22a4 (genericPoint \u21a5(Singularity.weierstrassProj E)) trivial))\n        ((CategoryTheory.ConcreteCategory.hom (AlgebraicGeometry.Scheme.Hom.appTop (Singularity.weierstrassToSpec E)))\n          ((CategoryTheory.ConcreteCategory.hom (AlgebraicGeometry.Scheme.\u0393SpecIso \u21a7F).inv) c))) =\n    (algebraMap F E.toAffine.FunctionField) c"
   },
   "Singularity.weierstrassIdeal": {
    "axioms": [
