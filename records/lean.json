@@ -4,7 +4,7 @@
   "record": "records/base-charzero.json"
  },
  "built": "2026-12-10",
- "commit": "ab793b2f6b6fde1e682ac12456bc015a1103f48d",
+ "commit": "5a27b7000db43673304b014b66e428e0fb67ee9a",
  "decls": {
   "AlgebraicGeometry.Scheme.IdealSheafData.ofIdealTop_mono": {
    "axioms": [
@@ -93597,6 +93597,15 @@
    "line": 64,
    "type": "\u2200 {X : AlgebraicGeometry.Scheme} [AlgebraicGeometry.IsNoetherian X] {Y : AlgebraicGeometry.Scheme} {f : Y \u27f6 X}\n  {I : X.IdealSheafData}, Singularity.IsNormalizedBlowup f I \u2192 AlgebraicGeometry.IsNoetherian Y"
   },
+  "Singularity.IsNormalizedBlowup.isNoetherian_and_isProper": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "kind": "theorem",
+   "source": "formalization.yaml"
+  },
   "Singularity.IsNormalizedBlowup.isNormal": {
    "axioms": [
     "Classical.choice",
@@ -93682,7 +93691,7 @@
    ],
    "file": "Singularity/Control/LogFanResolution.lean",
    "kind": "theorem",
-   "line": 154,
+   "line": 158,
    "type": "\u2200 {W : AlgebraicGeometry.Scheme} {\u03c0 \ud835\udd1e : W.IdealSheafData} [AlgebraicGeometry.IsIntegral W]\n  [AlgebraicGeometry.IsNoetherian W],\n  Singularity.LocallyUniversallyFiniteNormalization W \u2192\n    \u2200 (p : \u2115) [Fact (Nat.Prime p)],\n      (\u2200 (x : \u21a5W), CharP (\u2191(W.presheaf.stalk x)) p) \u2192\n        (\u2200 (x : \u21a5W), Singularity.IsRegularMonomialIdealAt \u03c0 \ud835\udd1e x) \u2192\n          \u2200 {W' : AlgebraicGeometry.Scheme} {\u03c1 : W' \u27f6 W},\n            Singularity.IsNormalizedBlowup \u03c1 \ud835\udd1e \u2192\n              Singularity.IsRegularScheme W' \u2227 Singularity.IsSncDivisor (\u03c0.comap \u03c1).radical"
   },
   "Singularity.IsNormalizedBlowup.iso_hom_comp": {
@@ -95614,7 +95623,7 @@
    ],
    "file": "Singularity/Control/LogFanResolution.lean",
    "kind": "def",
-   "line": 89,
+   "line": 93,
    "type": "{W : AlgebraicGeometry.Scheme} \u2192 W.IdealSheafData \u2192 W.IdealSheafData \u2192 \u21a5W \u2192 Prop"
   },
   "Singularity.IsRegularScheme": {
@@ -113924,6 +113933,15 @@
    "line": 187,
    "type": "\u2200 {X : AlgebraicGeometry.Scheme} [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsNoetherian X],\n  Singularity.LocallyUniversallyFiniteNormalization X \u2192\n    \u2200 (J : X.IdealSheafData), IsNowhereDense \u2191J.support \u2192 \u2203 Y f, Singularity.IsNormalizedBlowup f J"
   },
+  "Singularity.LocallyUniversallyFiniteNormalization.exists_isNormalizedBlowup_of_isReduced": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "kind": "theorem",
+   "source": "formalization.yaml"
+  },
   "Singularity.LocallyUniversallyFiniteNormalization.of_field": {
    "axioms": [
     "Classical.choice",
@@ -118920,8 +118938,19 @@
    ],
    "file": "Singularity/Control/LogFanResolution.lean",
    "kind": "theorem",
-   "line": 238,
+   "line": 242,
    "type": "\u2200 {W : AlgebraicGeometry.Scheme} {\u03c0 : W.IdealSheafData} [AlgebraicGeometry.IsNoetherian W]\n  (D : Singularity.LogFanData W \u03c0),\n  D.K.HasRegularExponents \u2192 \u2203 \ud835\udd1e, \u2200 (x : \u21a5W), Singularity.IsRegularMonomialIdealAt \u03c0 \ud835\udd1e x"
+  },
+  "Singularity.LogFanData.exists_isRegularMonomialIdealAt_holds": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Control/LogFanResolution.lean",
+   "kind": "theorem",
+   "line": 313,
+   "type": "\u2200 {W : AlgebraicGeometry.Scheme} {\u03c0 : W.IdealSheafData} [AlgebraicGeometry.IsNoetherian W]\n  (D : Singularity.LogFanData W \u03c0), \u2203 \ud835\udd1e, \u2200 (x : \u21a5W), Singularity.IsRegularMonomialIdealAt \u03c0 \ud835\udd1e x"
   },
   "Singularity.LogFanData.germ_chart": {
    "axioms": [
@@ -118986,8 +119015,19 @@
    ],
    "file": "Singularity/Control/LogFanResolution.lean",
    "kind": "theorem",
-   "line": 292,
+   "line": 296,
    "type": "\u2200 {W : AlgebraicGeometry.Scheme} {\u03c0 : W.IdealSheafData} [AlgebraicGeometry.IsIntegral W]\n  [AlgebraicGeometry.IsNoetherian W],\n  Singularity.LocallyUniversallyFiniteNormalization W \u2192\n    \u2200 (p : \u2115) [Fact (Nat.Prime p)],\n      (\u2200 (x : \u21a5W), CharP (\u2191(W.presheaf.stalk x)) p) \u2192\n        \u2200 (D : Singularity.LogFanData W \u03c0),\n          D.K.HasRegularExponents \u2192\n            \u2203 J,\n              (\u2200 (w : \u21a5W), \u2203 C S, (\u2200 g \u2208 S, \u2203 v a, g = \u2191v * C.mono a) \u2227 Singularity.stalkIdeal J w = Ideal.span S) \u2227\n                \u2203 W' f,\n                  Singularity.IsNormalizedBlowup f J \u2227\n                    Singularity.IsRegularScheme W' \u2227 \u2203 E, \u2191E.support = \u21d1f \u207b\u00b9' \u2191\u03c0.support \u2227 Singularity.IsSncDivisor E"
+  },
+  "Singularity.LogFanData.logRegularResolution_holds": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Control/LogFanResolution.lean",
+   "kind": "theorem",
+   "line": 334,
+   "type": "\u2200 {W : AlgebraicGeometry.Scheme} {\u03c0 : W.IdealSheafData} [AlgebraicGeometry.IsIntegral W]\n  [AlgebraicGeometry.IsNoetherian W],\n  Singularity.LocallyUniversallyFiniteNormalization W \u2192\n    \u2200 (p : \u2115) [Fact (Nat.Prime p)],\n      (\u2200 (x : \u21a5W), CharP (\u2191(W.presheaf.stalk x)) p) \u2192\n        \u2200 (D : Singularity.LogFanData W \u03c0),\n          \u2203 J,\n            (\u2200 (w : \u21a5W), \u2203 C S, (\u2200 g \u2208 S, \u2203 v a, g = \u2191v * C.mono a) \u2227 Singularity.stalkIdeal J w = Ideal.span S) \u2227\n              \u2203 W' f,\n                Singularity.IsNormalizedBlowup f J \u2227\n                  Singularity.IsRegularScheme W' \u2227 \u2203 E, \u2191E.support = \u21d1f \u207b\u00b9' \u2191\u03c0.support \u2227 Singularity.IsSncDivisor E"
   },
   "Singularity.LogFanData.mem_nbhd": {
    "axioms": [
@@ -119129,8 +119169,19 @@
    ],
    "file": "Singularity/Control/LogFanResolution.lean",
    "kind": "theorem",
-   "line": 274,
+   "line": 278,
    "type": "\u2200 {W : AlgebraicGeometry.Scheme} {\u03c0 : W.IdealSheafData} [AlgebraicGeometry.IsIntegral W]\n  [AlgebraicGeometry.IsNoetherian W],\n  Singularity.LocallyUniversallyFiniteNormalization W \u2192\n    \u2200 (p : \u2115) [Fact (Nat.Prime p)],\n      (\u2200 (x : \u21a5W), CharP (\u2191(W.presheaf.stalk x)) p) \u2192\n        \u2200 (D : Singularity.LogFanData W \u03c0),\n          D.K.HasRegularExponents \u2192\n            \u2203 I',\n              (\u2200 (y : \u21a5W),\n                  \u2203 S,\n                    (\u2200 g \u2208 S, Singularity.stalkIdeal \u03c0 y \u2264 (Ideal.span {g}).radical) \u2227\n                      Singularity.stalkIdeal I' y = Ideal.span S) \u2227\n                \u2191I'.support \u2286 \u2191\u03c0.support \u2227\n                  \u2203 W' f,\n                    Singularity.IsNormalizedBlowup f I' \u2227\n                      Singularity.IsRegularScheme W' \u2227 \u2203 E, \u2191E.support = \u21d1f \u207b\u00b9' \u2191\u03c0.support \u2227 Singularity.IsSncDivisor E"
+  },
+  "Singularity.LogFanData.toricResolution_holds": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Control/LogFanResolution.lean",
+   "kind": "theorem",
+   "line": 320,
+   "type": "\u2200 {W : AlgebraicGeometry.Scheme} {\u03c0 : W.IdealSheafData} [AlgebraicGeometry.IsIntegral W]\n  [AlgebraicGeometry.IsNoetherian W],\n  Singularity.LocallyUniversallyFiniteNormalization W \u2192\n    \u2200 (p : \u2115) [Fact (Nat.Prime p)],\n      (\u2200 (x : \u21a5W), CharP (\u2191(W.presheaf.stalk x)) p) \u2192\n        \u2200 (D : Singularity.LogFanData W \u03c0),\n          \u2203 I',\n            (\u2200 (y : \u21a5W),\n                \u2203 S,\n                  (\u2200 g \u2208 S, Singularity.stalkIdeal \u03c0 y \u2264 (Ideal.span {g}).radical) \u2227\n                    Singularity.stalkIdeal I' y = Ideal.span S) \u2227\n              \u2191I'.support \u2286 \u2191\u03c0.support \u2227\n                \u2203 W' f,\n                  Singularity.IsNormalizedBlowup f I' \u2227\n                    Singularity.IsRegularScheme W' \u2227 \u2203 E, \u2191E.support = \u21d1f \u207b\u00b9' \u2191\u03c0.support \u2227 Singularity.IsSncDivisor E"
   },
   "Singularity.LogRegularResolution": {
    "axioms": [
@@ -183942,6 +183993,33 @@
    "line": 157,
    "type": "\u2200 {p r : \u2115}, Singularity.T1Assembly.T1Remaining p r \u2192 Singularity.T1TameComponent.SwapCoordinate p r"
   },
+  "Singularity.T1Assembly.chainExists_holds_of_prime": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "kind": "theorem",
+   "source": "formalization.yaml"
+  },
+  "Singularity.T1Assembly.chainTower_holds_of_prime": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "kind": "theorem",
+   "source": "formalization.yaml"
+  },
+  "Singularity.T1Assembly.completeCase_holds_of_prime": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "kind": "theorem",
+   "source": "formalization.yaml"
+  },
   "Singularity.T1Assembly.descentHypotheses_of_open": {
    "axioms": [
     "Classical.choice",
@@ -183963,6 +184041,33 @@
    "kind": "theorem",
    "line": 116,
    "type": "\u2200 {p r : \u2115} [Fact (Nat.Prime p)],\n  Singularity.T1DefectStep.DominanceAtValue p r \u2192\n    Singularity.T1DefectStep.DominanceOffValue p r \u2192\n      Singularity.T1TameComponent.ConjugateApproximation p r \u2192\n        Singularity.T1TameComponent.SwapCoordinate p r \u2192 Singularity.T1DescentAssembly.DescentHypotheses p r"
+  },
+  "Singularity.T1Assembly.exists_valuation_eq_of_mem_sup_holds": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "kind": "theorem",
+   "source": "formalization.yaml"
+  },
+  "Singularity.T1Assembly.isCoordinate_initial_holds": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "kind": "theorem",
+   "source": "formalization.yaml"
+  },
+  "Singularity.T1Assembly.isCoordinate_of_component_holds": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "kind": "theorem",
+   "source": "formalization.yaml"
   },
   "Singularity.T1Assembly.localUniformizationDefectOneFinitelyGenerated_of_open": {
    "axioms": [
@@ -183996,6 +184101,15 @@
    "kind": "theorem",
    "line": 92,
    "type": "\u2200 (p r : \u2115) [Fact (Nat.Prime p)], Singularity.T1Perturbation.MonomialBaseMaximal p r"
+  },
+  "Singularity.T1Assembly.perturbationSeparable_holds_of_prime": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "kind": "theorem",
+   "source": "formalization.yaml"
   },
   "Singularity.T1Assembly.perturbation_holds_of_prime": {
    "axioms": [
@@ -201195,7 +201309,52 @@
    "kind": "theorem",
    "source": "formalization.yaml"
   },
+  "Singularity.T3Main.exists_free_basis_henselization_holds": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "kind": "theorem",
+   "source": "formalization.yaml"
+  },
+  "Singularity.T3Main.exists_isDenseCoordinates_closure_holds": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "kind": "theorem",
+   "source": "formalization.yaml"
+  },
+  "Singularity.T3Main.exists_isDenseCoordinates_descent_holds": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "kind": "theorem",
+   "source": "formalization.yaml"
+  },
   "Singularity.T3Main.exists_isDenseCoordinates_holds": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "kind": "theorem",
+   "source": "formalization.yaml"
+  },
+  "Singularity.T3Main.exists_isDenseCoordinates_of_isClosed_holds": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "kind": "theorem",
+   "source": "formalization.yaml"
+  },
+  "Singularity.T3Main.exists_splitDisc_over_holds": {
    "axioms": [
     "Classical.choice",
     "Quot.sound",
@@ -201231,7 +201390,52 @@
    "kind": "theorem",
    "source": "formalization.yaml"
   },
+  "Singularity.T3Main.hasRationalHenselianSubfield_of_not_isAnalyticCompletion_holds": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "kind": "theorem",
+   "source": "formalization.yaml"
+  },
+  "Singularity.T3Main.hasRationalHenselianSubfield_stepFieldOver_holds": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "kind": "theorem",
+   "source": "formalization.yaml"
+  },
   "Singularity.T3Main.hrWith_fieldFn_holds": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "kind": "theorem",
+   "source": "formalization.yaml"
+  },
+  "Singularity.T3Main.hrWith_fieldFn_of_coordinate_holds": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "kind": "theorem",
+   "source": "formalization.yaml"
+  },
+  "Singularity.T3Main.hrWith_of_condG_holds": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "kind": "theorem",
+   "source": "formalization.yaml"
+  },
+  "Singularity.T3Main.hrWith_of_le_henselization_holds": {
    "axioms": [
     "Classical.choice",
     "Quot.sound",
@@ -201250,6 +201454,24 @@
    "source": "formalization.yaml"
   },
   "Singularity.T3Main.localUniformization_rankOne_holds": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "kind": "theorem",
+   "source": "formalization.yaml"
+  },
+  "Singularity.T3Main.nonFGStepDownAbsProblem_holds": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "kind": "theorem",
+   "source": "formalization.yaml"
+  },
+  "Singularity.T3Main.nonFGStepDownAbsStatement_holds": {
    "axioms": [
     "Classical.choice",
     "Quot.sound",
@@ -230460,6 +230682,24 @@
    "kind": "theorem",
    "source": "formalization.yaml"
   },
+  "Singularity.T5PerfectDensity.exists_isHenselizationIn_of_isAlgebraic_holds": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "kind": "theorem",
+   "source": "formalization.yaml"
+  },
+  "Singularity.T5PerfectDensity.exists_isHenselizationIn_of_isInClosure_holds": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "kind": "theorem",
+   "source": "formalization.yaml"
+  },
   "Singularity.T5PerfectDensity.exists_valuation_sub_le_mul_of_le_pow": {
    "axioms": [
     "Classical.choice",
@@ -238556,6 +238796,24 @@
    "kind": "theorem",
    "source": "formalization.yaml"
   },
+  "Singularity.T5Unconditional.ExchangeFailure.criterion_first": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "kind": "theorem",
+   "source": "formalization.yaml"
+  },
+  "Singularity.T5Unconditional.ExchangeFailure.hasPropertyM_baseField": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "kind": "theorem",
+   "source": "formalization.yaml"
+  },
   "Singularity.T5Unconditional.ExchangeFailure.hasPropertyM_of_classONOne": {
    "axioms": [
     "Classical.choice",
@@ -238611,6 +238869,15 @@
    "source": "formalization.yaml"
   },
   "Singularity.T5Unconditional.ExchangeFailure.isClassO_iff_not_isDescentDatum": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "kind": "theorem",
+   "source": "formalization.yaml"
+  },
+  "Singularity.T5Unconditional.ExchangeFailure.isExchangeFailureField": {
    "axioms": [
     "Classical.choice",
     "Quot.sound",
@@ -247648,6 +247915,15 @@
    "kind": "theorem",
    "source": "formalization.yaml"
   },
+  "Singularity.T7OpenProblems.exists_goodRing_iff_hasPropertyM_holds": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "kind": "theorem",
+   "source": "formalization.yaml"
+  },
   "Singularity.T7OpenProblems.exists_goodRing_of_hasPropertyM": {
    "axioms": [
     "Classical.choice",
@@ -247667,6 +247943,15 @@
    "source": "formalization.yaml"
   },
   "Singularity.T7OpenProblems.goodRingPthRootStepDefect_iff": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "kind": "theorem",
+   "source": "formalization.yaml"
+  },
+  "Singularity.T7OpenProblems.goodRingPthRootStepDefect_iff_holds": {
    "axioms": [
     "Classical.choice",
     "Quot.sound",
@@ -247738,6 +248023,15 @@
    "kind": "theorem",
    "source": "formalization.yaml"
   },
+  "Singularity.T7OpenProblems.hasPropertyM_of_propertyMPthRootStep_holds": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "kind": "theorem",
+   "source": "formalization.yaml"
+  },
   "Singularity.T7OpenProblems.hasPropertyM_of_propertyMWildCorankOne": {
    "axioms": [
     "Classical.choice",
@@ -247792,6 +248086,15 @@
    "kind": "theorem",
    "source": "formalization.yaml"
   },
+  "Singularity.T7OpenProblems.propertyMPthRootStepRamified_holds": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "kind": "theorem",
+   "source": "formalization.yaml"
+  },
   "Singularity.T7OpenProblems.propertyMPthRootStepWild_holds": {
    "axioms": [
     "Classical.choice",
@@ -247820,6 +248123,24 @@
    "source": "formalization.yaml"
   },
   "Singularity.T7OpenProblems.propertyMPthRootStep_holds": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "kind": "theorem",
+   "source": "formalization.yaml"
+  },
+  "Singularity.T7OpenProblems.propertyMPthRootStep_iff_defect_holds": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "kind": "theorem",
+   "source": "formalization.yaml"
+  },
+  "Singularity.T7OpenProblems.propertyMRamifiedRadicalStep_holds": {
    "axioms": [
     "Classical.choice",
     "Quot.sound",
@@ -306372,8 +306693,17 @@
    ],
    "file": "Singularity/Control/LogFanResolution.lean",
    "kind": "theorem",
-   "line": 179,
+   "line": 183,
    "type": "\u2200 {W : AlgebraicGeometry.Scheme} {\u03c0 \ud835\udd1e : W.IdealSheafData} [AlgebraicGeometry.IsIntegral W]\n  [AlgebraicGeometry.IsNoetherian W],\n  Singularity.LocallyUniversallyFiniteNormalization W \u2192\n    \u2200 (p : \u2115) [Fact (Nat.Prime p)],\n      (\u2200 (x : \u21a5W), CharP (\u2191(W.presheaf.stalk x)) p) \u2192\n        (\u2200 (x : \u21a5W), Singularity.IsRegularMonomialIdealAt \u03c0 \ud835\udd1e x) \u2192\n          \u2203 W' f,\n            Singularity.IsNormalizedBlowup f \ud835\udd1e \u2227\n              Singularity.IsRegularScheme W' \u2227 \u2203 E, \u2191E.support = \u21d1f \u207b\u00b9' \u2191\u03c0.support \u2227 Singularity.IsSncDivisor E"
+  },
+  "Singularity.exists_isNormalizedBlowup_of_isQuasiExcellent": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "kind": "theorem",
+   "source": "formalization.yaml"
   },
   "Singularity.exists_isOpen_fibreBranch": {
    "axioms": [
@@ -315693,7 +316023,7 @@
    ],
    "file": "Singularity/Control/LogFanResolution.lean",
    "kind": "theorem",
-   "line": 125,
+   "line": 129,
    "type": "\u2200 {W : AlgebraicGeometry.Scheme} {\u03c0 : W.IdealSheafData} [inst : AlgebraicGeometry.IsIntegral W]\n  (C : Singularity.LogChart (\u2191(W.presheaf.stalk (genericPoint \u21a5W))) (Singularity.stalkIdeal \u03c0 (genericPoint \u21a5W))),\n  genericPoint \u21a5W \u2209 \u2191\u03c0.support"
   },
   "Singularity.generizationEquiv": {
@@ -324727,7 +325057,7 @@
    ],
    "file": "Singularity/Control/LogFanResolution.lean",
    "kind": "theorem",
-   "line": 311,
+   "line": 351,
    "type": "\u2200 {W : AlgebraicGeometry.Scheme} {\u03c0 : W.IdealSheafData} {x : \u21a5W},\n  x \u2209 \u2191\u03c0.support \u2192 IsRegularLocalRing \u2191(W.presheaf.stalk x) \u2192 Singularity.IsLogRegularAt \u03c0 x"
   },
   "Singularity.isLogRegular_atPrime_crossing": {
@@ -325394,7 +325724,7 @@
    ],
    "file": "Singularity/Control/LogFanResolution.lean",
    "kind": "theorem",
-   "line": 137,
+   "line": 141,
    "type": "\u2200 {W : AlgebraicGeometry.Scheme} {\u03c0 \ud835\udd1e : W.IdealSheafData} [AlgebraicGeometry.IsIntegral W],\n  (\u2200 (x : \u21a5W), Singularity.IsRegularMonomialIdealAt \u03c0 \ud835\udd1e x) \u2192 IsNowhereDense \u2191\u03c0.support"
   },
   "Singularity.isNowhereDense_support_of_ne_bot": {
@@ -328326,7 +328656,7 @@
    ],
    "file": "Singularity/Control/LogFanResolution.lean",
    "kind": "theorem",
-   "line": 107,
+   "line": 111,
    "type": "\u2200 {W : AlgebraicGeometry.Scheme} {\u03c0 : W.IdealSheafData} {x : \u21a5W},\n  x \u2209 \u2191\u03c0.support \u2192\n    \u2200 (C : Singularity.LogChart (\u2191(W.presheaf.stalk x)) (Singularity.stalkIdeal \u03c0 x)) (a : \u21a5C.monoid), IsUnit (C.mono a)"
   },
   "Singularity.isUnit_natCast_iff_not_dvd": {
@@ -334550,7 +334880,7 @@
    ],
    "file": "Singularity/Control/LogFanResolution.lean",
    "kind": "theorem",
-   "line": 215,
+   "line": 219,
    "type": "\u2200 {W : AlgebraicGeometry.Scheme} {\u03c0 \ud835\udd1e : W.IdealSheafData} [AlgebraicGeometry.IsIntegral W]\n  [AlgebraicGeometry.IsNoetherian W],\n  Singularity.LocallyUniversallyFiniteNormalization W \u2192\n    \u2200 (p : \u2115) [Fact (Nat.Prime p)],\n      (\u2200 (x : \u21a5W), CharP (\u2191(W.presheaf.stalk x)) p) \u2192\n        (\u2200 (x : \u21a5W), Singularity.IsRegularMonomialIdealAt \u03c0 \ud835\udd1e x) \u2192\n          (\u2200 (w : \u21a5W), \u2203 C S, (\u2200 g \u2208 S, \u2203 v a, g = \u2191v * C.mono a) \u2227 Singularity.stalkIdeal \ud835\udd1e w = Ideal.span S) \u2227\n            \u2203 W' f,\n              Singularity.IsNormalizedBlowup f \ud835\udd1e \u2227\n                Singularity.IsRegularScheme W' \u2227 \u2203 E, \u2191E.support = \u21d1f \u207b\u00b9' \u2191\u03c0.support \u2227 Singularity.IsSncDivisor E"
   },
   "Singularity.logResolution_of_statements": {
@@ -343546,7 +343876,7 @@
    ],
    "file": "Singularity/Control/LogFanResolution.lean",
    "kind": "theorem",
-   "line": 102,
+   "line": 106,
    "type": "\u2200 {W : AlgebraicGeometry.Scheme} {\u03c0 : W.IdealSheafData} {x : \u21a5W}, Singularity.stalkIdeal \u03c0 x = \u22a4 \u2192 x \u2209 \u2191\u03c0.support"
   },
   "Singularity.notMem_support_vanishingIdeal_singleton_iff": {
@@ -361428,7 +361758,7 @@
    ],
    "file": "Singularity/Control/LogFanResolution.lean",
    "kind": "theorem",
-   "line": 147,
+   "line": 151,
    "type": "\u2200 {W W' : AlgebraicGeometry.Scheme} (\u03c0 : W.IdealSheafData) (\u03c1 : W' \u27f6 W),\n  \u2191(\u03c0.comap \u03c1).radical.support = \u21d1\u03c1 \u207b\u00b9' \u2191\u03c0.support"
   },
   "Singularity.support_subset_of_isRegularMonomialIdealAt": {
@@ -361439,7 +361769,7 @@
    ],
    "file": "Singularity/Control/LogFanResolution.lean",
    "kind": "theorem",
-   "line": 113,
+   "line": 117,
    "type": "\u2200 {W : AlgebraicGeometry.Scheme} {\u03c0 \ud835\udd1e : W.IdealSheafData},\n  (\u2200 (x : \u21a5W), Singularity.IsRegularMonomialIdealAt \u03c0 \ud835\udd1e x) \u2192 \u2191\ud835\udd1e.support \u2286 \u2191\u03c0.support"
   },
   "Singularity.support_subset_preimage_of_pullbackIdealAt_le": {
@@ -363904,7 +364234,7 @@
    ],
    "file": "Singularity/Control/LogFanResolution.lean",
    "kind": "theorem",
-   "line": 359,
+   "line": 399,
    "type": "\u2200 (p : \u2115) [inst : Fact (Nat.Prime p)], Singularity.ToricResolutionOfLogRegularCharP p"
   },
   "Singularity.toricResolutionOfLogRegularCharP_of_logFanData": {
@@ -363915,7 +364245,7 @@
    ],
    "file": "Singularity/Control/LogFanResolution.lean",
    "kind": "theorem",
-   "line": 319,
+   "line": 359,
    "type": "\u2200 {p : \u2115} [inst : Fact (Nat.Prime p)],\n  (\u2200 (k : Type u) [inst_1 : Field k] [inst_2 : CharP k p],\n      Singularity.IsFFiniteField k p \u2192\n        \u2200 {W : AlgebraicGeometry.Scheme} (f : W \u27f6 AlgebraicGeometry.Spec \u21a7k) [AlgebraicGeometry.LocallyOfFiniteType f]\n          [AlgebraicGeometry.QuasiCompact f],\n          (\u2200 (x : \u21a5W), IsDomain \u2191(W.presheaf.stalk x)) \u2192\n            (\u2200 (x : \u21a5W), IsIntegrallyClosed \u2191(W.presheaf.stalk x)) \u2192\n              \u2200 {\u03c0 : W.IdealSheafData},\n                \u03c0 \u2260 \u22a5 \u2192 (\u2200 (x : \u21a5W), Singularity.IsLogRegularAt \u03c0 x) \u2192 Nonempty (Singularity.LogFanData W \u03c0)) \u2192\n    Singularity.ToricResolutionOfLogRegularCharP p"
   },
   "Singularity.toricResolution_of_isRegularMonomialIdealAt": {
@@ -363926,7 +364256,7 @@
    ],
    "file": "Singularity/Control/LogFanResolution.lean",
    "kind": "theorem",
-   "line": 194,
+   "line": 198,
    "type": "\u2200 {W : AlgebraicGeometry.Scheme} {\u03c0 \ud835\udd1e : W.IdealSheafData} [AlgebraicGeometry.IsIntegral W]\n  [AlgebraicGeometry.IsNoetherian W],\n  Singularity.LocallyUniversallyFiniteNormalization W \u2192\n    \u2200 (p : \u2115) [Fact (Nat.Prime p)],\n      (\u2200 (x : \u21a5W), CharP (\u2191(W.presheaf.stalk x)) p) \u2192\n        (\u2200 (x : \u21a5W), Singularity.IsRegularMonomialIdealAt \u03c0 \ud835\udd1e x) \u2192\n          (\u2200 (y : \u21a5W),\n              \u2203 S,\n                (\u2200 g \u2208 S, Singularity.stalkIdeal \u03c0 y \u2264 (Ideal.span {g}).radical) \u2227\n                  Singularity.stalkIdeal \ud835\udd1e y = Ideal.span S) \u2227\n            \u2191\ud835\udd1e.support \u2286 \u2191\u03c0.support \u2227\n              \u2203 W' f,\n                Singularity.IsNormalizedBlowup f \ud835\udd1e \u2227\n                  Singularity.IsRegularScheme W' \u2227 \u2203 E, \u2191E.support = \u21d1f \u207b\u00b9' \u2191\u03c0.support \u2227 Singularity.IsSncDivisor E"
   },
   "Singularity.toricValuationHom": {
