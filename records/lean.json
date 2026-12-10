@@ -4,7 +4,7 @@
   "record": "records/base-charzero.json"
  },
  "built": "2026-12-10",
- "commit": "1748496cfa422e6b22febc30b6de927f57aead40",
+ "commit": "77df404db6a2536eb75351f7791e3267d2ba889c",
  "decls": {
   "AlgebraicGeometry.Scheme.IdealSheafData.ofIdealTop_mono": {
    "axioms": [
@@ -68871,8 +68871,19 @@
    ],
    "file": "Singularity/Control/LogChartNear.lean",
    "kind": "theorem",
-   "line": 276,
+   "line": 286,
    "type": "\u2200 {r : \u2115} {A : Type u} [inst : CommRing A] {Q : AddSubmonoid (Fin r \u2192 \u2124)} {e : \u21a5Q \u2192 A},\n  e 0 = 1 \u2192\n    (\u2200 (a b : \u21a5Q), e (a + b) = e a * e b) \u2192\n      \u2200 (k : Type u) [inst_1 : Field k] [inst_2 : Algebra k A] [Algebra.FiniteType k A] [IsDomain A],\n        Q.FG \u2192\n          \u2200 (x : PrimeSpectrum A),\n            (\u2200 (y : PrimeSpectrum A), y.asIdeal \u2264 x.asIdeal \u2192 y \u2208 Singularity.Face.goodSet e) \u2192\n              Singularity.Face.goodSet e \u2208 nhds x"
+  },
+  "Singularity.Face.goodSet_mem_nhds_of_isExcellent": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Control/LogChartOpenCatenary.lean",
+   "kind": "theorem",
+   "line": 265,
+   "type": "\u2200 {r : \u2115} {A : Type u} [inst : CommRing A] [IsDomain A] {Q : AddSubmonoid (Fin r \u2192 \u2124)} {e : \u21a5Q \u2192 A},\n  e 0 = 1 \u2192\n    (\u2200 (a b : \u21a5Q), e (a + b) = e a * e b) \u2192\n      Singularity.Algebra.IsExcellent A \u2192\n        Q.FG \u2192\n          \u2200 (x : PrimeSpectrum A),\n            (\u2200 (y : PrimeSpectrum A), y.asIdeal \u2264 x.asIdeal \u2192 y \u2208 Singularity.Face.goodSet e) \u2192\n              Singularity.Face.goodSet e \u2208 nhds x"
   },
   "Singularity.Face.inclHom": {
    "axioms": [
@@ -68915,8 +68926,30 @@
    ],
    "file": "Singularity/Control/LogChartNear.lean",
    "kind": "theorem",
-   "line": 243,
+   "line": 279,
    "type": "\u2200 {r : \u2115} {A : Type u} [inst : CommRing A] {Q : AddSubmonoid (Fin r \u2192 \u2124)} {e : \u21a5Q \u2192 A},\n  e 0 = 1 \u2192\n    (\u2200 (a b : \u21a5Q), e (a + b) = e a * e b) \u2192\n      \u2200 (k : Type u) [inst_1 : Field k] [inst_2 : Algebra k A] [Algebra.FiniteType k A] [IsDomain A],\n        Q.FG \u2192 Topology.IsConstructible (Singularity.Face.goodSet e)"
+  },
+  "Singularity.Face.isConstructible_goodSet_of_isConstructible": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Control/LogChartNear.lean",
+   "kind": "theorem",
+   "line": 240,
+   "type": "\u2200 {r : \u2115} {A : Type u} [inst : CommRing A] {Q : AddSubmonoid (Fin r \u2192 \u2124)} {e : \u21a5Q \u2192 A},\n  e 0 = 1 \u2192\n    (\u2200 (a b : \u21a5Q), e (a + b) = e a * e b) \u2192\n      Q.FG \u2192\n        (\u2200 (I : Ideal A) (f : A),\n            Topology.IsConstructible\n              (PrimeSpectrum.comap (Ideal.Quotient.mk I) '' Singularity.Algebra.regularLocus (A \u29f8 I) \u2229\n                \u2191(PrimeSpectrum.basicOpen f))) \u2192\n          (\u2200 (I : Ideal A) (r : \u2115),\n              Topology.IsConstructible\n                {\ud835\udd2e | I \u2264 \ud835\udd2e.asIdeal \u2227 \ud835\udd2e.asIdeal.height = (Ideal.map (Ideal.Quotient.mk I) \ud835\udd2e.asIdeal).height + \u2191r}) \u2192\n            Topology.IsConstructible (Singularity.Face.goodSet e)"
+  },
+  "Singularity.Face.isConstructible_goodSet_of_isQuasiExcellent": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Control/LogChartOpenCatenary.lean",
+   "kind": "theorem",
+   "line": 255,
+   "type": "\u2200 {r : \u2115} {A : Type u} [inst : CommRing A] [IsDomain A] {Q : AddSubmonoid (Fin r \u2192 \u2124)} {e : \u21a5Q \u2192 A},\n  e 0 = 1 \u2192\n    (\u2200 (a b : \u21a5Q), e (a + b) = e a * e b) \u2192\n      Singularity.Algebra.IsQuasiExcellent A \u2192\n        Singularity.Algebra.IsCatenary A \u2192 Q.FG \u2192 Topology.IsConstructible (Singularity.Face.goodSet e)"
   },
   "Singularity.Face.isFaceChart_of_mem_goodSet": {
    "axioms": [
@@ -93621,8 +93654,8 @@
    ],
    "file": "Singularity/Control/LogBlowupChartSnc.lean",
    "kind": "theorem",
-   "line": 175,
-   "type": "\u2200 {W W' : AlgebraicGeometry.Scheme} [AlgebraicGeometry.IsIntegral W] [AlgebraicGeometry.IsNoetherian W],\n  Singularity.LocallyUniversallyFiniteNormalization W \u2192\n    (\u2200 (x : \u21a5W), IsIntegrallyClosed \u2191(W.presheaf.stalk x)) \u2192\n      \u2200 {\ud835\udd1e : W.IdealSheafData},\n        IsNowhereDense \u2191\ud835\udd1e.support \u2192\n          \u2200 {\u03c1 : W' \u27f6 W},\n            Singularity.IsNormalizedBlowup \u03c1 \ud835\udd1e \u2192\n              \u2200 (x' : \u21a5W') {P : Ideal \u2191(W.presheaf.stalk (\u03c1 x'))}\n                (C : Singularity.LogChart (\u2191(W.presheaf.stalk (\u03c1 x'))) P) (p : \u2115) [Fact (Nat.Prime p)]\n                [CharP (\u2191(W.presheaf.stalk (\u03c1 x'))) p] {n : \u2115} (q : Fin n \u2192 \u21a5C.monoid),\n                Singularity.stalkIdeal \ud835\udd1e (\u03c1 x') = Ideal.span (Set.range fun i => C.mono (q i)) \u2192\n                  (\u2200 (j : Fin n) (\ud835\udd2e : Ideal \u21a5(Singularity.LogBlowup.chartAlg C q j)) [inst : \ud835\udd2e.IsPrime],\n                      Ideal.comap (algebraMap \u2191(W.presheaf.stalk (\u03c1 x')) \u21a5(Singularity.LogBlowup.chartAlg C q j)) \ud835\udd2e =\n                          IsLocalRing.maximalIdeal \u2191(W.presheaf.stalk (\u03c1 x')) \u2192\n                        Nonempty\n                          (\u21a5(Singularity.LogBlowup.chartAtMonoid C q j \ud835\udd2e) \u2243+\n                            (Fin (Singularity.LogBlowup.chartAtRank C q j \ud835\udd2e) \u2192 \u2115))) \u2192\n                    IsRegularLocalRing \u2191(W'.presheaf.stalk x') \u2227\n                      Singularity.IsSncAt\n                        (Ideal.map (CommRingCat.Hom.hom (AlgebraicGeometry.Scheme.Hom.stalkMap \u03c1 x')) P).radical"
+   "line": 176,
+   "type": "\u2200 {W W' : AlgebraicGeometry.Scheme} [AlgebraicGeometry.IsIntegral W] [AlgebraicGeometry.IsNoetherian W],\n  Singularity.LocallyUniversallyFiniteNormalization W \u2192\n    (\u2200 (x : \u21a5W), IsIntegrallyClosed \u2191(W.presheaf.stalk x)) \u2192\n      \u2200 {\ud835\udd1e : W.IdealSheafData},\n        IsNowhereDense \u2191\ud835\udd1e.support \u2192\n          \u2200 {\u03c1 : W' \u27f6 W},\n            Singularity.IsNormalizedBlowup \u03c1 \ud835\udd1e \u2192\n              \u2200 (x' : \u21a5W') {P : Ideal \u2191(W.presheaf.stalk (\u03c1 x'))}\n                (C : Singularity.LogChart (\u2191(W.presheaf.stalk (\u03c1 x'))) P) (\ud835\udd5c : Type u_1) [inst : Field \ud835\udd5c]\n                [Algebra \ud835\udd5c \u2191(W.presheaf.stalk (\u03c1 x'))] [\u2200 (S : Type u) [inst_2 : CommRing S], Subsingleton (\ud835\udd5c \u2192+* S)]\n                {n : \u2115} (q : Fin n \u2192 \u21a5C.monoid),\n                Singularity.stalkIdeal \ud835\udd1e (\u03c1 x') = Ideal.span (Set.range fun i => C.mono (q i)) \u2192\n                  (\u2200 (j : Fin n) (\ud835\udd2e : Ideal \u21a5(Singularity.LogBlowup.chartAlg C q j)) [inst : \ud835\udd2e.IsPrime],\n                      Ideal.comap (algebraMap \u2191(W.presheaf.stalk (\u03c1 x')) \u21a5(Singularity.LogBlowup.chartAlg C q j)) \ud835\udd2e =\n                          IsLocalRing.maximalIdeal \u2191(W.presheaf.stalk (\u03c1 x')) \u2192\n                        Nonempty\n                          (\u21a5(Singularity.LogBlowup.chartAtMonoid C q j \ud835\udd2e) \u2243+\n                            (Fin (Singularity.LogBlowup.chartAtRank C q j \ud835\udd2e) \u2192 \u2115))) \u2192\n                    IsRegularLocalRing \u2191(W'.presheaf.stalk x') \u2227\n                      Singularity.IsSncAt\n                        (Ideal.map (CommRingCat.Hom.hom (AlgebraicGeometry.Scheme.Hom.stalkMap \u03c1 x')) P).radical"
   },
   "Singularity.IsNormalizedBlowup.isRegularLocalRing_and_isSncAt_stalk_of_isRegular": {
    "axioms": [
@@ -93632,8 +93665,8 @@
    ],
    "file": "Singularity/Control/LogBlowupChartSnc.lean",
    "kind": "theorem",
-   "line": 205,
-   "type": "\u2200 {W W' : AlgebraicGeometry.Scheme} [AlgebraicGeometry.IsIntegral W] [AlgebraicGeometry.IsNoetherian W],\n  Singularity.LocallyUniversallyFiniteNormalization W \u2192\n    (\u2200 (x : \u21a5W), IsIntegrallyClosed \u2191(W.presheaf.stalk x)) \u2192\n      \u2200 {\ud835\udd1e : W.IdealSheafData},\n        IsNowhereDense \u2191\ud835\udd1e.support \u2192\n          \u2200 {\u03c1 : W' \u27f6 W},\n            Singularity.IsNormalizedBlowup \u03c1 \ud835\udd1e \u2192\n              \u2200 (x' : \u21a5W') {P : Ideal \u2191(W.presheaf.stalk (\u03c1 x'))}\n                (C : Singularity.LogChart (\u2191(W.presheaf.stalk (\u03c1 x'))) P) (p : \u2115) [Fact (Nat.Prime p)]\n                [CharP (\u2191(W.presheaf.stalk (\u03c1 x'))) p] {n : \u2115} (q : Fin n \u2192 \u21a5C.monoid),\n                Singularity.stalkIdeal \ud835\udd1e (\u03c1 x') = Ideal.span (Set.range fun i => C.mono (q i)) \u2192\n                  \u2200 {\u03c3 : PointedCone \u211d (Fin C.rank \u2192 \u211d)},\n                    Singularity.Toric.IsToricCone \u03c3 \u2192\n                      C.monoid = Singularity.Toric.monoid \u03c3 \u2192\n                        (\u2200 \u03c4 \u2208 Singularity.Toric.normalFan \u03c3 fun i => \u2191(q i), Singularity.Toric.IsRegular \u03c4) \u2192\n                          IsRegularLocalRing \u2191(W'.presheaf.stalk x') \u2227\n                            Singularity.IsSncAt\n                              (Ideal.map (CommRingCat.Hom.hom (AlgebraicGeometry.Scheme.Hom.stalkMap \u03c1 x')) P).radical"
+   "line": 207,
+   "type": "\u2200 {W W' : AlgebraicGeometry.Scheme} [AlgebraicGeometry.IsIntegral W] [AlgebraicGeometry.IsNoetherian W],\n  Singularity.LocallyUniversallyFiniteNormalization W \u2192\n    (\u2200 (x : \u21a5W), IsIntegrallyClosed \u2191(W.presheaf.stalk x)) \u2192\n      \u2200 {\ud835\udd1e : W.IdealSheafData},\n        IsNowhereDense \u2191\ud835\udd1e.support \u2192\n          \u2200 {\u03c1 : W' \u27f6 W},\n            Singularity.IsNormalizedBlowup \u03c1 \ud835\udd1e \u2192\n              \u2200 (x' : \u21a5W') {P : Ideal \u2191(W.presheaf.stalk (\u03c1 x'))}\n                (C : Singularity.LogChart (\u2191(W.presheaf.stalk (\u03c1 x'))) P) (\ud835\udd5c : Type u_1) [inst : Field \ud835\udd5c]\n                [Algebra \ud835\udd5c \u2191(W.presheaf.stalk (\u03c1 x'))] [\u2200 (S : Type u) [inst_2 : CommRing S], Subsingleton (\ud835\udd5c \u2192+* S)]\n                {n : \u2115} (q : Fin n \u2192 \u21a5C.monoid),\n                Singularity.stalkIdeal \ud835\udd1e (\u03c1 x') = Ideal.span (Set.range fun i => C.mono (q i)) \u2192\n                  \u2200 {\u03c3 : PointedCone \u211d (Fin C.rank \u2192 \u211d)},\n                    Singularity.Toric.IsToricCone \u03c3 \u2192\n                      C.monoid = Singularity.Toric.monoid \u03c3 \u2192\n                        (\u2200 \u03c4 \u2208 Singularity.Toric.normalFan \u03c3 fun i => \u2191(q i), Singularity.Toric.IsRegular \u03c4) \u2192\n                          IsRegularLocalRing \u2191(W'.presheaf.stalk x') \u2227\n                            Singularity.IsSncAt\n                              (Ideal.map (CommRingCat.Hom.hom (AlgebraicGeometry.Scheme.Hom.stalkMap \u03c1 x')) P).radical"
   },
   "Singularity.IsNormalizedBlowup.isRegularScheme_and_isSncDivisor": {
    "axioms": [
@@ -93643,8 +93676,8 @@
    ],
    "file": "Singularity/Control/LogFanResolution.lean",
    "kind": "theorem",
-   "line": 158,
-   "type": "\u2200 {W : AlgebraicGeometry.Scheme} {\u03c0 \ud835\udd1e : W.IdealSheafData} [AlgebraicGeometry.IsIntegral W]\n  [AlgebraicGeometry.IsNoetherian W],\n  Singularity.LocallyUniversallyFiniteNormalization W \u2192\n    \u2200 (p : \u2115) [Fact (Nat.Prime p)],\n      (\u2200 (x : \u21a5W), CharP (\u2191(W.presheaf.stalk x)) p) \u2192\n        (\u2200 (x : \u21a5W), Singularity.IsRegularMonomialIdealAt \u03c0 \ud835\udd1e x) \u2192\n          \u2200 {W' : AlgebraicGeometry.Scheme} {\u03c1 : W' \u27f6 W},\n            Singularity.IsNormalizedBlowup \u03c1 \ud835\udd1e \u2192\n              Singularity.IsRegularScheme W' \u2227 Singularity.IsSncDivisor (\u03c0.comap \u03c1).radical"
+   "line": 164,
+   "type": "\u2200 {W : AlgebraicGeometry.Scheme} {\u03c0 \ud835\udd1e : W.IdealSheafData} [AlgebraicGeometry.IsIntegral W]\n  [AlgebraicGeometry.IsNoetherian W],\n  Singularity.LocallyUniversallyFiniteNormalization W \u2192\n    \u2200 (\ud835\udd5c : Type u_1) [inst : Field \ud835\udd5c] [(x : \u21a5W) \u2192 Algebra \ud835\udd5c \u2191(W.presheaf.stalk x)]\n      [\u2200 (S : Type u) [inst_2 : CommRing S], Subsingleton (\ud835\udd5c \u2192+* S)],\n      (\u2200 (x : \u21a5W), Singularity.IsRegularMonomialIdealAt \u03c0 \ud835\udd1e x) \u2192\n        \u2200 {W' : AlgebraicGeometry.Scheme} {\u03c1 : W' \u27f6 W},\n          Singularity.IsNormalizedBlowup \u03c1 \ud835\udd1e \u2192\n            Singularity.IsRegularScheme W' \u2227 Singularity.IsSncDivisor (\u03c0.comap \u03c1).radical"
   },
   "Singularity.IsNormalizedBlowup.iso_hom_comp": {
    "axioms": [
@@ -95564,7 +95597,7 @@
    ],
    "file": "Singularity/Control/LogFanResolution.lean",
    "kind": "def",
-   "line": 93,
+   "line": 99,
    "type": "{W : AlgebraicGeometry.Scheme} \u2192 W.IdealSheafData \u2192 W.IdealSheafData \u2192 \u21a5W \u2192 Prop"
   },
   "Singularity.IsRegularScheme": {
@@ -97150,7 +97183,7 @@
    ],
    "file": "Singularity/Control/LogBlowupChartSnc.lean",
    "kind": "theorem",
-   "line": 159,
+   "line": 160,
    "type": "\u2200 {R : Type u_1} {A : Type u_2} {S : Type u_3} [inst : CommRing R] [inst_1 : CommRing A] [inst_2 : CommRing S]\n  [inst_3 : IsLocalRing A] [inst_4 : IsLocalRing S] {P : Ideal R} {g : R \u2192+* A} {h : R \u2192+* S},\n  Singularity.IsSncAt (Ideal.map g P).radical \u2192\n    \u2200 (e : A \u2243+* S), (\u2191e).comp g = h \u2192 Singularity.IsSncAt (Ideal.map h P).radical"
   },
   "Singularity.IsSncAt.map_ringEquiv": {
@@ -98149,7 +98182,7 @@
    ],
    "file": "Singularity/Control/LogBlowupChartAt.lean",
    "kind": "theorem",
-   "line": 35,
+   "line": 37,
    "type": "\u2200 {r : \u2115} {Q : AddSubmonoid (Fin r \u2192 \u2124)} (k : Type u_1) [inst : Field k],\n  Singularity.IsToricMonoid Q \u2192\n    \u2200 (\ud835\udd2d : Ideal (AddMonoidAlgebra k \u21a5Q)) [\ud835\udd2d.IsPrime], \u2191\ud835\udd2d.height + ringKrullDim (AddMonoidAlgebra k \u21a5Q \u29f8 \ud835\udd2d) = \u2191r"
   },
   "Singularity.IsToricMonoid.height_eq_of_isMaximal": {
@@ -98160,7 +98193,7 @@
    ],
    "file": "Singularity/Control/LogBlowupChartAt.lean",
    "kind": "theorem",
-   "line": 45,
+   "line": 47,
    "type": "\u2200 {r : \u2115} {Q : AddSubmonoid (Fin r \u2192 \u2124)} (k : Type u_1) [inst : Field k],\n  Singularity.IsToricMonoid Q \u2192 \u2200 (\ud835\udd2a : Ideal (AddMonoidAlgebra k \u21a5Q)) [\ud835\udd2a.IsMaximal], \ud835\udd2a.height = \u2191r"
   },
   "Singularity.IsToricMonoid.isCohenMacaulayLocalRing_localization_degIdeal": {
@@ -104828,6 +104861,28 @@
    "kind": "theorem",
    "line": 412,
    "type": "\u2200 {\u03a9 : Type u_1} [inst : Field \u03a9] {\u03c3 : Type u_2} {W : ValuationSubring \u03a9} {K : Subfield \u03a9} {p n : \u2115}\n  {Y : AddChar (\u03c3 \u2192 \u2124) \u03a9},\n  Singularity.KummerFamily W K p n Y \u2192 \u2200 c \u2208 K, c \u2260 0 \u2192 \u2203 g, W.valuation c = W.valuation (Y (n \u2022 g))"
+  },
+  "Singularity.LTSeries.covBy_of_length_eq_height": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Control/LogChartOpenCatenary.lean",
+   "kind": "theorem",
+   "line": 54,
+   "type": "\u2200 {\u03b1 : Type u_1} [inst : Preorder \u03b1] {s : LTSeries \u03b1},\n  \u2191s.length = Order.height (RelSeries.last s) \u2192 \u2200 (i : Fin s.length), s.toFun i.castSucc \u22d6 s.toFun i.succ"
+  },
+  "Singularity.LTSeries.isMin_head_of_length_eq_height": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Control/LogChartOpenCatenary.lean",
+   "kind": "theorem",
+   "line": 69,
+   "type": "\u2200 {\u03b1 : Type u_1} [inst : Preorder \u03b1] {s : LTSeries \u03b1},\n  \u2191s.length = Order.height (RelSeries.last s) \u2192 IsMin (RelSeries.head s)"
   },
   "Singularity.LatticeLemma.IsGoodCone": {
    "axioms": [
@@ -113894,6 +113949,15 @@
    "line": 82,
    "type": "\u2200 {X : AlgebraicGeometry.Scheme} {k : Type u} [inst : Field k] (s : X \u27f6 AlgebraicGeometry.Spec \u21a7k)\n  [AlgebraicGeometry.LocallyOfFiniteType s], Singularity.LocallyUniversallyFiniteNormalization X"
   },
+  "Singularity.LocallyUniversallyFiniteNormalization.of_field_of_isQuasiExcellent": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "kind": "theorem",
+   "source": "formalization.yaml"
+  },
   "Singularity.LocallyUniversallyFiniteNormalization.of_isFFinite": {
    "axioms": [
     "Classical.choice",
@@ -113962,8 +114026,8 @@
    ],
    "file": "Singularity/Control/LogBlowupChartRegular.lean",
    "kind": "theorem",
-   "line": 83,
-   "type": "\u2200 {R : Type u_1} [inst : CommRing R] [inst_1 : IsLocalRing R] {P : Ideal R} {C : Singularity.LogChart R P} {n : \u2115}\n  {q : Fin n \u2192 \u21a5C.monoid} {j : Fin n} {\ud835\udd2e : Ideal \u21a5(Singularity.LogBlowup.chartAlg C q j)} [inst_2 : \ud835\udd2e.IsPrime]\n  {c : Fin C.rank \u2192 \u2124} (hc : c \u2208 Singularity.LogBlowup.faceLocMonoid C q j \ud835\udd2e),\n  (algebraMap (\u21a5(Singularity.LogBlowup.faceLocAlg C q j \ud835\udd2e)) (Localization.AtPrime \ud835\udd2e))\n      (Singularity.LogBlowup.faceLocMono hc) =\n    Singularity.LogBlowup.chartAtMono C q j \ud835\udd2e \u27e8(Singularity.LogBlowup.chartAtProj C q j \ud835\udd2e) c, \u22ef\u27e9 *\n      (algebraMap (\u21a5(Singularity.LogBlowup.faceLocAlg C q j \ud835\udd2e)) (Localization.AtPrime \ud835\udd2e))\n        (Singularity.LogBlowup.faceLocMono \u22ef)"
+   "line": 85,
+   "type": "\u2200 {R : Type u} [inst : CommRing R] [inst_1 : IsLocalRing R] {P : Ideal R} {C : Singularity.LogChart R P} {n : \u2115}\n  {q : Fin n \u2192 \u21a5C.monoid} {j : Fin n} {\ud835\udd2e : Ideal \u21a5(Singularity.LogBlowup.chartAlg C q j)} [inst_2 : \ud835\udd2e.IsPrime]\n  {c : Fin C.rank \u2192 \u2124} (hc : c \u2208 Singularity.LogBlowup.faceLocMonoid C q j \ud835\udd2e),\n  (algebraMap (\u21a5(Singularity.LogBlowup.faceLocAlg C q j \ud835\udd2e)) (Localization.AtPrime \ud835\udd2e))\n      (Singularity.LogBlowup.faceLocMono hc) =\n    Singularity.LogBlowup.chartAtMono C q j \ud835\udd2e \u27e8(Singularity.LogBlowup.chartAtProj C q j \ud835\udd2e) c, \u22ef\u27e9 *\n      (algebraMap (\u21a5(Singularity.LogBlowup.faceLocAlg C q j \ud835\udd2e)) (Localization.AtPrime \ud835\udd2e))\n        (Singularity.LogBlowup.faceLocMono \u22ef)"
   },
   "Singularity.LogBlowup.algebraMap_mono": {
    "axioms": [
@@ -113973,8 +114037,8 @@
    ],
    "file": "Singularity/Control/LogBlowupChartRegular.lean",
    "kind": "theorem",
-   "line": 192,
-   "type": "\u2200 {R : Type u_1} [inst : CommRing R] [inst_1 : IsLocalRing R] {P : Ideal R} (C : Singularity.LogChart R P) {n : \u2115}\n  (q : Fin n \u2192 \u21a5C.monoid) (j : Fin n) (\ud835\udd2e : Ideal \u21a5(Singularity.LogBlowup.chartAlg C q j)) [inst_2 : \ud835\udd2e.IsPrime]\n  (a : \u21a5C.monoid),\n  (algebraMap R \u21a5(Singularity.LogBlowup.faceLocAlg C q j \ud835\udd2e)) (C.mono a) = Singularity.LogBlowup.faceLocMono \u22ef"
+   "line": 194,
+   "type": "\u2200 {R : Type u} [inst : CommRing R] [inst_1 : IsLocalRing R] {P : Ideal R} (C : Singularity.LogChart R P) {n : \u2115}\n  (q : Fin n \u2192 \u21a5C.monoid) (j : Fin n) (\ud835\udd2e : Ideal \u21a5(Singularity.LogBlowup.chartAlg C q j)) [inst_2 : \ud835\udd2e.IsPrime]\n  (a : \u21a5C.monoid),\n  (algebraMap R \u21a5(Singularity.LogBlowup.faceLocAlg C q j \ud835\udd2e)) (C.mono a) = Singularity.LogBlowup.faceLocMono \u22ef"
   },
   "Singularity.LogBlowup.blowupAlg": {
    "axioms": [
@@ -114039,8 +114103,8 @@
    ],
    "file": "Singularity/Control/LogBlowupChartRegular.lean",
    "kind": "def",
-   "line": 237,
-   "type": "{R : Type u_1} \u2192\n  [inst : CommRing R] \u2192\n    [inst_1 : IsLocalRing R] \u2192\n      {P : Ideal R} \u2192\n        (C : Singularity.LogChart R P) \u2192\n          {n : \u2115} \u2192\n            (q : Fin n \u2192 \u21a5C.monoid) \u2192\n              (j : Fin n) \u2192\n                (\ud835\udd2e : Ideal \u21a5(Singularity.LogBlowup.chartAlg C q j)) \u2192\n                  [inst_2 : \ud835\udd2e.IsPrime] \u2192\n                    Ideal.comap (algebraMap R \u21a5(Singularity.LogBlowup.chartAlg C q j)) \ud835\udd2e = IsLocalRing.maximalIdeal R \u2192\n                      R \u29f8 C.boundaryIdeal \u2192+*\n                        \u21a5(Singularity.LogBlowup.faceLocAlg C q j \ud835\udd2e) \u29f8 Singularity.LogBlowup.faceLocBoundaryIdeal C q j \ud835\udd2e"
+   "line": 239,
+   "type": "{R : Type u} \u2192\n  [inst : CommRing R] \u2192\n    [inst_1 : IsLocalRing R] \u2192\n      {P : Ideal R} \u2192\n        (C : Singularity.LogChart R P) \u2192\n          {n : \u2115} \u2192\n            (q : Fin n \u2192 \u21a5C.monoid) \u2192\n              (j : Fin n) \u2192\n                (\ud835\udd2e : Ideal \u21a5(Singularity.LogBlowup.chartAlg C q j)) \u2192\n                  [inst_2 : \ud835\udd2e.IsPrime] \u2192\n                    Ideal.comap (algebraMap R \u21a5(Singularity.LogBlowup.chartAlg C q j)) \ud835\udd2e = IsLocalRing.maximalIdeal R \u2192\n                      R \u29f8 C.boundaryIdeal \u2192+*\n                        \u21a5(Singularity.LogBlowup.faceLocAlg C q j \ud835\udd2e) \u29f8 Singularity.LogBlowup.faceLocBoundaryIdeal C q j \ud835\udd2e"
   },
   "Singularity.LogBlowup.charP_localization_atPrime_chartAlg": {
    "axioms": [
@@ -114050,7 +114114,7 @@
    ],
    "file": "Singularity/Control/LogBlowupChartTensor.lean",
    "kind": "theorem",
-   "line": 327,
+   "line": 332,
    "type": "\u2200 {R : Type u_1} [inst : CommRing R] [inst_1 : IsLocalRing R] {P : Ideal R} (C : Singularity.LogChart R P) {n : \u2115}\n  (q : Fin n \u2192 \u21a5C.monoid) (j : Fin n) (p : \u2115) [Fact (Nat.Prime p)] [CharP R p]\n  (\ud835\udd2e : Ideal \u21a5(Singularity.LogBlowup.chartAlg C q j)) [inst_4 : \ud835\udd2e.IsPrime], CharP (Localization.AtPrime \ud835\udd2e) p"
   },
   "Singularity.LogBlowup.chartAlg": {
@@ -114083,8 +114147,8 @@
    ],
    "file": "Singularity/Control/LogBlowupChartAt.lean",
    "kind": "def",
-   "line": 287,
-   "type": "{R : Type u_1} \u2192\n  [inst : CommRing R] \u2192\n    [inst_1 : IsLocalRing R] \u2192\n      {P : Ideal R} \u2192\n        (C : Singularity.LogChart R P) \u2192\n          {n : \u2115} \u2192\n            (q : Fin n \u2192 \u21a5C.monoid) \u2192\n              (j : Fin n) \u2192\n                (\ud835\udd2e : Ideal \u21a5(Singularity.LogBlowup.chartAlg C q j)) \u2192\n                  [inst_2 : \ud835\udd2e.IsPrime] \u2192\n                    (p : \u2115) \u2192\n                      [CharP R p] \u2192\n                        [Fact (Nat.Prime p)] \u2192\n                          [IsNoetherianRing R] \u2192\n                            [IsDomain R] \u2192\n                              Ideal.comap (algebraMap R \u21a5(Singularity.LogBlowup.chartAlg C q j)) \ud835\udd2e =\n                                  IsLocalRing.maximalIdeal R \u2192\n                                (P' : Ideal (Localization.AtPrime \ud835\udd2e)) \u2192\n                                  P'.radical = (Ideal.map (algebraMap R (Localization.AtPrime \ud835\udd2e)) P).radical \u2192\n                                    Singularity.LogChart (Localization.AtPrime \ud835\udd2e) P'"
+   "line": 292,
+   "type": "{R : Type u} \u2192\n  [inst : CommRing R] \u2192\n    [inst_1 : IsLocalRing R] \u2192\n      {P : Ideal R} \u2192\n        (C : Singularity.LogChart R P) \u2192\n          {n : \u2115} \u2192\n            (q : Fin n \u2192 \u21a5C.monoid) \u2192\n              (j : Fin n) \u2192\n                (\ud835\udd2e : Ideal \u21a5(Singularity.LogBlowup.chartAlg C q j)) \u2192\n                  [inst_2 : \ud835\udd2e.IsPrime] \u2192\n                    (\ud835\udd5c : Type u_1) \u2192\n                      [inst_3 : Field \ud835\udd5c] \u2192\n                        [Algebra \ud835\udd5c R] \u2192\n                          [\u2200 (S : Type u) [inst : CommRing S], Subsingleton (\ud835\udd5c \u2192+* S)] \u2192\n                            [IsNoetherianRing R] \u2192\n                              [IsDomain R] \u2192\n                                Ideal.comap (algebraMap R \u21a5(Singularity.LogBlowup.chartAlg C q j)) \ud835\udd2e =\n                                    IsLocalRing.maximalIdeal R \u2192\n                                  (P' : Ideal (Localization.AtPrime \ud835\udd2e)) \u2192\n                                    P'.radical = (Ideal.map (algebraMap R (Localization.AtPrime \ud835\udd2e)) P).radical \u2192\n                                      Singularity.LogChart (Localization.AtPrime \ud835\udd2e) P'"
   },
   "Singularity.LogBlowup.chartAtBoundaryIdeal": {
    "axioms": [
@@ -114094,8 +114158,8 @@
    ],
    "file": "Singularity/Control/LogBlowupChartRegular.lean",
    "kind": "def",
-   "line": 69,
-   "type": "{R : Type u_1} \u2192\n  [inst : CommRing R] \u2192\n    [inst_1 : IsLocalRing R] \u2192\n      {P : Ideal R} \u2192\n        (C : Singularity.LogChart R P) \u2192\n          {n : \u2115} \u2192\n            (q : Fin n \u2192 \u21a5C.monoid) \u2192\n              (j : Fin n) \u2192\n                (\ud835\udd2e : Ideal \u21a5(Singularity.LogBlowup.chartAlg C q j)) \u2192\n                  [inst_2 : \ud835\udd2e.IsPrime] \u2192 Ideal (Localization.AtPrime \ud835\udd2e)"
+   "line": 71,
+   "type": "{R : Type u} \u2192\n  [inst : CommRing R] \u2192\n    [inst_1 : IsLocalRing R] \u2192\n      {P : Ideal R} \u2192\n        (C : Singularity.LogChart R P) \u2192\n          {n : \u2115} \u2192\n            (q : Fin n \u2192 \u21a5C.monoid) \u2192\n              (j : Fin n) \u2192\n                (\ud835\udd2e : Ideal \u21a5(Singularity.LogBlowup.chartAlg C q j)) \u2192\n                  [inst_2 : \ud835\udd2e.IsPrime] \u2192 Ideal (Localization.AtPrime \ud835\udd2e)"
   },
   "Singularity.LogBlowup.chartAtBoundaryIdeal_le_maximalIdeal": {
    "axioms": [
@@ -114105,8 +114169,8 @@
    ],
    "file": "Singularity/Control/LogBlowupChartAt.lean",
    "kind": "theorem",
-   "line": 133,
-   "type": "\u2200 {R : Type u_1} [inst : CommRing R] [inst_1 : IsLocalRing R] {P : Ideal R} (C : Singularity.LogChart R P) {n : \u2115}\n  (q : Fin n \u2192 \u21a5C.monoid) (j : Fin n) (\ud835\udd2e : Ideal \u21a5(Singularity.LogBlowup.chartAlg C q j)) [inst_2 : \ud835\udd2e.IsPrime],\n  Singularity.LogBlowup.chartAtBoundaryIdeal C q j \ud835\udd2e \u2264 IsLocalRing.maximalIdeal (Localization.AtPrime \ud835\udd2e)"
+   "line": 127,
+   "type": "\u2200 {R : Type u} [inst : CommRing R] [inst_1 : IsLocalRing R] {P : Ideal R} (C : Singularity.LogChart R P) {n : \u2115}\n  (q : Fin n \u2192 \u21a5C.monoid) (j : Fin n) (\ud835\udd2e : Ideal \u21a5(Singularity.LogBlowup.chartAlg C q j)) [inst_2 : \ud835\udd2e.IsPrime],\n  Singularity.LogBlowup.chartAtBoundaryIdeal C q j \ud835\udd2e \u2264 IsLocalRing.maximalIdeal (Localization.AtPrime \ud835\udd2e)"
   },
   "Singularity.LogBlowup.chartAtMono": {
    "axioms": [
@@ -114127,8 +114191,8 @@
    ],
    "file": "Singularity/Control/LogBlowupChartAt.lean",
    "kind": "def",
-   "line": 160,
-   "type": "{R : Type u_1} \u2192\n  [inst : CommRing R] \u2192\n    [inst_1 : IsLocalRing R] \u2192\n      {P : Ideal R} \u2192\n        (C : Singularity.LogChart R P) \u2192\n          {n : \u2115} \u2192\n            (q : Fin n \u2192 \u21a5C.monoid) \u2192\n              (j : Fin n) \u2192\n                (\ud835\udd2e : Ideal \u21a5(Singularity.LogBlowup.chartAlg C q j)) \u2192\n                  [inst_2 : \ud835\udd2e.IsPrime] \u2192\n                    (p : \u2115) \u2192\n                      [CharP R p] \u2192 Ideal (AddMonoidAlgebra (ZMod p) \u21a5(Singularity.LogBlowup.chartAtMonoid C q j \ud835\udd2e))"
+   "line": 154,
+   "type": "{R : Type u} \u2192\n  [inst : CommRing R] \u2192\n    [inst_1 : IsLocalRing R] \u2192\n      {P : Ideal R} \u2192\n        (C : Singularity.LogChart R P) \u2192\n          {n : \u2115} \u2192\n            (q : Fin n \u2192 \u21a5C.monoid) \u2192\n              (j : Fin n) \u2192\n                (\ud835\udd2e : Ideal \u21a5(Singularity.LogBlowup.chartAlg C q j)) \u2192\n                  [inst_2 : \ud835\udd2e.IsPrime] \u2192\n                    (\ud835\udd5c : Type u_1) \u2192\n                      [inst_3 : CommRing \ud835\udd5c] \u2192\n                        [Algebra \ud835\udd5c R] \u2192 Ideal (AddMonoidAlgebra \ud835\udd5c \u21a5(Singularity.LogBlowup.chartAtMonoid C q j \ud835\udd2e))"
   },
   "Singularity.LogBlowup.chartAtMonoMap": {
    "axioms": [
@@ -114138,8 +114202,8 @@
    ],
    "file": "Singularity/Control/LogBlowupChartAt.lean",
    "kind": "def",
-   "line": 91,
-   "type": "{R : Type u_1} \u2192\n  [inst : CommRing R] \u2192\n    [inst_1 : IsLocalRing R] \u2192\n      {P : Ideal R} \u2192\n        (C : Singularity.LogChart R P) \u2192\n          {n : \u2115} \u2192\n            (q : Fin n \u2192 \u21a5C.monoid) \u2192\n              (j : Fin n) \u2192\n                (\ud835\udd2e : Ideal \u21a5(Singularity.LogBlowup.chartAlg C q j)) \u2192\n                  [inst_2 : \ud835\udd2e.IsPrime] \u2192\n                    (p : \u2115) \u2192\n                      [CharP R p] \u2192\n                        AddMonoidAlgebra (ZMod p) \u21a5(Singularity.LogBlowup.chartAtMonoid C q j \ud835\udd2e) \u2192+*\n                          Localization.AtPrime \ud835\udd2e"
+   "line": 95,
+   "type": "{R : Type u} \u2192\n  [inst : CommRing R] \u2192\n    [inst_1 : IsLocalRing R] \u2192\n      {P : Ideal R} \u2192\n        (C : Singularity.LogChart R P) \u2192\n          {n : \u2115} \u2192\n            (q : Fin n \u2192 \u21a5C.monoid) \u2192\n              (j : Fin n) \u2192\n                (\ud835\udd2e : Ideal \u21a5(Singularity.LogBlowup.chartAlg C q j)) \u2192\n                  [inst_2 : \ud835\udd2e.IsPrime] \u2192\n                    (\ud835\udd5c : Type u_1) \u2192\n                      [inst_3 : CommRing \ud835\udd5c] \u2192\n                        [Algebra \ud835\udd5c R] \u2192\n                          AddMonoidAlgebra \ud835\udd5c \u21a5(Singularity.LogBlowup.chartAtMonoid C q j \ud835\udd2e) \u2192+* Localization.AtPrime \ud835\udd2e"
   },
   "Singularity.LogBlowup.chartAtMonoMap.congr_simp": {
    "axioms": [
@@ -114160,8 +114224,8 @@
    ],
    "file": "Singularity/Control/LogBlowupChartAt.lean",
    "kind": "theorem",
-   "line": 100,
-   "type": "\u2200 {R : Type u_1} [inst : CommRing R] [inst_1 : IsLocalRing R] {P : Ideal R} (C : Singularity.LogChart R P) {n : \u2115}\n  (q : Fin n \u2192 \u21a5C.monoid) (j : Fin n) (\ud835\udd2e : Ideal \u21a5(Singularity.LogBlowup.chartAlg C q j)) [inst_2 : \ud835\udd2e.IsPrime] (p : \u2115)\n  [inst_3 : CharP R p] (a : \u21a5(Singularity.LogBlowup.chartAtMonoid C q j \ud835\udd2e)),\n  (Singularity.LogBlowup.chartAtMonoMap C q j \ud835\udd2e p) (AddMonoidAlgebra.single a 1) =\n    Singularity.LogBlowup.chartAtMono C q j \ud835\udd2e a"
+   "line": 104,
+   "type": "\u2200 {R : Type u} [inst : CommRing R] [inst_1 : IsLocalRing R] {P : Ideal R} (C : Singularity.LogChart R P) {n : \u2115}\n  (q : Fin n \u2192 \u21a5C.monoid) (j : Fin n) (\ud835\udd2e : Ideal \u21a5(Singularity.LogBlowup.chartAlg C q j)) [inst_2 : \ud835\udd2e.IsPrime]\n  (\ud835\udd5c : Type u_1) [inst_3 : CommRing \ud835\udd5c] [inst_4 : Algebra \ud835\udd5c R] (a : \u21a5(Singularity.LogBlowup.chartAtMonoid C q j \ud835\udd2e)),\n  (Singularity.LogBlowup.chartAtMonoMap C q j \ud835\udd2e \ud835\udd5c) (AddMonoidAlgebra.single a 1) =\n    Singularity.LogBlowup.chartAtMono C q j \ud835\udd2e a"
   },
   "Singularity.LogBlowup.chartAtMonoMap_sub_mem": {
    "axioms": [
@@ -114171,8 +114235,8 @@
    ],
    "file": "Singularity/Control/LogBlowupChartAt.lean",
    "kind": "theorem",
-   "line": 140,
-   "type": "\u2200 {R : Type u_1} [inst : CommRing R] [inst_1 : IsLocalRing R] {P : Ideal R} (C : Singularity.LogChart R P) {n : \u2115}\n  (q : Fin n \u2192 \u21a5C.monoid) (j : Fin n) (\ud835\udd2e : Ideal \u21a5(Singularity.LogBlowup.chartAlg C q j)) [inst_2 : \ud835\udd2e.IsPrime] (p : \u2115)\n  [inst_3 : CharP R p] (x : AddMonoidAlgebra (ZMod p) \u21a5(Singularity.LogBlowup.chartAtMonoid C q j \ud835\udd2e)),\n  (Singularity.LogBlowup.chartAtMonoMap C q j \ud835\udd2e p) x -\n      (Singularity.LogBlowup.chartAtMonoMap C q j \ud835\udd2e p) (AddMonoidAlgebra.single 0 (x.coeff 0)) \u2208\n    Singularity.LogBlowup.chartAtBoundaryIdeal C q j \ud835\udd2e"
+   "line": 134,
+   "type": "\u2200 {R : Type u} [inst : CommRing R] [inst_1 : IsLocalRing R] {P : Ideal R} (C : Singularity.LogChart R P) {n : \u2115}\n  (q : Fin n \u2192 \u21a5C.monoid) (j : Fin n) (\ud835\udd2e : Ideal \u21a5(Singularity.LogBlowup.chartAlg C q j)) [inst_2 : \ud835\udd2e.IsPrime]\n  (\ud835\udd5c : Type u_1) [inst_3 : CommRing \ud835\udd5c] [inst_4 : Algebra \ud835\udd5c R]\n  (x : AddMonoidAlgebra \ud835\udd5c \u21a5(Singularity.LogBlowup.chartAtMonoid C q j \ud835\udd2e)),\n  (Singularity.LogBlowup.chartAtMonoMap C q j \ud835\udd2e \ud835\udd5c) x -\n      (Singularity.LogBlowup.chartAtMonoMap C q j \ud835\udd2e \ud835\udd5c) (AddMonoidAlgebra.single 0 (x.coeff 0)) \u2208\n    Singularity.LogBlowup.chartAtBoundaryIdeal C q j \ud835\udd2e"
   },
   "Singularity.LogBlowup.chartAtMono_add": {
    "axioms": [
@@ -114248,8 +114312,8 @@
    ],
    "file": "Singularity/Control/LogBlowupChartRegular.lean",
    "kind": "theorem",
-   "line": 79,
-   "type": "\u2200 {R : Type u_1} [inst : CommRing R] [inst_1 : IsLocalRing R] {P : Ideal R} {C : Singularity.LogChart R P} {n : \u2115}\n  {q : Fin n \u2192 \u21a5C.monoid} {j : Fin n} {\ud835\udd2e : Ideal \u21a5(Singularity.LogBlowup.chartAlg C q j)} [inst_2 : \ud835\udd2e.IsPrime]\n  {c : Fin C.rank \u2192 \u2124},\n  c \u2209 Singularity.LogBlowup.faceLattice C q j \ud835\udd2e \u2192 (Singularity.LogBlowup.chartAtProj C q j \ud835\udd2e) c \u2260 0"
+   "line": 81,
+   "type": "\u2200 {R : Type u} [inst : CommRing R] [inst_1 : IsLocalRing R] {P : Ideal R} {C : Singularity.LogChart R P} {n : \u2115}\n  {q : Fin n \u2192 \u21a5C.monoid} {j : Fin n} {\ud835\udd2e : Ideal \u21a5(Singularity.LogBlowup.chartAlg C q j)} [inst_2 : \ud835\udd2e.IsPrime]\n  {c : Fin C.rank \u2192 \u2124},\n  c \u2209 Singularity.LogBlowup.faceLattice C q j \ud835\udd2e \u2192 (Singularity.LogBlowup.chartAtProj C q j \ud835\udd2e) c \u2260 0"
   },
   "Singularity.LogBlowup.chartAtProj_sect": {
    "axioms": [
@@ -114413,8 +114477,8 @@
    ],
    "file": "Singularity/Control/LogBlowupChartAt.lean",
    "kind": "theorem",
-   "line": 173,
-   "type": "\u2200 {R : Type u_1} [inst : CommRing R] [inst_1 : IsLocalRing R] {P : Ideal R} (C : Singularity.LogChart R P) {n : \u2115}\n  (q : Fin n \u2192 \u21a5C.monoid) (j : Fin n) (\ud835\udd2e : Ideal \u21a5(Singularity.LogBlowup.chartAlg C q j)) [inst_2 : \ud835\udd2e.IsPrime] (p : \u2115)\n  [inst_3 : CharP R p] [inst_4 : Fact (Nat.Prime p)]\n  {x : AddMonoidAlgebra (ZMod p) \u21a5(Singularity.LogBlowup.chartAtMonoid C q j \ud835\udd2e)},\n  x \u2208 Singularity.LogBlowup.chartAtMonoIdeal C q j \ud835\udd2e p \u2192 x.coeff 0 = 0"
+   "line": 169,
+   "type": "\u2200 {R : Type u} [inst : CommRing R] [inst_1 : IsLocalRing R] {P : Ideal R} (C : Singularity.LogChart R P) {n : \u2115}\n  (q : Fin n \u2192 \u21a5C.monoid) (j : Fin n) (\ud835\udd2e : Ideal \u21a5(Singularity.LogBlowup.chartAlg C q j)) [inst_2 : \ud835\udd2e.IsPrime]\n  (\ud835\udd5c : Type u_1) [inst_3 : Field \ud835\udd5c] [inst_4 : Algebra \ud835\udd5c R]\n  {x : AddMonoidAlgebra \ud835\udd5c \u21a5(Singularity.LogBlowup.chartAtMonoid C q j \ud835\udd2e)},\n  x \u2208 Singularity.LogBlowup.chartAtMonoIdeal C q j \ud835\udd2e \ud835\udd5c \u2192 x.coeff 0 = 0"
   },
   "Singularity.LogBlowup.eq_zero_of_mem_face": {
    "axioms": [
@@ -114468,8 +114532,8 @@
    ],
    "file": "Singularity/Control/LogBlowupChartAt.lean",
    "kind": "theorem",
-   "line": 275,
-   "type": "\u2200 {R : Type u_1} [inst : CommRing R] [inst_1 : IsLocalRing R] {P : Ideal R} (C : Singularity.LogChart R P) {n : \u2115}\n  (q : Fin n \u2192 \u21a5C.monoid) (j : Fin n) (\ud835\udd2e : Ideal \u21a5(Singularity.LogBlowup.chartAlg C q j)) [inst_2 : \ud835\udd2e.IsPrime] (p : \u2115)\n  [CharP R p] [Fact (Nat.Prime p)] [IsNoetherianRing R],\n  Ideal.comap (algebraMap R \u21a5(Singularity.LogBlowup.chartAlg C q j)) \ud835\udd2e = IsLocalRing.maximalIdeal R \u2192\n    \u2203 c y,\n      IsLocalRing.maximalIdeal (Localization.AtPrime \ud835\udd2e) =\n          Singularity.LogBlowup.chartAtBoundaryIdeal C q j \ud835\udd2e \u2294 Ideal.span (Set.range y) \u2227\n        ringKrullDim (Localization.AtPrime \ud835\udd2e \u29f8 Singularity.LogBlowup.chartAtBoundaryIdeal C q j \ud835\udd2e) = \u2191c"
+   "line": 280,
+   "type": "\u2200 {R : Type u} [inst : CommRing R] [inst_1 : IsLocalRing R] {P : Ideal R} (C : Singularity.LogChart R P) {n : \u2115}\n  (q : Fin n \u2192 \u21a5C.monoid) (j : Fin n) (\ud835\udd2e : Ideal \u21a5(Singularity.LogBlowup.chartAlg C q j)) [inst_2 : \ud835\udd2e.IsPrime]\n  (\ud835\udd5c : Type u_1) [inst_3 : Field \ud835\udd5c] [Algebra \ud835\udd5c R] [\u2200 (S : Type u) [inst : CommRing S], Subsingleton (\ud835\udd5c \u2192+* S)]\n  [IsNoetherianRing R],\n  Ideal.comap (algebraMap R \u21a5(Singularity.LogBlowup.chartAlg C q j)) \ud835\udd2e = IsLocalRing.maximalIdeal R \u2192\n    \u2203 c y,\n      IsLocalRing.maximalIdeal (Localization.AtPrime \ud835\udd2e) =\n          Singularity.LogBlowup.chartAtBoundaryIdeal C q j \ud835\udd2e \u2294 Ideal.span (Set.range y) \u2227\n        ringKrullDim (Localization.AtPrime \ud835\udd2e \u29f8 Singularity.LogBlowup.chartAtBoundaryIdeal C q j \ud835\udd2e) = \u2191c"
   },
   "Singularity.LogBlowup.exists_mul_locMono_mem_chartAlg": {
    "axioms": [
@@ -114545,8 +114609,8 @@
    ],
    "file": "Singularity/Control/LogBlowupChartRegular.lean",
    "kind": "def",
-   "line": 161,
-   "type": "{R : Type u_1} \u2192\n  [inst : CommRing R] \u2192\n    [inst_1 : IsLocalRing R] \u2192\n      {P : Ideal R} \u2192\n        (C : Singularity.LogChart R P) \u2192\n          {n : \u2115} \u2192\n            (q : Fin n \u2192 \u21a5C.monoid) \u2192\n              (j : Fin n) \u2192\n                (\ud835\udd2e : Ideal \u21a5(Singularity.LogBlowup.chartAlg C q j)) \u2192\n                  [inst_2 : \ud835\udd2e.IsPrime] \u2192\n                    (K : Type u_2) \u2192\n                      [inst_3 : CommRing K] \u2192\n                        Multiplicative \u21a5(Singularity.LogBlowup.faceLocMonoid C q j \ud835\udd2e) \u2192*\n                          AddMonoidAlgebra K \u21a5(Singularity.LogBlowup.faceLattice C q j \ud835\udd2e)"
+   "line": 163,
+   "type": "{R : Type u} \u2192\n  [inst : CommRing R] \u2192\n    [inst_1 : IsLocalRing R] \u2192\n      {P : Ideal R} \u2192\n        (C : Singularity.LogChart R P) \u2192\n          {n : \u2115} \u2192\n            (q : Fin n \u2192 \u21a5C.monoid) \u2192\n              (j : Fin n) \u2192\n                (\ud835\udd2e : Ideal \u21a5(Singularity.LogBlowup.chartAlg C q j)) \u2192\n                  [inst_2 : \ud835\udd2e.IsPrime] \u2192\n                    (K : Type u_1) \u2192\n                      [inst_3 : CommRing K] \u2192\n                        Multiplicative \u21a5(Singularity.LogBlowup.faceLocMonoid C q j \ud835\udd2e) \u2192*\n                          AddMonoidAlgebra K \u21a5(Singularity.LogBlowup.faceLattice C q j \ud835\udd2e)"
   },
   "Singularity.LogBlowup.faceLatticeFun": {
    "axioms": [
@@ -114556,8 +114620,8 @@
    ],
    "file": "Singularity/Control/LogBlowupChartRegular.lean",
    "kind": "def",
-   "line": 141,
-   "type": "{R : Type u_1} \u2192\n  [inst : CommRing R] \u2192\n    [inst_1 : IsLocalRing R] \u2192\n      {P : Ideal R} \u2192\n        (C : Singularity.LogChart R P) \u2192\n          {n : \u2115} \u2192\n            (q : Fin n \u2192 \u21a5C.monoid) \u2192\n              (j : Fin n) \u2192\n                (\ud835\udd2e : Ideal \u21a5(Singularity.LogBlowup.chartAlg C q j)) \u2192\n                  [inst_2 : \ud835\udd2e.IsPrime] \u2192\n                    (K : Type u_2) \u2192\n                      [inst_3 : CommRing K] \u2192\n                        (Fin C.rank \u2192 \u2124) \u2192 AddMonoidAlgebra K \u21a5(Singularity.LogBlowup.faceLattice C q j \ud835\udd2e)"
+   "line": 143,
+   "type": "{R : Type u} \u2192\n  [inst : CommRing R] \u2192\n    [inst_1 : IsLocalRing R] \u2192\n      {P : Ideal R} \u2192\n        (C : Singularity.LogChart R P) \u2192\n          {n : \u2115} \u2192\n            (q : Fin n \u2192 \u21a5C.monoid) \u2192\n              (j : Fin n) \u2192\n                (\ud835\udd2e : Ideal \u21a5(Singularity.LogBlowup.chartAlg C q j)) \u2192\n                  [inst_2 : \ud835\udd2e.IsPrime] \u2192\n                    (K : Type u_1) \u2192\n                      [inst_3 : CommRing K] \u2192\n                        (Fin C.rank \u2192 \u2124) \u2192 AddMonoidAlgebra K \u21a5(Singularity.LogBlowup.faceLattice C q j \ud835\udd2e)"
   },
   "Singularity.LogBlowup.faceLatticeFun_of_mem": {
    "axioms": [
@@ -114567,8 +114631,8 @@
    ],
    "file": "Singularity/Control/LogBlowupChartRegular.lean",
    "kind": "theorem",
-   "line": 147,
-   "type": "\u2200 {R : Type u_1} [inst : CommRing R] [inst_1 : IsLocalRing R] {P : Ideal R} {C : Singularity.LogChart R P} {n : \u2115}\n  {q : Fin n \u2192 \u21a5C.monoid} {j : Fin n} {\ud835\udd2e : Ideal \u21a5(Singularity.LogBlowup.chartAlg C q j)} [inst_2 : \ud835\udd2e.IsPrime]\n  {K : Type u_2} [inst_3 : CommRing K] {c : Fin C.rank \u2192 \u2124} (h : c \u2208 Singularity.LogBlowup.faceLattice C q j \ud835\udd2e),\n  Singularity.LogBlowup.faceLatticeFun C q j \ud835\udd2e K c = AddMonoidAlgebra.single \u27e8c, h\u27e9 1"
+   "line": 149,
+   "type": "\u2200 {R : Type u} [inst : CommRing R] [inst_1 : IsLocalRing R] {P : Ideal R} {C : Singularity.LogChart R P} {n : \u2115}\n  {q : Fin n \u2192 \u21a5C.monoid} {j : Fin n} {\ud835\udd2e : Ideal \u21a5(Singularity.LogBlowup.chartAlg C q j)} [inst_2 : \ud835\udd2e.IsPrime]\n  {K : Type u_1} [inst_3 : CommRing K] {c : Fin C.rank \u2192 \u2124} (h : c \u2208 Singularity.LogBlowup.faceLattice C q j \ud835\udd2e),\n  Singularity.LogBlowup.faceLatticeFun C q j \ud835\udd2e K c = AddMonoidAlgebra.single \u27e8c, h\u27e9 1"
   },
   "Singularity.LogBlowup.faceLatticeFun_of_notMem": {
    "axioms": [
@@ -114578,8 +114642,8 @@
    ],
    "file": "Singularity/Control/LogBlowupChartRegular.lean",
    "kind": "theorem",
-   "line": 153,
-   "type": "\u2200 {R : Type u_1} [inst : CommRing R] [inst_1 : IsLocalRing R] {P : Ideal R} {C : Singularity.LogChart R P} {n : \u2115}\n  {q : Fin n \u2192 \u21a5C.monoid} {j : Fin n} {\ud835\udd2e : Ideal \u21a5(Singularity.LogBlowup.chartAlg C q j)} [inst_2 : \ud835\udd2e.IsPrime]\n  {K : Type u_2} [inst_3 : CommRing K] {c : Fin C.rank \u2192 \u2124},\n  c \u2209 Singularity.LogBlowup.faceLattice C q j \ud835\udd2e \u2192 Singularity.LogBlowup.faceLatticeFun C q j \ud835\udd2e K c = 0"
+   "line": 155,
+   "type": "\u2200 {R : Type u} [inst : CommRing R] [inst_1 : IsLocalRing R] {P : Ideal R} {C : Singularity.LogChart R P} {n : \u2115}\n  {q : Fin n \u2192 \u21a5C.monoid} {j : Fin n} {\ud835\udd2e : Ideal \u21a5(Singularity.LogBlowup.chartAlg C q j)} [inst_2 : \ud835\udd2e.IsPrime]\n  {K : Type u_1} [inst_3 : CommRing K] {c : Fin C.rank \u2192 \u2124},\n  c \u2209 Singularity.LogBlowup.faceLattice C q j \ud835\udd2e \u2192 Singularity.LogBlowup.faceLatticeFun C q j \ud835\udd2e K c = 0"
   },
   "Singularity.LogBlowup.faceLatticeHom": {
    "axioms": [
@@ -114589,8 +114653,8 @@
    ],
    "file": "Singularity/Control/LogBlowupChartRegular.lean",
    "kind": "def",
-   "line": 204,
-   "type": "{R : Type u_1} \u2192\n  [inst : CommRing R] \u2192\n    [inst_1 : IsLocalRing R] \u2192\n      {P : Ideal R} \u2192\n        (C : Singularity.LogChart R P) \u2192\n          {n : \u2115} \u2192\n            (q : Fin n \u2192 \u21a5C.monoid) \u2192\n              (j : Fin n) \u2192\n                (\ud835\udd2e : Ideal \u21a5(Singularity.LogBlowup.chartAlg C q j)) \u2192\n                  [inst_2 : \ud835\udd2e.IsPrime] \u2192\n                    (p : \u2115) \u2192\n                      [CharP R p] \u2192\n                        AddMonoidAlgebra (ZMod p) \u21a5(Singularity.LogBlowup.faceLocMonoid C q j \ud835\udd2e) \u2192+*\n                          AddMonoidAlgebra (R \u29f8 C.boundaryIdeal) \u21a5(Singularity.LogBlowup.faceLattice C q j \ud835\udd2e)"
+   "line": 206,
+   "type": "{R : Type u} \u2192\n  [inst : CommRing R] \u2192\n    [inst_1 : IsLocalRing R] \u2192\n      {P : Ideal R} \u2192\n        (C : Singularity.LogChart R P) \u2192\n          {n : \u2115} \u2192\n            (q : Fin n \u2192 \u21a5C.monoid) \u2192\n              (j : Fin n) \u2192\n                (\ud835\udd2e : Ideal \u21a5(Singularity.LogBlowup.chartAlg C q j)) \u2192\n                  [inst_2 : \ud835\udd2e.IsPrime] \u2192\n                    (\ud835\udd5c : Type u_2) \u2192\n                      [inst_3 : CommRing \ud835\udd5c] \u2192\n                        [Algebra \ud835\udd5c R] \u2192\n                          AddMonoidAlgebra \ud835\udd5c \u21a5(Singularity.LogBlowup.faceLocMonoid C q j \ud835\udd2e) \u2192+*\n                            AddMonoidAlgebra (R \u29f8 C.boundaryIdeal) \u21a5(Singularity.LogBlowup.faceLattice C q j \ud835\udd2e)"
   },
   "Singularity.LogBlowup.faceLatticeHom_comp": {
    "axioms": [
@@ -114600,8 +114664,8 @@
    ],
    "file": "Singularity/Control/LogBlowupChartRegular.lean",
    "kind": "theorem",
-   "line": 217,
-   "type": "\u2200 {R : Type u_1} [inst : CommRing R] [inst_1 : IsLocalRing R] {P : Ideal R} (C : Singularity.LogChart R P) {n : \u2115}\n  (q : Fin n \u2192 \u21a5C.monoid) (j : Fin n) (\ud835\udd2e : Ideal \u21a5(Singularity.LogBlowup.chartAlg C q j)) [inst_2 : \ud835\udd2e.IsPrime] (p : \u2115)\n  [inst_3 : CharP R p],\n  Ideal.comap (algebraMap R \u21a5(Singularity.LogBlowup.chartAlg C q j)) \ud835\udd2e = IsLocalRing.maximalIdeal R \u2192\n    (Singularity.LogBlowup.faceLatticeHom C q j \ud835\udd2e p).comp\n        (AddMonoidAlgebra.mapDomainRingHom (ZMod p) (AddSubmonoid.inclusion \u22ef)) =\n      (algebraMap R (AddMonoidAlgebra (R \u29f8 C.boundaryIdeal) \u21a5(Singularity.LogBlowup.faceLattice C q j \ud835\udd2e))).comp\n        (C.monoMap (ZMod p))"
+   "line": 219,
+   "type": "\u2200 {R : Type u} [inst : CommRing R] [inst_1 : IsLocalRing R] {P : Ideal R} (C : Singularity.LogChart R P) {n : \u2115}\n  (q : Fin n \u2192 \u21a5C.monoid) (j : Fin n) (\ud835\udd2e : Ideal \u21a5(Singularity.LogBlowup.chartAlg C q j)) [inst_2 : \ud835\udd2e.IsPrime]\n  (\ud835\udd5c : Type u_2) [inst_3 : CommRing \ud835\udd5c] [inst_4 : Algebra \ud835\udd5c R],\n  Ideal.comap (algebraMap R \u21a5(Singularity.LogBlowup.chartAlg C q j)) \ud835\udd2e = IsLocalRing.maximalIdeal R \u2192\n    (Singularity.LogBlowup.faceLatticeHom C q j \ud835\udd2e \ud835\udd5c).comp\n        (AddMonoidAlgebra.mapDomainRingHom \ud835\udd5c (AddSubmonoid.inclusion \u22ef)) =\n      (algebraMap R (AddMonoidAlgebra (R \u29f8 C.boundaryIdeal) \u21a5(Singularity.LogBlowup.faceLattice C q j \ud835\udd2e))).comp\n        (C.monoMap \ud835\udd5c)"
   },
   "Singularity.LogBlowup.faceLatticeHom_single": {
    "axioms": [
@@ -114611,8 +114675,8 @@
    ],
    "file": "Singularity/Control/LogBlowupChartRegular.lean",
    "kind": "theorem",
-   "line": 212,
-   "type": "\u2200 {R : Type u_1} [inst : CommRing R] [inst_1 : IsLocalRing R] {P : Ideal R} {C : Singularity.LogChart R P} {n : \u2115}\n  {q : Fin n \u2192 \u21a5C.monoid} {j : Fin n} {\ud835\udd2e : Ideal \u21a5(Singularity.LogBlowup.chartAlg C q j)} [inst_2 : \ud835\udd2e.IsPrime] (p : \u2115)\n  [inst_3 : CharP R p] {c : Fin C.rank \u2192 \u2124} (hc : c \u2208 Singularity.LogBlowup.faceLocMonoid C q j \ud835\udd2e),\n  (Singularity.LogBlowup.faceLatticeHom C q j \ud835\udd2e p) (AddMonoidAlgebra.single \u27e8c, hc\u27e9 1) =\n    Singularity.LogBlowup.faceLatticeFun C q j \ud835\udd2e (R \u29f8 C.boundaryIdeal) c"
+   "line": 214,
+   "type": "\u2200 {R : Type u} [inst : CommRing R] [inst_1 : IsLocalRing R] {P : Ideal R} {C : Singularity.LogChart R P} {n : \u2115}\n  {q : Fin n \u2192 \u21a5C.monoid} {j : Fin n} {\ud835\udd2e : Ideal \u21a5(Singularity.LogBlowup.chartAlg C q j)} [inst_2 : \ud835\udd2e.IsPrime]\n  (\ud835\udd5c : Type u_2) [inst_3 : CommRing \ud835\udd5c] [inst_4 : Algebra \ud835\udd5c R] {c : Fin C.rank \u2192 \u2124}\n  (hc : c \u2208 Singularity.LogBlowup.faceLocMonoid C q j \ud835\udd2e),\n  (Singularity.LogBlowup.faceLatticeHom C q j \ud835\udd2e \ud835\udd5c) (AddMonoidAlgebra.single \u27e8c, hc\u27e9 1) =\n    Singularity.LogBlowup.faceLatticeFun C q j \ud835\udd2e (R \u29f8 C.boundaryIdeal) c"
   },
   "Singularity.LogBlowup.faceLatticeMono": {
    "axioms": [
@@ -114622,8 +114686,8 @@
    ],
    "file": "Singularity/Control/LogBlowupChartRegular.lean",
    "kind": "def",
-   "line": 182,
-   "type": "{R : Type u_1} \u2192\n  [inst : CommRing R] \u2192\n    [inst_1 : IsLocalRing R] \u2192\n      {P : Ideal R} \u2192\n        (C : Singularity.LogChart R P) \u2192\n          {n : \u2115} \u2192\n            (q : Fin n \u2192 \u21a5C.monoid) \u2192\n              (j : Fin n) \u2192\n                (\ud835\udd2e : Ideal \u21a5(Singularity.LogBlowup.chartAlg C q j)) \u2192\n                  [inst_2 : \ud835\udd2e.IsPrime] \u2192\n                    Multiplicative \u21a5(Singularity.LogBlowup.faceLattice C q j \ud835\udd2e) \u2192*\n                      \u21a5(Singularity.LogBlowup.faceLocAlg C q j \ud835\udd2e)"
+   "line": 184,
+   "type": "{R : Type u} \u2192\n  [inst : CommRing R] \u2192\n    [inst_1 : IsLocalRing R] \u2192\n      {P : Ideal R} \u2192\n        (C : Singularity.LogChart R P) \u2192\n          {n : \u2115} \u2192\n            (q : Fin n \u2192 \u21a5C.monoid) \u2192\n              (j : Fin n) \u2192\n                (\ud835\udd2e : Ideal \u21a5(Singularity.LogBlowup.chartAlg C q j)) \u2192\n                  [inst_2 : \ud835\udd2e.IsPrime] \u2192\n                    Multiplicative \u21a5(Singularity.LogBlowup.faceLattice C q j \ud835\udd2e) \u2192*\n                      \u21a5(Singularity.LogBlowup.faceLocAlg C q j \ud835\udd2e)"
   },
   "Singularity.LogBlowup.faceLocAlg": {
    "axioms": [
@@ -114644,8 +114708,8 @@
    ],
    "file": "Singularity/Control/LogBlowupChartRegular.lean",
    "kind": "def",
-   "line": 64,
-   "type": "{R : Type u_1} \u2192\n  [inst : CommRing R] \u2192\n    [inst_1 : IsLocalRing R] \u2192\n      {P : Ideal R} \u2192\n        (C : Singularity.LogChart R P) \u2192\n          {n : \u2115} \u2192\n            (q : Fin n \u2192 \u21a5C.monoid) \u2192\n              (j : Fin n) \u2192\n                (\ud835\udd2e : Ideal \u21a5(Singularity.LogBlowup.chartAlg C q j)) \u2192\n                  [inst_2 : \ud835\udd2e.IsPrime] \u2192 Ideal \u21a5(Singularity.LogBlowup.faceLocAlg C q j \ud835\udd2e)"
+   "line": 66,
+   "type": "{R : Type u} \u2192\n  [inst : CommRing R] \u2192\n    [inst_1 : IsLocalRing R] \u2192\n      {P : Ideal R} \u2192\n        (C : Singularity.LogChart R P) \u2192\n          {n : \u2115} \u2192\n            (q : Fin n \u2192 \u21a5C.monoid) \u2192\n              (j : Fin n) \u2192\n                (\ud835\udd2e : Ideal \u21a5(Singularity.LogBlowup.chartAlg C q j)) \u2192\n                  [inst_2 : \ud835\udd2e.IsPrime] \u2192 Ideal \u21a5(Singularity.LogBlowup.faceLocAlg C q j \ud835\udd2e)"
   },
   "Singularity.LogBlowup.faceLocBoundaryIdeal_le_faceLocPrime": {
    "axioms": [
@@ -114655,8 +114719,8 @@
    ],
    "file": "Singularity/Control/LogBlowupChartRegular.lean",
    "kind": "theorem",
-   "line": 107,
-   "type": "\u2200 {R : Type u_1} [inst : CommRing R] [inst_1 : IsLocalRing R] {P : Ideal R} (C : Singularity.LogChart R P) {n : \u2115}\n  (q : Fin n \u2192 \u21a5C.monoid) (j : Fin n) (\ud835\udd2e : Ideal \u21a5(Singularity.LogBlowup.chartAlg C q j)) [inst_2 : \ud835\udd2e.IsPrime],\n  Singularity.LogBlowup.faceLocBoundaryIdeal C q j \ud835\udd2e \u2264 Singularity.LogBlowup.faceLocPrime C q j \ud835\udd2e"
+   "line": 109,
+   "type": "\u2200 {R : Type u} [inst : CommRing R] [inst_1 : IsLocalRing R] {P : Ideal R} (C : Singularity.LogChart R P) {n : \u2115}\n  (q : Fin n \u2192 \u21a5C.monoid) (j : Fin n) (\ud835\udd2e : Ideal \u21a5(Singularity.LogBlowup.chartAlg C q j)) [inst_2 : \ud835\udd2e.IsPrime],\n  Singularity.LogBlowup.faceLocBoundaryIdeal C q j \ud835\udd2e \u2264 Singularity.LogBlowup.faceLocPrime C q j \ud835\udd2e"
   },
   "Singularity.LogBlowup.faceLocBoundaryIdeal_le_ker": {
    "axioms": [
@@ -114666,8 +114730,8 @@
    ],
    "file": "Singularity/Control/LogBlowupChartRegular.lean",
    "kind": "theorem",
-   "line": 335,
-   "type": "\u2200 {R : Type u_1} [inst : CommRing R] [inst_1 : IsLocalRing R] {P : Ideal R} (C : Singularity.LogChart R P) {n : \u2115}\n  (q : Fin n \u2192 \u21a5C.monoid) (j : Fin n) (\ud835\udd2e : Ideal \u21a5(Singularity.LogBlowup.chartAlg C q j)) [inst_2 : \ud835\udd2e.IsPrime] (p : \u2115)\n  [inst_3 : CharP R p] [inst_4 : Fact (Nat.Prime p)] [inst_5 : IsNoetherianRing R]\n  (h\ud835\udd2e : Ideal.comap (algebraMap R \u21a5(Singularity.LogBlowup.chartAlg C q j)) \ud835\udd2e = IsLocalRing.maximalIdeal R),\n  Singularity.LogBlowup.faceLocBoundaryIdeal C q j \ud835\udd2e \u2264\n    RingHom.ker (Singularity.LogBlowup.faceLocQuotientHom C q j \ud835\udd2e p h\ud835\udd2e)"
+   "line": 342,
+   "type": "\u2200 {R : Type u} [inst : CommRing R] [inst_1 : IsLocalRing R] {P : Ideal R} (C : Singularity.LogChart R P) {n : \u2115}\n  (q : Fin n \u2192 \u21a5C.monoid) (j : Fin n) (\ud835\udd2e : Ideal \u21a5(Singularity.LogBlowup.chartAlg C q j)) [inst_2 : \ud835\udd2e.IsPrime]\n  (\ud835\udd5c : Type u_2) [inst_3 : Field \ud835\udd5c] [inst_4 : Algebra \ud835\udd5c R]\n  [inst_5 : \u2200 (S : Type u) [inst : CommRing S], Subsingleton (\ud835\udd5c \u2192+* S)] [inst_6 : IsNoetherianRing R]\n  (h\ud835\udd2e : Ideal.comap (algebraMap R \u21a5(Singularity.LogBlowup.chartAlg C q j)) \ud835\udd2e = IsLocalRing.maximalIdeal R),\n  Singularity.LogBlowup.faceLocBoundaryIdeal C q j \ud835\udd2e \u2264\n    RingHom.ker (Singularity.LogBlowup.faceLocQuotientHom C q j \ud835\udd2e \ud835\udd5c h\ud835\udd2e)"
   },
   "Singularity.LogBlowup.faceLocMono": {
    "axioms": [
@@ -114699,8 +114763,8 @@
    ],
    "file": "Singularity/Control/LogBlowupChartRegular.lean",
    "kind": "theorem",
-   "line": 197,
-   "type": "\u2200 {R : Type u_1} [inst : CommRing R] [inst_1 : IsLocalRing R] {P : Ideal R} (C : Singularity.LogChart R P) {n : \u2115}\n  (q : Fin n \u2192 \u21a5C.monoid) (j : Fin n) (\ud835\udd2e : Ideal \u21a5(Singularity.LogBlowup.chartAlg C q j)) [inst_2 : \ud835\udd2e.IsPrime],\n  Singularity.LogBlowup.faceLocMono \u22ef = 1"
+   "line": 199,
+   "type": "\u2200 {R : Type u} [inst : CommRing R] [inst_1 : IsLocalRing R] {P : Ideal R} (C : Singularity.LogChart R P) {n : \u2115}\n  (q : Fin n \u2192 \u21a5C.monoid) (j : Fin n) (\ud835\udd2e : Ideal \u21a5(Singularity.LogBlowup.chartAlg C q j)) [inst_2 : \ud835\udd2e.IsPrime],\n  Singularity.LogBlowup.faceLocMono \u22ef = 1"
   },
   "Singularity.LogBlowup.faceLocMonoid": {
    "axioms": [
@@ -114721,8 +114785,8 @@
    ],
    "file": "Singularity/Control/LogBlowupChartAt.lean",
    "kind": "def",
-   "line": 64,
-   "type": "{R : Type u_1} \u2192\n  [inst : CommRing R] \u2192\n    [inst_1 : IsLocalRing R] \u2192\n      {P : Ideal R} \u2192\n        (C : Singularity.LogChart R P) \u2192\n          {n : \u2115} \u2192\n            (q : Fin n \u2192 \u21a5C.monoid) \u2192\n              (j : Fin n) \u2192\n                (\ud835\udd2e : Ideal \u21a5(Singularity.LogBlowup.chartAlg C q j)) \u2192\n                  [inst_2 : \ud835\udd2e.IsPrime] \u2192\n                    \u21a5(Singularity.LogBlowup.chartAtMonoid C q j \ud835\udd2e) \u00d7 \u21a5(Singularity.LogBlowup.faceLattice C q j \ud835\udd2e) \u2243+\n                      \u21a5(Singularity.LogBlowup.faceLocMonoid C q j \ud835\udd2e)"
+   "line": 66,
+   "type": "{R : Type u} \u2192\n  [inst : CommRing R] \u2192\n    [inst_1 : IsLocalRing R] \u2192\n      {P : Ideal R} \u2192\n        (C : Singularity.LogChart R P) \u2192\n          {n : \u2115} \u2192\n            (q : Fin n \u2192 \u21a5C.monoid) \u2192\n              (j : Fin n) \u2192\n                (\ud835\udd2e : Ideal \u21a5(Singularity.LogBlowup.chartAlg C q j)) \u2192\n                  [inst_2 : \ud835\udd2e.IsPrime] \u2192\n                    \u21a5(Singularity.LogBlowup.chartAtMonoid C q j \ud835\udd2e) \u00d7 \u21a5(Singularity.LogBlowup.faceLattice C q j \ud835\udd2e) \u2243+\n                      \u21a5(Singularity.LogBlowup.faceLocMonoid C q j \ud835\udd2e)"
   },
   "Singularity.LogBlowup.faceLocPrime": {
    "axioms": [
@@ -114743,8 +114807,8 @@
    ],
    "file": "Singularity/Control/LogBlowupChartRegular.lean",
    "kind": "def",
-   "line": 375,
-   "type": "{R : Type u_1} \u2192\n  [inst : CommRing R] \u2192\n    [inst_1 : IsLocalRing R] \u2192\n      {P : Ideal R} \u2192\n        (C : Singularity.LogChart R P) \u2192\n          {n : \u2115} \u2192\n            (q : Fin n \u2192 \u21a5C.monoid) \u2192\n              (j : Fin n) \u2192\n                (\ud835\udd2e : Ideal \u21a5(Singularity.LogBlowup.chartAlg C q j)) \u2192\n                  [inst_2 : \ud835\udd2e.IsPrime] \u2192\n                    (p : \u2115) \u2192\n                      [CharP R p] \u2192\n                        [Fact (Nat.Prime p)] \u2192\n                          [IsNoetherianRing R] \u2192\n                            Ideal.comap (algebraMap R \u21a5(Singularity.LogBlowup.chartAlg C q j)) \ud835\udd2e =\n                                IsLocalRing.maximalIdeal R \u2192\n                              \u21a5(Singularity.LogBlowup.faceLocAlg C q j \ud835\udd2e) \u29f8\n                                  Singularity.LogBlowup.faceLocBoundaryIdeal C q j \ud835\udd2e \u2243+*\n                                AddMonoidAlgebra (R \u29f8 C.boundaryIdeal) \u21a5(Singularity.LogBlowup.faceLattice C q j \ud835\udd2e)"
+   "line": 382,
+   "type": "{R : Type u} \u2192\n  [inst : CommRing R] \u2192\n    [inst_1 : IsLocalRing R] \u2192\n      {P : Ideal R} \u2192\n        (C : Singularity.LogChart R P) \u2192\n          {n : \u2115} \u2192\n            (q : Fin n \u2192 \u21a5C.monoid) \u2192\n              (j : Fin n) \u2192\n                (\ud835\udd2e : Ideal \u21a5(Singularity.LogBlowup.chartAlg C q j)) \u2192\n                  [inst_2 : \ud835\udd2e.IsPrime] \u2192\n                    (\ud835\udd5c : Type u_2) \u2192\n                      [inst_3 : Field \ud835\udd5c] \u2192\n                        [Algebra \ud835\udd5c R] \u2192\n                          [\u2200 (S : Type u) [inst : CommRing S], Subsingleton (\ud835\udd5c \u2192+* S)] \u2192\n                            [IsNoetherianRing R] \u2192\n                              Ideal.comap (algebraMap R \u21a5(Singularity.LogBlowup.chartAlg C q j)) \ud835\udd2e =\n                                  IsLocalRing.maximalIdeal R \u2192\n                                \u21a5(Singularity.LogBlowup.faceLocAlg C q j \ud835\udd2e) \u29f8\n                                    Singularity.LogBlowup.faceLocBoundaryIdeal C q j \ud835\udd2e \u2243+*\n                                  AddMonoidAlgebra (R \u29f8 C.boundaryIdeal) \u21a5(Singularity.LogBlowup.faceLattice C q j \ud835\udd2e)"
   },
   "Singularity.LogBlowup.faceLocQuotientHom": {
    "axioms": [
@@ -114754,8 +114818,8 @@
    ],
    "file": "Singularity/Control/LogBlowupChartRegular.lean",
    "kind": "def",
-   "line": 301,
-   "type": "{R : Type u_1} \u2192\n  [inst : CommRing R] \u2192\n    [inst_1 : IsLocalRing R] \u2192\n      {P : Ideal R} \u2192\n        (C : Singularity.LogChart R P) \u2192\n          {n : \u2115} \u2192\n            (q : Fin n \u2192 \u21a5C.monoid) \u2192\n              (j : Fin n) \u2192\n                (\ud835\udd2e : Ideal \u21a5(Singularity.LogBlowup.chartAlg C q j)) \u2192\n                  [inst_2 : \ud835\udd2e.IsPrime] \u2192\n                    (p : \u2115) \u2192\n                      [CharP R p] \u2192\n                        [Fact (Nat.Prime p)] \u2192\n                          [IsNoetherianRing R] \u2192\n                            Ideal.comap (algebraMap R \u21a5(Singularity.LogBlowup.chartAlg C q j)) \ud835\udd2e =\n                                IsLocalRing.maximalIdeal R \u2192\n                              \u21a5(Singularity.LogBlowup.faceLocAlg C q j \ud835\udd2e) \u2192\u2090[R]\n                                AddMonoidAlgebra (R \u29f8 C.boundaryIdeal) \u21a5(Singularity.LogBlowup.faceLattice C q j \ud835\udd2e)"
+   "line": 308,
+   "type": "{R : Type u} \u2192\n  [inst : CommRing R] \u2192\n    [inst_1 : IsLocalRing R] \u2192\n      {P : Ideal R} \u2192\n        (C : Singularity.LogChart R P) \u2192\n          {n : \u2115} \u2192\n            (q : Fin n \u2192 \u21a5C.monoid) \u2192\n              (j : Fin n) \u2192\n                (\ud835\udd2e : Ideal \u21a5(Singularity.LogBlowup.chartAlg C q j)) \u2192\n                  [inst_2 : \ud835\udd2e.IsPrime] \u2192\n                    (\ud835\udd5c : Type u_2) \u2192\n                      [inst_3 : Field \ud835\udd5c] \u2192\n                        [Algebra \ud835\udd5c R] \u2192\n                          [\u2200 (S : Type u) [inst : CommRing S], Subsingleton (\ud835\udd5c \u2192+* S)] \u2192\n                            [IsNoetherianRing R] \u2192\n                              Ideal.comap (algebraMap R \u21a5(Singularity.LogBlowup.chartAlg C q j)) \ud835\udd2e =\n                                  IsLocalRing.maximalIdeal R \u2192\n                                \u21a5(Singularity.LogBlowup.faceLocAlg C q j \ud835\udd2e) \u2192\u2090[R]\n                                  AddMonoidAlgebra (R \u29f8 C.boundaryIdeal) \u21a5(Singularity.LogBlowup.faceLattice C q j \ud835\udd2e)"
   },
   "Singularity.LogBlowup.faceLocQuotientHom_faceLocMono": {
    "axioms": [
@@ -114765,8 +114829,8 @@
    ],
    "file": "Singularity/Control/LogBlowupChartRegular.lean",
    "kind": "theorem",
-   "line": 313,
-   "type": "\u2200 {R : Type u_1} [inst : CommRing R] [inst_1 : IsLocalRing R] {P : Ideal R} {C : Singularity.LogChart R P} {n : \u2115}\n  {q : Fin n \u2192 \u21a5C.monoid} {j : Fin n} {\ud835\udd2e : Ideal \u21a5(Singularity.LogBlowup.chartAlg C q j)} [inst_2 : \ud835\udd2e.IsPrime] (p : \u2115)\n  [inst_3 : CharP R p] [inst_4 : Fact (Nat.Prime p)] [inst_5 : IsNoetherianRing R]\n  (h\ud835\udd2e : Ideal.comap (algebraMap R \u21a5(Singularity.LogBlowup.chartAlg C q j)) \ud835\udd2e = IsLocalRing.maximalIdeal R)\n  {c : Fin C.rank \u2192 \u2124} (hc : c \u2208 Singularity.LogBlowup.faceLocMonoid C q j \ud835\udd2e),\n  (Singularity.LogBlowup.faceLocQuotientHom C q j \ud835\udd2e p h\ud835\udd2e) (Singularity.LogBlowup.faceLocMono hc) =\n    Singularity.LogBlowup.faceLatticeFun C q j \ud835\udd2e (R \u29f8 C.boundaryIdeal) c"
+   "line": 320,
+   "type": "\u2200 {R : Type u} [inst : CommRing R] [inst_1 : IsLocalRing R] {P : Ideal R} {C : Singularity.LogChart R P} {n : \u2115}\n  {q : Fin n \u2192 \u21a5C.monoid} {j : Fin n} {\ud835\udd2e : Ideal \u21a5(Singularity.LogBlowup.chartAlg C q j)} [inst_2 : \ud835\udd2e.IsPrime]\n  (\ud835\udd5c : Type u_2) [inst_3 : Field \ud835\udd5c] [inst_4 : Algebra \ud835\udd5c R]\n  [inst_5 : \u2200 (S : Type u) [inst : CommRing S], Subsingleton (\ud835\udd5c \u2192+* S)] [inst_6 : IsNoetherianRing R]\n  (h\ud835\udd2e : Ideal.comap (algebraMap R \u21a5(Singularity.LogBlowup.chartAlg C q j)) \ud835\udd2e = IsLocalRing.maximalIdeal R)\n  {c : Fin C.rank \u2192 \u2124} (hc : c \u2208 Singularity.LogBlowup.faceLocMonoid C q j \ud835\udd2e),\n  (Singularity.LogBlowup.faceLocQuotientHom C q j \ud835\udd2e \ud835\udd5c h\ud835\udd2e) (Singularity.LogBlowup.faceLocMono hc) =\n    Singularity.LogBlowup.faceLatticeFun C q j \ud835\udd2e (R \u29f8 C.boundaryIdeal) c"
   },
   "Singularity.LogBlowup.faceLocQuotientInv": {
    "axioms": [
@@ -114776,8 +114840,8 @@
    ],
    "file": "Singularity/Control/LogBlowupChartRegular.lean",
    "kind": "def",
-   "line": 250,
-   "type": "{R : Type u_1} \u2192\n  [inst : CommRing R] \u2192\n    [inst_1 : IsLocalRing R] \u2192\n      {P : Ideal R} \u2192\n        (C : Singularity.LogChart R P) \u2192\n          {n : \u2115} \u2192\n            (q : Fin n \u2192 \u21a5C.monoid) \u2192\n              (j : Fin n) \u2192\n                (\ud835\udd2e : Ideal \u21a5(Singularity.LogBlowup.chartAlg C q j)) \u2192\n                  [inst_2 : \ud835\udd2e.IsPrime] \u2192\n                    Ideal.comap (algebraMap R \u21a5(Singularity.LogBlowup.chartAlg C q j)) \ud835\udd2e = IsLocalRing.maximalIdeal R \u2192\n                      AddMonoidAlgebra (R \u29f8 C.boundaryIdeal) \u21a5(Singularity.LogBlowup.faceLattice C q j \ud835\udd2e) \u2192+*\n                        \u21a5(Singularity.LogBlowup.faceLocAlg C q j \ud835\udd2e) \u29f8 Singularity.LogBlowup.faceLocBoundaryIdeal C q j \ud835\udd2e"
+   "line": 252,
+   "type": "{R : Type u} \u2192\n  [inst : CommRing R] \u2192\n    [inst_1 : IsLocalRing R] \u2192\n      {P : Ideal R} \u2192\n        (C : Singularity.LogChart R P) \u2192\n          {n : \u2115} \u2192\n            (q : Fin n \u2192 \u21a5C.monoid) \u2192\n              (j : Fin n) \u2192\n                (\ud835\udd2e : Ideal \u21a5(Singularity.LogBlowup.chartAlg C q j)) \u2192\n                  [inst_2 : \ud835\udd2e.IsPrime] \u2192\n                    Ideal.comap (algebraMap R \u21a5(Singularity.LogBlowup.chartAlg C q j)) \ud835\udd2e = IsLocalRing.maximalIdeal R \u2192\n                      AddMonoidAlgebra (R \u29f8 C.boundaryIdeal) \u21a5(Singularity.LogBlowup.faceLattice C q j \ud835\udd2e) \u2192+*\n                        \u21a5(Singularity.LogBlowup.faceLocAlg C q j \ud835\udd2e) \u29f8 Singularity.LogBlowup.faceLocBoundaryIdeal C q j \ud835\udd2e"
   },
   "Singularity.LogBlowup.faceLocQuotientInv_algebraMap": {
    "axioms": [
@@ -114787,8 +114851,8 @@
    ],
    "file": "Singularity/Control/LogBlowupChartRegular.lean",
    "kind": "theorem",
-   "line": 269,
-   "type": "\u2200 {R : Type u_1} [inst : CommRing R] [inst_1 : IsLocalRing R] {P : Ideal R} (C : Singularity.LogChart R P) {n : \u2115}\n  (q : Fin n \u2192 \u21a5C.monoid) (j : Fin n) (\ud835\udd2e : Ideal \u21a5(Singularity.LogBlowup.chartAlg C q j)) [inst_2 : \ud835\udd2e.IsPrime]\n  (h\ud835\udd2e : Ideal.comap (algebraMap R \u21a5(Singularity.LogBlowup.chartAlg C q j)) \ud835\udd2e = IsLocalRing.maximalIdeal R) (x : R),\n  (Singularity.LogBlowup.faceLocQuotientInv C q j \ud835\udd2e h\ud835\udd2e)\n      ((algebraMap R (AddMonoidAlgebra (R \u29f8 C.boundaryIdeal) \u21a5(Singularity.LogBlowup.faceLattice C q j \ud835\udd2e))) x) =\n    (Ideal.Quotient.mk (Singularity.LogBlowup.faceLocBoundaryIdeal C q j \ud835\udd2e))\n      ((algebraMap R \u21a5(Singularity.LogBlowup.faceLocAlg C q j \ud835\udd2e)) x)"
+   "line": 271,
+   "type": "\u2200 {R : Type u} [inst : CommRing R] [inst_1 : IsLocalRing R] {P : Ideal R} (C : Singularity.LogChart R P) {n : \u2115}\n  (q : Fin n \u2192 \u21a5C.monoid) (j : Fin n) (\ud835\udd2e : Ideal \u21a5(Singularity.LogBlowup.chartAlg C q j)) [inst_2 : \ud835\udd2e.IsPrime]\n  (h\ud835\udd2e : Ideal.comap (algebraMap R \u21a5(Singularity.LogBlowup.chartAlg C q j)) \ud835\udd2e = IsLocalRing.maximalIdeal R) (x : R),\n  (Singularity.LogBlowup.faceLocQuotientInv C q j \ud835\udd2e h\ud835\udd2e)\n      ((algebraMap R (AddMonoidAlgebra (R \u29f8 C.boundaryIdeal) \u21a5(Singularity.LogBlowup.faceLattice C q j \ud835\udd2e))) x) =\n    (Ideal.Quotient.mk (Singularity.LogBlowup.faceLocBoundaryIdeal C q j \ud835\udd2e))\n      ((algebraMap R \u21a5(Singularity.LogBlowup.faceLocAlg C q j \ud835\udd2e)) x)"
   },
   "Singularity.LogBlowup.faceLocQuotientInv_faceLocQuotientHom": {
    "axioms": [
@@ -114798,8 +114862,8 @@
    ],
    "file": "Singularity/Control/LogBlowupChartRegular.lean",
    "kind": "theorem",
-   "line": 344,
-   "type": "\u2200 {R : Type u_1} [inst : CommRing R] [inst_1 : IsLocalRing R] {P : Ideal R} (C : Singularity.LogChart R P) {n : \u2115}\n  (q : Fin n \u2192 \u21a5C.monoid) (j : Fin n) (\ud835\udd2e : Ideal \u21a5(Singularity.LogBlowup.chartAlg C q j)) [inst_2 : \ud835\udd2e.IsPrime] (p : \u2115)\n  [inst_3 : CharP R p] [inst_4 : Fact (Nat.Prime p)] [inst_5 : IsNoetherianRing R]\n  (h\ud835\udd2e : Ideal.comap (algebraMap R \u21a5(Singularity.LogBlowup.chartAlg C q j)) \ud835\udd2e = IsLocalRing.maximalIdeal R)\n  (x : \u21a5(Singularity.LogBlowup.faceLocAlg C q j \ud835\udd2e)),\n  (Singularity.LogBlowup.faceLocQuotientInv C q j \ud835\udd2e h\ud835\udd2e) ((Singularity.LogBlowup.faceLocQuotientHom C q j \ud835\udd2e p h\ud835\udd2e) x) =\n    (Ideal.Quotient.mk (Singularity.LogBlowup.faceLocBoundaryIdeal C q j \ud835\udd2e)) x"
+   "line": 351,
+   "type": "\u2200 {R : Type u} [inst : CommRing R] [inst_1 : IsLocalRing R] {P : Ideal R} (C : Singularity.LogChart R P) {n : \u2115}\n  (q : Fin n \u2192 \u21a5C.monoid) (j : Fin n) (\ud835\udd2e : Ideal \u21a5(Singularity.LogBlowup.chartAlg C q j)) [inst_2 : \ud835\udd2e.IsPrime]\n  (\ud835\udd5c : Type u_2) [inst_3 : Field \ud835\udd5c] [inst_4 : Algebra \ud835\udd5c R]\n  [inst_5 : \u2200 (S : Type u) [inst : CommRing S], Subsingleton (\ud835\udd5c \u2192+* S)] [inst_6 : IsNoetherianRing R]\n  (h\ud835\udd2e : Ideal.comap (algebraMap R \u21a5(Singularity.LogBlowup.chartAlg C q j)) \ud835\udd2e = IsLocalRing.maximalIdeal R)\n  (x : \u21a5(Singularity.LogBlowup.faceLocAlg C q j \ud835\udd2e)),\n  (Singularity.LogBlowup.faceLocQuotientInv C q j \ud835\udd2e h\ud835\udd2e) ((Singularity.LogBlowup.faceLocQuotientHom C q j \ud835\udd2e \ud835\udd5c h\ud835\udd2e) x) =\n    (Ideal.Quotient.mk (Singularity.LogBlowup.faceLocBoundaryIdeal C q j \ud835\udd2e)) x"
   },
   "Singularity.LogBlowup.faceLocQuotientInv_single": {
    "axioms": [
@@ -114809,8 +114873,8 @@
    ],
    "file": "Singularity/Control/LogBlowupChartRegular.lean",
    "kind": "theorem",
-   "line": 260,
-   "type": "\u2200 {R : Type u_1} [inst : CommRing R] [inst_1 : IsLocalRing R] {P : Ideal R} (C : Singularity.LogChart R P) {n : \u2115}\n  (q : Fin n \u2192 \u21a5C.monoid) (j : Fin n) (\ud835\udd2e : Ideal \u21a5(Singularity.LogBlowup.chartAlg C q j)) [inst_2 : \ud835\udd2e.IsPrime]\n  (h\ud835\udd2e : Ideal.comap (algebraMap R \u21a5(Singularity.LogBlowup.chartAlg C q j)) \ud835\udd2e = IsLocalRing.maximalIdeal R)\n  (l : \u21a5(Singularity.LogBlowup.faceLattice C q j \ud835\udd2e)) (x : R),\n  (Singularity.LogBlowup.faceLocQuotientInv C q j \ud835\udd2e h\ud835\udd2e)\n      (AddMonoidAlgebra.single l ((Ideal.Quotient.mk C.boundaryIdeal) x)) =\n    (Ideal.Quotient.mk (Singularity.LogBlowup.faceLocBoundaryIdeal C q j \ud835\udd2e))\n      ((algebraMap R \u21a5(Singularity.LogBlowup.faceLocAlg C q j \ud835\udd2e)) x * Singularity.LogBlowup.faceLocMono \u22ef)"
+   "line": 262,
+   "type": "\u2200 {R : Type u} [inst : CommRing R] [inst_1 : IsLocalRing R] {P : Ideal R} (C : Singularity.LogChart R P) {n : \u2115}\n  (q : Fin n \u2192 \u21a5C.monoid) (j : Fin n) (\ud835\udd2e : Ideal \u21a5(Singularity.LogBlowup.chartAlg C q j)) [inst_2 : \ud835\udd2e.IsPrime]\n  (h\ud835\udd2e : Ideal.comap (algebraMap R \u21a5(Singularity.LogBlowup.chartAlg C q j)) \ud835\udd2e = IsLocalRing.maximalIdeal R)\n  (l : \u21a5(Singularity.LogBlowup.faceLattice C q j \ud835\udd2e)) (x : R),\n  (Singularity.LogBlowup.faceLocQuotientInv C q j \ud835\udd2e h\ud835\udd2e)\n      (AddMonoidAlgebra.single l ((Ideal.Quotient.mk C.boundaryIdeal) x)) =\n    (Ideal.Quotient.mk (Singularity.LogBlowup.faceLocBoundaryIdeal C q j \ud835\udd2e))\n      ((algebraMap R \u21a5(Singularity.LogBlowup.faceLocAlg C q j \ud835\udd2e)) x * Singularity.LogBlowup.faceLocMono \u22ef)"
   },
   "Singularity.LogBlowup.faceLocTensorHom": {
    "axioms": [
@@ -114821,7 +114885,7 @@
    "file": "Singularity/Control/LogBlowupChartRegular.lean",
    "kind": "def",
    "line": 280,
-   "type": "{R : Type u_1} \u2192\n  [inst : CommRing R] \u2192\n    [inst_1 : IsLocalRing R] \u2192\n      {P : Ideal R} \u2192\n        (C : Singularity.LogChart R P) \u2192\n          {n : \u2115} \u2192\n            (q : Fin n \u2192 \u21a5C.monoid) \u2192\n              (j : Fin n) \u2192\n                (\ud835\udd2e : Ideal \u21a5(Singularity.LogBlowup.chartAlg C q j)) \u2192\n                  [inst_2 : \ud835\udd2e.IsPrime] \u2192\n                    (p : \u2115) \u2192\n                      [inst_3 : CharP R p] \u2192\n                        [inst_4 : Fact (Nat.Prime p)] \u2192\n                          Ideal.comap (algebraMap R \u21a5(Singularity.LogBlowup.chartAlg C q j)) \ud835\udd2e =\n                              IsLocalRing.maximalIdeal R \u2192\n                            TensorProduct (AddMonoidAlgebra (ZMod p) \u21a5C.monoid) R\n                                (AddMonoidAlgebra (ZMod p) \u21a5(Singularity.LogBlowup.faceLocMonoid C q j \ud835\udd2e)) \u2192\u2090[R]\n                              AddMonoidAlgebra (R \u29f8 C.boundaryIdeal) \u21a5(Singularity.LogBlowup.faceLattice C q j \ud835\udd2e)"
+   "type": "{R : Type u} \u2192\n  [inst : CommRing R] \u2192\n    [inst_1 : IsLocalRing R] \u2192\n      {P : Ideal R} \u2192\n        (C : Singularity.LogChart R P) \u2192\n          {n : \u2115} \u2192\n            (q : Fin n \u2192 \u21a5C.monoid) \u2192\n              (j : Fin n) \u2192\n                (\ud835\udd2e : Ideal \u21a5(Singularity.LogBlowup.chartAlg C q j)) \u2192\n                  [inst_2 : \ud835\udd2e.IsPrime] \u2192\n                    (\ud835\udd5c : Type u_2) \u2192\n                      [inst_3 : CommRing \ud835\udd5c] \u2192\n                        [inst_4 : Algebra \ud835\udd5c R] \u2192\n                          Ideal.comap (algebraMap R \u21a5(Singularity.LogBlowup.chartAlg C q j)) \ud835\udd2e =\n                              IsLocalRing.maximalIdeal R \u2192\n                            TensorProduct (AddMonoidAlgebra \ud835\udd5c \u21a5C.monoid) R\n                                (AddMonoidAlgebra \ud835\udd5c \u21a5(Singularity.LogBlowup.faceLocMonoid C q j \ud835\udd2e)) \u2192\u2090[R]\n                              AddMonoidAlgebra (R \u29f8 C.boundaryIdeal) \u21a5(Singularity.LogBlowup.faceLattice C q j \ud835\udd2e)"
   },
   "Singularity.LogBlowup.faceSubmonoid": {
    "axioms": [
@@ -114908,8 +114972,8 @@
    ],
    "file": "Singularity/Control/LogBlowupChartAt.lean",
    "kind": "theorem",
-   "line": 121,
-   "type": "\u2200 {R : Type u_1} [inst : CommRing R] [inst_1 : IsLocalRing R] {P : Ideal R} (C : Singularity.LogChart R P) {n : \u2115}\n  (q : Fin n \u2192 \u21a5C.monoid) (j : Fin n) (\ud835\udd2e : Ideal \u21a5(Singularity.LogBlowup.chartAlg C q j)) [inst_2 : \ud835\udd2e.IsPrime] (p : \u2115)\n  [inst_3 : CharP R p] [Fact (Nat.Prime p)] [IsNoetherianRing R], (Singularity.LogBlowup.chartAtMonoMap C q j \ud835\udd2e p).Flat"
+   "line": 215,
+   "type": "\u2200 {R : Type u} [inst : CommRing R] [inst_1 : IsLocalRing R] {P : Ideal R} (C : Singularity.LogChart R P) {n : \u2115}\n  (q : Fin n \u2192 \u21a5C.monoid) (j : Fin n) (\ud835\udd2e : Ideal \u21a5(Singularity.LogBlowup.chartAlg C q j)) [inst_2 : \ud835\udd2e.IsPrime]\n  (\ud835\udd5c : Type u_1) [inst_3 : Field \ud835\udd5c] [inst_4 : Algebra \ud835\udd5c R] [\u2200 (S : Type u) [inst : CommRing S], Subsingleton (\ud835\udd5c \u2192+* S)]\n  [IsNoetherianRing R], (Singularity.LogBlowup.chartAtMonoMap C q j \ud835\udd2e \ud835\udd5c).Flat"
   },
   "Singularity.LogBlowup.instAlgebraSubtypeLocalizationMonoSubmonoidMemSubalgebraChartAlgFaceLocAlg": {
    "axioms": [
@@ -114941,7 +115005,7 @@
    ],
    "file": "Singularity/Control/LogBlowupChartTensor.lean",
    "kind": "theorem",
-   "line": 321,
+   "line": 326,
    "type": "\u2200 {R : Type u_1} [inst : CommRing R] [inst_1 : IsLocalRing R] {P : Ideal R} (C : Singularity.LogChart R P) {n : \u2115}\n  (q : Fin n \u2192 \u21a5C.monoid) (j : Fin n) (p : \u2115) [CharP R p], CharP (\u21a5(Singularity.LogBlowup.chartAlg C q j)) p"
   },
   "Singularity.LogBlowup.instCommRingChartAlg": {
@@ -114952,8 +115016,8 @@
    ],
    "file": "Singularity/Control/LogBlowupChartRegular.lean",
    "kind": "def",
-   "line": 38,
-   "type": "{R : Type u_1} \u2192\n  [inst : CommRing R] \u2192\n    [inst_1 : IsLocalRing R] \u2192\n      {P : Ideal R} \u2192\n        (C : Singularity.LogChart R P) \u2192\n          {n : \u2115} \u2192 (q : Fin n \u2192 \u21a5C.monoid) \u2192 (j : Fin n) \u2192 CommRing \u21a5(Singularity.LogBlowup.chartAlg C q j)"
+   "line": 40,
+   "type": "{R : Type u} \u2192\n  [inst : CommRing R] \u2192\n    [inst_1 : IsLocalRing R] \u2192\n      {P : Ideal R} \u2192\n        (C : Singularity.LogChart R P) \u2192\n          {n : \u2115} \u2192 (q : Fin n \u2192 \u21a5C.monoid) \u2192 (j : Fin n) \u2192 CommRing \u21a5(Singularity.LogBlowup.chartAlg C q j)"
   },
   "Singularity.LogBlowup.instIsNoetherianRingSubtypeLocalizationMonoSubmonoidMemSubalgebraChartAlg": {
    "axioms": [
@@ -114963,7 +115027,7 @@
    ],
    "file": "Singularity/Control/LogBlowupChartTensor.lean",
    "kind": "theorem",
-   "line": 316,
+   "line": 321,
    "type": "\u2200 {R : Type u_1} [inst : CommRing R] [inst_1 : IsLocalRing R] {P : Ideal R} (C : Singularity.LogChart R P) {n : \u2115}\n  (q : Fin n \u2192 \u21a5C.monoid) (j : Fin n) [IsNoetherianRing R], IsNoetherianRing \u21a5(Singularity.LogBlowup.chartAlg C q j)"
   },
   "Singularity.LogBlowup.instIsNoetherianRingSubtypeLocalizationMonoSubmonoidMemSubalgebraFaceLocAlg": {
@@ -115040,8 +115104,8 @@
    ],
    "file": "Singularity/Control/LogBlowupChartSnc.lean",
    "kind": "theorem",
-   "line": 70,
-   "type": "\u2200 {R : Type u_1} [inst : CommRing R] [inst_1 : IsLocalRing R] {P : Ideal R} (C : Singularity.LogChart R P) {n : \u2115}\n  (q : Fin n \u2192 \u21a5C.monoid) (j : Fin n) (\ud835\udd2e : Ideal \u21a5(Singularity.LogBlowup.chartAlg C q j)) [inst_2 : \ud835\udd2e.IsPrime] (p : \u2115)\n  [Fact (Nat.Prime p)] [CharP R p] [IsNoetherianRing R] [IsDomain R],\n  Ideal.comap (algebraMap R \u21a5(Singularity.LogBlowup.chartAlg C q j)) \ud835\udd2e = IsLocalRing.maximalIdeal R \u2192\n    IsIntegrallyClosed (Localization.AtPrime \ud835\udd2e)"
+   "line": 71,
+   "type": "\u2200 {R : Type u} [inst : CommRing R] [inst_1 : IsLocalRing R] {P : Ideal R} (C : Singularity.LogChart R P) {n : \u2115}\n  (q : Fin n \u2192 \u21a5C.monoid) (j : Fin n) (\ud835\udd2e : Ideal \u21a5(Singularity.LogBlowup.chartAlg C q j)) [inst_2 : \ud835\udd2e.IsPrime]\n  (\ud835\udd5c : Type u_1) [inst_3 : Field \ud835\udd5c] [Algebra \ud835\udd5c R] [\u2200 (S : Type u) [inst : CommRing S], Subsingleton (\ud835\udd5c \u2192+* S)]\n  [IsNoetherianRing R] [IsDomain R],\n  Ideal.comap (algebraMap R \u21a5(Singularity.LogBlowup.chartAlg C q j)) \ud835\udd2e = IsLocalRing.maximalIdeal R \u2192\n    IsIntegrallyClosed (Localization.AtPrime \ud835\udd2e)"
   },
   "Singularity.LogBlowup.isInteriorElement_chartAtMonoid": {
    "axioms": [
@@ -115084,8 +115148,8 @@
    ],
    "file": "Singularity/Control/LogBlowupChartAt.lean",
    "kind": "theorem",
-   "line": 311,
-   "type": "\u2200 {R : Type u_1} [inst : CommRing R] [inst_1 : IsLocalRing R] {P : Ideal R} (C : Singularity.LogChart R P) {n : \u2115}\n  (q : Fin n \u2192 \u21a5C.monoid) (j : Fin n) (\ud835\udd2e : Ideal \u21a5(Singularity.LogBlowup.chartAlg C q j)) [inst_2 : \ud835\udd2e.IsPrime] (p : \u2115)\n  [inst_3 : CharP R p] [inst_4 : Fact (Nat.Prime p)] [inst_5 : IsNoetherianRing R] [inst_6 : IsDomain R]\n  (h\ud835\udd2e : Ideal.comap (algebraMap R \u21a5(Singularity.LogBlowup.chartAlg C q j)) \ud835\udd2e = IsLocalRing.maximalIdeal R)\n  (P' : Ideal (Localization.AtPrime \ud835\udd2e))\n  (hP' : P'.radical = (Ideal.map (algebraMap R (Localization.AtPrime \ud835\udd2e)) P).radical),\n  Singularity.IsLogRefinementMap C (Singularity.LogBlowup.chartAt C q j \ud835\udd2e p h\ud835\udd2e P' hP')\n    (algebraMap R (Localization.AtPrime \ud835\udd2e))"
+   "line": 316,
+   "type": "\u2200 {R : Type u} [inst : CommRing R] [inst_1 : IsLocalRing R] {P : Ideal R} (C : Singularity.LogChart R P) {n : \u2115}\n  (q : Fin n \u2192 \u21a5C.monoid) (j : Fin n) (\ud835\udd2e : Ideal \u21a5(Singularity.LogBlowup.chartAlg C q j)) [inst_2 : \ud835\udd2e.IsPrime]\n  (\ud835\udd5c : Type u_1) [inst_3 : Field \ud835\udd5c] [inst_4 : Algebra \ud835\udd5c R]\n  [inst_5 : \u2200 (S : Type u) [inst : CommRing S], Subsingleton (\ud835\udd5c \u2192+* S)] [inst_6 : IsNoetherianRing R]\n  [inst_7 : IsDomain R]\n  (h\ud835\udd2e : Ideal.comap (algebraMap R \u21a5(Singularity.LogBlowup.chartAlg C q j)) \ud835\udd2e = IsLocalRing.maximalIdeal R)\n  (P' : Ideal (Localization.AtPrime \ud835\udd2e))\n  (hP' : P'.radical = (Ideal.map (algebraMap R (Localization.AtPrime \ud835\udd2e)) P).radical),\n  Singularity.IsLogRefinementMap C (Singularity.LogBlowup.chartAt C q j \ud835\udd2e \ud835\udd5c h\ud835\udd2e P' hP')\n    (algebraMap R (Localization.AtPrime \ud835\udd2e))"
   },
   "Singularity.LogBlowup.isMaximal_chartAtMonoIdeal": {
    "axioms": [
@@ -115095,8 +115159,8 @@
    ],
    "file": "Singularity/Control/LogBlowupChartAt.lean",
    "kind": "theorem",
-   "line": 184,
-   "type": "\u2200 {R : Type u_1} [inst : CommRing R] [inst_1 : IsLocalRing R] {P : Ideal R} (C : Singularity.LogChart R P) {n : \u2115}\n  (q : Fin n \u2192 \u21a5C.monoid) (j : Fin n) (\ud835\udd2e : Ideal \u21a5(Singularity.LogBlowup.chartAlg C q j)) [inst_2 : \ud835\udd2e.IsPrime] (p : \u2115)\n  [inst_3 : CharP R p] [Fact (Nat.Prime p)], (Singularity.LogBlowup.chartAtMonoIdeal C q j \ud835\udd2e p).IsMaximal"
+   "line": 180,
+   "type": "\u2200 {R : Type u} [inst : CommRing R] [inst_1 : IsLocalRing R] {P : Ideal R} (C : Singularity.LogChart R P) {n : \u2115}\n  (q : Fin n \u2192 \u21a5C.monoid) (j : Fin n) (\ud835\udd2e : Ideal \u21a5(Singularity.LogBlowup.chartAlg C q j)) [inst_2 : \ud835\udd2e.IsPrime]\n  (\ud835\udd5c : Type u_1) [inst_3 : Field \ud835\udd5c] [inst_4 : Algebra \ud835\udd5c R], (Singularity.LogBlowup.chartAtMonoIdeal C q j \ud835\udd2e \ud835\udd5c).IsMaximal"
   },
   "Singularity.LogBlowup.isRegularLocalRing_of_free": {
    "axioms": [
@@ -115106,8 +115170,8 @@
    ],
    "file": "Singularity/Control/LogBlowupChartSnc.lean",
    "kind": "theorem",
-   "line": 79,
-   "type": "\u2200 {R : Type u_1} [inst : CommRing R] [inst_1 : IsLocalRing R] {P : Ideal R} (C : Singularity.LogChart R P) {n : \u2115}\n  (q : Fin n \u2192 \u21a5C.monoid) (j : Fin n) (\ud835\udd2e : Ideal \u21a5(Singularity.LogBlowup.chartAlg C q j)) [inst_2 : \ud835\udd2e.IsPrime] (p : \u2115)\n  [Fact (Nat.Prime p)] [CharP R p] [IsNoetherianRing R] [IsDomain R],\n  Ideal.comap (algebraMap R \u21a5(Singularity.LogBlowup.chartAlg C q j)) \ud835\udd2e = IsLocalRing.maximalIdeal R \u2192\n    \u2200 (\u03c6 : \u21a5(Singularity.LogBlowup.chartAtMonoid C q j \ud835\udd2e) \u2243+ (Fin (Singularity.LogBlowup.chartAtRank C q j \ud835\udd2e) \u2192 \u2115)),\n      IsRegularLocalRing (Localization.AtPrime \ud835\udd2e)"
+   "line": 80,
+   "type": "\u2200 {R : Type u} [inst : CommRing R] [inst_1 : IsLocalRing R] {P : Ideal R} (C : Singularity.LogChart R P) {n : \u2115}\n  (q : Fin n \u2192 \u21a5C.monoid) (j : Fin n) (\ud835\udd2e : Ideal \u21a5(Singularity.LogBlowup.chartAlg C q j)) [inst_2 : \ud835\udd2e.IsPrime]\n  (\ud835\udd5c : Type u_1) [inst_3 : Field \ud835\udd5c] [Algebra \ud835\udd5c R] [\u2200 (S : Type u) [inst : CommRing S], Subsingleton (\ud835\udd5c \u2192+* S)]\n  [IsNoetherianRing R] [IsDomain R],\n  Ideal.comap (algebraMap R \u21a5(Singularity.LogBlowup.chartAlg C q j)) \ud835\udd2e = IsLocalRing.maximalIdeal R \u2192\n    \u2200 (\u03c6 : \u21a5(Singularity.LogBlowup.chartAtMonoid C q j \ud835\udd2e) \u2243+ (Fin (Singularity.LogBlowup.chartAtRank C q j \ud835\udd2e) \u2192 \u2115)),\n      IsRegularLocalRing (Localization.AtPrime \ud835\udd2e)"
   },
   "Singularity.LogBlowup.isRegularLocalRing_of_isRegular": {
    "axioms": [
@@ -115117,8 +115181,8 @@
    ],
    "file": "Singularity/Control/LogBlowupChartSnc.lean",
    "kind": "theorem",
-   "line": 114,
-   "type": "\u2200 {R : Type u_1} [inst : CommRing R] [inst_1 : IsLocalRing R] {P : Ideal R} (C : Singularity.LogChart R P) {n : \u2115}\n  (q : Fin n \u2192 \u21a5C.monoid) (j : Fin n) (\ud835\udd2e : Ideal \u21a5(Singularity.LogBlowup.chartAlg C q j)) [inst_2 : \ud835\udd2e.IsPrime] (p : \u2115)\n  [Fact (Nat.Prime p)] [CharP R p] [IsNoetherianRing R] [IsDomain R] {\u03c3 : PointedCone \u211d (Fin C.rank \u2192 \u211d)},\n  Singularity.Toric.IsToricCone \u03c3 \u2192\n    C.monoid = Singularity.Toric.monoid \u03c3 \u2192\n      (\u2200 \u03c4 \u2208 Singularity.Toric.normalFan \u03c3 fun i => \u2191(q i), Singularity.Toric.IsRegular \u03c4) \u2192\n        Ideal.comap (algebraMap R \u21a5(Singularity.LogBlowup.chartAlg C q j)) \ud835\udd2e = IsLocalRing.maximalIdeal R \u2192\n          IsRegularLocalRing (Localization.AtPrime \ud835\udd2e)"
+   "line": 115,
+   "type": "\u2200 {R : Type u} [inst : CommRing R] [inst_1 : IsLocalRing R] {P : Ideal R} (C : Singularity.LogChart R P) {n : \u2115}\n  (q : Fin n \u2192 \u21a5C.monoid) (j : Fin n) (\ud835\udd2e : Ideal \u21a5(Singularity.LogBlowup.chartAlg C q j)) [inst_2 : \ud835\udd2e.IsPrime]\n  (\ud835\udd5c : Type u_1) [inst_3 : Field \ud835\udd5c] [Algebra \ud835\udd5c R] [\u2200 (S : Type u) [inst : CommRing S], Subsingleton (\ud835\udd5c \u2192+* S)]\n  [IsNoetherianRing R] [IsDomain R] {\u03c3 : PointedCone \u211d (Fin C.rank \u2192 \u211d)},\n  Singularity.Toric.IsToricCone \u03c3 \u2192\n    C.monoid = Singularity.Toric.monoid \u03c3 \u2192\n      (\u2200 \u03c4 \u2208 Singularity.Toric.normalFan \u03c3 fun i => \u2191(q i), Singularity.Toric.IsRegular \u03c4) \u2192\n        Ideal.comap (algebraMap R \u21a5(Singularity.LogBlowup.chartAlg C q j)) \ud835\udd2e = IsLocalRing.maximalIdeal R \u2192\n          IsRegularLocalRing (Localization.AtPrime \ud835\udd2e)"
   },
   "Singularity.LogBlowup.isRegularLocalRing_quotient_chartAtBoundaryIdeal": {
    "axioms": [
@@ -115128,8 +115192,8 @@
    ],
    "file": "Singularity/Control/LogBlowupChartRegular.lean",
    "kind": "theorem",
-   "line": 404,
-   "type": "\u2200 {R : Type u_1} [inst : CommRing R] [inst_1 : IsLocalRing R] {P : Ideal R} (C : Singularity.LogChart R P) {n : \u2115}\n  (q : Fin n \u2192 \u21a5C.monoid) (j : Fin n) (\ud835\udd2e : Ideal \u21a5(Singularity.LogBlowup.chartAlg C q j)) [inst_2 : \ud835\udd2e.IsPrime] (p : \u2115)\n  [Fact (Nat.Prime p)] [CharP R p] [IsNoetherianRing R],\n  Ideal.comap (algebraMap R \u21a5(Singularity.LogBlowup.chartAlg C q j)) \ud835\udd2e = IsLocalRing.maximalIdeal R \u2192\n    IsRegularLocalRing (Localization.AtPrime \ud835\udd2e \u29f8 Singularity.LogBlowup.chartAtBoundaryIdeal C q j \ud835\udd2e)"
+   "line": 413,
+   "type": "\u2200 {R : Type u} [inst : CommRing R] [inst_1 : IsLocalRing R] {P : Ideal R} (C : Singularity.LogChart R P) {n : \u2115}\n  (q : Fin n \u2192 \u21a5C.monoid) (j : Fin n) (\ud835\udd2e : Ideal \u21a5(Singularity.LogBlowup.chartAlg C q j)) [inst_2 : \ud835\udd2e.IsPrime]\n  (\ud835\udd5c : Type u_1) [inst_3 : Field \ud835\udd5c] [Algebra \ud835\udd5c R] [\u2200 (S : Type u) [inst : CommRing S], Subsingleton (\ud835\udd5c \u2192+* S)]\n  [IsNoetherianRing R],\n  Ideal.comap (algebraMap R \u21a5(Singularity.LogBlowup.chartAlg C q j)) \ud835\udd2e = IsLocalRing.maximalIdeal R \u2192\n    IsRegularLocalRing (Localization.AtPrime \ud835\udd2e \u29f8 Singularity.LogBlowup.chartAtBoundaryIdeal C q j \ud835\udd2e)"
   },
   "Singularity.LogBlowup.isRegularRing_addMonoidAlgebra_faceLattice": {
    "axioms": [
@@ -115139,8 +115203,8 @@
    ],
    "file": "Singularity/Control/LogBlowupChartRegular.lean",
    "kind": "theorem",
-   "line": 41,
-   "type": "\u2200 {R : Type u_1} [inst : CommRing R] [inst_1 : IsLocalRing R] {P : Ideal R} (C : Singularity.LogChart R P) {n : \u2115}\n  (q : Fin n \u2192 \u21a5C.monoid) (j : Fin n) (\ud835\udd2e : Ideal \u21a5(Singularity.LogBlowup.chartAlg C q j)) [inst_2 : \ud835\udd2e.IsPrime]\n  (K : Type u_2) [inst_3 : CommRing K] [IsRegularRing K],\n  IsRegularRing (AddMonoidAlgebra K \u21a5(Singularity.LogBlowup.faceLattice C q j \ud835\udd2e))"
+   "line": 43,
+   "type": "\u2200 {R : Type u} [inst : CommRing R] [inst_1 : IsLocalRing R] {P : Ideal R} (C : Singularity.LogChart R P) {n : \u2115}\n  (q : Fin n \u2192 \u21a5C.monoid) (j : Fin n) (\ud835\udd2e : Ideal \u21a5(Singularity.LogBlowup.chartAlg C q j)) [inst_2 : \ud835\udd2e.IsPrime]\n  (K : Type u_1) [inst_3 : CommRing K] [IsRegularRing K],\n  IsRegularRing (AddMonoidAlgebra K \u21a5(Singularity.LogBlowup.faceLattice C q j \ud835\udd2e))"
   },
   "Singularity.LogBlowup.isSncAt_of_free": {
    "axioms": [
@@ -115150,8 +115214,8 @@
    ],
    "file": "Singularity/Control/LogBlowupChartSnc.lean",
    "kind": "theorem",
-   "line": 99,
-   "type": "\u2200 {R : Type u_1} [inst : CommRing R] [inst_1 : IsLocalRing R] {P : Ideal R} (C : Singularity.LogChart R P) {n : \u2115}\n  (q : Fin n \u2192 \u21a5C.monoid) (j : Fin n) (\ud835\udd2e : Ideal \u21a5(Singularity.LogBlowup.chartAlg C q j)) [inst_2 : \ud835\udd2e.IsPrime] (p : \u2115)\n  [Fact (Nat.Prime p)] [CharP R p] [IsNoetherianRing R] [IsDomain R],\n  Ideal.comap (algebraMap R \u21a5(Singularity.LogBlowup.chartAlg C q j)) \ud835\udd2e = IsLocalRing.maximalIdeal R \u2192\n    \u2200 (\u03c6 : \u21a5(Singularity.LogBlowup.chartAtMonoid C q j \ud835\udd2e) \u2243+ (Fin (Singularity.LogBlowup.chartAtRank C q j \ud835\udd2e) \u2192 \u2115)),\n      Singularity.IsSncAt (Ideal.map (algebraMap R (Localization.AtPrime \ud835\udd2e)) P).radical"
+   "line": 100,
+   "type": "\u2200 {R : Type u} [inst : CommRing R] [inst_1 : IsLocalRing R] {P : Ideal R} (C : Singularity.LogChart R P) {n : \u2115}\n  (q : Fin n \u2192 \u21a5C.monoid) (j : Fin n) (\ud835\udd2e : Ideal \u21a5(Singularity.LogBlowup.chartAlg C q j)) [inst_2 : \ud835\udd2e.IsPrime]\n  (\ud835\udd5c : Type u_1) [inst_3 : Field \ud835\udd5c] [Algebra \ud835\udd5c R] [\u2200 (S : Type u) [inst : CommRing S], Subsingleton (\ud835\udd5c \u2192+* S)]\n  [IsNoetherianRing R] [IsDomain R],\n  Ideal.comap (algebraMap R \u21a5(Singularity.LogBlowup.chartAlg C q j)) \ud835\udd2e = IsLocalRing.maximalIdeal R \u2192\n    \u2200 (\u03c6 : \u21a5(Singularity.LogBlowup.chartAtMonoid C q j \ud835\udd2e) \u2243+ (Fin (Singularity.LogBlowup.chartAtRank C q j \ud835\udd2e) \u2192 \u2115)),\n      Singularity.IsSncAt (Ideal.map (algebraMap R (Localization.AtPrime \ud835\udd2e)) P).radical"
   },
   "Singularity.LogBlowup.isSncAt_of_isRegular": {
    "axioms": [
@@ -115161,8 +115225,8 @@
    ],
    "file": "Singularity/Control/LogBlowupChartSnc.lean",
    "kind": "theorem",
-   "line": 122,
-   "type": "\u2200 {R : Type u_1} [inst : CommRing R] [inst_1 : IsLocalRing R] {P : Ideal R} (C : Singularity.LogChart R P) {n : \u2115}\n  (q : Fin n \u2192 \u21a5C.monoid) (j : Fin n) (\ud835\udd2e : Ideal \u21a5(Singularity.LogBlowup.chartAlg C q j)) [inst_2 : \ud835\udd2e.IsPrime] (p : \u2115)\n  [Fact (Nat.Prime p)] [CharP R p] [IsNoetherianRing R] [IsDomain R] {\u03c3 : PointedCone \u211d (Fin C.rank \u2192 \u211d)},\n  Singularity.Toric.IsToricCone \u03c3 \u2192\n    C.monoid = Singularity.Toric.monoid \u03c3 \u2192\n      (\u2200 \u03c4 \u2208 Singularity.Toric.normalFan \u03c3 fun i => \u2191(q i), Singularity.Toric.IsRegular \u03c4) \u2192\n        Ideal.comap (algebraMap R \u21a5(Singularity.LogBlowup.chartAlg C q j)) \ud835\udd2e = IsLocalRing.maximalIdeal R \u2192\n          Singularity.IsSncAt (Ideal.map (algebraMap R (Localization.AtPrime \ud835\udd2e)) P).radical"
+   "line": 123,
+   "type": "\u2200 {R : Type u} [inst : CommRing R] [inst_1 : IsLocalRing R] {P : Ideal R} (C : Singularity.LogChart R P) {n : \u2115}\n  (q : Fin n \u2192 \u21a5C.monoid) (j : Fin n) (\ud835\udd2e : Ideal \u21a5(Singularity.LogBlowup.chartAlg C q j)) [inst_2 : \ud835\udd2e.IsPrime]\n  (\ud835\udd5c : Type u_1) [inst_3 : Field \ud835\udd5c] [Algebra \ud835\udd5c R] [\u2200 (S : Type u) [inst : CommRing S], Subsingleton (\ud835\udd5c \u2192+* S)]\n  [IsNoetherianRing R] [IsDomain R] {\u03c3 : PointedCone \u211d (Fin C.rank \u2192 \u211d)},\n  Singularity.Toric.IsToricCone \u03c3 \u2192\n    C.monoid = Singularity.Toric.monoid \u03c3 \u2192\n      (\u2200 \u03c4 \u2208 Singularity.Toric.normalFan \u03c3 fun i => \u2191(q i), Singularity.Toric.IsRegular \u03c4) \u2192\n        Ideal.comap (algebraMap R \u21a5(Singularity.LogBlowup.chartAlg C q j)) \ud835\udd2e = IsLocalRing.maximalIdeal R \u2192\n          Singularity.IsSncAt (Ideal.map (algebraMap R (Localization.AtPrime \ud835\udd2e)) P).radical"
   },
   "Singularity.LogBlowup.isToricMonoid_chartAtMonoid": {
    "axioms": [
@@ -115205,8 +115269,8 @@
    ],
    "file": "Singularity/Control/LogBlowupChartAt.lean",
    "kind": "theorem",
-   "line": 167,
-   "type": "\u2200 {R : Type u_1} [inst : CommRing R] [inst_1 : IsLocalRing R] {P : Ideal R} (C : Singularity.LogChart R P) {n : \u2115}\n  (q : Fin n \u2192 \u21a5C.monoid) (j : Fin n) (\ud835\udd2e : Ideal \u21a5(Singularity.LogBlowup.chartAlg C q j)) [inst_2 : \ud835\udd2e.IsPrime] (p : \u2115)\n  [inst_3 : Fact (Nat.Prime p)] {c : ZMod p}, c \u2260 0 \u2192 IsUnit (AddMonoidAlgebra.single 0 c)"
+   "line": 163,
+   "type": "\u2200 {R : Type u} [inst : CommRing R] [inst_1 : IsLocalRing R] {P : Ideal R} (C : Singularity.LogChart R P) {n : \u2115}\n  (q : Fin n \u2192 \u21a5C.monoid) (j : Fin n) (\ud835\udd2e : Ideal \u21a5(Singularity.LogBlowup.chartAlg C q j)) [inst_2 : \ud835\udd2e.IsPrime]\n  (\ud835\udd5c : Type u_1) [inst_3 : Field \ud835\udd5c] {c : \ud835\udd5c}, c \u2260 0 \u2192 IsUnit (AddMonoidAlgebra.single 0 c)"
   },
   "Singularity.LogBlowup.map_chartAtMonoIdeal": {
    "axioms": [
@@ -115216,8 +115280,8 @@
    ],
    "file": "Singularity/Control/LogBlowupChartAt.lean",
    "kind": "theorem",
-   "line": 202,
-   "type": "\u2200 {R : Type u_1} [inst : CommRing R] [inst_1 : IsLocalRing R] {P : Ideal R} (C : Singularity.LogChart R P) {n : \u2115}\n  (q : Fin n \u2192 \u21a5C.monoid) (j : Fin n) (\ud835\udd2e : Ideal \u21a5(Singularity.LogBlowup.chartAlg C q j)) [inst_2 : \ud835\udd2e.IsPrime] (p : \u2115)\n  [inst_3 : CharP R p] [Fact (Nat.Prime p)],\n  Ideal.map (Singularity.LogBlowup.chartAtMonoMap C q j \ud835\udd2e p) (Singularity.LogBlowup.chartAtMonoIdeal C q j \ud835\udd2e p) =\n    Singularity.LogBlowup.chartAtBoundaryIdeal C q j \ud835\udd2e"
+   "line": 198,
+   "type": "\u2200 {R : Type u} [inst : CommRing R] [inst_1 : IsLocalRing R] {P : Ideal R} (C : Singularity.LogChart R P) {n : \u2115}\n  (q : Fin n \u2192 \u21a5C.monoid) (j : Fin n) (\ud835\udd2e : Ideal \u21a5(Singularity.LogBlowup.chartAlg C q j)) [inst_2 : \ud835\udd2e.IsPrime]\n  (\ud835\udd5c : Type u_1) [inst_3 : Field \ud835\udd5c] [inst_4 : Algebra \ud835\udd5c R],\n  Ideal.map (Singularity.LogBlowup.chartAtMonoMap C q j \ud835\udd2e \ud835\udd5c) (Singularity.LogBlowup.chartAtMonoIdeal C q j \ud835\udd2e \ud835\udd5c) =\n    Singularity.LogBlowup.chartAtBoundaryIdeal C q j \ud835\udd2e"
   },
   "Singularity.LogBlowup.map_faceLocBoundaryIdeal": {
    "axioms": [
@@ -115227,8 +115291,8 @@
    ],
    "file": "Singularity/Control/LogBlowupChartRegular.lean",
    "kind": "theorem",
-   "line": 116,
-   "type": "\u2200 {R : Type u_1} [inst : CommRing R] [inst_1 : IsLocalRing R] {P : Ideal R} (C : Singularity.LogChart R P) {n : \u2115}\n  (q : Fin n \u2192 \u21a5C.monoid) (j : Fin n) (\ud835\udd2e : Ideal \u21a5(Singularity.LogBlowup.chartAlg C q j)) [inst_2 : \ud835\udd2e.IsPrime],\n  Ideal.map (algebraMap (\u21a5(Singularity.LogBlowup.faceLocAlg C q j \ud835\udd2e)) (Localization.AtPrime \ud835\udd2e))\n      (Singularity.LogBlowup.faceLocBoundaryIdeal C q j \ud835\udd2e) =\n    Singularity.LogBlowup.chartAtBoundaryIdeal C q j \ud835\udd2e"
+   "line": 118,
+   "type": "\u2200 {R : Type u} [inst : CommRing R] [inst_1 : IsLocalRing R] {P : Ideal R} (C : Singularity.LogChart R P) {n : \u2115}\n  (q : Fin n \u2192 \u21a5C.monoid) (j : Fin n) (\ud835\udd2e : Ideal \u21a5(Singularity.LogBlowup.chartAlg C q j)) [inst_2 : \ud835\udd2e.IsPrime],\n  Ideal.map (algebraMap (\u21a5(Singularity.LogBlowup.faceLocAlg C q j \ud835\udd2e)) (Localization.AtPrime \ud835\udd2e))\n      (Singularity.LogBlowup.faceLocBoundaryIdeal C q j \ud835\udd2e) =\n    Singularity.LogBlowup.chartAtBoundaryIdeal C q j \ud835\udd2e"
   },
   "Singularity.LogBlowup.mem_chartAtMonoid_iff": {
    "axioms": [
@@ -115381,8 +115445,8 @@
    ],
    "file": "Singularity/Control/LogBlowupChartRegular.lean",
    "kind": "theorem",
-   "line": 189,
-   "type": "\u2200 {R : Type u_1} [inst : CommRing R] [inst_1 : IsLocalRing R] {P : Ideal R} (C : Singularity.LogChart R P) {n : \u2115}\n  (q : Fin n \u2192 \u21a5C.monoid) (j : Fin n) (\ud835\udd2e : Ideal \u21a5(Singularity.LogBlowup.chartAlg C q j)) [inst_2 : \ud835\udd2e.IsPrime],\n  C.monoid \u2264 Singularity.LogBlowup.faceLocMonoid C q j \ud835\udd2e"
+   "line": 191,
+   "type": "\u2200 {R : Type u} [inst : CommRing R] [inst_1 : IsLocalRing R] {P : Ideal R} (C : Singularity.LogChart R P) {n : \u2115}\n  (q : Fin n \u2192 \u21a5C.monoid) (j : Fin n) (\ud835\udd2e : Ideal \u21a5(Singularity.LogBlowup.chartAlg C q j)) [inst_2 : \ud835\udd2e.IsPrime],\n  C.monoid \u2264 Singularity.LogBlowup.faceLocMonoid C q j \ud835\udd2e"
   },
   "Singularity.LogBlowup.nonempty_chartAtMonoid_equiv": {
    "axioms": [
@@ -115403,8 +115467,8 @@
    ],
    "file": "Singularity/Control/LogBlowupChartRegular.lean",
    "kind": "theorem",
-   "line": 97,
-   "type": "\u2200 {R : Type u_1} [inst : CommRing R] [inst_1 : IsLocalRing R] {P : Ideal R} {C : Singularity.LogChart R P} {n : \u2115}\n  {q : Fin n \u2192 \u21a5C.monoid} {j : Fin n} {\ud835\udd2e : Ideal \u21a5(Singularity.LogBlowup.chartAlg C q j)} [inst_2 : \ud835\udd2e.IsPrime]\n  {c : Fin C.rank \u2192 \u2124} (hc : c \u2208 Singularity.LogBlowup.faceLocMonoid C q j \ud835\udd2e),\n  c \u2209 Singularity.LogBlowup.faceLattice C q j \ud835\udd2e \u2192\n    \u00acIsUnit\n        ((algebraMap (\u21a5(Singularity.LogBlowup.faceLocAlg C q j \ud835\udd2e)) (Localization.AtPrime \ud835\udd2e))\n          (Singularity.LogBlowup.faceLocMono hc))"
+   "line": 99,
+   "type": "\u2200 {R : Type u} [inst : CommRing R] [inst_1 : IsLocalRing R] {P : Ideal R} {C : Singularity.LogChart R P} {n : \u2115}\n  {q : Fin n \u2192 \u21a5C.monoid} {j : Fin n} {\ud835\udd2e : Ideal \u21a5(Singularity.LogBlowup.chartAlg C q j)} [inst_2 : \ud835\udd2e.IsPrime]\n  {c : Fin C.rank \u2192 \u2124} (hc : c \u2208 Singularity.LogBlowup.faceLocMonoid C q j \ud835\udd2e),\n  c \u2209 Singularity.LogBlowup.faceLattice C q j \ud835\udd2e \u2192\n    \u00acIsUnit\n        ((algebraMap (\u21a5(Singularity.LogBlowup.faceLocAlg C q j \ud835\udd2e)) (Localization.AtPrime \ud835\udd2e))\n          (Singularity.LogBlowup.faceLocMono hc))"
   },
   "Singularity.LogBlowup.not_isUnit_chartAtMono": {
    "axioms": [
@@ -115436,8 +115500,8 @@
    ],
    "file": "Singularity/Control/LogBlowupChartRegular.lean",
    "kind": "theorem",
-   "line": 75,
-   "type": "\u2200 {R : Type u_1} [inst : CommRing R] [inst_1 : IsLocalRing R] {P : Ideal R} {C : Singularity.LogChart R P} {n : \u2115}\n  {q : Fin n \u2192 \u21a5C.monoid} {j : Fin n} {\ud835\udd2e : Ideal \u21a5(Singularity.LogBlowup.chartAlg C q j)} [inst_2 : \ud835\udd2e.IsPrime]\n  {c : Fin C.rank \u2192 \u2124},\n  c \u2208 Singularity.LogBlowup.faceLocMonoid C q j \ud835\udd2e \u2192\n    (Singularity.LogBlowup.chartAtProj C q j \ud835\udd2e) c \u2208 Singularity.LogBlowup.chartAtMonoid C q j \ud835\udd2e"
+   "line": 77,
+   "type": "\u2200 {R : Type u} [inst : CommRing R] [inst_1 : IsLocalRing R] {P : Ideal R} {C : Singularity.LogChart R P} {n : \u2115}\n  {q : Fin n \u2192 \u21a5C.monoid} {j : Fin n} {\ud835\udd2e : Ideal \u21a5(Singularity.LogBlowup.chartAlg C q j)} [inst_2 : \ud835\udd2e.IsPrime]\n  {c : Fin C.rank \u2192 \u2124},\n  c \u2208 Singularity.LogBlowup.faceLocMonoid C q j \ud835\udd2e \u2192\n    (Singularity.LogBlowup.chartAtProj C q j \ud835\udd2e) c \u2208 Singularity.LogBlowup.chartAtMonoid C q j \ud835\udd2e"
   },
   "Singularity.LogBlowup.radical_eq_span_prod_of_free": {
    "axioms": [
@@ -115447,8 +115511,8 @@
    ],
    "file": "Singularity/Control/LogBlowupChartSnc.lean",
    "kind": "theorem",
-   "line": 88,
-   "type": "\u2200 {R : Type u_1} [inst : CommRing R] [inst_1 : IsLocalRing R] {P : Ideal R} (C : Singularity.LogChart R P) {n : \u2115}\n  (q : Fin n \u2192 \u21a5C.monoid) (j : Fin n) (\ud835\udd2e : Ideal \u21a5(Singularity.LogBlowup.chartAlg C q j)) [inst_2 : \ud835\udd2e.IsPrime] (p : \u2115)\n  [inst_3 : Fact (Nat.Prime p)] [inst_4 : CharP R p] [inst_5 : IsNoetherianRing R] [inst_6 : IsDomain R]\n  (h\ud835\udd2e : Ideal.comap (algebraMap R \u21a5(Singularity.LogBlowup.chartAlg C q j)) \ud835\udd2e = IsLocalRing.maximalIdeal R)\n  (\u03c6 : \u21a5(Singularity.LogBlowup.chartAtMonoid C q j \ud835\udd2e) \u2243+ (Fin (Singularity.LogBlowup.chartAtRank C q j \ud835\udd2e) \u2192 \u2115)),\n  (Ideal.map (algebraMap R (Localization.AtPrime \ud835\udd2e)) P).radical =\n    Ideal.span\n      {\u220f i,\n          (Singularity.LogBlowup.chartAt C q j \ud835\udd2e p h\ud835\udd2e (Ideal.map (algebraMap R (Localization.AtPrime \ud835\udd2e)) P) \u22ef).freeMono\n            \u03c6 i}"
+   "line": 89,
+   "type": "\u2200 {R : Type u} [inst : CommRing R] [inst_1 : IsLocalRing R] {P : Ideal R} (C : Singularity.LogChart R P) {n : \u2115}\n  (q : Fin n \u2192 \u21a5C.monoid) (j : Fin n) (\ud835\udd2e : Ideal \u21a5(Singularity.LogBlowup.chartAlg C q j)) [inst_2 : \ud835\udd2e.IsPrime]\n  (\ud835\udd5c : Type u_1) [inst_3 : Field \ud835\udd5c] [inst_4 : Algebra \ud835\udd5c R]\n  [inst_5 : \u2200 (S : Type u) [inst : CommRing S], Subsingleton (\ud835\udd5c \u2192+* S)] [inst_6 : IsNoetherianRing R]\n  [inst_7 : IsDomain R]\n  (h\ud835\udd2e : Ideal.comap (algebraMap R \u21a5(Singularity.LogBlowup.chartAlg C q j)) \ud835\udd2e = IsLocalRing.maximalIdeal R)\n  (\u03c6 : \u21a5(Singularity.LogBlowup.chartAtMonoid C q j \ud835\udd2e) \u2243+ (Fin (Singularity.LogBlowup.chartAtRank C q j \ud835\udd2e) \u2192 \u2115)),\n  (Ideal.map (algebraMap R (Localization.AtPrime \ud835\udd2e)) P).radical =\n    Ideal.span\n      {\u220f i,\n          (Singularity.LogBlowup.chartAt C q j \ud835\udd2e \ud835\udd5c h\ud835\udd2e (Ideal.map (algebraMap R (Localization.AtPrime \ud835\udd2e)) P) \u22ef).freeMono\n            \u03c6 i}"
   },
   "Singularity.LogBlowup.radical_eq_span_prod_of_isRegular": {
    "axioms": [
@@ -115458,8 +115522,8 @@
    ],
    "file": "Singularity/Control/LogBlowupChartSnc.lean",
    "kind": "theorem",
-   "line": 128,
-   "type": "\u2200 {R : Type u_1} [inst : CommRing R] [inst_1 : IsLocalRing R] {P : Ideal R} (C : Singularity.LogChart R P) {n : \u2115}\n  (q : Fin n \u2192 \u21a5C.monoid) (j : Fin n) (\ud835\udd2e : Ideal \u21a5(Singularity.LogBlowup.chartAlg C q j)) [inst_2 : \ud835\udd2e.IsPrime] (p : \u2115)\n  [inst_3 : Fact (Nat.Prime p)] [inst_4 : CharP R p] [inst_5 : IsNoetherianRing R] [inst_6 : IsDomain R]\n  {\u03c3 : PointedCone \u211d (Fin C.rank \u2192 \u211d)},\n  Singularity.Toric.IsToricCone \u03c3 \u2192\n    C.monoid = Singularity.Toric.monoid \u03c3 \u2192\n      (\u2200 \u03c4 \u2208 Singularity.Toric.normalFan \u03c3 fun i => \u2191(q i), Singularity.Toric.IsRegular \u03c4) \u2192\n        \u2200 (h\ud835\udd2e : Ideal.comap (algebraMap R \u21a5(Singularity.LogBlowup.chartAlg C q j)) \ud835\udd2e = IsLocalRing.maximalIdeal R),\n          \u2203 \u03c6,\n            (Ideal.map (algebraMap R (Localization.AtPrime \ud835\udd2e)) P).radical =\n              Ideal.span\n                {\u220f i,\n                    (Singularity.LogBlowup.chartAt C q j \ud835\udd2e p h\ud835\udd2e (Ideal.map (algebraMap R (Localization.AtPrime \ud835\udd2e)) P)\n                          \u22ef).freeMono\n                      \u03c6 i}"
+   "line": 129,
+   "type": "\u2200 {R : Type u} [inst : CommRing R] [inst_1 : IsLocalRing R] {P : Ideal R} (C : Singularity.LogChart R P) {n : \u2115}\n  (q : Fin n \u2192 \u21a5C.monoid) (j : Fin n) (\ud835\udd2e : Ideal \u21a5(Singularity.LogBlowup.chartAlg C q j)) [inst_2 : \ud835\udd2e.IsPrime]\n  (\ud835\udd5c : Type u_1) [inst_3 : Field \ud835\udd5c] [inst_4 : Algebra \ud835\udd5c R]\n  [inst_5 : \u2200 (S : Type u) [inst : CommRing S], Subsingleton (\ud835\udd5c \u2192+* S)] [inst_6 : IsNoetherianRing R]\n  [inst_7 : IsDomain R] {\u03c3 : PointedCone \u211d (Fin C.rank \u2192 \u211d)},\n  Singularity.Toric.IsToricCone \u03c3 \u2192\n    C.monoid = Singularity.Toric.monoid \u03c3 \u2192\n      (\u2200 \u03c4 \u2208 Singularity.Toric.normalFan \u03c3 fun i => \u2191(q i), Singularity.Toric.IsRegular \u03c4) \u2192\n        \u2200 (h\ud835\udd2e : Ideal.comap (algebraMap R \u21a5(Singularity.LogBlowup.chartAlg C q j)) \ud835\udd2e = IsLocalRing.maximalIdeal R),\n          \u2203 \u03c6,\n            (Ideal.map (algebraMap R (Localization.AtPrime \ud835\udd2e)) P).radical =\n              Ideal.span\n                {\u220f i,\n                    (Singularity.LogBlowup.chartAt C q j \ud835\udd2e \ud835\udd5c h\ud835\udd2e (Ideal.map (algebraMap R (Localization.AtPrime \ud835\udd2e)) P)\n                          \u22ef).freeMono\n                      \u03c6 i}"
   },
   "Singularity.LogBlowup.radical_map_eq_span_chartAtMono": {
    "axioms": [
@@ -115480,8 +115544,8 @@
    ],
    "file": "Singularity/Control/LogBlowupChartAt.lean",
    "kind": "theorem",
-   "line": 220,
-   "type": "\u2200 {R : Type u_1} [inst : CommRing R] [inst_1 : IsLocalRing R] {P : Ideal R} (C : Singularity.LogChart R P) {n : \u2115}\n  (q : Fin n \u2192 \u21a5C.monoid) (j : Fin n) (\ud835\udd2e : Ideal \u21a5(Singularity.LogBlowup.chartAlg C q j)) [inst_2 : \ud835\udd2e.IsPrime] (p : \u2115)\n  [CharP R p] [Fact (Nat.Prime p)] [IsNoetherianRing R] (c : \u2115),\n  ringKrullDim (Localization.AtPrime \ud835\udd2e \u29f8 Singularity.LogBlowup.chartAtBoundaryIdeal C q j \ud835\udd2e) = \u2191c \u2192\n    \u2191(c + Singularity.LogBlowup.chartAtRank C q j \ud835\udd2e) = ringKrullDim (Localization.AtPrime \ud835\udd2e)"
+   "line": 225,
+   "type": "\u2200 {R : Type u} [inst : CommRing R] [inst_1 : IsLocalRing R] {P : Ideal R} (C : Singularity.LogChart R P) {n : \u2115}\n  (q : Fin n \u2192 \u21a5C.monoid) (j : Fin n) (\ud835\udd2e : Ideal \u21a5(Singularity.LogBlowup.chartAlg C q j)) [inst_2 : \ud835\udd2e.IsPrime]\n  (\ud835\udd5c : Type u_1) [inst_3 : Field \ud835\udd5c] [Algebra \ud835\udd5c R] [\u2200 (S : Type u) [inst : CommRing S], Subsingleton (\ud835\udd5c \u2192+* S)]\n  [IsNoetherianRing R] (c : \u2115),\n  ringKrullDim (Localization.AtPrime \ud835\udd2e \u29f8 Singularity.LogBlowup.chartAtBoundaryIdeal C q j \ud835\udd2e) = \u2191c \u2192\n    \u2191(c + Singularity.LogBlowup.chartAtRank C q j \ud835\udd2e) = ringKrullDim (Localization.AtPrime \ud835\udd2e)"
   },
   "Singularity.LogBlowup.sect_mem": {
    "axioms": [
@@ -115613,7 +115677,7 @@
    "file": "Singularity/Control/LogBlowupChartTensor.lean",
    "kind": "theorem",
    "line": 122,
-   "type": "\u2200 {R : Type u_1} [inst : CommRing R] [inst_1 : IsLocalRing R] {P : Ideal R} (C : Singularity.LogChart R P) (p : \u2115)\n  [inst_2 : CharP R p],\n  Algebra.algebraMapSubmonoid R (MonoidHom.mrange (AddMonoidAlgebra.of (ZMod p) \u21a5C.monoid)) = C.monoSubmonoid"
+   "type": "\u2200 {R : Type u} [inst : CommRing R] [inst_1 : IsLocalRing R] {P : Ideal R} (C : Singularity.LogChart R P) (\ud835\udd5c : Type u_1)\n  [inst_2 : CommRing \ud835\udd5c] [inst_3 : Algebra \ud835\udd5c R],\n  Algebra.algebraMapSubmonoid R (MonoidHom.mrange (AddMonoidAlgebra.of \ud835\udd5c \u21a5C.monoid)) = C.monoSubmonoid"
   },
   "Singularity.LogChart.algebraMapSubmonoid_primeCompl_eq": {
    "axioms": [
@@ -115722,8 +115786,8 @@
    ],
    "file": "Singularity/Control/LogBlowupChartTensor.lean",
    "kind": "theorem",
-   "line": 277,
-   "type": "\u2200 {R : Type u_1} [inst : CommRing R] [inst_1 : IsLocalRing R] {P : Ideal R} (C : Singularity.LogChart R P) (p : \u2115)\n  [inst_2 : CharP R p] [inst_3 : Fact (Nat.Prime p)] [inst_4 : IsNoetherianRing R] {N : AddSubmonoid (Fin C.rank \u2192 \u2124)}\n  (hN : C.monoid \u2264 N) (x : R) (t : AddMonoidAlgebra (ZMod p) \u21a5N),\n  \u2191((C.monoAlgEquiv p hN) (x \u2297\u209c[AddMonoidAlgebra (ZMod p) \u21a5C.monoid] t)) =\n    (algebraMap R (Localization C.monoSubmonoid)) x * \u2191((C.monoAlgMap p N) t)"
+   "line": 282,
+   "type": "\u2200 {R : Type u} [inst : CommRing R] [inst_1 : IsLocalRing R] {P : Ideal R} (C : Singularity.LogChart R P) (\ud835\udd5c : Type u_1)\n  [inst_2 : Field \ud835\udd5c] [inst_3 : Algebra \ud835\udd5c R] [inst_4 : \u2200 (S : Type u) [inst : CommRing S], Subsingleton (\ud835\udd5c \u2192+* S)]\n  [inst_5 : IsNoetherianRing R] {N : AddSubmonoid (Fin C.rank \u2192 \u2124)} (hN : C.monoid \u2264 N) (x : R)\n  (t : AddMonoidAlgebra \ud835\udd5c \u21a5N),\n  \u2191((C.monoAlgEquiv \ud835\udd5c hN) (x \u2297\u209c[AddMonoidAlgebra \ud835\udd5c \u21a5C.monoid] t)) =\n    (algebraMap R (Localization C.monoSubmonoid)) x * \u2191((C.monoAlgMap \ud835\udd5c N) t)"
   },
   "Singularity.LogChart.coe_monoAlgMap": {
    "axioms": [
@@ -115734,7 +115798,7 @@
    "file": "Singularity/Control/LogBlowupChartTensor.lean",
    "kind": "theorem",
    "line": 152,
-   "type": "\u2200 {R : Type u_1} [inst : CommRing R] [inst_1 : IsLocalRing R] {P : Ideal R} (C : Singularity.LogChart R P) (p : \u2115)\n  [inst_2 : CharP R p] (N : AddSubmonoid (Fin C.rank \u2192 \u2124)) (t : AddMonoidAlgebra (ZMod p) \u21a5N),\n  \u2191((C.monoAlgMap p N) t) = (C.laurentMap p) (AddMonoidAlgebra.mapDomain (\u21d1N.subtype) t)"
+   "type": "\u2200 {R : Type u} [inst : CommRing R] [inst_1 : IsLocalRing R] {P : Ideal R} (C : Singularity.LogChart R P) (\ud835\udd5c : Type u_1)\n  [inst_2 : CommRing \ud835\udd5c] [inst_3 : Algebra \ud835\udd5c R] (N : AddSubmonoid (Fin C.rank \u2192 \u2124)) (t : AddMonoidAlgebra \ud835\udd5c \u21a5N),\n  \u2191((C.monoAlgMap \ud835\udd5c N) t) = (C.laurentMap \ud835\udd5c) (AddMonoidAlgebra.mapDomain (\u21d1N.subtype) t)"
   },
   "Singularity.LogChart.coeff_zero_eq_zero_of_mem_comap": {
    "axioms": [
@@ -116569,8 +116633,8 @@
    ],
    "file": "Singularity/Control/LogBlowupChartTensor.lean",
    "kind": "theorem",
-   "line": 285,
-   "type": "\u2200 {R : Type u_1} [inst : CommRing R] [inst_1 : IsLocalRing R] {P : Ideal R} (C : Singularity.LogChart R P) (p : \u2115)\n  [inst_2 : CharP R p] [Fact (Nat.Prime p)] [IsNoetherianRing R] {N : AddSubmonoid (Fin C.rank \u2192 \u2124)},\n  C.monoid \u2264 N \u2192 (C.monoAlgMap p N).Flat"
+   "line": 290,
+   "type": "\u2200 {R : Type u} [inst : CommRing R] [inst_1 : IsLocalRing R] {P : Ideal R} (C : Singularity.LogChart R P) (\ud835\udd5c : Type u_1)\n  [inst_2 : Field \ud835\udd5c] [inst_3 : Algebra \ud835\udd5c R] [\u2200 (S : Type u) [inst : CommRing S], Subsingleton (\ud835\udd5c \u2192+* S)]\n  [IsNoetherianRing R] {N : AddSubmonoid (Fin C.rank \u2192 \u2124)}, C.monoid \u2264 N \u2192 (C.monoAlgMap \ud835\udd5c N).Flat"
   },
   "Singularity.LogChart.flat_monoMap": {
    "axioms": [
@@ -116712,8 +116776,8 @@
    ],
    "file": "Singularity/Control/LogBlowupChartTensor.lean",
    "kind": "theorem",
-   "line": 218,
-   "type": "\u2200 {R : Type u_1} [inst : CommRing R] [inst_1 : IsLocalRing R] {P : Ideal R} (C : Singularity.LogChart R P) (p : \u2115)\n  [inst_2 : CharP R p] [Fact (Nat.Prime p)] [IsNoetherianRing R] {N : AddSubmonoid (Fin C.rank \u2192 \u2124)}\n  (hN : C.monoid \u2264 N), Function.Injective \u21d1(C.tensorMonoAlgHom p hN)"
+   "line": 223,
+   "type": "\u2200 {R : Type u} [inst : CommRing R] [inst_1 : IsLocalRing R] {P : Ideal R} (C : Singularity.LogChart R P) (\ud835\udd5c : Type u_1)\n  [inst_2 : Field \ud835\udd5c] [inst_3 : Algebra \ud835\udd5c R] [\u2200 (S : Type u) [inst : CommRing S], Subsingleton (\ud835\udd5c \u2192+* S)]\n  [IsNoetherianRing R] {N : AddSubmonoid (Fin C.rank \u2192 \u2124)} (hN : C.monoid \u2264 N),\n  Function.Injective \u21d1(C.tensorMonoAlgHom \ud835\udd5c hN)"
   },
   "Singularity.LogChart.instCharPAddMonoidAlgebraZModSubtypeForallFinRankIntMemAddSubmonoidMonoid": {
    "axioms": [
@@ -116800,7 +116864,7 @@
    ],
    "file": "Singularity/Control/LogChartNear.lean",
    "kind": "theorem",
-   "line": 288,
+   "line": 298,
    "type": "\u2200 {R : Type u} [inst : CommRing R] [inst_1 : IsLocalRing R] {P : Ideal R} (C : Singularity.LogChart R P) (p : \u2115)\n  [inst_2 : Fact (Nat.Prime p)] [inst_3 : CharP R p] [IsNoetherianRing R],\n  Singularity.IsFFinite R p \u2192\n    \u2200 (\ud835\udd2d : Ideal R) [inst_5 : \ud835\udd2d.IsPrime],\n      Singularity.IsFaceChart (fun a => (algebraMap R (Localization.AtPrime \ud835\udd2d)) (C.mono a)) (C.face \ud835\udd2d)\n        (Ideal.map (algebraMap R (Localization.AtPrime \ud835\udd2d)) P)"
   },
   "Singularity.LogChart.isFaceOf_bot_of_addEquiv": {
@@ -117076,7 +117140,7 @@
    "file": "Singularity/Control/LogBlowupChartTensor.lean",
    "kind": "def",
    "line": 104,
-   "type": "{R : Type u_1} \u2192\n  [inst : CommRing R] \u2192\n    [inst_1 : IsLocalRing R] \u2192\n      {P : Ideal R} \u2192\n        (C : Singularity.LogChart R P) \u2192\n          (p : \u2115) \u2192 [CharP R p] \u2192 AddMonoidAlgebra (ZMod p) (Fin C.rank \u2192 \u2124) \u2192+* Localization C.monoSubmonoid"
+   "type": "{R : Type u} \u2192\n  [inst : CommRing R] \u2192\n    [inst_1 : IsLocalRing R] \u2192\n      {P : Ideal R} \u2192\n        (C : Singularity.LogChart R P) \u2192\n          (\ud835\udd5c : Type u_1) \u2192\n            [inst_2 : CommRing \ud835\udd5c] \u2192 [Algebra \ud835\udd5c R] \u2192 AddMonoidAlgebra \ud835\udd5c (Fin C.rank \u2192 \u2124) \u2192+* Localization C.monoSubmonoid"
   },
   "Singularity.LogChart.laurentMap.congr_simp": {
    "axioms": [
@@ -117098,7 +117162,7 @@
    "file": "Singularity/Control/LogBlowupChartTensor.lean",
    "kind": "theorem",
    "line": 114,
-   "type": "\u2200 {R : Type u_1} [inst : CommRing R] [inst_1 : IsLocalRing R] {P : Ideal R} (C : Singularity.LogChart R P) (p : \u2115)\n  [inst_2 : CharP R p],\n  (C.laurentMap p).comp (AddMonoidAlgebra.mapDomainRingHom (ZMod p) C.monoid.subtype) =\n    (algebraMap R (Localization C.monoSubmonoid)).comp (C.monoMap (ZMod p))"
+   "type": "\u2200 {R : Type u} [inst : CommRing R] [inst_1 : IsLocalRing R] {P : Ideal R} (C : Singularity.LogChart R P) (\ud835\udd5c : Type u_1)\n  [inst_2 : CommRing \ud835\udd5c] [inst_3 : Algebra \ud835\udd5c R],\n  (C.laurentMap \ud835\udd5c).comp (AddMonoidAlgebra.mapDomainRingHom \ud835\udd5c C.monoid.subtype) =\n    (algebraMap R (Localization C.monoSubmonoid)).comp (C.monoMap \ud835\udd5c)"
   },
   "Singularity.LogChart.laurentMap_single": {
    "axioms": [
@@ -117109,7 +117173,7 @@
    "file": "Singularity/Control/LogBlowupChartTensor.lean",
    "kind": "theorem",
    "line": 110,
-   "type": "\u2200 {R : Type u_1} [inst : CommRing R] [inst_1 : IsLocalRing R] {P : Ideal R} (C : Singularity.LogChart R P) (p : \u2115)\n  [inst_2 : CharP R p] (c : Fin C.rank \u2192 \u2124) (a : ZMod p),\n  (C.laurentMap p) (AddMonoidAlgebra.single c a) =\n    (algebraMap R (Localization C.monoSubmonoid)) ((algebraMap (ZMod p) R) a) * C.locMono c"
+   "type": "\u2200 {R : Type u} [inst : CommRing R] [inst_1 : IsLocalRing R] {P : Ideal R} (C : Singularity.LogChart R P) (\ud835\udd5c : Type u_1)\n  [inst_2 : CommRing \ud835\udd5c] [inst_3 : Algebra \ud835\udd5c R] (c : Fin C.rank \u2192 \u2124) (a : \ud835\udd5c),\n  (C.laurentMap \ud835\udd5c) (AddMonoidAlgebra.single c a) =\n    (algebraMap R (Localization C.monoSubmonoid)) ((algebraMap \ud835\udd5c R) a) * C.locMono c"
   },
   "Singularity.LogChart.le_level": {
    "axioms": [
@@ -117251,8 +117315,8 @@
    ],
    "file": "Singularity/Control/LogBlowupChartTensor.lean",
    "kind": "def",
-   "line": 92,
-   "type": "{R : Type u_1} \u2192\n  [inst : CommRing R] \u2192\n    [inst_1 : IsLocalRing R] \u2192\n      {P : Ideal R} \u2192 (C : Singularity.LogChart R P) \u2192 Multiplicative (Fin C.rank \u2192 \u2124) \u2192* Localization C.monoSubmonoid"
+   "line": 94,
+   "type": "{R : Type u} \u2192\n  [inst : CommRing R] \u2192\n    [inst_1 : IsLocalRing R] \u2192\n      {P : Ideal R} \u2192 (C : Singularity.LogChart R P) \u2192 Multiplicative (Fin C.rank \u2192 \u2124) \u2192* Localization C.monoSubmonoid"
   },
   "Singularity.LogChart.locMonoUnit": {
    "axioms": [
@@ -117373,7 +117437,7 @@
    "file": "Singularity/Control/LogBlowupChartTensor.lean",
    "kind": "theorem",
    "line": 159,
-   "type": "\u2200 {R : Type u_1} [inst : CommRing R] [inst_1 : IsLocalRing R] {P : Ideal R} (C : Singularity.LogChart R P) (p : \u2115)\n  {N : AddSubmonoid (Fin C.rank \u2192 \u2124)} (hN : C.monoid \u2264 N),\n  (AddMonoidAlgebra.mapDomainRingHom (ZMod p) N.subtype).comp\n      (AddMonoidAlgebra.mapDomainRingHom (ZMod p) (AddSubmonoid.inclusion hN)) =\n    AddMonoidAlgebra.mapDomainRingHom (ZMod p) C.monoid.subtype"
+   "type": "\u2200 {R : Type u} [inst : CommRing R] [inst_1 : IsLocalRing R] {P : Ideal R} (C : Singularity.LogChart R P) (\ud835\udd5c : Type u_1)\n  [inst_2 : CommRing \ud835\udd5c] {N : AddSubmonoid (Fin C.rank \u2192 \u2124)} (hN : C.monoid \u2264 N),\n  (AddMonoidAlgebra.mapDomainRingHom \ud835\udd5c N.subtype).comp\n      (AddMonoidAlgebra.mapDomainRingHom \ud835\udd5c (AddSubmonoid.inclusion hN)) =\n    AddMonoidAlgebra.mapDomainRingHom \ud835\udd5c C.monoid.subtype"
   },
   "Singularity.LogChart.mapEquiv": {
    "axioms": [
@@ -117614,8 +117678,8 @@
    ],
    "file": "Singularity/Control/LogBlowupChartTensor.lean",
    "kind": "def",
-   "line": 267,
-   "type": "{R : Type u_1} \u2192\n  [inst : CommRing R] \u2192\n    [inst_1 : IsLocalRing R] \u2192\n      {P : Ideal R} \u2192\n        (C : Singularity.LogChart R P) \u2192\n          (p : \u2115) \u2192\n            [inst_2 : CharP R p] \u2192\n              [inst_3 : Fact (Nat.Prime p)] \u2192\n                [IsNoetherianRing R] \u2192\n                  {N : AddSubmonoid (Fin C.rank \u2192 \u2124)} \u2192\n                    (hN : C.monoid \u2264 N) \u2192\n                      TensorProduct (AddMonoidAlgebra (ZMod p) \u21a5C.monoid) R (AddMonoidAlgebra (ZMod p) \u21a5N) \u2243\u2090[R]\n                        \u21a5(C.monoAlg N)"
+   "line": 272,
+   "type": "{R : Type u} \u2192\n  [inst : CommRing R] \u2192\n    [inst_1 : IsLocalRing R] \u2192\n      {P : Ideal R} \u2192\n        (C : Singularity.LogChart R P) \u2192\n          (\ud835\udd5c : Type u_1) \u2192\n            [inst_2 : Field \ud835\udd5c] \u2192\n              [inst_3 : Algebra \ud835\udd5c R] \u2192\n                [\u2200 (S : Type u) [inst : CommRing S], Subsingleton (\ud835\udd5c \u2192+* S)] \u2192\n                  [IsNoetherianRing R] \u2192\n                    {N : AddSubmonoid (Fin C.rank \u2192 \u2124)} \u2192\n                      (hN : C.monoid \u2264 N) \u2192\n                        TensorProduct (AddMonoidAlgebra \ud835\udd5c \u21a5C.monoid) R (AddMonoidAlgebra \ud835\udd5c \u21a5N) \u2243\u2090[R] \u21a5(C.monoAlg N)"
   },
   "Singularity.LogChart.monoAlgMap": {
    "axioms": [
@@ -117626,7 +117690,7 @@
    "file": "Singularity/Control/LogBlowupChartTensor.lean",
    "kind": "def",
    "line": 137,
-   "type": "{R : Type u_1} \u2192\n  [inst : CommRing R] \u2192\n    [inst_1 : IsLocalRing R] \u2192\n      {P : Ideal R} \u2192\n        (C : Singularity.LogChart R P) \u2192\n          (p : \u2115) \u2192 [CharP R p] \u2192 (N : AddSubmonoid (Fin C.rank \u2192 \u2124)) \u2192 AddMonoidAlgebra (ZMod p) \u21a5N \u2192+* \u21a5(C.monoAlg N)"
+   "type": "{R : Type u} \u2192\n  [inst : CommRing R] \u2192\n    [inst_1 : IsLocalRing R] \u2192\n      {P : Ideal R} \u2192\n        (C : Singularity.LogChart R P) \u2192\n          (\ud835\udd5c : Type u_1) \u2192\n            [inst_2 : CommRing \ud835\udd5c] \u2192\n              [Algebra \ud835\udd5c R] \u2192 (N : AddSubmonoid (Fin C.rank \u2192 \u2124)) \u2192 AddMonoidAlgebra \ud835\udd5c \u21a5N \u2192+* \u21a5(C.monoAlg N)"
   },
   "Singularity.LogChart.monoAlg_closure": {
    "axioms": [
@@ -118319,7 +118383,7 @@
    "file": "Singularity/Control/LogBlowupChartTensor.lean",
    "kind": "theorem",
    "line": 197,
-   "type": "\u2200 {R : Type u_1} [inst : CommRing R] [inst_1 : IsLocalRing R] {P : Ideal R} (C : Singularity.LogChart R P) (p : \u2115)\n  [inst_2 : CharP R p] {N : AddSubmonoid (Fin C.rank \u2192 \u2124)} (hN : C.monoid \u2264 N),\n  (C.tensorMonoAlgHom p hN).range = C.monoAlg N"
+   "type": "\u2200 {R : Type u} [inst : CommRing R] [inst_1 : IsLocalRing R] {P : Ideal R} (C : Singularity.LogChart R P) (\ud835\udd5c : Type u_1)\n  [inst_2 : CommRing \ud835\udd5c] [inst_3 : Algebra \ud835\udd5c R] {N : AddSubmonoid (Fin C.rank \u2192 \u2124)} (hN : C.monoid \u2264 N),\n  (C.tensorMonoAlgHom \ud835\udd5c hN).range = C.monoAlg N"
   },
   "Singularity.LogChart.rank": {
    "axioms": [
@@ -118759,7 +118823,7 @@
    "file": "Singularity/Control/LogBlowupChartTensor.lean",
    "kind": "def",
    "line": 168,
-   "type": "{R : Type u_1} \u2192\n  [inst : CommRing R] \u2192\n    [inst_1 : IsLocalRing R] \u2192\n      {P : Ideal R} \u2192\n        (C : Singularity.LogChart R P) \u2192\n          (p : \u2115) \u2192\n            [inst_2 : CharP R p] \u2192\n              {N : AddSubmonoid (Fin C.rank \u2192 \u2124)} \u2192\n                (hN : C.monoid \u2264 N) \u2192\n                  TensorProduct (AddMonoidAlgebra (ZMod p) \u21a5C.monoid) R (AddMonoidAlgebra (ZMod p) \u21a5N) \u2192\u2090[R]\n                    Localization C.monoSubmonoid"
+   "type": "{R : Type u} \u2192\n  [inst : CommRing R] \u2192\n    [inst_1 : IsLocalRing R] \u2192\n      {P : Ideal R} \u2192\n        (C : Singularity.LogChart R P) \u2192\n          (\ud835\udd5c : Type u_1) \u2192\n            [inst_2 : CommRing \ud835\udd5c] \u2192\n              [inst_3 : Algebra \ud835\udd5c R] \u2192\n                {N : AddSubmonoid (Fin C.rank \u2192 \u2124)} \u2192\n                  (hN : C.monoid \u2264 N) \u2192\n                    TensorProduct (AddMonoidAlgebra \ud835\udd5c \u21a5C.monoid) R (AddMonoidAlgebra \ud835\udd5c \u21a5N) \u2192\u2090[R]\n                      Localization C.monoSubmonoid"
   },
   "Singularity.LogChart.tensorMonoAlgHom_tmul": {
    "axioms": [
@@ -118770,7 +118834,7 @@
    "file": "Singularity/Control/LogBlowupChartTensor.lean",
    "kind": "theorem",
    "line": 190,
-   "type": "\u2200 {R : Type u_1} [inst : CommRing R] [inst_1 : IsLocalRing R] {P : Ideal R} (C : Singularity.LogChart R P) (p : \u2115)\n  [inst_2 : CharP R p] {N : AddSubmonoid (Fin C.rank \u2192 \u2124)} (hN : C.monoid \u2264 N) (x : R)\n  (t : AddMonoidAlgebra (ZMod p) \u21a5N),\n  (C.tensorMonoAlgHom p hN) (x \u2297\u209c[AddMonoidAlgebra (ZMod p) \u21a5C.monoid] t) =\n    (algebraMap R (Localization C.monoSubmonoid)) x * \u2191((C.monoAlgMap p N) t)"
+   "type": "\u2200 {R : Type u} [inst : CommRing R] [inst_1 : IsLocalRing R] {P : Ideal R} (C : Singularity.LogChart R P) (\ud835\udd5c : Type u_1)\n  [inst_2 : CommRing \ud835\udd5c] [inst_3 : Algebra \ud835\udd5c R] {N : AddSubmonoid (Fin C.rank \u2192 \u2124)} (hN : C.monoid \u2264 N) (x : R)\n  (t : AddMonoidAlgebra \ud835\udd5c \u21a5N),\n  (C.tensorMonoAlgHom \ud835\udd5c hN) (x \u2297\u209c[AddMonoidAlgebra \ud835\udd5c \u21a5C.monoid] t) =\n    (algebraMap R (Localization C.monoSubmonoid)) x * \u2191((C.monoAlgMap \ud835\udd5c N) t)"
   },
   "Singularity.LogChart.toTaylorData": {
    "axioms": [
@@ -118868,7 +118932,7 @@
    ],
    "file": "Singularity/Control/LogFanResolution.lean",
    "kind": "theorem",
-   "line": 243,
+   "line": 246,
    "type": "\u2200 {W : AlgebraicGeometry.Scheme} {\u03c0 : W.IdealSheafData} [AlgebraicGeometry.IsNoetherian W]\n  (D : Singularity.LogFanData W \u03c0),\n  D.K.HasRegularExponents \u2192 \u2203 \ud835\udd1e, \u2200 (x : \u21a5W), Singularity.IsRegularMonomialIdealAt \u03c0 \ud835\udd1e x"
   },
   "Singularity.LogFanData.exists_isRegularMonomialIdealAt_holds": {
@@ -118879,7 +118943,7 @@
    ],
    "file": "Singularity/Control/LogFanResolution.lean",
    "kind": "theorem",
-   "line": 314,
+   "line": 317,
    "type": "\u2200 {W : AlgebraicGeometry.Scheme} {\u03c0 : W.IdealSheafData} [AlgebraicGeometry.IsNoetherian W]\n  (D : Singularity.LogFanData W \u03c0), \u2203 \ud835\udd1e, \u2200 (x : \u21a5W), Singularity.IsRegularMonomialIdealAt \u03c0 \ud835\udd1e x"
   },
   "Singularity.LogFanData.germ_chart": {
@@ -118945,8 +119009,8 @@
    ],
    "file": "Singularity/Control/LogFanResolution.lean",
    "kind": "theorem",
-   "line": 297,
-   "type": "\u2200 {W : AlgebraicGeometry.Scheme} {\u03c0 : W.IdealSheafData} [AlgebraicGeometry.IsIntegral W]\n  [AlgebraicGeometry.IsNoetherian W],\n  Singularity.LocallyUniversallyFiniteNormalization W \u2192\n    \u2200 (p : \u2115) [Fact (Nat.Prime p)],\n      (\u2200 (x : \u21a5W), CharP (\u2191(W.presheaf.stalk x)) p) \u2192\n        \u2200 (D : Singularity.LogFanData W \u03c0),\n          D.K.HasRegularExponents \u2192\n            \u2203 J,\n              (\u2200 (w : \u21a5W), \u2203 C S, (\u2200 g \u2208 S, \u2203 v a, g = \u2191v * C.mono a) \u2227 Singularity.stalkIdeal J w = Ideal.span S) \u2227\n                \u2203 W' f,\n                  Singularity.IsNormalizedBlowup f J \u2227\n                    Singularity.IsRegularScheme W' \u2227 \u2203 E, \u2191E.support = \u21d1f \u207b\u00b9' \u2191\u03c0.support \u2227 Singularity.IsSncDivisor E"
+   "line": 300,
+   "type": "\u2200 {W : AlgebraicGeometry.Scheme} {\u03c0 : W.IdealSheafData} [AlgebraicGeometry.IsIntegral W]\n  [AlgebraicGeometry.IsNoetherian W],\n  Singularity.LocallyUniversallyFiniteNormalization W \u2192\n    \u2200 (\ud835\udd5c : Type u_1) [inst : Field \ud835\udd5c] [(x : \u21a5W) \u2192 Algebra \ud835\udd5c \u2191(W.presheaf.stalk x)]\n      [\u2200 (S : Type u) [inst_2 : CommRing S], Subsingleton (\ud835\udd5c \u2192+* S)] (D : Singularity.LogFanData W \u03c0),\n      D.K.HasRegularExponents \u2192\n        \u2203 J,\n          (\u2200 (w : \u21a5W), \u2203 C S, (\u2200 g \u2208 S, \u2203 v a, g = \u2191v * C.mono a) \u2227 Singularity.stalkIdeal J w = Ideal.span S) \u2227\n            \u2203 W' f,\n              Singularity.IsNormalizedBlowup f J \u2227\n                Singularity.IsRegularScheme W' \u2227 \u2203 E, \u2191E.support = \u21d1f \u207b\u00b9' \u2191\u03c0.support \u2227 Singularity.IsSncDivisor E"
   },
   "Singularity.LogFanData.logRegularResolution_holds": {
    "axioms": [
@@ -118956,8 +119020,8 @@
    ],
    "file": "Singularity/Control/LogFanResolution.lean",
    "kind": "theorem",
-   "line": 335,
-   "type": "\u2200 {W : AlgebraicGeometry.Scheme} {\u03c0 : W.IdealSheafData} [AlgebraicGeometry.IsIntegral W]\n  [AlgebraicGeometry.IsNoetherian W],\n  Singularity.LocallyUniversallyFiniteNormalization W \u2192\n    \u2200 (p : \u2115) [Fact (Nat.Prime p)],\n      (\u2200 (x : \u21a5W), CharP (\u2191(W.presheaf.stalk x)) p) \u2192\n        \u2200 (D : Singularity.LogFanData W \u03c0),\n          \u2203 J,\n            (\u2200 (w : \u21a5W), \u2203 C S, (\u2200 g \u2208 S, \u2203 v a, g = \u2191v * C.mono a) \u2227 Singularity.stalkIdeal J w = Ideal.span S) \u2227\n              \u2203 W' f,\n                Singularity.IsNormalizedBlowup f J \u2227\n                  Singularity.IsRegularScheme W' \u2227 \u2203 E, \u2191E.support = \u21d1f \u207b\u00b9' \u2191\u03c0.support \u2227 Singularity.IsSncDivisor E"
+   "line": 338,
+   "type": "\u2200 {W : AlgebraicGeometry.Scheme} {\u03c0 : W.IdealSheafData} [AlgebraicGeometry.IsIntegral W]\n  [AlgebraicGeometry.IsNoetherian W],\n  Singularity.LocallyUniversallyFiniteNormalization W \u2192\n    \u2200 (\ud835\udd5c : Type u_1) [inst : Field \ud835\udd5c] [(x : \u21a5W) \u2192 Algebra \ud835\udd5c \u2191(W.presheaf.stalk x)]\n      [\u2200 (S : Type u) [inst_2 : CommRing S], Subsingleton (\ud835\udd5c \u2192+* S)] (D : Singularity.LogFanData W \u03c0),\n      \u2203 J,\n        (\u2200 (w : \u21a5W), \u2203 C S, (\u2200 g \u2208 S, \u2203 v a, g = \u2191v * C.mono a) \u2227 Singularity.stalkIdeal J w = Ideal.span S) \u2227\n          \u2203 W' f,\n            Singularity.IsNormalizedBlowup f J \u2227\n              Singularity.IsRegularScheme W' \u2227 \u2203 E, \u2191E.support = \u21d1f \u207b\u00b9' \u2191\u03c0.support \u2227 Singularity.IsSncDivisor E"
   },
   "Singularity.LogFanData.mem_nbhd": {
    "axioms": [
@@ -119099,8 +119163,8 @@
    ],
    "file": "Singularity/Control/LogFanResolution.lean",
    "kind": "theorem",
-   "line": 279,
-   "type": "\u2200 {W : AlgebraicGeometry.Scheme} {\u03c0 : W.IdealSheafData} [AlgebraicGeometry.IsIntegral W]\n  [AlgebraicGeometry.IsNoetherian W],\n  Singularity.LocallyUniversallyFiniteNormalization W \u2192\n    \u2200 (p : \u2115) [Fact (Nat.Prime p)],\n      (\u2200 (x : \u21a5W), CharP (\u2191(W.presheaf.stalk x)) p) \u2192\n        \u2200 (D : Singularity.LogFanData W \u03c0),\n          D.K.HasRegularExponents \u2192\n            \u2203 I',\n              (\u2200 (y : \u21a5W),\n                  \u2203 S,\n                    (\u2200 g \u2208 S, Singularity.stalkIdeal \u03c0 y \u2264 (Ideal.span {g}).radical) \u2227\n                      Singularity.stalkIdeal I' y = Ideal.span S) \u2227\n                \u2191I'.support \u2286 \u2191\u03c0.support \u2227\n                  \u2203 W' f,\n                    Singularity.IsNormalizedBlowup f I' \u2227\n                      Singularity.IsRegularScheme W' \u2227 \u2203 E, \u2191E.support = \u21d1f \u207b\u00b9' \u2191\u03c0.support \u2227 Singularity.IsSncDivisor E"
+   "line": 282,
+   "type": "\u2200 {W : AlgebraicGeometry.Scheme} {\u03c0 : W.IdealSheafData} [AlgebraicGeometry.IsIntegral W]\n  [AlgebraicGeometry.IsNoetherian W],\n  Singularity.LocallyUniversallyFiniteNormalization W \u2192\n    \u2200 (\ud835\udd5c : Type u_1) [inst : Field \ud835\udd5c] [(x : \u21a5W) \u2192 Algebra \ud835\udd5c \u2191(W.presheaf.stalk x)]\n      [\u2200 (S : Type u) [inst_2 : CommRing S], Subsingleton (\ud835\udd5c \u2192+* S)] (D : Singularity.LogFanData W \u03c0),\n      D.K.HasRegularExponents \u2192\n        \u2203 I',\n          (\u2200 (y : \u21a5W),\n              \u2203 S,\n                (\u2200 g \u2208 S, Singularity.stalkIdeal \u03c0 y \u2264 (Ideal.span {g}).radical) \u2227\n                  Singularity.stalkIdeal I' y = Ideal.span S) \u2227\n            \u2191I'.support \u2286 \u2191\u03c0.support \u2227\n              \u2203 W' f,\n                Singularity.IsNormalizedBlowup f I' \u2227\n                  Singularity.IsRegularScheme W' \u2227 \u2203 E, \u2191E.support = \u21d1f \u207b\u00b9' \u2191\u03c0.support \u2227 Singularity.IsSncDivisor E"
   },
   "Singularity.LogFanData.toricResolution_holds": {
    "axioms": [
@@ -119110,8 +119174,8 @@
    ],
    "file": "Singularity/Control/LogFanResolution.lean",
    "kind": "theorem",
-   "line": 321,
-   "type": "\u2200 {W : AlgebraicGeometry.Scheme} {\u03c0 : W.IdealSheafData} [AlgebraicGeometry.IsIntegral W]\n  [AlgebraicGeometry.IsNoetherian W],\n  Singularity.LocallyUniversallyFiniteNormalization W \u2192\n    \u2200 (p : \u2115) [Fact (Nat.Prime p)],\n      (\u2200 (x : \u21a5W), CharP (\u2191(W.presheaf.stalk x)) p) \u2192\n        \u2200 (D : Singularity.LogFanData W \u03c0),\n          \u2203 I',\n            (\u2200 (y : \u21a5W),\n                \u2203 S,\n                  (\u2200 g \u2208 S, Singularity.stalkIdeal \u03c0 y \u2264 (Ideal.span {g}).radical) \u2227\n                    Singularity.stalkIdeal I' y = Ideal.span S) \u2227\n              \u2191I'.support \u2286 \u2191\u03c0.support \u2227\n                \u2203 W' f,\n                  Singularity.IsNormalizedBlowup f I' \u2227\n                    Singularity.IsRegularScheme W' \u2227 \u2203 E, \u2191E.support = \u21d1f \u207b\u00b9' \u2191\u03c0.support \u2227 Singularity.IsSncDivisor E"
+   "line": 324,
+   "type": "\u2200 {W : AlgebraicGeometry.Scheme} {\u03c0 : W.IdealSheafData} [AlgebraicGeometry.IsIntegral W]\n  [AlgebraicGeometry.IsNoetherian W],\n  Singularity.LocallyUniversallyFiniteNormalization W \u2192\n    \u2200 (\ud835\udd5c : Type u_1) [inst : Field \ud835\udd5c] [(x : \u21a5W) \u2192 Algebra \ud835\udd5c \u2191(W.presheaf.stalk x)]\n      [\u2200 (S : Type u) [inst_2 : CommRing S], Subsingleton (\ud835\udd5c \u2192+* S)] (D : Singularity.LogFanData W \u03c0),\n      \u2203 I',\n        (\u2200 (y : \u21a5W),\n            \u2203 S,\n              (\u2200 g \u2208 S, Singularity.stalkIdeal \u03c0 y \u2264 (Ideal.span {g}).radical) \u2227\n                Singularity.stalkIdeal I' y = Ideal.span S) \u2227\n          \u2191I'.support \u2286 \u2191\u03c0.support \u2227\n            \u2203 W' f,\n              Singularity.IsNormalizedBlowup f I' \u2227\n                Singularity.IsRegularScheme W' \u2227 \u2203 E, \u2191E.support = \u21d1f \u207b\u00b9' \u2191\u03c0.support \u2227 Singularity.IsSncDivisor E"
   },
   "Singularity.LogRegularResolution": {
    "axioms": [
@@ -119132,7 +119196,7 @@
    ],
    "file": "Singularity/Control/LogRegularResolutionCharP.lean",
    "kind": "def",
-   "line": 51,
+   "line": 57,
    "type": "(p : \u2115) \u2192 [Fact (Nat.Prime p)] \u2192 Prop"
   },
   "Singularity.MacLaneBelow": {
@@ -303757,6 +303821,15 @@
    "line": 94,
    "type": "\u2200 {A : Type u_2} [inst : CommRing A] (K : Type u_3) (L : Type u_4) [inst_1 : Field K] [inst_2 : Field L]\n  [inst_3 : Algebra A L] [IsFractionRing A L] [inst_5 : Algebra K L],\n  Module.finrank K L \u2260 1 \u2192 \u2203 z, (algebraMap A L) z \u2209 Set.range \u21d1(algebraMap K L)"
   },
+  "Singularity.exists_algebra_finiteType_sections": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "kind": "theorem",
+   "source": "formalization.yaml"
+  },
   "Singularity.exists_algebraicIndependent_residue_of_trdeg_eq": {
    "axioms": [
     "Classical.choice",
@@ -304197,7 +304270,7 @@
    ],
    "file": "Singularity/Control/LogBlowupChartTensor.lean",
    "kind": "theorem",
-   "line": 40,
+   "line": 42,
    "type": "\u2200 {G : Type u_2} [inst : AddCommGroup G] (S : AddSubmonoid G),\n  AddSubgroup.closure \u2191S = \u22a4 \u2192 \u2200 (g : G), \u2203 s\u2081 s\u2082, \u2191s\u2081 - \u2191s\u2082 = g"
   },
   "Singularity.exists_coeff_eq_gaussValue": {
@@ -306603,8 +306676,8 @@
    ],
    "file": "Singularity/Control/LogFanResolution.lean",
    "kind": "theorem",
-   "line": 184,
-   "type": "\u2200 {W : AlgebraicGeometry.Scheme} {\u03c0 \ud835\udd1e : W.IdealSheafData} [AlgebraicGeometry.IsIntegral W]\n  [AlgebraicGeometry.IsNoetherian W],\n  Singularity.LocallyUniversallyFiniteNormalization W \u2192\n    \u2200 (p : \u2115) [Fact (Nat.Prime p)],\n      (\u2200 (x : \u21a5W), CharP (\u2191(W.presheaf.stalk x)) p) \u2192\n        (\u2200 (x : \u21a5W), Singularity.IsRegularMonomialIdealAt \u03c0 \ud835\udd1e x) \u2192\n          \u2203 W' f,\n            Singularity.IsNormalizedBlowup f \ud835\udd1e \u2227\n              Singularity.IsRegularScheme W' \u2227 \u2203 E, \u2191E.support = \u21d1f \u207b\u00b9' \u2191\u03c0.support \u2227 Singularity.IsSncDivisor E"
+   "line": 187,
+   "type": "\u2200 {W : AlgebraicGeometry.Scheme} {\u03c0 \ud835\udd1e : W.IdealSheafData} [AlgebraicGeometry.IsIntegral W]\n  [AlgebraicGeometry.IsNoetherian W],\n  Singularity.LocallyUniversallyFiniteNormalization W \u2192\n    \u2200 (\ud835\udd5c : Type u_1) [inst : Field \ud835\udd5c] [(x : \u21a5W) \u2192 Algebra \ud835\udd5c \u2191(W.presheaf.stalk x)]\n      [\u2200 (S : Type u) [inst_2 : CommRing S], Subsingleton (\ud835\udd5c \u2192+* S)],\n      (\u2200 (x : \u21a5W), Singularity.IsRegularMonomialIdealAt \u03c0 \ud835\udd1e x) \u2192\n        \u2203 W' f,\n          Singularity.IsNormalizedBlowup f \ud835\udd1e \u2227\n            Singularity.IsRegularScheme W' \u2227 \u2203 E, \u2191E.support = \u21d1f \u207b\u00b9' \u2191\u03c0.support \u2227 Singularity.IsSncDivisor E"
   },
   "Singularity.exists_isNormalizedBlowup_of_isQuasiExcellent": {
    "axioms": [
@@ -306865,6 +306938,15 @@
    "kind": "theorem",
    "line": 46,
    "type": "\u2200 {K : Type u} [inst : Field K] {A : CommRingCat} (\u03c6 : \u21a7K \u27f6 A),\n  (CommRingCat.Hom.hom \u03c6).FiniteType \u2192\n    \u2203 n v C,\n      C.Finite \u2227\n        (\u2200 (a : \u2191A), \u2203 p, MvPolynomial.eval\u2082 (CommRingCat.Hom.hom \u03c6) v p = a) \u2227\n          \u2200 (F : Type u) [inst_1 : Field F] (\u03c3 : F \u2192+* K),\n            C \u2286 Set.range \u21d1\u03c3 \u2192\n              CategoryTheory.IsPushout (CommRingCat.ofHom \u03c3)\n                (CommRingCat.ofHom (Singularity.modelSubringMap \u03c3 (CommRingCat.Hom.hom \u03c6) v)) \u03c6\n                (CommRingCat.ofHom (Singularity.modelSubring \u03c3 (CommRingCat.Hom.hom \u03c6) v).subtype)"
+  },
+  "Singularity.exists_isQuasiExcellent_sections_of_field": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "kind": "theorem",
+   "source": "formalization.yaml"
   },
   "Singularity.exists_isRegularScheme_affineModel": {
    "axioms": [
@@ -309844,7 +309926,7 @@
    ],
    "file": "Singularity/Control/LogBlowupChartSnc.lean",
    "kind": "theorem",
-   "line": 145,
+   "line": 146,
    "type": "\u2200 {R : Type u_1} {B : Type u_2} {S : Type u_3} [inst : CommRing R] [inst_1 : CommRing B] [inst_2 : CommRing S]\n  [inst_3 : Algebra R B] [inst_4 : Algebra R S] (f : B \u2192\u2090[R] S) (\ud835\udd2e : Ideal B) [inst_5 : \ud835\udd2e.IsPrime],\n  IsLocalization.AtPrime S \ud835\udd2e \u2192 \u2203 e, \u2200 (r : R), e ((algebraMap R (Localization.AtPrime \ud835\udd2e)) r) = (algebraMap R S) r"
   },
   "Singularity.exists_ringEquiv_henselizationOver": {
@@ -316050,7 +316132,7 @@
    ],
    "file": "Singularity/Control/LogFanResolution.lean",
    "kind": "theorem",
-   "line": 129,
+   "line": 135,
    "type": "\u2200 {W : AlgebraicGeometry.Scheme} {\u03c0 : W.IdealSheafData} [inst : AlgebraicGeometry.IsIntegral W]\n  (C : Singularity.LogChart (\u2191(W.presheaf.stalk (genericPoint \u21a5W))) (Singularity.stalkIdeal \u03c0 (genericPoint \u21a5W))),\n  genericPoint \u21a5W \u2209 \u2191\u03c0.support"
   },
   "Singularity.generizationEquiv": {
@@ -318691,6 +318773,28 @@
    "line": 285,
    "type": "\u2200 {\u03c3 : Type u_1} {k : Type u_2} [inst : Field k] [inst_1 : DecidableEq \u03c3] {i j : \u03c3},\n  i \u2260 j \u2192\n    \u2200 (t : \u03c3 \u2192 k) (n : \u2115) (P : MvPolynomial \u03c3 k),\n      (Singularity.hasse i n) ((Singularity.pointChart j t) P) =\n        MvPolynomial.X j ^ n * (Singularity.pointChart j t) ((Singularity.hasse i n) P)"
   },
+  "Singularity.height_eq_height_add_height_map_of_isCatenary": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Control/LogChartOpenCatenary.lean",
+   "kind": "theorem",
+   "line": 124,
+   "type": "\u2200 {A : Type u} [inst : CommRing A] [IsNoetherianRing A] [IsDomain A],\n  Singularity.Algebra.IsCatenary A \u2192\n    \u2200 {q P : Ideal A} [q.IsPrime] [P.IsPrime], q \u2264 P \u2192 P.height = q.height + (Ideal.map (Ideal.Quotient.mk q) P).height"
+  },
+  "Singularity.height_eq_height_add_one_of_covBy_of_isCatenary": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Control/LogChartOpenCatenary.lean",
+   "kind": "theorem",
+   "line": 86,
+   "type": "\u2200 {A : Type u} [inst : CommRing A] [IsNoetherianRing A] [IsDomain A],\n  Singularity.Algebra.IsCatenary A \u2192 \u2200 {p q : PrimeSpectrum A}, p \u22d6 q \u2192 q.asIdeal.height = p.asIdeal.height + 1"
+  },
   "Singularity.height_eq_two_of_notMem_regularLocus": {
    "axioms": [
     "Classical.choice",
@@ -318734,6 +318838,17 @@
    "kind": "theorem",
    "line": 90,
    "type": "\u2200 {k : Type u_1} [inst : Field k] {F : MvPolynomial (Fin 3) k},\n  F \u2260 0 \u2192 \u2200 (N : Ideal (MvPolynomial (Fin 3) k \u29f8 Ideal.span {F})) [N.IsMaximal], N.height = 2"
+  },
+  "Singularity.height_map_mk_eq_height": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Control/LogChartOpen.lean",
+   "kind": "theorem",
+   "line": 102,
+   "type": "\u2200 {A : Type u} [inst : CommRing A] (I : Ideal A) (P : PrimeSpectrum A) (h : I \u2264 P.asIdeal),\n  (Ideal.map (Ideal.Quotient.mk I) P.asIdeal).height = Order.height \u27e8P, \u22ef\u27e9"
   },
   "Singularity.height_map_mk_le_of_le": {
    "axioms": [
@@ -322640,6 +322755,28 @@
    "line": 88,
    "type": "\u2200 {A : Type u} [inst : CommRing A] (k : Type u) [inst_1 : Field k] [inst_2 : Algebra k A] [Algebra.FiniteType k A]\n  (I : Ideal A) (f : A),\n  Topology.IsConstructible\n    (PrimeSpectrum.comap (Ideal.Quotient.mk I) '' Singularity.Algebra.regularLocus (A \u29f8 I) \u2229\n      \u2191(PrimeSpectrum.basicOpen f))"
   },
+  "Singularity.isConstructible_image_regularLocus_inter_basicOpen_of_isQuasiExcellent": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Control/LogChartOpenCatenary.lean",
+   "kind": "theorem",
+   "line": 172,
+   "type": "\u2200 {A : Type u} [inst : CommRing A],\n  Singularity.Algebra.IsQuasiExcellent A \u2192\n    \u2200 (I : Ideal A) (f : A),\n      Topology.IsConstructible\n        (PrimeSpectrum.comap (Ideal.Quotient.mk I) '' Singularity.Algebra.regularLocus (A \u29f8 I) \u2229\n          \u2191(PrimeSpectrum.basicOpen f))"
+  },
+  "Singularity.isConstructible_image_regularLocus_of_isQuasiExcellent": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Control/LogChartOpenCatenary.lean",
+   "kind": "theorem",
+   "line": 160,
+   "type": "\u2200 {A : Type u} [inst : CommRing A],\n  Singularity.Algebra.IsQuasiExcellent A \u2192\n    \u2200 (I : Ideal A),\n      Topology.IsConstructible (PrimeSpectrum.comap (Ideal.Quotient.mk I) '' Singularity.Algebra.regularLocus (A \u29f8 I))"
+  },
   "Singularity.isConstructible_setOf_height_eq_height_map_add": {
    "axioms": [
     "Classical.choice",
@@ -322650,6 +322787,17 @@
    "kind": "theorem",
    "line": 206,
    "type": "\u2200 (k : Type u) [inst : Field k] {A : Type u} [inst_1 : CommRing A] [inst_2 : Algebra k A] [Algebra.FiniteType k A]\n  [IsDomain A] (I : Ideal A) (r : \u2115),\n  Topology.IsConstructible\n    {\ud835\udd2d | I \u2264 \ud835\udd2d.asIdeal \u2227 \ud835\udd2d.asIdeal.height = (Ideal.map (Ideal.Quotient.mk I) \ud835\udd2d.asIdeal).height + \u2191r}"
+  },
+  "Singularity.isConstructible_setOf_height_eq_height_map_add_of_isCatenary": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Control/LogChartOpenCatenary.lean",
+   "kind": "theorem",
+   "line": 200,
+   "type": "\u2200 {A : Type u} [inst : CommRing A] [IsNoetherianRing A] [IsDomain A],\n  Singularity.Algebra.IsCatenary A \u2192\n    \u2200 (I : Ideal A) (r : \u2115),\n      Topology.IsConstructible\n        {\ud835\udd2d | I \u2264 \ud835\udd2d.asIdeal \u2227 \ud835\udd2d.asIdeal.height = (Ideal.map (Ideal.Quotient.mk I) \ud835\udd2d.asIdeal).height + \u2191r}"
   },
   "Singularity.isConvexSubgroup_bot": {
    "axioms": [
@@ -323201,6 +323349,24 @@
    "kind": "theorem",
    "line": 225,
    "type": "\u2200 {k : Type u_1} {K : Type u_2} [inst : Field k] [inst_1 : Field K] [inst_2 : Algebra k K] {K\u2080 : IntermediateField k K}\n  {z : K},\n  Singularity.IsEtaleGenerator K\u2080 \u22a4 z \u2194\n    (\u21a5K\u2080)\u27eez\u27ef = \u22a4 \u2227 (Polynomial.aeval z) (Polynomial.derivative (minpoly (\u21a5K\u2080) z)) \u2260 0"
+  },
+  "Singularity.isExcellent_sections_of_field": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "kind": "theorem",
+   "source": "formalization.yaml"
+  },
+  "Singularity.isExcellent_sections_of_locallyOfFiniteType": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "kind": "theorem",
+   "source": "formalization.yaml"
   },
   "Singularity.isFFiniteField_iff_finite": {
    "axioms": [
@@ -324982,7 +325148,7 @@
    ],
    "file": "Singularity/Control/LogBlowupChartTensor.lean",
    "kind": "theorem",
-   "line": 57,
+   "line": 59,
    "type": "\u2200 (k : Type u_1) [inst : CommRing k] {G : Type u_2} [inst_1 : AddCommGroup G] (S : AddSubmonoid G),\n  AddSubgroup.closure \u2191S = \u22a4 \u2192 IsLocalization (MonoidHom.mrange (AddMonoidAlgebra.of k \u21a5S)) (AddMonoidAlgebra k G)"
   },
   "Singularity.isLocalization_stalkSpecializes": {
@@ -325079,7 +325245,7 @@
    ],
    "file": "Singularity/Control/LogFanResolution.lean",
    "kind": "theorem",
-   "line": 352,
+   "line": 355,
    "type": "\u2200 {W : AlgebraicGeometry.Scheme} {\u03c0 : W.IdealSheafData} {x : \u21a5W},\n  x \u2209 \u2191\u03c0.support \u2192 IsRegularLocalRing \u2191(W.presheaf.stalk x) \u2192 Singularity.IsLogRegularAt \u03c0 x"
   },
   "Singularity.isLogRegular_atPrime_crossing": {
@@ -325746,7 +325912,7 @@
    ],
    "file": "Singularity/Control/LogFanResolution.lean",
    "kind": "theorem",
-   "line": 141,
+   "line": 147,
    "type": "\u2200 {W : AlgebraicGeometry.Scheme} {\u03c0 \ud835\udd1e : W.IdealSheafData} [AlgebraicGeometry.IsIntegral W],\n  (\u2200 (x : \u21a5W), Singularity.IsRegularMonomialIdealAt \u03c0 \ud835\udd1e x) \u2192 IsNowhereDense \u2191\u03c0.support"
   },
   "Singularity.isNowhereDense_support_of_ne_bot": {
@@ -326855,6 +327021,15 @@
    "kind": "theorem",
    "line": 450,
    "type": "\u2200 {K : Type u_1} {L : Type u_2} [inst : Field K] [inst_1 : Field L] [inst_2 : Algebra K L] [FiniteDimensional K L]\n  [IsGalois K L] (W : ValuationSubring L),\n  (\u2200 (\u03c3 : Gal(L/K)), \u2200 x \u2208 W, \u03c3 x \u2208 W) \u2192\n    IsPurelyInseparable\n      (IsLocalRing.ResidueField\n        \u21a5(Valuation.comap (algebraMap (\u21a5(Singularity.inertiaField K W)) L) W.valuation).valuationSubring)\n      (IsLocalRing.ResidueField \u21a5W.valuation.valuationSubring)"
+  },
+  "Singularity.isQuasiExcellent_sections_of_locallyOfFiniteType": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "kind": "theorem",
+   "source": "formalization.yaml"
   },
   "Singularity.isRadical_span_X_mul_X": {
    "axioms": [
@@ -328700,7 +328875,7 @@
    ],
    "file": "Singularity/Control/LogFanResolution.lean",
    "kind": "theorem",
-   "line": 111,
+   "line": 117,
    "type": "\u2200 {W : AlgebraicGeometry.Scheme} {\u03c0 : W.IdealSheafData} {x : \u21a5W},\n  x \u2209 \u2191\u03c0.support \u2192\n    \u2200 (C : Singularity.LogChart (\u2191(W.presheaf.stalk x)) (Singularity.stalkIdeal \u03c0 x)) (a : \u21a5C.monoid), IsUnit (C.mono a)"
   },
   "Singularity.isUnit_natCast_iff_not_dvd": {
@@ -328966,6 +329141,15 @@
    "kind": "theorem",
    "line": 185,
    "type": "\u2200 {X : AlgebraicGeometry.Scheme} {D : X.IdealSheafData} (Y : \u2191X.affineOpens \u2192 AlgebraicGeometry.Scheme)\n  (f : (U : \u2191X.affineOpens) \u2192 Y U \u27f6 X) (hf : \u2200 (U : \u2191X.affineOpens), Singularity.IsUniversalBlowupOver (f U) D \u2191U),\n  Singularity.IsUniversalBlowup (Singularity.universalBlowupGlueData Y f hf).toBase D"
+  },
+  "Singularity.isUniversallyCatenary_sections_of_field": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "kind": "theorem",
+   "source": "formalization.yaml"
   },
   "Singularity.isValuationLimit_algebraMap": {
    "axioms": [
@@ -329262,7 +329446,7 @@
    ],
    "file": "Singularity/Control/LogChartNear.lean",
    "kind": "theorem",
-   "line": 332,
+   "line": 342,
    "type": "\u2200 (p : \u2115) [inst : Fact (Nat.Prime p)], Singularity.KatoChartNear p"
   },
   "Singularity.katoLogRefinement_of_charP": {
@@ -329306,7 +329490,7 @@
    ],
    "file": "Singularity/Control/LogChartNear.lean",
    "kind": "theorem",
-   "line": 428,
+   "line": 438,
    "type": "\u2200 (p : \u2115) [inst : Fact (Nat.Prime p)], Singularity.KatoLogRegularLocusOpen p"
   },
   "Singularity.katoLogRegularLocusOpen_of_katoChartNear": {
@@ -332537,17 +332721,6 @@
    "line": 246,
    "type": "\u2200 {p n : \u2115}, Singularity.LocalUniformizationCompleteCase p \u2192 Singularity.LocalUniformizationCellAlgClosed p n 0"
   },
-  "Singularity.localUniformizationCellAlgClosed_abhyankar_of_localUniformization_abhyankar": {
-   "axioms": [
-    "Classical.choice",
-    "Quot.sound",
-    "propext"
-   ],
-   "file": "Singularity/Valuation/T6Statements.lean",
-   "kind": "theorem",
-   "line": 253,
-   "type": "\u2200 {p n : \u2115}, Singularity.localUniformization_abhyankar \u2192 Singularity.LocalUniformizationCellAlgClosed p n 0"
-  },
   "Singularity.localUniformizationCellAlgClosed_defectOne": {
    "axioms": [
     "Classical.choice",
@@ -334906,7 +335079,7 @@
    ],
    "file": "Singularity/Control/LogRegularResolutionCharP.lean",
    "kind": "theorem",
-   "line": 109,
+   "line": 165,
    "type": "\u2200 (p : \u2115) [inst : Fact (Nat.Prime p)], Singularity.LogRegularResolutionCharP p"
   },
   "Singularity.logRegularResolutionCharP_of_logFanData": {
@@ -334917,8 +335090,19 @@
    ],
    "file": "Singularity/Control/LogRegularResolutionCharP.lean",
    "kind": "theorem",
-   "line": 73,
+   "line": 148,
    "type": "\u2200 {p : \u2115} [inst : Fact (Nat.Prime p)],\n  (\u2200 (k : Type u) [inst_1 : Field k] [inst_2 : CharP k p],\n      Singularity.IsFFiniteField k p \u2192\n        \u2200 {W : AlgebraicGeometry.Scheme} (f : W \u27f6 AlgebraicGeometry.Spec \u21a7k) [AlgebraicGeometry.LocallyOfFiniteType f]\n          [AlgebraicGeometry.QuasiCompact f],\n          (\u2200 (x : \u21a5W), IsDomain \u2191(W.presheaf.stalk x)) \u2192\n            (\u2200 (x : \u21a5W), IsIntegrallyClosed \u2191(W.presheaf.stalk x)) \u2192\n              \u2200 {\u03c0 : W.IdealSheafData},\n                \u03c0 \u2260 \u22a5 \u2192 (\u2200 (x : \u21a5W), Singularity.IsLogRegularAt \u03c0 x) \u2192 Nonempty (Singularity.LogFanData W \u03c0)) \u2192\n    Singularity.LogRegularResolutionCharP p"
+  },
+  "Singularity.logRegularResolution_of_chartNbhd": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Control/LogRegularResolutionCharP.lean",
+   "kind": "theorem",
+   "line": 118,
+   "type": "\u2200 (\ud835\udd5c : Type u_1) [inst : Field \ud835\udd5c] [\u2200 (S : Type u) [inst_1 : CommRing S], Subsingleton (\ud835\udd5c \u2192+* S)] (k : Type u)\n  [inst_2 : Field k] [Algebra \ud835\udd5c k] {W : AlgebraicGeometry.Scheme} [AlgebraicGeometry.IsIntegral W]\n  (f : W \u27f6 AlgebraicGeometry.Spec \u21a7k) [AlgebraicGeometry.LocallyOfFiniteType f] [AlgebraicGeometry.QuasiCompact f]\n  {\u03c0 : W.IdealSheafData},\n  (\u2200 (w : \u21a5W), Singularity.IsLogRegular (\u2191(W.presheaf.stalk w)) (Singularity.stalkIdeal \u03c0 w)) \u2192\n    ((\u2200 (w : \u21a5W), IsDomain \u2191(W.presheaf.stalk w)) \u2192\n        (\u2200 (w : \u21a5W), IsIntegrallyClosed \u2191(W.presheaf.stalk w)) \u2192\n          \u03c0 \u2260 \u22a5 \u2192\n            \u2200 (w : \u21a5W) (C : Singularity.LogChart (\u2191(W.presheaf.stalk w)) (Singularity.stalkIdeal \u03c0 w)),\n              Nonempty (Singularity.ChartNbhd \u03c0 w C)) \u2192\n      \u2203 J,\n        (\u2200 (w : \u21a5W), \u2203 C S, (\u2200 g \u2208 S, \u2203 v a, g = \u2191v * C.mono a) \u2227 Singularity.stalkIdeal J w = Ideal.span S) \u2227\n          \u2203 W' f,\n            Singularity.IsNormalizedBlowup f J \u2227\n              Singularity.IsRegularScheme W' \u2227 \u2203 E, \u2191E.support = \u21d1f \u207b\u00b9' \u2191\u03c0.support \u2227 Singularity.IsSncDivisor E"
   },
   "Singularity.logRegularResolution_of_isRegularMonomialIdealAt": {
    "axioms": [
@@ -334928,8 +335112,19 @@
    ],
    "file": "Singularity/Control/LogFanResolution.lean",
    "kind": "theorem",
-   "line": 220,
-   "type": "\u2200 {W : AlgebraicGeometry.Scheme} {\u03c0 \ud835\udd1e : W.IdealSheafData} [AlgebraicGeometry.IsIntegral W]\n  [AlgebraicGeometry.IsNoetherian W],\n  Singularity.LocallyUniversallyFiniteNormalization W \u2192\n    \u2200 (p : \u2115) [Fact (Nat.Prime p)],\n      (\u2200 (x : \u21a5W), CharP (\u2191(W.presheaf.stalk x)) p) \u2192\n        (\u2200 (x : \u21a5W), Singularity.IsRegularMonomialIdealAt \u03c0 \ud835\udd1e x) \u2192\n          (\u2200 (w : \u21a5W), \u2203 C S, (\u2200 g \u2208 S, \u2203 v a, g = \u2191v * C.mono a) \u2227 Singularity.stalkIdeal \ud835\udd1e w = Ideal.span S) \u2227\n            \u2203 W' f,\n              Singularity.IsNormalizedBlowup f \ud835\udd1e \u2227\n                Singularity.IsRegularScheme W' \u2227 \u2203 E, \u2191E.support = \u21d1f \u207b\u00b9' \u2191\u03c0.support \u2227 Singularity.IsSncDivisor E"
+   "line": 223,
+   "type": "\u2200 {W : AlgebraicGeometry.Scheme} {\u03c0 \ud835\udd1e : W.IdealSheafData} [AlgebraicGeometry.IsIntegral W]\n  [AlgebraicGeometry.IsNoetherian W],\n  Singularity.LocallyUniversallyFiniteNormalization W \u2192\n    \u2200 (\ud835\udd5c : Type u_1) [inst : Field \ud835\udd5c] [(x : \u21a5W) \u2192 Algebra \ud835\udd5c \u2191(W.presheaf.stalk x)]\n      [\u2200 (S : Type u) [inst_2 : CommRing S], Subsingleton (\ud835\udd5c \u2192+* S)],\n      (\u2200 (x : \u21a5W), Singularity.IsRegularMonomialIdealAt \u03c0 \ud835\udd1e x) \u2192\n        (\u2200 (w : \u21a5W), \u2203 C S, (\u2200 g \u2208 S, \u2203 v a, g = \u2191v * C.mono a) \u2227 Singularity.stalkIdeal \ud835\udd1e w = Ideal.span S) \u2227\n          \u2203 W' f,\n            Singularity.IsNormalizedBlowup f \ud835\udd1e \u2227\n              Singularity.IsRegularScheme W' \u2227 \u2203 E, \u2191E.support = \u21d1f \u207b\u00b9' \u2191\u03c0.support \u2227 Singularity.IsSncDivisor E"
+  },
+  "Singularity.logRegularResolution_of_logFanData": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Control/LogRegularResolutionCharP.lean",
+   "kind": "theorem",
+   "line": 79,
+   "type": "\u2200 (\ud835\udd5c : Type u_1) [inst : Field \ud835\udd5c] [\u2200 (S : Type u) [inst_1 : CommRing S], Subsingleton (\ud835\udd5c \u2192+* S)] (k : Type u)\n  [inst_2 : Field k] [Algebra \ud835\udd5c k] {W : AlgebraicGeometry.Scheme} [AlgebraicGeometry.IsIntegral W]\n  (f : W \u27f6 AlgebraicGeometry.Spec \u21a7k) [AlgebraicGeometry.LocallyOfFiniteType f] [AlgebraicGeometry.QuasiCompact f]\n  {\u03c0 : W.IdealSheafData},\n  (\u2200 (w : \u21a5W), Singularity.IsLogRegular (\u2191(W.presheaf.stalk w)) (Singularity.stalkIdeal \u03c0 w)) \u2192\n    ((\u2200 (w : \u21a5W), IsDomain \u2191(W.presheaf.stalk w)) \u2192\n        (\u2200 (w : \u21a5W), IsIntegrallyClosed \u2191(W.presheaf.stalk w)) \u2192 \u03c0 \u2260 \u22a5 \u2192 Nonempty (Singularity.LogFanData W \u03c0)) \u2192\n      \u2203 J,\n        (\u2200 (w : \u21a5W), \u2203 C S, (\u2200 g \u2208 S, \u2203 v a, g = \u2191v * C.mono a) \u2227 Singularity.stalkIdeal J w = Ideal.span S) \u2227\n          \u2203 W' f,\n            Singularity.IsNormalizedBlowup f J \u2227\n              Singularity.IsRegularScheme W' \u2227 \u2203 E, \u2191E.support = \u21d1f \u207b\u00b9' \u2191\u03c0.support \u2227 Singularity.IsSncDivisor E"
   },
   "Singularity.logResolution_of_statements": {
    "axioms": [
@@ -343957,7 +344152,7 @@
    ],
    "file": "Singularity/Control/LogFanResolution.lean",
    "kind": "theorem",
-   "line": 106,
+   "line": 112,
    "type": "\u2200 {W : AlgebraicGeometry.Scheme} {\u03c0 : W.IdealSheafData} {x : \u21a5W}, Singularity.stalkIdeal \u03c0 x = \u22a4 \u2192 x \u2209 \u2191\u03c0.support"
   },
   "Singularity.notMem_support_vanishingIdeal_singleton_iff": {
@@ -361940,7 +362135,7 @@
    ],
    "file": "Singularity/Control/LogFanResolution.lean",
    "kind": "theorem",
-   "line": 151,
+   "line": 157,
    "type": "\u2200 {W W' : AlgebraicGeometry.Scheme} (\u03c0 : W.IdealSheafData) (\u03c1 : W' \u27f6 W),\n  \u2191(\u03c0.comap \u03c1).radical.support = \u21d1\u03c1 \u207b\u00b9' \u2191\u03c0.support"
   },
   "Singularity.support_subset_of_isRegularMonomialIdealAt": {
@@ -361951,7 +362146,7 @@
    ],
    "file": "Singularity/Control/LogFanResolution.lean",
    "kind": "theorem",
-   "line": 117,
+   "line": 123,
    "type": "\u2200 {W : AlgebraicGeometry.Scheme} {\u03c0 \ud835\udd1e : W.IdealSheafData},\n  (\u2200 (x : \u21a5W), Singularity.IsRegularMonomialIdealAt \u03c0 \ud835\udd1e x) \u2192 \u2191\ud835\udd1e.support \u2286 \u2191\u03c0.support"
   },
   "Singularity.support_subset_preimage_of_pullbackIdealAt_le": {
@@ -364426,7 +364621,7 @@
    ],
    "file": "Singularity/Control/LogFanResolution.lean",
    "kind": "theorem",
-   "line": 403,
+   "line": 462,
    "type": "\u2200 (p : \u2115) [inst : Fact (Nat.Prime p)], Singularity.ToricResolutionOfLogRegularCharP p"
   },
   "Singularity.toricResolutionOfLogRegularCharP_of_logFanData": {
@@ -364437,8 +364632,19 @@
    ],
    "file": "Singularity/Control/LogFanResolution.lean",
    "kind": "theorem",
-   "line": 360,
+   "line": 444,
    "type": "\u2200 {p : \u2115} [inst : Fact (Nat.Prime p)],\n  (\u2200 (k : Type u) [inst_1 : Field k] [inst_2 : CharP k p],\n      Singularity.IsFFiniteField k p \u2192\n        \u2200 {W : AlgebraicGeometry.Scheme} (f : W \u27f6 AlgebraicGeometry.Spec \u21a7k) [AlgebraicGeometry.LocallyOfFiniteType f]\n          [AlgebraicGeometry.QuasiCompact f],\n          (\u2200 (x : \u21a5W), IsDomain \u2191(W.presheaf.stalk x)) \u2192\n            (\u2200 (x : \u21a5W), IsIntegrallyClosed \u2191(W.presheaf.stalk x)) \u2192\n              \u2200 {\u03c0 : W.IdealSheafData},\n                \u03c0 \u2260 \u22a5 \u2192 (\u2200 (x : \u21a5W), Singularity.IsLogRegularAt \u03c0 x) \u2192 Nonempty (Singularity.LogFanData W \u03c0)) \u2192\n    Singularity.ToricResolutionOfLogRegularCharP p"
+  },
+  "Singularity.toricResolution_of_chartNbhd": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Control/LogFanResolution.lean",
+   "kind": "theorem",
+   "line": 413,
+   "type": "\u2200 (\ud835\udd5c : Type u_1) [inst : Field \ud835\udd5c] [\u2200 (S : Type u) [inst_1 : CommRing S], Subsingleton (\ud835\udd5c \u2192+* S)] (k : Type u)\n  [inst_2 : Field k] [Algebra \ud835\udd5c k] {Y : AlgebraicGeometry.Scheme} [AlgebraicGeometry.IsIntegral Y]\n  (f : Y \u27f6 AlgebraicGeometry.Spec \u21a7k) [AlgebraicGeometry.LocallyOfFiniteType f] [AlgebraicGeometry.QuasiCompact f]\n  {\u03c0 : Y.IdealSheafData},\n  (\u2200 (y : \u21a5Y), \u2203 a \u2208 nonZeroDivisors \u2191(Y.presheaf.stalk y), Singularity.stalkIdeal \u03c0 y = Ideal.span {a}) \u2192\n    (\u2200 y \u2208 \u2191\u03c0.support, Singularity.IsLogRegular (\u2191(Y.presheaf.stalk y)) (Singularity.stalkIdeal \u03c0 y)) \u2192\n      (\u2200 y \u2209 \u2191\u03c0.support, IsRegularLocalRing \u2191(Y.presheaf.stalk y)) \u2192\n        ((\u2200 (y : \u21a5Y), IsDomain \u2191(Y.presheaf.stalk y)) \u2192\n            (\u2200 (y : \u21a5Y), IsIntegrallyClosed \u2191(Y.presheaf.stalk y)) \u2192\n              \u03c0 \u2260 \u22a5 \u2192\n                \u2200 (y : \u21a5Y) (C : Singularity.LogChart (\u2191(Y.presheaf.stalk y)) (Singularity.stalkIdeal \u03c0 y)),\n                  Nonempty (Singularity.ChartNbhd \u03c0 y C)) \u2192\n          \u2203 I',\n            (\u2200 (y : \u21a5Y),\n                \u2203 S,\n                  (\u2200 g \u2208 S, Singularity.stalkIdeal \u03c0 y \u2264 (Ideal.span {g}).radical) \u2227\n                    Singularity.stalkIdeal I' y = Ideal.span S) \u2227\n              \u2191I'.support \u2286 \u2191\u03c0.support \u2227\n                \u2203 Y' f,\n                  Singularity.IsNormalizedBlowup f I' \u2227\n                    Singularity.IsRegularScheme Y' \u2227 \u2203 E, \u2191E.support = \u21d1f \u207b\u00b9' \u2191\u03c0.support \u2227 Singularity.IsSncDivisor E"
   },
   "Singularity.toricResolution_of_isRegularMonomialIdealAt": {
    "axioms": [
@@ -364448,8 +364654,19 @@
    ],
    "file": "Singularity/Control/LogFanResolution.lean",
    "kind": "theorem",
-   "line": 199,
-   "type": "\u2200 {W : AlgebraicGeometry.Scheme} {\u03c0 \ud835\udd1e : W.IdealSheafData} [AlgebraicGeometry.IsIntegral W]\n  [AlgebraicGeometry.IsNoetherian W],\n  Singularity.LocallyUniversallyFiniteNormalization W \u2192\n    \u2200 (p : \u2115) [Fact (Nat.Prime p)],\n      (\u2200 (x : \u21a5W), CharP (\u2191(W.presheaf.stalk x)) p) \u2192\n        (\u2200 (x : \u21a5W), Singularity.IsRegularMonomialIdealAt \u03c0 \ud835\udd1e x) \u2192\n          (\u2200 (y : \u21a5W),\n              \u2203 S,\n                (\u2200 g \u2208 S, Singularity.stalkIdeal \u03c0 y \u2264 (Ideal.span {g}).radical) \u2227\n                  Singularity.stalkIdeal \ud835\udd1e y = Ideal.span S) \u2227\n            \u2191\ud835\udd1e.support \u2286 \u2191\u03c0.support \u2227\n              \u2203 W' f,\n                Singularity.IsNormalizedBlowup f \ud835\udd1e \u2227\n                  Singularity.IsRegularScheme W' \u2227 \u2203 E, \u2191E.support = \u21d1f \u207b\u00b9' \u2191\u03c0.support \u2227 Singularity.IsSncDivisor E"
+   "line": 202,
+   "type": "\u2200 {W : AlgebraicGeometry.Scheme} {\u03c0 \ud835\udd1e : W.IdealSheafData} [AlgebraicGeometry.IsIntegral W]\n  [AlgebraicGeometry.IsNoetherian W],\n  Singularity.LocallyUniversallyFiniteNormalization W \u2192\n    \u2200 (\ud835\udd5c : Type u_1) [inst : Field \ud835\udd5c] [(x : \u21a5W) \u2192 Algebra \ud835\udd5c \u2191(W.presheaf.stalk x)]\n      [\u2200 (S : Type u) [inst_2 : CommRing S], Subsingleton (\ud835\udd5c \u2192+* S)],\n      (\u2200 (x : \u21a5W), Singularity.IsRegularMonomialIdealAt \u03c0 \ud835\udd1e x) \u2192\n        (\u2200 (y : \u21a5W),\n            \u2203 S,\n              (\u2200 g \u2208 S, Singularity.stalkIdeal \u03c0 y \u2264 (Ideal.span {g}).radical) \u2227\n                Singularity.stalkIdeal \ud835\udd1e y = Ideal.span S) \u2227\n          \u2191\ud835\udd1e.support \u2286 \u2191\u03c0.support \u2227\n            \u2203 W' f,\n              Singularity.IsNormalizedBlowup f \ud835\udd1e \u2227\n                Singularity.IsRegularScheme W' \u2227 \u2203 E, \u2191E.support = \u21d1f \u207b\u00b9' \u2191\u03c0.support \u2227 Singularity.IsSncDivisor E"
+  },
+  "Singularity.toricResolution_of_logFanData": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Control/LogFanResolution.lean",
+   "kind": "theorem",
+   "line": 363,
+   "type": "\u2200 (\ud835\udd5c : Type u_1) [inst : Field \ud835\udd5c] [\u2200 (S : Type u) [inst_1 : CommRing S], Subsingleton (\ud835\udd5c \u2192+* S)] (k : Type u)\n  [inst_2 : Field k] [Algebra \ud835\udd5c k] {Y : AlgebraicGeometry.Scheme} [AlgebraicGeometry.IsIntegral Y]\n  (f : Y \u27f6 AlgebraicGeometry.Spec \u21a7k) [AlgebraicGeometry.LocallyOfFiniteType f] [AlgebraicGeometry.QuasiCompact f]\n  {\u03c0 : Y.IdealSheafData},\n  (\u2200 (y : \u21a5Y), \u2203 a \u2208 nonZeroDivisors \u2191(Y.presheaf.stalk y), Singularity.stalkIdeal \u03c0 y = Ideal.span {a}) \u2192\n    (\u2200 y \u2208 \u2191\u03c0.support, Singularity.IsLogRegular (\u2191(Y.presheaf.stalk y)) (Singularity.stalkIdeal \u03c0 y)) \u2192\n      (\u2200 y \u2209 \u2191\u03c0.support, IsRegularLocalRing \u2191(Y.presheaf.stalk y)) \u2192\n        ((\u2200 (y : \u21a5Y), IsDomain \u2191(Y.presheaf.stalk y)) \u2192\n            (\u2200 (y : \u21a5Y), IsIntegrallyClosed \u2191(Y.presheaf.stalk y)) \u2192\n              \u03c0 \u2260 \u22a5 \u2192 (\u2200 (y : \u21a5Y), Singularity.IsLogRegularAt \u03c0 y) \u2192 Nonempty (Singularity.LogFanData Y \u03c0)) \u2192\n          \u2203 I',\n            (\u2200 (y : \u21a5Y),\n                \u2203 S,\n                  (\u2200 g \u2208 S, Singularity.stalkIdeal \u03c0 y \u2264 (Ideal.span {g}).radical) \u2227\n                    Singularity.stalkIdeal I' y = Ideal.span S) \u2227\n              \u2191I'.support \u2286 \u2191\u03c0.support \u2227\n                \u2203 Y' f,\n                  Singularity.IsNormalizedBlowup f I' \u2227\n                    Singularity.IsRegularScheme Y' \u2227 \u2203 E, \u2191E.support = \u21d1f \u207b\u00b9' \u2191\u03c0.support \u2227 Singularity.IsSncDivisor E"
   },
   "Singularity.toricValuationHom": {
    "axioms": [
