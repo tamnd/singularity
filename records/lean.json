@@ -4,7 +4,7 @@
   "record": "records/base-charzero.json"
  },
  "built": "2026-12-10",
- "commit": "53b3835721719096f09d9a6a307136db32a686ee",
+ "commit": "4d0ce090d3f74d2bfcccd723a1739aa6eae67912",
  "decls": {
   "AlgebraicGeometry.Scheme.IdealSheafData.ofIdealTop_mono": {
    "axioms": [
@@ -4385,6 +4385,15 @@
    "line": 225,
    "type": "\u2200 {A : Type u} [inst : CommRing A],\n  Singularity.Algebra.IsExcellent A \u2192\n    \u2200 (B : Type u) [inst_1 : CommRing B] [inst_2 : Algebra A B] [Algebra.FiniteType A B],\n      Singularity.Algebra.IsGRing B \u2192 Singularity.Algebra.IsExcellent B"
   },
+  "Singularity.Algebra.IsExcellent.of_finiteType_of_charZero": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "kind": "theorem",
+   "source": "formalization.yaml"
+  },
   "Singularity.Algebra.IsExcellent.of_finiteType_of_isLocalRing": {
    "axioms": [
     "Classical.choice",
@@ -4438,6 +4447,24 @@
    "line": 166,
    "type": "(A : Type u) \u2192 [CommRing A] \u2192 Prop"
   },
+  "Singularity.Algebra.IsGRing.isGRingAt_polynomial_of_adicCompletion": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "kind": "theorem",
+   "source": "formalization.yaml"
+  },
+  "Singularity.Algebra.IsGRing.isGRingAt_polynomial_of_charZero": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "kind": "theorem",
+   "source": "formalization.yaml"
+  },
   "Singularity.Algebra.IsGRing.isJapanese_of_isNagataRing_adicCompletion": {
    "axioms": [
     "Classical.choice",
@@ -4488,6 +4515,15 @@
    "kind": "theorem",
    "line": 283,
    "type": "\u2200 {A : Type u} [inst : CommRing A],\n  Singularity.Algebra.IsGRing A \u2192 \u2200 (M : Submonoid A), Singularity.Algebra.IsGRing (Localization M)"
+  },
+  "Singularity.Algebra.IsGRing.of_finiteType_of_charZero": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "kind": "theorem",
+   "source": "formalization.yaml"
   },
   "Singularity.Algebra.IsGRing.of_isLocalization": {
    "axioms": [
@@ -5370,6 +5406,15 @@
    "kind": "theorem",
    "line": 219,
    "type": "\u2200 {A : Type u} [inst : CommRing A],\n  Singularity.Algebra.IsQuasiExcellent A \u2192\n    \u2200 (B : Type u) [inst_1 : CommRing B] [inst_2 : Algebra A B] [Algebra.FiniteType A B],\n      Singularity.Algebra.IsGRing B \u2192 Singularity.Algebra.IsQuasiExcellent B"
+  },
+  "Singularity.Algebra.IsQuasiExcellent.of_finiteType_of_charZero": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "kind": "theorem",
+   "source": "formalization.yaml"
   },
   "Singularity.Algebra.IsQuasiExcellent.of_finiteType_of_isLocalRing": {
    "axioms": [
@@ -8606,6 +8651,15 @@
    "line": 137,
    "type": "(\u03c3 : Type u_1) \u2192\n  (k : Type u_2) \u2192\n    [inst : Field k] \u2192\n      [Finite \u03c3] \u2192\n        AdicCompletion (IsLocalRing.maximalIdeal (Singularity.Algebra.LocalPolynomialRing \u03c3 k))\n            (Singularity.Algebra.LocalPolynomialRing \u03c3 k) \u2243+*\n          MvPowerSeries \u03c3 k"
   },
+  "Singularity.Algebra.adicCompletionLocalizationPolynomialRingEquiv": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "kind": "def",
+   "source": "formalization.yaml"
+  },
   "Singularity.Algebra.adicCompletionPolyMap": {
    "axioms": [
     "Classical.choice",
@@ -8682,6 +8736,15 @@
    "kind": "def",
    "line": 181,
    "type": "{R : Type u_1} \u2192\n  {S : Type u_2} \u2192\n    [inst : CommRing R] \u2192\n      [inst_1 : CommRing S] \u2192\n        (e : R \u2243+* S) \u2192 (I : Ideal R) \u2192 (J : Ideal S) \u2192 Ideal.map (\u2191e) I = J \u2192 AdicCompletion I R \u2243+* AdicCompletion J S"
+  },
+  "Singularity.Algebra.adicCompletionRingEquivOfFaithfullyFlat": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "kind": "def",
+   "source": "formalization.yaml"
   },
   "Singularity.Algebra.adicCompletionRingEquivOfQuotEquiv": {
    "axioms": [
@@ -8792,6 +8855,15 @@
    "kind": "theorem",
    "line": 38,
    "type": "\u2200 {S : Type u_1} [inst : CommRing S] (I : Ideal S) {m n : \u2115} (hle : m \u2264 n) (x : AdicCompletion I S),\n  (Ideal.Quotient.factorPow I hle) ((AdicCompletion.eval\u2090 I n) x) = (AdicCompletion.eval\u2090 I m) x"
+  },
+  "Singularity.Algebra.adicCompletion_isAdicComplete_charZero": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "kind": "theorem",
+   "source": "formalization.yaml"
   },
   "Singularity.Algebra.adicCompletion_isCohenRing": {
    "axioms": [
@@ -241206,7 +241278,7 @@
    ],
    "file": "Singularity/Valuation/T6Coarsening.lean",
    "kind": "theorem",
-   "line": 289,
+   "line": 285,
    "type": "\u2200 {K : Type u_1} [inst : Field K] (V : ValuationSubring K) {k : Type u_2} [inst_1 : Field k] [inst_2 : Algebra k \u21a5V]\n  (H : Subgroup V.ValueGroup\u02e3) (c : k),\n  (algebraMap k (IsLocalRing.ResidueField \u21a5(Singularity.coarsening V H))) c \u2208\n    Singularity.ValuationSubring.reductionOfLE \u22ef"
   },
   "Singularity.T6Coarsening.coe_algebraMap_coarsening": {
@@ -241338,7 +241410,7 @@
    ],
    "file": "Singularity/Valuation/T6Coarsening.lean",
    "kind": "theorem",
-   "line": 317,
+   "line": 313,
    "type": "\u2200 {p n : \u2115},\n  (\u2200 m < n, Singularity.LocalUniformizationInDim p m) \u2192\n    \u2200 {k K : Type u} [inst : Field k] [CharP k p] [inst_2 : Field K] [inst_3 : Algebra k K],\n      Singularity.IsFunctionField k K \u2192\n        Algebra.trdeg k K = \u2191n \u2192\n          \u2200 (V : ValuationSubring K) [inst_4 : Algebra k \u21a5V] [IsScalarTower k (\u21a5V) K] {H : Subgroup V.ValueGroup\u02e3},\n            Singularity.IsConvexSubgroup H \u2192 H \u2260 \u22a5 \u2192 Singularity.HasLocalUniformization k (Singularity.coarsening V H)"
   },
   "Singularity.T6Coarsening.isScalarTower_coarsening": {
@@ -241349,7 +241421,7 @@
    ],
    "file": "Singularity/Valuation/T6Coarsening.lean",
    "kind": "theorem",
-   "line": 285,
+   "line": 281,
    "type": "\u2200 {K : Type u_1} [inst : Field K] (V : ValuationSubring K) {k : Type u_2} [inst_1 : Field k] [inst_2 : Algebra k \u21a5V]\n  [inst_3 : Algebra k K] [IsScalarTower k (\u21a5V) K] (H : Subgroup V.ValueGroup\u02e3),\n  IsScalarTower k (\u21a5(Singularity.coarsening V H)) K"
   },
   "Singularity.T6Coarsening.mem_of_isAlgebraic": {
@@ -241382,7 +241454,7 @@
    ],
    "file": "Singularity/Valuation/T6Coarsening.lean",
    "kind": "theorem",
-   "line": 307,
+   "line": 303,
    "type": "\u2200 {K : Type u_1} [inst : Field K] (V : ValuationSubring K) {k : Type u_2} [inst_1 : Field k] [inst_2 : Algebra k \u21a5V]\n  {H : Subgroup V.ValueGroup\u02e3},\n  Singularity.IsConvexSubgroup H \u2192 H \u2260 \u22a5 \u2192 Singularity.residueTrdeg k (Singularity.coarsening V H) \u2260 0"
   },
   "Singularity.T6Coarsening.valuation_algebraMap_reductionOfLE_coarsening": {
@@ -241393,7 +241465,7 @@
    ],
    "file": "Singularity/Valuation/T6Coarsening.lean",
    "kind": "theorem",
-   "line": 296,
+   "line": 292,
    "type": "\u2200 {K : Type u_1} [inst : Field K] (V : ValuationSubring K) {k : Type u_2} [inst_1 : Field k] [inst_2 : Algebra k \u21a5V]\n  (H : Subgroup V.ValueGroup\u02e3) {c : k},\n  c \u2260 0 \u2192\n    (Singularity.ValuationSubring.reductionOfLE \u22ef).valuation\n        ((algebraMap k (IsLocalRing.ResidueField \u21a5(Singularity.coarsening V H))) c) =\n      1"
   },
   "Singularity.T6CompleteCase.LocalUniformizationCompleteCell": {
@@ -258776,7 +258848,7 @@
    ],
    "file": "Singularity/Valuation/T8FundamentalLocus.lean",
    "kind": "def",
-   "line": 67,
+   "line": 62,
    "type": "{k : Type u_1} \u2192\n  {K : Type u_2} \u2192\n    [inst : Field k] \u2192\n      [inst_1 : Field K] \u2192 [inst_2 : Algebra k K] \u2192 Set (Subalgebra k K) \u2192 (C : Subalgebra k K) \u2192 Ideal \u21a5C \u2192 Prop"
   },
   "Singularity.T8FundamentalLocus.inv_mem_of_not_mem_valuationCenter": {
@@ -258787,7 +258859,7 @@
    ],
    "file": "Singularity/Valuation/T8FundamentalLocus.lean",
    "kind": "theorem",
-   "line": 73,
+   "line": 68,
    "type": "\u2200 {k : Type u_1} {K : Type u_2} [inst : Field k] [inst_1 : Field K] [inst_2 : Algebra k K] {V : ValuationSubring K}\n  {C : Subalgebra k K} (hCV : \u2200 (c : \u21a5C), \u2191c \u2208 V) {t : \u21a5C}, t \u2209 Singularity.valuationCenter V C hCV \u2192 (\u2191t)\u207b\u00b9 \u2208 V"
   },
   "Singularity.T8FundamentalLocus.isCompleteModel_of_isCompleteNormalModel": {
@@ -258809,7 +258881,7 @@
    ],
    "file": "Singularity/Valuation/T8FundamentalLocus.lean",
    "kind": "theorem",
-   "line": 128,
+   "line": 123,
    "type": "\u2200 {k : Type u_1} {K : Type u_2} [inst : Field k] [inst_1 : Field K] [inst_2 : Algebra k K] {X Y : Set (Subalgebra k K)},\n  Singularity.T8Statements.IsModel k X \u2192\n    (\u2200 C \u2208 X, IsIntegrallyClosed \u21a5C) \u2192\n      Singularity.T8FundamentalLocus.IsCompleteModel k Y \u2192\n        \u2200 {V : ValuationSubring K} {C : Subalgebra k K},\n          C \u2208 X \u2192\n            \u2200 (hCV : \u2200 (c : \u21a5C), \u2191c \u2208 V),\n              ringKrullDim (Localization.AtPrime (Singularity.valuationCenter V C hCV)) \u2264 1 \u2192\n                Singularity.T8FundamentalRoute.IsDefinedAt V X Y"
   },
   "Singularity.T8FundamentalLocus.mem_or_inv_mem_centerLocalRing": {
@@ -258820,7 +258892,7 @@
    ],
    "file": "Singularity/Valuation/T8FundamentalLocus.lean",
    "kind": "theorem",
-   "line": 80,
+   "line": 75,
    "type": "\u2200 {k : Type u_1} {K : Type u_2} [inst : Field k] [inst_1 : Field K] [inst_2 : Algebra k K] {V : ValuationSubring K}\n  {C : Subalgebra k K} [IsFractionRing (\u21a5C) K] (hCV : \u2200 (c : \u21a5C), \u2191c \u2208 V)\n  [ValuationRing (Localization.AtPrime (Singularity.valuationCenter V C hCV))] (x : K),\n  x \u2208 Singularity.centerLocalRing V C \u2228 x\u207b\u00b9 \u2208 Singularity.centerLocalRing V C"
   },
   "Singularity.T8FundamentalLocus.not_isInFundamentalLocus_of_ringKrullDim_le_one": {
@@ -258831,7 +258903,7 @@
    ],
    "file": "Singularity/Valuation/T8FundamentalLocus.lean",
    "kind": "theorem",
-   "line": 161,
+   "line": 156,
    "type": "\u2200 {k : Type u_1} {K : Type u_2} [inst : Field k] [inst_1 : Field K] [inst_2 : Algebra k K] {X Y : Set (Subalgebra k K)},\n  Singularity.T8Statements.IsModel k X \u2192\n    (\u2200 C \u2208 X, IsIntegrallyClosed \u21a5C) \u2192\n      Singularity.T8FundamentalLocus.IsCompleteModel k Y \u2192\n        \u2200 {C : Subalgebra k K},\n          C \u2208 X \u2192\n            \u2200 (P : Ideal \u21a5C) [inst_3 : P.IsPrime],\n              ringKrullDim (Localization.AtPrime P) \u2264 1 \u2192 \u00acSingularity.T8FundamentalLocus.IsInFundamentalLocus Y C P"
   },
   "Singularity.T8FundamentalLocus.valuationRing_of_ringKrullDim_le_one": {
@@ -258853,7 +258925,7 @@
    ],
    "file": "Singularity/Valuation/T8FundamentalRoute.lean",
    "kind": "def",
-   "line": 76,
+   "line": 75,
    "type": "{k : Type u_1} \u2192\n  {K : Type u_2} \u2192\n    [inst : Field k] \u2192\n      [inst_1 : Field K] \u2192\n        [inst_2 : Algebra k K] \u2192 ValuationSubring K \u2192 ValuationSubring K \u2192 Set (Subalgebra k K) \u2192 Prop"
   },
   "Singularity.T8FundamentalRoute.FundamentalOn": {
@@ -258864,7 +258936,7 @@
    ],
    "file": "Singularity/Valuation/T8FundamentalRoute.lean",
    "kind": "def",
-   "line": 185,
+   "line": 184,
    "type": "{k : Type u_1} \u2192\n  {K : Type u_2} \u2192\n    [inst : Field k] \u2192\n      [inst_1 : Field K] \u2192\n        [inst_2 : Algebra k K] \u2192 Set (Subalgebra k K) \u2192 Set (Subalgebra k K) \u2192 Set (ValuationSubring K) \u2192 Prop"
   },
   "Singularity.T8FundamentalRoute.FundamentalOn.mono": {
@@ -258875,7 +258947,7 @@
    ],
    "file": "Singularity/Valuation/T8FundamentalRoute.lean",
    "kind": "theorem",
-   "line": 191,
+   "line": 190,
    "type": "\u2200 {k : Type u_1} {K : Type u_2} [inst : Field k] [inst_1 : Field K] [inst_2 : Algebra k K]\n  {M\u2080 M\u2081 : Set (Subalgebra k K)} {N\u2080 N\u2081 : Set (ValuationSubring K)},\n  Singularity.T8FundamentalRoute.FundamentalOn M\u2080 M\u2081 N\u2080 \u2192\n    N\u2081 \u2286 N\u2080 \u2192 Singularity.T8FundamentalRoute.FundamentalOn M\u2080 M\u2081 N\u2081"
   },
   "Singularity.T8FundamentalRoute.HasDivisorialCenterOn": {
@@ -258886,7 +258958,7 @@
    ],
    "file": "Singularity/Valuation/T8FundamentalRoute.lean",
    "kind": "def",
-   "line": 233,
+   "line": 220,
    "type": "{k : Type u_1} \u2192\n  {K : Type u_2} \u2192\n    [inst : Field k] \u2192 [inst_1 : Field K] \u2192 [inst_2 : Algebra k K] \u2192 ValuationSubring K \u2192 Set (Subalgebra k K) \u2192 Prop"
   },
   "Singularity.T8FundamentalRoute.IsCutkoskyData": {
@@ -258897,7 +258969,7 @@
    ],
    "file": "Singularity/Valuation/T8FundamentalRoute.lean",
    "kind": "inductive",
-   "line": 85,
+   "line": 84,
    "type": "{k : Type u_1} \u2192\n  {K : Type u_2} \u2192\n    [inst : Field k] \u2192\n      [inst_1 : Field K] \u2192\n        [inst_2 : Algebra k K] \u2192\n          Set (Subalgebra k K) \u2192 Set (Subalgebra k K) \u2192 Set (Subalgebra k K) \u2192 Set (Subalgebra k K) \u2192 Prop"
   },
   "Singularity.T8FundamentalRoute.IsCutkoskyData.isCompleteNormalModel_three": {
@@ -258908,7 +258980,7 @@
    ],
    "file": "Singularity/Valuation/T8FundamentalRoute.lean",
    "kind": "theorem",
-   "line": 93,
+   "line": 92,
    "type": "\u2200 {k : Type u_1} {K : Type u_2} [inst : Field k] [inst_1 : Field K] [inst_2 : Algebra k K]\n  {V\u2080 V\u2081 V\u2082 V\u2083 : Set (Subalgebra k K)},\n  Singularity.T8FundamentalRoute.IsCutkoskyData V\u2080 V\u2081 V\u2082 V\u2083 \u2192 Singularity.IsCompleteNormalModel k V\u2083"
   },
   "Singularity.T8FundamentalRoute.IsCutkoskyData.isCompleteNormalModel_two": {
@@ -258919,7 +258991,7 @@
    ],
    "file": "Singularity/Valuation/T8FundamentalRoute.lean",
    "kind": "theorem",
-   "line": 92,
+   "line": 91,
    "type": "\u2200 {k : Type u_1} {K : Type u_2} [inst : Field k] [inst_1 : Field K] [inst_2 : Algebra k K]\n  {V\u2080 V\u2081 V\u2082 V\u2083 : Set (Subalgebra k K)},\n  Singularity.T8FundamentalRoute.IsCutkoskyData V\u2080 V\u2081 V\u2082 V\u2083 \u2192 Singularity.IsCompleteNormalModel k V\u2082"
   },
   "Singularity.T8FundamentalRoute.IsCutkoskyData.modelDominates_three_one": {
@@ -258930,7 +259002,7 @@
    ],
    "file": "Singularity/Valuation/T8FundamentalRoute.lean",
    "kind": "theorem",
-   "line": 96,
+   "line": 95,
    "type": "\u2200 {k : Type u_1} {K : Type u_2} [inst : Field k] [inst_1 : Field K] [inst_2 : Algebra k K]\n  {V\u2080 V\u2081 V\u2082 V\u2083 : Set (Subalgebra k K)},\n  Singularity.T8FundamentalRoute.IsCutkoskyData V\u2080 V\u2081 V\u2082 V\u2083 \u2192 Singularity.ModelDominates V\u2083 V\u2081"
   },
   "Singularity.T8FundamentalRoute.IsCutkoskyData.modelDominates_two_one": {
@@ -258941,7 +259013,7 @@
    ],
    "file": "Singularity/Valuation/T8FundamentalRoute.lean",
    "kind": "theorem",
-   "line": 95,
+   "line": 94,
    "type": "\u2200 {k : Type u_1} {K : Type u_2} [inst : Field k] [inst_1 : Field K] [inst_2 : Algebra k K]\n  {V\u2080 V\u2081 V\u2082 V\u2083 : Set (Subalgebra k K)},\n  Singularity.T8FundamentalRoute.IsCutkoskyData V\u2080 V\u2081 V\u2082 V\u2083 \u2192 Singularity.ModelDominates V\u2082 V\u2081"
   },
   "Singularity.T8FundamentalRoute.IsCutkoskyData.modelDominates_two_zero": {
@@ -258952,7 +259024,7 @@
    ],
    "file": "Singularity/Valuation/T8FundamentalRoute.lean",
    "kind": "theorem",
-   "line": 94,
+   "line": 93,
    "type": "\u2200 {k : Type u_1} {K : Type u_2} [inst : Field k] [inst_1 : Field K] [inst_2 : Algebra k K]\n  {V\u2080 V\u2081 V\u2082 V\u2083 : Set (Subalgebra k K)},\n  Singularity.T8FundamentalRoute.IsCutkoskyData V\u2080 V\u2081 V\u2082 V\u2083 \u2192 Singularity.ModelDominates V\u2082 V\u2080"
   },
   "Singularity.T8FundamentalRoute.IsCutkoskyData.regular_one": {
@@ -258963,7 +259035,7 @@
    ],
    "file": "Singularity/Valuation/T8FundamentalRoute.lean",
    "kind": "theorem",
-   "line": 98,
+   "line": 97,
    "type": "\u2200 {k : Type u_1} {K : Type u_2} [inst : Field k] [inst_1 : Field K] [inst_2 : Algebra k K]\n  {V\u2080 V\u2081 V\u2082 V\u2083 : Set (Subalgebra k K)},\n  Singularity.T8FundamentalRoute.IsCutkoskyData V\u2080 V\u2081 V\u2082 V\u2083 \u2192\n    \u2200 (V : ValuationSubring K),\n      Singularity.HasRegularCenterOn V V\u2081 \u2192\n        Singularity.HasRegularCenterOn V V\u2083 \u2227 Singularity.T8FundamentalRoute.IsDefinedAt V V\u2083 V\u2082"
   },
   "Singularity.T8FundamentalRoute.IsCutkoskyData.regular_zero": {
@@ -258974,7 +259046,7 @@
    ],
    "file": "Singularity/Valuation/T8FundamentalRoute.lean",
    "kind": "theorem",
-   "line": 97,
+   "line": 96,
    "type": "\u2200 {k : Type u_1} {K : Type u_2} [inst : Field k] [inst_1 : Field K] [inst_2 : Algebra k K]\n  {V\u2080 V\u2081 V\u2082 V\u2083 : Set (Subalgebra k K)},\n  Singularity.T8FundamentalRoute.IsCutkoskyData V\u2080 V\u2081 V\u2082 V\u2083 \u2192\n    \u2200 (V : ValuationSubring K), Singularity.HasRegularCenterOn V V\u2080 \u2192 Singularity.HasRegularCenterOn V V\u2082"
   },
   "Singularity.T8FundamentalRoute.IsDefinedAt": {
@@ -258985,7 +259057,7 @@
    ],
    "file": "Singularity/Valuation/T8FundamentalRoute.lean",
    "kind": "def",
-   "line": 72,
+   "line": 71,
    "type": "{k : Type u_1} \u2192\n  {K : Type u_2} \u2192\n    [inst : Field k] \u2192\n      [inst_1 : Field K] \u2192\n        [inst_2 : Algebra k K] \u2192 ValuationSubring K \u2192 Set (Subalgebra k K) \u2192 Set (Subalgebra k K) \u2192 Prop"
   },
   "Singularity.T8FundamentalRoute.IsDivisorialValuation": {
@@ -258996,7 +259068,7 @@
    ],
    "file": "Singularity/Valuation/T8FundamentalRoute.lean",
    "kind": "def",
-   "line": 264,
+   "line": 251,
    "type": "(k : Type u) \u2192 {K : Type u} \u2192 [inst : Field k] \u2192 [inst_1 : Field K] \u2192 [Algebra k K] \u2192 ValuationSubring K \u2192 Prop"
   },
   "Singularity.T8FundamentalRoute.IsInFundamentalClosure": {
@@ -259007,7 +259079,7 @@
    ],
    "file": "Singularity/Valuation/T8FundamentalRoute.lean",
    "kind": "def",
-   "line": 81,
+   "line": 80,
    "type": "{k : Type u_1} \u2192\n  {K : Type u_2} \u2192\n    [inst : Field k] \u2192\n      [inst_1 : Field K] \u2192\n        [inst_2 : Algebra k K] \u2192\n          ValuationSubring K \u2192 Set (Subalgebra k K) \u2192 Set (Subalgebra k K) \u2192 Set (Subalgebra k K) \u2192 Prop"
   },
   "Singularity.T8FundamentalRoute.KernelTwo": {
@@ -259018,7 +259090,7 @@
    ],
    "file": "Singularity/Valuation/T8FundamentalRoute.lean",
    "kind": "def",
-   "line": 430,
+   "line": 417,
    "type": "(k : Type u_1) \u2192 (K : Type u_2) \u2192 [inst : Field k] \u2192 [inst_1 : Field K] \u2192 [Algebra k K] \u2192 Prop"
   },
   "Singularity.T8FundamentalRoute.KernelTwoFinite": {
@@ -259029,7 +259101,7 @@
    ],
    "file": "Singularity/Valuation/T8FundamentalRoute.lean",
    "kind": "def",
-   "line": 437,
+   "line": 424,
    "type": "(k : Type u_1) \u2192 (K : Type u_2) \u2192 [inst : Field k] \u2192 [inst_1 : Field K] \u2192 [Algebra k K] \u2192 Prop"
   },
   "Singularity.T8FundamentalRoute.KernelTwoFour": {
@@ -259040,7 +259112,7 @@
    ],
    "file": "Singularity/Valuation/T8FundamentalRoute.lean",
    "kind": "def",
-   "line": 472,
+   "line": 453,
    "type": "\u2115 \u2192 Prop"
   },
   "Singularity.T8FundamentalRoute.PrincipalizationGivesRemoval": {
@@ -259051,7 +259123,7 @@
    ],
    "file": "Singularity/Valuation/T8FundamentalRoute.lean",
    "kind": "def",
-   "line": 467,
+   "line": 448,
    "type": "\u2115 \u2192 Prop"
   },
   "Singularity.T8FundamentalRoute.RemovalStep": {
@@ -259062,7 +259134,7 @@
    ],
    "file": "Singularity/Valuation/T8FundamentalRoute.lean",
    "kind": "def",
-   "line": 122,
+   "line": 121,
    "type": "(k : Type u_1) \u2192 (K : Type u_2) \u2192 [inst : Field k] \u2192 [inst_1 : Field K] \u2192 [Algebra k K] \u2192 Prop"
   },
   "Singularity.T8FundamentalRoute.WeakPatchingCondition": {
@@ -259073,7 +259145,7 @@
    ],
    "file": "Singularity/Valuation/T8FundamentalRoute.lean",
    "kind": "def",
-   "line": 101,
+   "line": 100,
    "type": "{k : Type u_1} \u2192\n  {K : Type u_2} \u2192\n    [inst : Field k] \u2192\n      [inst_1 : Field K] \u2192\n        [inst_2 : Algebra k K] \u2192\n          Set (Subalgebra k K) \u2192\n            Set (Subalgebra k K) \u2192 Set (Subalgebra k K) \u2192 Set (Subalgebra k K) \u2192 Set (ValuationSubring K) \u2192 Prop"
   },
   "Singularity.T8FundamentalRoute.WeakPatchingCondition.mono": {
@@ -259084,7 +259156,7 @@
    ],
    "file": "Singularity/Valuation/T8FundamentalRoute.lean",
    "kind": "theorem",
-   "line": 114,
+   "line": 113,
    "type": "\u2200 {k : Type u_1} {K : Type u_2} [inst : Field k] [inst_1 : Field K] [inst_2 : Algebra k K]\n  {V\u2080 V\u2081 V\u2082 V\u2083 : Set (Subalgebra k K)} {N\u2080 N\u2081 : Set (ValuationSubring K)},\n  Singularity.T8FundamentalRoute.WeakPatchingCondition V\u2080 V\u2081 V\u2082 V\u2083 N\u2080 \u2192\n    N\u2081 \u2286 N\u2080 \u2192 Singularity.T8FundamentalRoute.WeakPatchingCondition V\u2080 V\u2081 V\u2082 V\u2083 N\u2081"
   },
   "Singularity.T8FundamentalRoute.centerLocalRing_eq_of_modelDominates": {
@@ -259095,7 +259167,7 @@
    ],
    "file": "Singularity/Valuation/T8FundamentalRoute.lean",
    "kind": "theorem",
-   "line": 222,
+   "line": 209,
    "type": "\u2200 {k : Type u_1} {K : Type u_2} [inst : Field k] [inst_1 : Field K] [inst_2 : Algebra k K] {W M : Set (Subalgebra k K)},\n  Singularity.T8Reductions.IsSeparatedModel M \u2192\n    Singularity.ModelDominates W M \u2192\n      \u2200 {V : ValuationSubring K} {C B : Subalgebra k K},\n        C \u2208 M \u2192\n          (\u2200 (c : \u21a5C), \u2191c \u2208 V) \u2192\n            Singularity.centerLocalRing V C = \u2191V \u2192 B \u2208 W \u2192 (\u2200 (b : \u21a5B), \u2191b \u2208 V) \u2192 Singularity.centerLocalRing V B = \u2191V"
   },
   "Singularity.T8FundamentalRoute.centerLocalRing_sup_eq": {
@@ -259106,7 +259178,7 @@
    ],
    "file": "Singularity/Valuation/T8FundamentalRoute.lean",
    "kind": "theorem",
-   "line": 140,
+   "line": 139,
    "type": "\u2200 {k : Type u_1} {K : Type u_2} [inst : Field k] [inst_1 : Field K] [inst_2 : Algebra k K] {V : ValuationSubring K}\n  {C D : Subalgebra k K},\n  \u2191D \u2286 Singularity.centerLocalRing V C \u2192 Singularity.centerLocalRing V (C \u2294 D) = Singularity.centerLocalRing V C"
   },
   "Singularity.T8FundamentalRoute.exists_affine_centerLocalRing_eq": {
@@ -259117,7 +259189,7 @@
    ],
    "file": "Singularity/Valuation/T8FundamentalRoute.lean",
    "kind": "theorem",
-   "line": 269,
+   "line": 256,
    "type": "\u2200 {k K : Type u} [inst : Field k] [inst_1 : Field K] [inst_2 : Algebra k K],\n  Singularity.IsFunctionField k K \u2192\n    \u2200 {V : ValuationSubring K},\n      Singularity.T8FundamentalRoute.IsDivisorialValuation k V \u2192\n        \u2203 A,\n          Singularity.IsAffineModel A \u2227\n            \u2203 (h : \u2200 (a : \u21a5A), \u2191a \u2208 V),\n              Singularity.centerLocalRing V A = \u2191V \u2227\n                IsRegularLocalRing (Localization.AtPrime (Singularity.valuationCenter V A h))"
   },
   "Singularity.T8FundamentalRoute.exists_divisorial_centers": {
@@ -259128,7 +259200,7 @@
    ],
    "file": "Singularity/Valuation/T8FundamentalRoute.lean",
    "kind": "theorem",
-   "line": 304,
+   "line": 291,
    "type": "\u2200 {k K : Type u} [inst : Field k] [inst_1 : Field K] [inst_2 : Algebra k K],\n  Singularity.IsFunctionField k K \u2192\n    Singularity.T8Reductions.CompleteNormalCompletion k K \u2192\n      \u2200 {M\u2080 M\u2081 : Set (Subalgebra k K)},\n        Singularity.IsCompleteNormalModel k M\u2080 \u2192\n          Singularity.IsCompleteNormalModel k M\u2081 \u2192\n            \u2200 (s : Finset (ValuationSubring K)),\n              (\u2200 V \u2208 s, Singularity.T8FundamentalRoute.IsDivisorialValuation k V) \u2192\n                \u2203 W,\n                  Singularity.IsCompleteNormalModel k W \u2227\n                    Singularity.ModelDominates W M\u2080 \u2227\n                      Singularity.ModelDominates W M\u2081 \u2227\n                        \u2200 V \u2208 s, Singularity.T8FundamentalRoute.HasDivisorialCenterOn V W"
   },
   "Singularity.T8FundamentalRoute.exists_isCompleteNormalModel_dominating": {
@@ -259139,7 +259211,7 @@
    ],
    "file": "Singularity/Valuation/T8FundamentalRoute.lean",
    "kind": "theorem",
-   "line": 209,
+   "line": 196,
    "type": "\u2200 {k : Type u_1} {K : Type u_2} [inst : Field k] [inst_1 : Field K] [inst_2 : Algebra k K],\n  Singularity.T8Reductions.CompleteNormalCompletion k K \u2192\n    \u2200 {X Y : Set (Subalgebra k K)},\n      Singularity.IsCompleteNormalModel k X \u2192\n        Singularity.IsCompleteNormalModel k Y \u2192\n          \u2203 W, Singularity.IsCompleteNormalModel k W \u2227 Singularity.ModelDominates W X \u2227 Singularity.ModelDominates W Y"
   },
   "Singularity.T8FundamentalRoute.fundamentalOn_of_divisorial": {
@@ -259150,7 +259222,7 @@
    ],
    "file": "Singularity/Valuation/T8FundamentalRoute.lean",
    "kind": "theorem",
-   "line": 332,
+   "line": 319,
    "type": "\u2200 {k K : Type u} [inst : Field k] [inst_1 : Field K] [inst_2 : Algebra k K],\n  Singularity.IsFunctionField k K \u2192\n    Singularity.T8Reductions.CompleteNormalCompletion k K \u2192\n      \u2200 {M\u2080 M\u2081 : Set (Subalgebra k K)},\n        Singularity.IsCompleteNormalModel k M\u2080 \u2192\n          Singularity.IsCompleteNormalModel k M\u2081 \u2192\n            \u2200 (s : Finset (ValuationSubring K)),\n              (\u2200 V \u2208 s, Singularity.T8FundamentalRoute.IsDivisorialValuation k V) \u2192\n                Singularity.T8FundamentalRoute.FundamentalOn M\u2080 M\u2081 \u2191s"
   },
   "Singularity.T8FundamentalRoute.fundamentalOn_of_isRegularModel": {
@@ -259161,7 +259233,7 @@
    ],
    "file": "Singularity/Valuation/T8FundamentalRoute.lean",
    "kind": "theorem",
-   "line": 422,
+   "line": 409,
    "type": "\u2200 {k : Type u_1} {K : Type u_2} [inst : Field k] [inst_1 : Field K] [inst_2 : Algebra k K],\n  Singularity.T8Reductions.CompleteNormalCompletion k K \u2192\n    Singularity.T8FundamentalRoute.RemovalStep k K \u2192\n      \u2200 {V\u2080 V\u2081 V\u2082 V\u2083 : Set (Subalgebra k K)} {N\u2080 : Set (ValuationSubring K)},\n        Singularity.T8FundamentalRoute.IsCutkoskyData V\u2080 V\u2081 V\u2082 V\u2083 \u2192\n          Singularity.T8Statements.IsRegularModel V\u2080 \u2192 Singularity.T8FundamentalRoute.FundamentalOn V\u2080 V\u2081 N\u2080"
   },
   "Singularity.T8FundamentalRoute.fundamentalOn_of_kernelTwoFinite": {
@@ -259172,7 +259244,7 @@
    ],
    "file": "Singularity/Valuation/T8FundamentalRoute.lean",
    "kind": "theorem",
-   "line": 455,
+   "line": 436,
    "type": "\u2200 {k : Type u_1} {K : Type u_2} [inst : Field k] [inst_1 : Field K] [inst_2 : Algebra k K],\n  Singularity.T8Reductions.CompleteNormalCompletion k K \u2192\n    Singularity.T8FundamentalRoute.RemovalStep k K \u2192\n      Singularity.T8FundamentalRoute.KernelTwoFinite k K \u2192\n        \u2200 {V\u2080 V\u2081 : Set (Subalgebra k K)},\n          Singularity.IsCompleteNormalModel k V\u2080 \u2192\n            Singularity.IsCompleteNormalModel k V\u2081 \u2192\n              \u2200 (N\u2080 : Finset (ValuationSubring K)), Singularity.T8FundamentalRoute.FundamentalOn V\u2080 V\u2081 \u2191N\u2080"
   },
   "Singularity.T8FundamentalRoute.fundamentalOn_of_weakPatchingCondition": {
@@ -259183,7 +259255,7 @@
    ],
    "file": "Singularity/Valuation/T8FundamentalRoute.lean",
    "kind": "theorem",
-   "line": 351,
+   "line": 338,
    "type": "\u2200 {k : Type u_1} {K : Type u_2} [inst : Field k] [inst_1 : Field K] [inst_2 : Algebra k K],\n  Singularity.T8Reductions.CompleteNormalCompletion k K \u2192\n    Singularity.T8FundamentalRoute.RemovalStep k K \u2192\n      \u2200 {V\u2080 V\u2081 V\u2082 V\u2083 : Set (Subalgebra k K)} {N\u2080 : Set (ValuationSubring K)},\n        Singularity.T8FundamentalRoute.IsCutkoskyData V\u2080 V\u2081 V\u2082 V\u2083 \u2192\n          Singularity.T8FundamentalRoute.WeakPatchingCondition V\u2080 V\u2081 V\u2082 V\u2083 N\u2080 \u2192\n            Singularity.T8FundamentalRoute.FundamentalOn V\u2080 V\u2081 N\u2080"
   },
   "Singularity.T8FundamentalRoute.fundamentalOn_univ_of_weakPatchingCondition": {
@@ -259194,7 +259266,7 @@
    ],
    "file": "Singularity/Valuation/T8FundamentalRoute.lean",
    "kind": "theorem",
-   "line": 394,
+   "line": 381,
    "type": "\u2200 {k : Type u_1} {K : Type u_2} [inst : Field k] [inst_1 : Field K] [inst_2 : Algebra k K],\n  Singularity.T8Reductions.CompleteNormalCompletion k K \u2192\n    Singularity.T8FundamentalRoute.RemovalStep k K \u2192\n      \u2200 {V\u2080 V\u2081 V\u2082 V\u2083 : Set (Subalgebra k K)},\n        Singularity.T8FundamentalRoute.IsCutkoskyData V\u2080 V\u2081 V\u2082 V\u2083 \u2192\n          Singularity.T8FundamentalRoute.WeakPatchingCondition V\u2080 V\u2081 V\u2082 V\u2083 Set.univ \u2192\n            \u2203 W,\n              Singularity.IsCompleteNormalModel k W \u2227\n                Singularity.ModelDominates W V\u2080 \u2227\n                  Singularity.ModelDominates W V\u2081 \u2227\n                    \u2200 (V : ValuationSubring K),\n                      Singularity.HasRegularCenterOn V V\u2080 \u2228 Singularity.HasRegularCenterOn V V\u2081 \u2192\n                        Singularity.HasRegularCenterOn V W"
   },
   "Singularity.T8FundamentalRoute.fundamentalPair_iff": {
@@ -259216,7 +259288,7 @@
    ],
    "file": "Singularity/Valuation/T8FundamentalRoute.lean",
    "kind": "theorem",
-   "line": 449,
+   "line": 430,
    "type": "\u2200 {k : Type u_1} {K : Type u_2} [inst : Field k] [inst_1 : Field K] [inst_2 : Algebra k K],\n  Singularity.T8Reductions.CompleteNormalCompletion k K \u2192\n    Singularity.T8FundamentalRoute.RemovalStep k K \u2192\n      Singularity.T8FundamentalRoute.KernelTwo k K \u2192 Singularity.T8Reductions.FundamentalPair k K"
   },
   "Singularity.T8FundamentalRoute.fundamentalTheoremInDim_of_embeddedResolution": {
@@ -259227,7 +259299,7 @@
    ],
    "file": "Singularity/Valuation/T8FundamentalRoute.lean",
    "kind": "theorem",
-   "line": 493,
+   "line": 474,
    "type": "\u2200 {p : \u2115},\n  Singularity.weakPrincipalization_of_embeddedResolution \u2192\n    (\u2200 (k : Type u) [inst : Field k] [IsAlgClosed k] [CharP k p],\n        Singularity.EmbeddedResolutionThreefoldBoundaryIso k) \u2192\n      Singularity.T8FundamentalRoute.PrincipalizationGivesRemoval p \u2192\n        Singularity.T8FundamentalRoute.KernelTwoFour p \u2192\n          (\u2200 (k K : Type u) [inst : Field k] [inst_1 : Field K] [inst_2 : Algebra k K],\n              Singularity.IsFunctionField k K \u2192 Singularity.T8Reductions.CompleteNormalCompletion k K) \u2192\n            Singularity.FundamentalTheoremInDim p 4"
   },
   "Singularity.T8FundamentalRoute.fundamentalTheoremInDim_of_kernelTwo": {
@@ -259238,7 +259310,7 @@
    ],
    "file": "Singularity/Valuation/T8FundamentalRoute.lean",
    "kind": "theorem",
-   "line": 477,
+   "line": 458,
    "type": "\u2200 {p : \u2115},\n  (\u2200 (k : Type u) [inst : Field k] [IsAlgClosed k] [CharP k p], Singularity.WeakPrincipalizationFour k) \u2192\n    Singularity.T8FundamentalRoute.PrincipalizationGivesRemoval p \u2192\n      Singularity.T8FundamentalRoute.KernelTwoFour p \u2192\n        (\u2200 (k K : Type u) [inst : Field k] [inst_1 : Field K] [inst_2 : Algebra k K],\n            Singularity.IsFunctionField k K \u2192 Singularity.T8Reductions.CompleteNormalCompletion k K) \u2192\n          Singularity.FundamentalTheoremInDim p 4"
   },
   "Singularity.T8FundamentalRoute.hasDivisorialCenterOn_of_isNormalCompletion": {
@@ -259249,7 +259321,7 @@
    ],
    "file": "Singularity/Valuation/T8FundamentalRoute.lean",
    "kind": "theorem",
-   "line": 248,
+   "line": 235,
    "type": "\u2200 {k : Type u_1} {K : Type u_2} [inst : Field k] [inst_1 : Field K] [inst_2 : Algebra k K]\n  {X Xbar : Set (Subalgebra k K)},\n  Singularity.T8Reductions.IsNormalCompletion X Xbar \u2192\n    \u2200 {V : ValuationSubring K},\n      Singularity.T8FundamentalRoute.HasDivisorialCenterOn V X \u2192\n        Singularity.T8FundamentalRoute.HasDivisorialCenterOn V Xbar"
   },
   "Singularity.T8FundamentalRoute.hasDivisorialCenterOn_of_modelDominates": {
@@ -259260,7 +259332,7 @@
    ],
    "file": "Singularity/Valuation/T8FundamentalRoute.lean",
    "kind": "theorem",
-   "line": 238,
+   "line": 225,
    "type": "\u2200 {k : Type u_1} {K : Type u_2} [inst : Field k] [inst_1 : Field K] [inst_2 : Algebra k K] {W M : Set (Subalgebra k K)},\n  Singularity.T8Reductions.IsSeparatedModel M \u2192\n    Singularity.IsCompleteNormalModel k W \u2192\n      Singularity.ModelDominates W M \u2192\n        \u2200 {V : ValuationSubring K},\n          Singularity.T8FundamentalRoute.HasDivisorialCenterOn V M \u2192\n            Singularity.T8FundamentalRoute.HasDivisorialCenterOn V W"
   },
   "Singularity.T8FundamentalRoute.hasRegularCenterOn_join_left": {
@@ -259271,7 +259343,7 @@
    ],
    "file": "Singularity/Valuation/T8FundamentalRoute.lean",
    "kind": "theorem",
-   "line": 154,
+   "line": 153,
    "type": "\u2200 {k : Type u_1} {K : Type u_2} [inst : Field k] [inst_1 : Field K] [inst_2 : Algebra k K] {X Y : Set (Subalgebra k K)}\n  {V : ValuationSubring K},\n  Singularity.HasRegularCenterOn V X \u2192\n    Singularity.T8FundamentalRoute.IsDefinedAt V X Y \u2192 Singularity.HasRegularCenterOn V (Singularity.T8Join.join X Y)"
   },
   "Singularity.T8FundamentalRoute.hasRegularCenterOn_join_right": {
@@ -259282,7 +259354,7 @@
    ],
    "file": "Singularity/Valuation/T8FundamentalRoute.lean",
    "kind": "theorem",
-   "line": 164,
+   "line": 163,
    "type": "\u2200 {k : Type u_1} {K : Type u_2} [inst : Field k] [inst_1 : Field K] [inst_2 : Algebra k K] {X Y : Set (Subalgebra k K)}\n  {V : ValuationSubring K},\n  Singularity.HasRegularCenterOn V Y \u2192\n    Singularity.T8FundamentalRoute.IsDefinedAt V Y X \u2192 Singularity.HasRegularCenterOn V (Singularity.T8Join.join X Y)"
   },
   "Singularity.T8FundamentalRoute.isRegularModel_of_isCutkoskyData": {
@@ -259293,7 +259365,7 @@
    ],
    "file": "Singularity/Valuation/T8FundamentalRoute.lean",
    "kind": "theorem",
-   "line": 415,
+   "line": 402,
    "type": "\u2200 {k : Type u_1} {K : Type u_2} [inst : Field k] [inst_1 : Field K] [inst_2 : Algebra k K]\n  {V\u2080 V\u2081 V\u2082 V\u2083 : Set (Subalgebra k K)},\n  Singularity.T8FundamentalRoute.IsCutkoskyData V\u2080 V\u2081 V\u2082 V\u2083 \u2192\n    Singularity.T8Statements.IsRegularModel V\u2080 \u2192 Singularity.T8Statements.IsRegularModel V\u2082"
   },
   "Singularity.T8FundamentalRoute.kernelTwoFinite_of_kernelTwo": {
@@ -259315,7 +259387,7 @@
    ],
    "file": "Singularity/Valuation/T8FundamentalRoute.lean",
    "kind": "theorem",
-   "line": 506,
+   "line": 487,
    "type": "\u2200 {p : \u2115},\n  Singularity.weakPrincipalization_of_embeddedResolution \u2192\n    (\u2200 (k : Type u) [inst : Field k] [IsAlgClosed k] [CharP k p],\n        Singularity.EmbeddedResolutionThreefoldBoundaryIso k) \u2192\n      Singularity.T8FundamentalRoute.PrincipalizationGivesRemoval p \u2192\n        Singularity.T8FundamentalRoute.KernelTwoFour p \u2192\n          (\u2200 (k K : Type u) [inst : Field k] [inst_1 : Field K] [inst_2 : Algebra k K],\n              Singularity.IsFunctionField k K \u2192 Singularity.T8Reductions.CompleteNormalCompletion k K) \u2192\n            (\u2200 (k K : Type u) [inst : Field k] [inst_1 : Field K] [inst_2 : Algebra k K],\n                Singularity.IsFunctionField k K \u2192 Singularity.T8Reductions.ModelRestriction k K) \u2192\n              Singularity.T8Reductions.PatchFourAlgClosed p"
   },
   "Singularity.T8FundamentalRoute.sup_subset_of_subset_centerLocalRing": {
@@ -259326,7 +259398,7 @@
    ],
    "file": "Singularity/Valuation/T8FundamentalRoute.lean",
    "kind": "theorem",
-   "line": 148,
+   "line": 147,
    "type": "\u2200 {k : Type u_1} {K : Type u_2} [inst : Field k] [inst_1 : Field K] [inst_2 : Algebra k K] {V : ValuationSubring K}\n  {C D : Subalgebra k K}, (\u2200 (c : \u21a5C), \u2191c \u2208 V) \u2192 \u2191D \u2286 Singularity.centerLocalRing V C \u2192 \u2200 (a : \u21a5(C \u2294 D)), \u2191a \u2208 V"
   },
   "Singularity.T8FundamentalRoute.weakPatchingCondition_of_isRegularModel": {
@@ -259337,7 +259409,7 @@
    ],
    "file": "Singularity/Valuation/T8FundamentalRoute.lean",
    "kind": "theorem",
-   "line": 404,
+   "line": 391,
    "type": "\u2200 {k : Type u_1} {K : Type u_2} [inst : Field k] [inst_1 : Field K] [inst_2 : Algebra k K]\n  {V\u2080 V\u2081 V\u2082 V\u2083 : Set (Subalgebra k K)} {N\u2080 : Set (ValuationSubring K)},\n  Singularity.IsCompleteNormalModel k V\u2082 \u2192\n    Singularity.T8Statements.IsRegularModel V\u2082 \u2192 Singularity.T8FundamentalRoute.WeakPatchingCondition V\u2080 V\u2081 V\u2082 V\u2083 N\u2080"
   },
   "Singularity.T8FundamentalRoute.weakPrincipalizationFour_of_embeddedResolution_of_isAlgClosed": {
@@ -259348,7 +259420,7 @@
    ],
    "file": "Singularity/Valuation/T8FundamentalRoute.lean",
    "kind": "theorem",
-   "line": 487,
+   "line": 468,
    "type": "Singularity.weakPrincipalization_of_embeddedResolution \u2192\n  \u2200 (k : Type u) [inst : Field k] [IsAlgClosed k],\n    Singularity.EmbeddedResolutionThreefoldBoundaryIso k \u2192 Singularity.WeakPrincipalizationFour k"
   },
   "Singularity.T8Join.centerLocalRing_mono": {
@@ -261780,7 +261852,7 @@
    ],
    "file": "Singularity/Valuation/T8ModelGlue.lean",
    "kind": "theorem",
-   "line": 452,
+   "line": 448,
    "type": "\u2200 {k : Type u_1} {K : Type u_2} [inst : Field k] [inst_1 : Field K] [inst_2 : Algebra k K] {A B : Subalgebra k K}\n  {P : PrimeSpectrum \u21a5A},\n  P \u2208 Singularity.T8ModelGlue.overlap A B \u2192\n    \u2200 {V : ValuationSubring K} (hA : \u2200 (a : \u21a5A), \u2191a \u2208 V),\n      P.asIdeal = Singularity.valuationCenter V A hA \u2192\n        \u2203 (_ : \u2200 (b : \u21a5B), \u2191b \u2208 V), Singularity.centerLocalRing V A = Singularity.centerLocalRing V B"
   },
   "Singularity.T8ModelGlue.coe_ne_zero_of_not_mem": {
@@ -261801,7 +261873,7 @@
    ],
    "file": "Singularity/Valuation/T8ModelGlue.lean",
    "kind": "theorem",
-   "line": 348,
+   "line": 344,
    "type": "\u2200 {k : Type u_1} {K : Type u_2} [inst : Field k] [inst_1 : Field K] [inst_2 : Algebra k K] (A B : Subalgebra k K),\n  Continuous fun P => \u2191(Singularity.T8ModelGlue.overlapMap A B P)"
   },
   "Singularity.T8ModelGlue.contraction": {
@@ -261812,7 +261884,7 @@
    ],
    "file": "Singularity/Valuation/T8ModelGlue.lean",
    "kind": "def",
-   "line": 185,
+   "line": 181,
    "type": "{k : Type u_1} \u2192\n  {K : Type u_2} \u2192\n    [inst : Field k] \u2192\n      [inst_1 : Field K] \u2192\n        [inst_2 : Algebra k K] \u2192\n          {A B : Subalgebra k K} \u2192\n            {P : PrimeSpectrum \u21a5A} \u2192 B \u2264 Singularity.T8ModelGlue.localSubalgebra A P \u2192 PrimeSpectrum \u21a5B"
   },
   "Singularity.T8ModelGlue.contraction.congr_simp": {
@@ -261834,7 +261906,7 @@
    ],
    "file": "Singularity/Valuation/T8ModelGlue.lean",
    "kind": "theorem",
-   "line": 419,
+   "line": 415,
    "type": "\u2200 {k : Type u_1} {K : Type u_2} [inst : Field k] [inst_1 : Field K] [inst_2 : Algebra k K] {A B : Subalgebra k K}\n  {V : ValuationSubring K} {P : PrimeSpectrum \u21a5A} (hA : \u2200 (a : \u21a5A), \u2191a \u2208 V),\n  P.asIdeal = Singularity.valuationCenter V A hA \u2192\n    \u2200 (hB : B \u2264 Singularity.T8ModelGlue.localSubalgebra A P) (hBV : \u2200 (b : \u21a5B), \u2191b \u2208 V),\n      (Singularity.T8ModelGlue.contraction hB).asIdeal = Singularity.valuationCenter V B hBV"
   },
   "Singularity.T8ModelGlue.eq_contraction_of_localSubalgebra_eq": {
@@ -261845,7 +261917,7 @@
    ],
    "file": "Singularity/Valuation/T8ModelGlue.lean",
    "kind": "theorem",
-   "line": 221,
+   "line": 217,
    "type": "\u2200 {k : Type u_1} {K : Type u_2} [inst : Field k] [inst_1 : Field K] [inst_2 : Algebra k K] {A B : Subalgebra k K}\n  {P : PrimeSpectrum \u21a5A} {Q : PrimeSpectrum \u21a5B},\n  Singularity.T8ModelGlue.localSubalgebra A P = Singularity.T8ModelGlue.localSubalgebra B Q \u2192\n    \u2200 (hB : B \u2264 Singularity.T8ModelGlue.localSubalgebra A P), Q = Singularity.T8ModelGlue.contraction hB"
   },
   "Singularity.T8ModelGlue.exists_valuationCenter_eq": {
@@ -261856,7 +261928,7 @@
    ],
    "file": "Singularity/Valuation/T8ModelGlue.lean",
    "kind": "theorem",
-   "line": 407,
+   "line": 403,
    "type": "\u2200 {k : Type u_1} {K : Type u_2} [inst : Field k] [inst_1 : Field K] [inst_2 : Algebra k K] (A : Subalgebra k K)\n  (P : PrimeSpectrum \u21a5A), \u2203 V, \u2203 (hA : \u2200 (a : \u21a5A), \u2191a \u2208 V), P.asIdeal = Singularity.valuationCenter V A hA"
   },
   "Singularity.T8ModelGlue.instAlgebraSubtypeMemSubalgebraLocalSubalgebra": {
@@ -261867,7 +261939,7 @@
    ],
    "file": "Singularity/Valuation/T8ModelGlue.lean",
    "kind": "def",
-   "line": 149,
+   "line": 145,
    "type": "{k : Type u_1} \u2192\n  {K : Type u_2} \u2192\n    [inst : Field k] \u2192\n      [inst_1 : Field K] \u2192\n        [inst_2 : Algebra k K] \u2192\n          (A : Subalgebra k K) \u2192 (P : PrimeSpectrum \u21a5A) \u2192 Algebra \u21a5A \u21a5(Singularity.T8ModelGlue.localSubalgebra A P)"
   },
   "Singularity.T8ModelGlue.instIsLocalRingSubtypeMemSubalgebraLocalSubalgebra": {
@@ -261878,7 +261950,7 @@
    ],
    "file": "Singularity/Valuation/T8ModelGlue.lean",
    "kind": "theorem",
-   "line": 167,
+   "line": 163,
    "type": "\u2200 {k : Type u_1} {K : Type u_2} [inst : Field k] [inst_1 : Field K] [inst_2 : Algebra k K] (A : Subalgebra k K)\n  (P : PrimeSpectrum \u21a5A), IsLocalRing \u21a5(Singularity.T8ModelGlue.localSubalgebra A P)"
   },
   "Singularity.T8ModelGlue.inv_mem_localSubalgebra": {
@@ -261889,7 +261961,7 @@
    ],
    "file": "Singularity/Valuation/T8ModelGlue.lean",
    "kind": "theorem",
-   "line": 118,
+   "line": 114,
    "type": "\u2200 {k : Type u_1} {K : Type u_2} [inst : Field k] [inst_1 : Field K] [inst_2 : Algebra k K] (A : Subalgebra k K)\n  {P : PrimeSpectrum \u21a5A} {s : \u21a5A}, s \u2209 P.asIdeal \u2192 (\u2191s)\u207b\u00b9 \u2208 Singularity.T8ModelGlue.localSubalgebra A P"
   },
   "Singularity.T8ModelGlue.isLocalization_localSubalgebra": {
@@ -261900,7 +261972,7 @@
    ],
    "file": "Singularity/Valuation/T8ModelGlue.lean",
    "kind": "theorem",
-   "line": 153,
+   "line": 149,
    "type": "\u2200 {k : Type u_1} {K : Type u_2} [inst : Field k] [inst_1 : Field K] [inst_2 : Algebra k K] (A : Subalgebra k K)\n  (P : PrimeSpectrum \u21a5A), IsLocalization.AtPrime (\u21a5(Singularity.T8ModelGlue.localSubalgebra A P)) P.asIdeal"
   },
   "Singularity.T8ModelGlue.isOpen_overlap": {
@@ -261911,7 +261983,7 @@
    ],
    "file": "Singularity/Valuation/T8ModelGlue.lean",
    "kind": "theorem",
-   "line": 288,
+   "line": 284,
    "type": "\u2200 {k : Type u_1} {K : Type u_2} [inst : Field k] [inst_1 : Field K] [inst_2 : Algebra k K] {A B : Subalgebra k K},\n  A.FG \u2192 B.FG \u2192 IsOpen (Singularity.T8ModelGlue.overlap A B)"
   },
   "Singularity.T8ModelGlue.isOpen_overlap_of_isModel": {
@@ -261922,7 +261994,7 @@
    ],
    "file": "Singularity/Valuation/T8ModelGlue.lean",
    "kind": "theorem",
-   "line": 510,
+   "line": 506,
    "type": "\u2200 {k : Type u_1} {K : Type u_2} [inst : Field k] [inst_1 : Field K] [inst_2 : Algebra k K] {A B : Subalgebra k K}\n  {M : Set (Subalgebra k K)},\n  Singularity.T8Statements.IsModel k M \u2192 A \u2208 M \u2192 B \u2208 M \u2192 IsOpen (Singularity.T8ModelGlue.overlap A B)"
   },
   "Singularity.T8ModelGlue.isOpen_setOf_le_localSubalgebra": {
@@ -261933,7 +262005,7 @@
    ],
    "file": "Singularity/Valuation/T8ModelGlue.lean",
    "kind": "theorem",
-   "line": 275,
+   "line": 271,
    "type": "\u2200 {k : Type u_1} {K : Type u_2} [inst : Field k] [inst_1 : Field K] [inst_2 : Algebra k K] (A : Subalgebra k K)\n  {B : Subalgebra k K}, B.FG \u2192 IsOpen {P | B \u2264 Singularity.T8ModelGlue.localSubalgebra A P}"
   },
   "Singularity.T8ModelGlue.isOpen_setOf_mem_localSubalgebra": {
@@ -261944,7 +262016,7 @@
    ],
    "file": "Singularity/Valuation/T8ModelGlue.lean",
    "kind": "theorem",
-   "line": 266,
+   "line": 262,
    "type": "\u2200 {k : Type u_1} {K : Type u_2} [inst : Field k] [inst_1 : Field K] [inst_2 : Algebra k K] (A : Subalgebra k K) (z : K),\n  IsOpen {P | z \u2208 Singularity.T8ModelGlue.localSubalgebra A P}"
   },
   "Singularity.T8ModelGlue.isUnit_iff_inv_mem": {
@@ -261966,7 +262038,7 @@
    ],
    "file": "Singularity/Valuation/T8ModelGlue.lean",
    "kind": "theorem",
-   "line": 114,
+   "line": 110,
    "type": "\u2200 {k : Type u_1} {K : Type u_2} [inst : Field k] [inst_1 : Field K] [inst_2 : Algebra k K] (A : Subalgebra k K)\n  (P : PrimeSpectrum \u21a5A), A \u2264 Singularity.T8ModelGlue.localSubalgebra A P"
   },
   "Singularity.T8ModelGlue.le_localSubalgebra_contraction": {
@@ -261977,7 +262049,7 @@
    ],
    "file": "Singularity/Valuation/T8ModelGlue.lean",
    "kind": "theorem",
-   "line": 201,
+   "line": 197,
    "type": "\u2200 {k : Type u_1} {K : Type u_2} [inst : Field k] [inst_1 : Field K] [inst_2 : Algebra k K] {A B : Subalgebra k K}\n  {P : PrimeSpectrum \u21a5A} (hB : B \u2264 Singularity.T8ModelGlue.localSubalgebra A P),\n  A \u2264 Singularity.T8ModelGlue.localSubalgebra B (Singularity.T8ModelGlue.contraction hB) \u2192\n    Singularity.T8ModelGlue.localSubalgebra A P \u2264\n      Singularity.T8ModelGlue.localSubalgebra B (Singularity.T8ModelGlue.contraction hB)"
   },
   "Singularity.T8ModelGlue.le_localSubalgebra_of_mem_overlap": {
@@ -261988,7 +262060,7 @@
    ],
    "file": "Singularity/Valuation/T8ModelGlue.lean",
    "kind": "theorem",
-   "line": 245,
+   "line": 241,
    "type": "\u2200 {k : Type u_1} {K : Type u_2} [inst : Field k] [inst_1 : Field K] [inst_2 : Algebra k K] {A B : Subalgebra k K}\n  {P : PrimeSpectrum \u21a5A}, P \u2208 Singularity.T8ModelGlue.overlap A B \u2192 B \u2264 Singularity.T8ModelGlue.localSubalgebra A P"
   },
   "Singularity.T8ModelGlue.localSubalgebra": {
@@ -262010,7 +262082,7 @@
    ],
    "file": "Singularity/Valuation/T8ModelGlue.lean",
    "kind": "theorem",
-   "line": 196,
+   "line": 192,
    "type": "\u2200 {k : Type u_1} {K : Type u_2} [inst : Field k] [inst_1 : Field K] [inst_2 : Algebra k K] {A B : Subalgebra k K}\n  {P : PrimeSpectrum \u21a5A} (hB : B \u2264 Singularity.T8ModelGlue.localSubalgebra A P),\n  Singularity.T8ModelGlue.localSubalgebra B (Singularity.T8ModelGlue.contraction hB) \u2264\n    Singularity.T8ModelGlue.localSubalgebra A P"
   },
   "Singularity.T8ModelGlue.localSubalgebra_eq_centerLocalSubalgebra": {
@@ -262021,7 +262093,7 @@
    ],
    "file": "Singularity/Valuation/T8ModelGlue.lean",
    "kind": "theorem",
-   "line": 384,
+   "line": 380,
    "type": "\u2200 {k : Type u_1} {K : Type u_2} [inst : Field k] [inst_1 : Field K] [inst_2 : Algebra k K] {A : Subalgebra k K}\n  {V : ValuationSubring K} {P : PrimeSpectrum \u21a5A} (hA : \u2200 (a : \u21a5A), \u2191a \u2208 V),\n  P.asIdeal = Singularity.valuationCenter V A hA \u2192\n    Singularity.T8ModelGlue.localSubalgebra A P = Singularity.T8Join.centerLocalSubalgebra V A"
   },
   "Singularity.T8ModelGlue.localSubalgebra_injective": {
@@ -262032,7 +262104,7 @@
    ],
    "file": "Singularity/Valuation/T8ModelGlue.lean",
    "kind": "theorem",
-   "line": 143,
+   "line": 139,
    "type": "\u2200 {k : Type u_1} {K : Type u_2} [inst : Field k] [inst_1 : Field K] [inst_2 : Algebra k K] (A : Subalgebra k K),\n  Function.Injective (Singularity.T8ModelGlue.localSubalgebra A)"
   },
   "Singularity.T8ModelGlue.localSubalgebra_le": {
@@ -262043,7 +262115,7 @@
    ],
    "file": "Singularity/Valuation/T8ModelGlue.lean",
    "kind": "theorem",
-   "line": 136,
+   "line": 132,
    "type": "\u2200 {k : Type u_1} {K : Type u_2} [inst : Field k] [inst_1 : Field K] [inst_2 : Algebra k K] (A : Subalgebra k K)\n  {P : PrimeSpectrum \u21a5A} {L : Subalgebra k K},\n  A \u2264 L \u2192 (\u2200 s \u2209 P.asIdeal, (\u2191s)\u207b\u00b9 \u2208 L) \u2192 Singularity.T8ModelGlue.localSubalgebra A P \u2264 L"
   },
   "Singularity.T8ModelGlue.localSubalgebra_overlapMap": {
@@ -262054,7 +262126,7 @@
    ],
    "file": "Singularity/Valuation/T8ModelGlue.lean",
    "kind": "theorem",
-   "line": 327,
+   "line": 323,
    "type": "\u2200 {k : Type u_1} {K : Type u_2} [inst : Field k] [inst_1 : Field K] [inst_2 : Algebra k K] (A B : Subalgebra k K)\n  (P : \u2191(Singularity.T8ModelGlue.overlap A B)),\n  Singularity.T8ModelGlue.localSubalgebra B \u2191(Singularity.T8ModelGlue.overlapMap A B P) =\n    Singularity.T8ModelGlue.localSubalgebra A \u2191P"
   },
   "Singularity.T8ModelGlue.localSubalgebra_subset_valuationSubring": {
@@ -262065,7 +262137,7 @@
    ],
    "file": "Singularity/Valuation/T8ModelGlue.lean",
    "kind": "theorem",
-   "line": 400,
+   "line": 396,
    "type": "\u2200 {k : Type u_1} {K : Type u_2} [inst : Field k] [inst_1 : Field K] [inst_2 : Algebra k K] {A : Subalgebra k K}\n  {V : ValuationSubring K} {P : PrimeSpectrum \u21a5A} (hA : \u2200 (a : \u21a5A), \u2191a \u2208 V),\n  P.asIdeal = Singularity.valuationCenter V A hA \u2192 \u2200 {z : K}, z \u2208 Singularity.T8ModelGlue.localSubalgebra A P \u2192 z \u2208 V"
   },
   "Singularity.T8ModelGlue.mem_localSubalgebra": {
@@ -262087,7 +262159,7 @@
    ],
    "file": "Singularity/Valuation/T8ModelGlue.lean",
    "kind": "theorem",
-   "line": 171,
+   "line": 167,
    "type": "\u2200 {k : Type u_1} {K : Type u_2} [inst : Field k] [inst_1 : Field K] [inst_2 : Algebra k K] (A : Subalgebra k K)\n  {P : PrimeSpectrum \u21a5A} (x : \u21a5(Singularity.T8ModelGlue.localSubalgebra A P)),\n  x \u2208 IsLocalRing.maximalIdeal \u21a5(Singularity.T8ModelGlue.localSubalgebra A P) \u2194\n    \u00ac(\u2191x \u2260 0 \u2227 (\u2191x)\u207b\u00b9 \u2208 Singularity.T8ModelGlue.localSubalgebra A P)"
   },
   "Singularity.T8ModelGlue.mem_overlap": {
@@ -262098,7 +262170,7 @@
    ],
    "file": "Singularity/Valuation/T8ModelGlue.lean",
    "kind": "theorem",
-   "line": 240,
+   "line": 236,
    "type": "\u2200 {k : Type u_1} {K : Type u_2} [inst : Field k] [inst_1 : Field K] [inst_2 : Algebra k K] (A B : Subalgebra k K)\n  {P : PrimeSpectrum \u21a5A},\n  P \u2208 Singularity.T8ModelGlue.overlap A B \u2194\n    \u2203 Q, Singularity.T8ModelGlue.localSubalgebra A P = Singularity.T8ModelGlue.localSubalgebra B Q"
   },
   "Singularity.T8ModelGlue.mem_overlap_iff": {
@@ -262109,7 +262181,7 @@
    ],
    "file": "Singularity/Valuation/T8ModelGlue.lean",
    "kind": "theorem",
-   "line": 252,
+   "line": 248,
    "type": "\u2200 {k : Type u_1} {K : Type u_2} [inst : Field k] [inst_1 : Field K] [inst_2 : Algebra k K] (A B : Subalgebra k K)\n  {P : PrimeSpectrum \u21a5A},\n  P \u2208 Singularity.T8ModelGlue.overlap A B \u2194\n    \u2203 (hB : B \u2264 Singularity.T8ModelGlue.localSubalgebra A P),\n      A \u2264 Singularity.T8ModelGlue.localSubalgebra B (Singularity.T8ModelGlue.contraction hB)"
   },
   "Singularity.T8ModelGlue.mem_overlap_iff_exists_valuation": {
@@ -262120,7 +262192,7 @@
    ],
    "file": "Singularity/Valuation/T8ModelGlue.lean",
    "kind": "theorem",
-   "line": 469,
+   "line": 465,
    "type": "\u2200 {k : Type u_1} {K : Type u_2} [inst : Field k] [inst_1 : Field K] [inst_2 : Algebra k K] (A B : Subalgebra k K)\n  {P : PrimeSpectrum \u21a5A},\n  P \u2208 Singularity.T8ModelGlue.overlap A B \u2194\n    \u2203 V,\n      \u2203 (hA : \u2200 (a : \u21a5A), \u2191a \u2208 V) (_ : \u2200 (b : \u21a5B), \u2191b \u2208 V),\n        P.asIdeal = Singularity.valuationCenter V A hA \u2227\n          Singularity.centerLocalRing V A = Singularity.centerLocalRing V B"
   },
   "Singularity.T8ModelGlue.mem_overlap_iff_of_isModel": {
@@ -262131,7 +262203,7 @@
    ],
    "file": "Singularity/Valuation/T8ModelGlue.lean",
    "kind": "theorem",
-   "line": 494,
+   "line": 490,
    "type": "\u2200 {k : Type u_1} {K : Type u_2} [inst : Field k] [inst_1 : Field K] [inst_2 : Algebra k K] {A B : Subalgebra k K}\n  {M : Set (Subalgebra k K)},\n  Singularity.T8Statements.IsModel k M \u2192\n    A \u2208 M \u2192\n      B \u2208 M \u2192\n        \u2200 {P : PrimeSpectrum \u21a5A},\n          P \u2208 Singularity.T8ModelGlue.overlap A B \u2194 B \u2264 Singularity.T8ModelGlue.localSubalgebra A P"
   },
   "Singularity.T8ModelGlue.not_mem_contraction_iff": {
@@ -262142,7 +262214,7 @@
    ],
    "file": "Singularity/Valuation/T8ModelGlue.lean",
    "kind": "theorem",
-   "line": 189,
+   "line": 185,
    "type": "\u2200 {k : Type u_1} {K : Type u_2} [inst : Field k] [inst_1 : Field K] [inst_2 : Algebra k K] {A B : Subalgebra k K}\n  {P : PrimeSpectrum \u21a5A} (hB : B \u2264 Singularity.T8ModelGlue.localSubalgebra A P) {b : \u21a5B},\n  b \u2209 (Singularity.T8ModelGlue.contraction hB).asIdeal \u2194 \u2191b \u2260 0 \u2227 (\u2191b)\u207b\u00b9 \u2208 Singularity.T8ModelGlue.localSubalgebra A P"
   },
   "Singularity.T8ModelGlue.not_mem_iff_inv_mem": {
@@ -262153,7 +262225,7 @@
    ],
    "file": "Singularity/Valuation/T8ModelGlue.lean",
    "kind": "theorem",
-   "line": 123,
+   "line": 119,
    "type": "\u2200 {k : Type u_1} {K : Type u_2} [inst : Field k] [inst_1 : Field K] [inst_2 : Algebra k K] (A : Subalgebra k K)\n  (P : PrimeSpectrum \u21a5A) {s : \u21a5A}, s \u2209 P.asIdeal \u2194 \u2191s \u2260 0 \u2227 (\u2191s)\u207b\u00b9 \u2208 Singularity.T8ModelGlue.localSubalgebra A P"
   },
   "Singularity.T8ModelGlue.one_not_mem": {
@@ -262174,7 +262246,7 @@
    ],
    "file": "Singularity/Valuation/T8ModelGlue.lean",
    "kind": "def",
-   "line": 236,
+   "line": 232,
    "type": "{k : Type u_1} \u2192\n  {K : Type u_2} \u2192\n    [inst : Field k] \u2192\n      [inst_1 : Field K] \u2192 [inst_2 : Algebra k K] \u2192 (A : Subalgebra k K) \u2192 Subalgebra k K \u2192 Set (PrimeSpectrum \u21a5A)"
   },
   "Singularity.T8ModelGlue.overlapEquiv": {
@@ -262185,7 +262257,7 @@
    ],
    "file": "Singularity/Valuation/T8ModelGlue.lean",
    "kind": "def",
-   "line": 341,
+   "line": 337,
    "type": "{k : Type u_1} \u2192\n  {K : Type u_2} \u2192\n    [inst : Field k] \u2192\n      [inst_1 : Field K] \u2192\n        [inst_2 : Algebra k K] \u2192\n          (A B : Subalgebra k K) \u2192 \u2191(Singularity.T8ModelGlue.overlap A B) \u2243 \u2191(Singularity.T8ModelGlue.overlap B A)"
   },
   "Singularity.T8ModelGlue.overlapHomeomorph": {
@@ -262196,7 +262268,7 @@
    ],
    "file": "Singularity/Valuation/T8ModelGlue.lean",
    "kind": "def",
-   "line": 364,
+   "line": 360,
    "type": "{k : Type u_1} \u2192\n  {K : Type u_2} \u2192\n    [inst : Field k] \u2192\n      [inst_1 : Field K] \u2192\n        [inst_2 : Algebra k K] \u2192\n          (A B : Subalgebra k K) \u2192 \u2191(Singularity.T8ModelGlue.overlap A B) \u2243\u209c \u2191(Singularity.T8ModelGlue.overlap B A)"
   },
   "Singularity.T8ModelGlue.overlapHomeomorph_apply": {
@@ -262207,7 +262279,7 @@
    ],
    "file": "Singularity/Valuation/T8ModelGlue.lean",
    "kind": "theorem",
-   "line": 370,
+   "line": 366,
    "type": "\u2200 {k : Type u_1} {K : Type u_2} [inst : Field k] [inst_1 : Field K] [inst_2 : Algebra k K] (A B : Subalgebra k K)\n  (P : \u2191(Singularity.T8ModelGlue.overlap A B)),\n  (Singularity.T8ModelGlue.overlapHomeomorph A B) P = Singularity.T8ModelGlue.overlapMap A B P"
   },
   "Singularity.T8ModelGlue.overlapMap": {
@@ -262218,7 +262290,7 @@
    ],
    "file": "Singularity/Valuation/T8ModelGlue.lean",
    "kind": "def",
-   "line": 323,
+   "line": 319,
    "type": "{k : Type u_1} \u2192\n  {K : Type u_2} \u2192\n    [inst : Field k] \u2192\n      [inst_1 : Field K] \u2192\n        [inst_2 : Algebra k K] \u2192\n          (A B : Subalgebra k K) \u2192 \u2191(Singularity.T8ModelGlue.overlap A B) \u2192 \u2191(Singularity.T8ModelGlue.overlap B A)"
   },
   "Singularity.T8ModelGlue.overlapMap_eq_contraction": {
@@ -262229,7 +262301,7 @@
    ],
    "file": "Singularity/Valuation/T8ModelGlue.lean",
    "kind": "theorem",
-   "line": 332,
+   "line": 328,
    "type": "\u2200 {k : Type u_1} {K : Type u_2} [inst : Field k] [inst_1 : Field K] [inst_2 : Algebra k K] (A B : Subalgebra k K)\n  (P : \u2191(Singularity.T8ModelGlue.overlap A B)),\n  \u2191(Singularity.T8ModelGlue.overlapMap A B P) = Singularity.T8ModelGlue.contraction \u22ef"
   },
   "Singularity.T8ModelGlue.overlapMap_overlapMap": {
@@ -262240,7 +262312,7 @@
    ],
    "file": "Singularity/Valuation/T8ModelGlue.lean",
    "kind": "theorem",
-   "line": 337,
+   "line": 333,
    "type": "\u2200 {k : Type u_1} {K : Type u_2} [inst : Field k] [inst_1 : Field K] [inst_2 : Algebra k K] (A B : Subalgebra k K)\n  (P : \u2191(Singularity.T8ModelGlue.overlap A B)),\n  Singularity.T8ModelGlue.overlapMap B A (Singularity.T8ModelGlue.overlapMap A B P) = P"
   },
   "Singularity.T8ModelGlue.overlap_eq_of_isModel": {
@@ -262251,7 +262323,7 @@
    ],
    "file": "Singularity/Valuation/T8ModelGlue.lean",
    "kind": "theorem",
-   "line": 505,
+   "line": 501,
    "type": "\u2200 {k : Type u_1} {K : Type u_2} [inst : Field k] [inst_1 : Field K] [inst_2 : Algebra k K] {A B : Subalgebra k K}\n  {M : Set (Subalgebra k K)},\n  Singularity.T8Statements.IsModel k M \u2192\n    A \u2208 M \u2192 B \u2208 M \u2192 Singularity.T8ModelGlue.overlap A B = {P | B \u2264 Singularity.T8ModelGlue.localSubalgebra A P}"
   },
   "Singularity.T8ModelScheme.centerPoint": {
@@ -262328,7 +262400,7 @@
    ],
    "file": "Singularity/Valuation/T8ModelScheme.lean",
    "kind": "theorem",
-   "line": 237,
+   "line": 227,
    "type": "\u2200 {k K : Type u} [inst : Field k] [inst_1 : Field K] [inst_2 : Algebra k K] (A : Subalgebra k K),\n  AlgebraicGeometry.IsSeparated (Singularity.T8ModelScheme.structureMorphism A)"
   },
   "Singularity.T8ModelScheme.instQuasiCompactStructureMorphism": {
@@ -262339,7 +262411,7 @@
    ],
    "file": "Singularity/Valuation/T8ModelScheme.lean",
    "kind": "theorem",
-   "line": 233,
+   "line": 223,
    "type": "\u2200 {k K : Type u} [inst : Field k] [inst_1 : Field K] [inst_2 : Algebra k K] (A : Subalgebra k K),\n  AlgebraicGeometry.QuasiCompact (Singularity.T8ModelScheme.structureMorphism A)"
   },
   "Singularity.T8ModelScheme.isLocalization_centerLocalSubalgebra": {
@@ -262438,7 +262510,7 @@
    ],
    "file": "Singularity/Valuation/T8ModelScheme.lean",
    "kind": "theorem",
-   "line": 248,
+   "line": 238,
    "type": "\u2200 {k K : Type u} [inst : Field k] [inst_1 : Field K] [inst_2 : Algebra k K] {A : Subalgebra k K},\n  A.FG \u2192 Singularity.IsVariety (AlgebraicGeometry.Spec \u21a7\u21a5A) (Singularity.T8ModelScheme.structureMorphism A)"
   },
   "Singularity.T8ModelScheme.le_centerLocalSubalgebra": {
@@ -262471,7 +262543,7 @@
    ],
    "file": "Singularity/Valuation/T8ModelScheme.lean",
    "kind": "theorem",
-   "line": 241,
+   "line": 231,
    "type": "\u2200 {k K : Type u} [inst : Field k] [inst_1 : Field K] [inst_2 : Algebra k K] {A : Subalgebra k K},\n  A.FG \u2192 AlgebraicGeometry.LocallyOfFiniteType (Singularity.T8ModelScheme.structureMorphism A)"
   },
   "Singularity.T8ModelScheme.stalkCenterEquiv": {
@@ -262515,7 +262587,7 @@
    ],
    "file": "Singularity/Valuation/T8ModelScheme.lean",
    "kind": "def",
-   "line": 228,
+   "line": 218,
    "type": "{k K : Type u} \u2192\n  [inst : Field k] \u2192\n    [inst_1 : Field K] \u2192\n      [inst_2 : Algebra k K] \u2192 (A : Subalgebra k K) \u2192 AlgebraicGeometry.Spec \u21a7\u21a5A \u27f6 AlgebraicGeometry.Spec \u21a7k"
   },
   "Singularity.T8ModelSchemeCenter.dominates_iff_exists_eq_modelCenter": {
@@ -262526,7 +262598,7 @@
    ],
    "file": "Singularity/Valuation/T8ModelSchemeCenter.lean",
    "kind": "theorem",
-   "line": 266,
+   "line": 256,
    "type": "\u2200 {k K : Type u} [inst : Field k] [inst_1 : Field K] [inst_2 : Algebra k K] {M : Set (Subalgebra k K)}\n  (hM : Singularity.T8Statements.IsModel k M) (A' : \u2191M) {V : ValuationSubring K}\n  {x : \u21a5(Singularity.T8ModelSchemeData.modelScheme hM)},\n  Singularity.T8BridgeProper.Dominates V\n      (Singularity.T8TraceIdeal.stalkValue (Singularity.T8ModelSchemeSeparated.modelFunctionFieldEquiv hM A') x) \u2194\n    \u2203 A, \u2203 (h : \u2200 (a : \u21a5\u2191A), \u2191a \u2208 V), x = Singularity.T8ModelSchemeCenter.modelCenter hM A V h"
   },
   "Singularity.T8ModelSchemeCenter.dominates_modelCenter": {
@@ -262581,7 +262653,7 @@
    ],
    "file": "Singularity/Valuation/T8ModelSchemeCenter.lean",
    "kind": "theorem",
-   "line": 280,
+   "line": 270,
    "type": "\u2200 {k K : Type u} [inst : Field k] [inst_1 : Field K] [inst_2 : Algebra k K] {M : Set (Subalgebra k K)}\n  (hM : Singularity.T8Statements.IsModel k M) (A' : \u2191M) {V : ValuationSubring K},\n  Singularity.T8Statements.HasCenterOn V M \u2194\n    \u2203 x,\n      Singularity.T8BridgeProper.Dominates V\n        (Singularity.T8TraceIdeal.stalkValue (Singularity.T8ModelSchemeSeparated.modelFunctionFieldEquiv hM A') x)"
   },
   "Singularity.T8ModelSchemeCenter.modelCenter": {
@@ -265338,7 +265410,7 @@
    ],
    "file": "Singularity/Valuation/T8NagataQdom.lean",
    "kind": "theorem",
-   "line": 96,
+   "line": 77,
    "type": "\u2200 {k K : Type u} [inst : Field k] [inst_1 : Field K] [inst_2 : Algebra k K] {W W' X : Set (Subalgebra k K)},\n  Singularity.T8Nagata.QuasiDominates W X \u2192 Singularity.ModelDominates W' W \u2192 Singularity.T8Nagata.QuasiDominates W' X"
   },
   "Singularity.T8Nagata.QuasiDominates.union_left": {
@@ -266174,7 +266246,7 @@
    ],
    "file": "Singularity/Valuation/T8NagataQdom.lean",
    "kind": "theorem",
-   "line": 128,
+   "line": 109,
    "type": "\u2200 {k K : Type u} [inst : Field k] [inst_1 : Field K] [inst_2 : Algebra k K] {X M : Set (Subalgebra k K)},\n  Singularity.T8Statements.IsModel k X \u2192\n    Singularity.T8Statements.IsModel k M \u2192\n      Singularity.T8Reductions.HasLocalRingsIn X M \u2192 Singularity.T8Statements.IsModel k (X \u222a M)"
   },
   "Singularity.T8Nagata.isModel_union_of_quasiDominates": {
@@ -266185,7 +266257,7 @@
    ],
    "file": "Singularity/Valuation/T8NagataQdom.lean",
    "kind": "theorem",
-   "line": 114,
+   "line": 95,
    "type": "\u2200 {k K : Type u} [inst : Field k] [inst_1 : Field K] [inst_2 : Algebra k K] {W X : Set (Subalgebra k K)},\n  Singularity.T8Statements.IsModel k W \u2192\n    Singularity.T8Statements.IsModel k X \u2192\n      Singularity.T8Nagata.QuasiDominates W X \u2192\n        Singularity.T8Nagata.QuasiDominates X W \u2192 Singularity.T8Statements.IsModel k (W \u222a X)"
   },
   "Singularity.T8Nagata.isPrincipalAtCenter_insert_one": {
@@ -266526,7 +266598,7 @@
    ],
    "file": "Singularity/Valuation/T8NagataQdom.lean",
    "kind": "theorem",
-   "line": 141,
+   "line": 115,
    "type": "\u2200 {k K : Type u} [inst : Field k] [inst_1 : Field K] [inst_2 : Algebra k K] {X M : Set (Subalgebra k K)},\n  Singularity.T8Statements.IsModel k X \u2192\n    Singularity.T8Statements.IsModel k M \u2192\n      Singularity.T8Reductions.HasLocalRingsIn X M \u2192\n        (\u2200 (V : ValuationSubring K), (\u2200 (c : k), (algebraMap k K) c \u2208 V) \u2192 Singularity.T8Statements.HasCenterOn V M) \u2192\n          \u2203 X',\n            X \u2286 X' \u2227\n              Singularity.T8Statements.IsModel k X' \u2227\n                \u2200 (V : ValuationSubring K),\n                  (\u2200 (c : k), (algebraMap k K) c \u2208 V) \u2192 Singularity.T8Statements.HasCenterOn V X'"
   },
   "Singularity.T8Nagata.ne_top_of_badLocus": {
@@ -266636,7 +266708,7 @@
    ],
    "file": "Singularity/Valuation/T8NagataQdom.lean",
    "kind": "theorem",
-   "line": 103,
+   "line": 84,
    "type": "\u2200 {k K : Type u} [inst : Field k] [inst_1 : Field K] [inst_2 : Algebra k K] {X M : Set (Subalgebra k K)},\n  Singularity.T8Statements.IsModel k M \u2192\n    Singularity.T8Reductions.HasLocalRingsIn X M \u2192\n      Singularity.T8Nagata.QuasiDominates X M \u2227 Singularity.T8Nagata.QuasiDominates M X"
   },
   "Singularity.T8Nagata.quasiDominates_of_modelDominates": {
@@ -267836,7 +267908,7 @@
    ],
    "file": "Singularity/Valuation/T8Reductions.lean",
    "kind": "def",
-   "line": 217,
+   "line": 212,
    "type": "(k : Type u_1) \u2192 (K : Type u_2) \u2192 [inst : Field k] \u2192 [inst_1 : Field K] \u2192 [Algebra k K] \u2192 Prop"
   },
   "Singularity.T8Reductions.FundamentalPair": {
@@ -267847,7 +267919,7 @@
    ],
    "file": "Singularity/Valuation/T8Reductions.lean",
    "kind": "def",
-   "line": 345,
+   "line": 340,
    "type": "(k : Type u_1) \u2192 (K : Type u_2) \u2192 [inst : Field k] \u2192 [inst_1 : Field K] \u2192 [Algebra k K] \u2192 Prop"
   },
   "Singularity.T8Reductions.HasLocalRingsIn": {
@@ -267858,7 +267930,7 @@
    ],
    "file": "Singularity/Valuation/T8Reductions.lean",
    "kind": "def",
-   "line": 189,
+   "line": 184,
    "type": "{k : Type u_1} \u2192\n  {K : Type u_2} \u2192\n    [inst : Field k] \u2192 [inst_1 : Field K] \u2192 [inst_2 : Algebra k K] \u2192 Set (Subalgebra k K) \u2192 Set (Subalgebra k K) \u2192 Prop"
   },
   "Singularity.T8Reductions.IsNormalCompletion": {
@@ -267869,7 +267941,7 @@
    ],
    "file": "Singularity/Valuation/T8Reductions.lean",
    "kind": "def",
-   "line": 203,
+   "line": 198,
    "type": "{k : Type u_1} \u2192\n  {K : Type u_2} \u2192\n    [inst : Field k] \u2192 [inst_1 : Field K] \u2192 [inst_2 : Algebra k K] \u2192 Set (Subalgebra k K) \u2192 Set (Subalgebra k K) \u2192 Prop"
   },
   "Singularity.T8Reductions.IsSeparatedModel": {
@@ -267891,7 +267963,7 @@
    ],
    "file": "Singularity/Valuation/T8Reductions.lean",
    "kind": "def",
-   "line": 222,
+   "line": 217,
    "type": "(k : Type u_1) \u2192 (K : Type u_2) \u2192 [inst : Field k] \u2192 [inst_1 : Field K] \u2192 [Algebra k K] \u2192 Prop"
   },
   "Singularity.T8Reductions.PatchFourAlgClosed": {
@@ -267902,7 +267974,7 @@
    ],
    "file": "Singularity/Valuation/T8Reductions.lean",
    "kind": "def",
-   "line": 479,
+   "line": 467,
    "type": "\u2115 \u2192 Prop"
   },
   "Singularity.T8Reductions.TwoModelsFourAlgClosed": {
@@ -267913,7 +267985,7 @@
    ],
    "file": "Singularity/Valuation/T8Reductions.lean",
    "kind": "def",
-   "line": 486,
+   "line": 474,
    "type": "\u2115 \u2192 Prop"
   },
   "Singularity.T8Reductions.algebraMap_mem_of_hasCenterOn": {
@@ -267957,7 +268029,7 @@
    ],
    "file": "Singularity/Valuation/T8Reductions.lean",
    "kind": "theorem",
-   "line": 275,
+   "line": 270,
    "type": "\u2200 {k : Type u_1} {K : Type u_2} [inst : Field k] [inst_1 : Field K] [inst_2 : Algebra k K] (A : Subalgebra k K),\n  Continuous (Singularity.T8Reductions.toZariskiRiemann A)"
   },
   "Singularity.T8Reductions.exists_finset_of_isModel": {
@@ -267968,7 +268040,7 @@
    ],
    "file": "Singularity/Valuation/T8Reductions.lean",
    "kind": "theorem",
-   "line": 307,
+   "line": 302,
    "type": "\u2200 {k : Type u_1} {K : Type u_2} [inst : Field k] [inst_1 : Field K] [inst_2 : Algebra k K] {M : Set (Subalgebra k K)},\n  M.Finite \u2192\n    (\u2200 (V : ValuationSubring K), Singularity.T8Statements.HasCenterOn V M \u2192 Singularity.HasRegularCenter k V \u2205) \u2192\n      \u2203 t,\n        (\u2200 B \u2208 t, Singularity.IsAffineModel B) \u2227\n          \u2200 (V : ValuationSubring K), Singularity.T8Statements.HasCenterOn V M \u2192 Singularity.HasRegularCenterOn V \u2191t"
   },
   "Singularity.T8Reductions.exists_finset_of_subalgebra": {
@@ -267979,7 +268051,7 @@
    ],
    "file": "Singularity/Valuation/T8Reductions.lean",
    "kind": "theorem",
-   "line": 281,
+   "line": 276,
    "type": "\u2200 {k : Type u_1} {K : Type u_2} [inst : Field k] [inst_1 : Field K] [inst_2 : Algebra k K] (A : Subalgebra k K),\n  (\u2200 (V : ValuationSubring K), (\u2200 (a : \u21a5A), \u2191a \u2208 V) \u2192 Singularity.HasRegularCenter k V \u2205) \u2192\n    \u2203 t,\n      (\u2200 B \u2208 t, Singularity.IsAffineModel B) \u2227\n        \u2200 (V : ValuationSubring K), (\u2200 (a : \u21a5A), \u2191a \u2208 V) \u2192 Singularity.HasRegularCenterOn V \u2191t"
   },
   "Singularity.T8Reductions.exists_finset_of_weakLU": {
@@ -267990,7 +268062,7 @@
    ],
    "file": "Singularity/Valuation/T8Reductions.lean",
    "kind": "theorem",
-   "line": 327,
+   "line": 322,
    "type": "\u2200 {k : Type u_1} {K : Type u_2} [inst : Field k] [inst_1 : Field K] [inst_2 : Algebra k K],\n  (\u2200 (V : ValuationSubring K), (\u2200 (c : k), (algebraMap k K) c \u2208 V) \u2192 Singularity.HasRegularCenter k V \u2205) \u2192\n    \u2203 t,\n      (\u2200 B \u2208 t, Singularity.IsAffineModel B) \u2227\n        \u2200 (V : ValuationSubring K), (\u2200 (c : k), (algebraMap k K) c \u2208 V) \u2192 Singularity.HasRegularCenterOn V \u2191t"
   },
   "Singularity.T8Reductions.exists_regularOn_finset": {
@@ -268001,7 +268073,7 @@
    ],
    "file": "Singularity/Valuation/T8Reductions.lean",
    "kind": "theorem",
-   "line": 354,
+   "line": 349,
    "type": "\u2200 {k : Type u_1} {K : Type u_2} [inst : Field k] [inst_1 : Field K] [inst_2 : Algebra k K],\n  Singularity.T8Reductions.FundamentalPair k K \u2192\n    Singularity.T8Reductions.CompleteNormalCompletion k K \u2192\n      \u2200 {M\u2080 : Set (Subalgebra k K)},\n        Singularity.IsCompleteNormalModel k M\u2080 \u2192\n          \u2200 (t : Finset (Subalgebra k K)),\n            (\u2200 B \u2208 t, Singularity.IsAffineModel B) \u2192\n              \u2203 W,\n                Singularity.IsCompleteNormalModel k W \u2227\n                  Singularity.ModelDominates W M\u2080 \u2227\n                    \u2200 (V : ValuationSubring K),\n                      Singularity.HasRegularCenterOn V M\u2080 \u2228 Singularity.HasRegularCenterOn V \u2191t \u2192\n                        Singularity.HasRegularCenterOn V W"
   },
   "Singularity.T8Reductions.exists_regular_completeNormalModel": {
@@ -268012,7 +268084,7 @@
    ],
    "file": "Singularity/Valuation/T8Reductions.lean",
    "kind": "theorem",
-   "line": 456,
+   "line": 451,
    "type": "\u2200 {k : Type u_1} {K : Type u_2} [inst : Field k] [inst_1 : Field K] [inst_2 : Algebra k K],\n  Singularity.T8Reductions.FundamentalPair k K \u2192\n    Singularity.T8Reductions.CompleteNormalCompletion k K \u2192\n      \u2200 {M\u2080 : Set (Subalgebra k K)},\n        Singularity.IsCompleteNormalModel k M\u2080 \u2192\n          (\u2200 (V : ValuationSubring K), (\u2200 (c : k), (algebraMap k K) c \u2208 V) \u2192 Singularity.HasRegularCenter k V \u2205) \u2192\n            \u2203 W,\n              Singularity.IsCompleteNormalModel k W \u2227\n                Singularity.T8Statements.IsRegularModel W \u2227 Singularity.ModelDominates W M\u2080"
   },
   "Singularity.T8Reductions.exists_regular_of_weakLocalUniformization_fundamental": {
@@ -268023,7 +268095,7 @@
    ],
    "file": "Singularity/Valuation/T8Reductions.lean",
    "kind": "theorem",
-   "line": 531,
+   "line": 507,
    "type": "\u2200 {p : \u2115},\n  Singularity.WeakLocalUniformizationInDim p 4 \u2192\n    Singularity.FundamentalTheoremInDim p 4 \u2192\n      \u2200 (k K : Type u) [inst : Field k] [IsAlgClosed k] [CharP k p] [inst_3 : Field K] [inst_4 : Algebra k K],\n        Singularity.IsFunctionField k K \u2192\n          Algebra.trdeg k K = 4 \u2192\n            Singularity.T8Reductions.CompleteNormalCompletion k K \u2192\n              \u2200 {M\u2080 : Set (Subalgebra k K)},\n                Singularity.IsCompleteNormalModel k M\u2080 \u2192\n                  \u2203 W,\n                    Singularity.IsCompleteNormalModel k W \u2227\n                      Singularity.T8Statements.IsRegularModel W \u2227 Singularity.ModelDominates W M\u2080"
   },
   "Singularity.T8Reductions.exists_subset_of_isNormalCompletion": {
@@ -268034,7 +268106,7 @@
    ],
    "file": "Singularity/Valuation/T8Reductions.lean",
    "kind": "theorem",
-   "line": 248,
+   "line": 243,
    "type": "\u2200 {k : Type u_1} {K : Type u_2} [inst : Field k] [inst_1 : Field K] [inst_2 : Algebra k K]\n  {X Xbar W : Set (Subalgebra k K)},\n  Singularity.T8Reductions.IsNormalCompletion X Xbar \u2192\n    Singularity.ModelDominates W Xbar \u2192\n      \u2200 {V : ValuationSubring K},\n        Singularity.T8Statements.HasCenterOn V X \u2192\n          \u2200 {C : Subalgebra k K}, C \u2208 W \u2192 (\u2200 (c : \u21a5C), \u2191c \u2208 V) \u2192 \u2203 A \u2208 X, \u2191A \u2286 Singularity.centerLocalRing V C"
   },
   "Singularity.T8Reductions.fundamentalPair_conclusion_of_twoModelsFour_conclusion": {
@@ -268045,7 +268117,7 @@
    ],
    "file": "Singularity/Valuation/T8Reductions.lean",
    "kind": "theorem",
-   "line": 436,
+   "line": 431,
    "type": "\u2200 {k : Type u_1} {K : Type u_2} [inst : Field k] [inst_1 : Field K] [inst_2 : Algebra k K],\n  Singularity.T8Reductions.CompleteNormalCompletion k K \u2192\n    \u2200 {S M\u2080 M\u2081 : Set (Subalgebra k K)},\n      Singularity.IsCompleteNormalModel k M\u2080 \u2192\n        Singularity.ModelDominates M\u2080 S \u2192\n          (\u2203 Y,\n              Singularity.T8Statements.IsModel k Y \u2227\n                Singularity.T8Statements.IsProperBirational Y S \u2227\n                  Singularity.ModelDominates Y M\u2080 \u2227\n                    Singularity.ModelDominates Y M\u2081 \u2227\n                      \u2200 (V : ValuationSubring K),\n                        Singularity.HasRegularCenterOn V M\u2080 \u2228 Singularity.HasRegularCenterOn V M\u2081 \u2192\n                          Singularity.HasRegularCenterOn V Y) \u2192\n            \u2203 W,\n              Singularity.IsCompleteNormalModel k W \u2227\n                Singularity.ModelDominates W M\u2080 \u2227\n                  Singularity.ModelDominates W M\u2081 \u2227\n                    \u2200 (V : ValuationSubring K),\n                      Singularity.HasRegularCenterOn V M\u2080 \u2228 Singularity.HasRegularCenterOn V M\u2081 \u2192\n                        Singularity.HasRegularCenterOn V W"
   },
   "Singularity.T8Reductions.fundamentalTheoremInDim_iff": {
@@ -268078,7 +268150,7 @@
    ],
    "file": "Singularity/Valuation/T8Reductions.lean",
    "kind": "theorem",
-   "line": 194,
+   "line": 189,
    "type": "\u2200 {k : Type u_1} {K : Type u_2} [inst : Field k] [inst_1 : Field K] [inst_2 : Algebra k K] {Y W : Set (Subalgebra k K)},\n  Singularity.T8Reductions.IsSeparatedModel W \u2192\n    Singularity.T8Reductions.HasLocalRingsIn Y W \u2192\n      \u2200 {V : ValuationSubring K},\n        Singularity.T8Statements.HasCenterOn V Y \u2192\n          Singularity.HasRegularCenterOn V W \u2192 Singularity.HasRegularCenterOn V Y"
   },
   "Singularity.T8Reductions.hasRegularCenterOn_of_isNormalCompletion": {
@@ -268089,7 +268161,7 @@
    ],
    "file": "Singularity/Valuation/T8Reductions.lean",
    "kind": "theorem",
-   "line": 239,
+   "line": 234,
    "type": "\u2200 {k : Type u_1} {K : Type u_2} [inst : Field k] [inst_1 : Field K] [inst_2 : Algebra k K]\n  {X Xbar : Set (Subalgebra k K)},\n  Singularity.T8Reductions.IsNormalCompletion X Xbar \u2192\n    \u2200 {V : ValuationSubring K}, Singularity.HasRegularCenterOn V X \u2192 Singularity.HasRegularCenterOn V Xbar"
   },
   "Singularity.T8Reductions.isCompleteNormalModel_iff": {
@@ -268188,7 +268260,7 @@
    ],
    "file": "Singularity/Valuation/T8Reductions.lean",
    "kind": "theorem",
-   "line": 257,
+   "line": 252,
    "type": "\u2200 {k : Type u_1} {K : Type u_2} [inst : Field k] [inst_1 : Field K] [inst_2 : Algebra k K]\n  {X Xbar W Y : Set (Subalgebra k K)},\n  Singularity.T8Reductions.IsNormalCompletion X Xbar \u2192\n    Singularity.ModelDominates W Xbar \u2192\n      Singularity.T8Reductions.HasLocalRingsIn Y W \u2192\n        (\u2200 (V : ValuationSubring K),\n            Singularity.T8Statements.HasCenterOn V Y \u2192 Singularity.T8Statements.HasCenterOn V X) \u2192\n          Singularity.ModelDominates Y X"
   },
   "Singularity.T8Reductions.modelDominates_of_isNormalCompletion": {
@@ -268199,7 +268271,7 @@
    ],
    "file": "Singularity/Valuation/T8Reductions.lean",
    "kind": "theorem",
-   "line": 232,
+   "line": 227,
    "type": "\u2200 {k : Type u_1} {K : Type u_2} [inst : Field k] [inst_1 : Field K] [inst_2 : Algebra k K]\n  {X Xbar : Set (Subalgebra k K)},\n  Singularity.T8Reductions.IsNormalCompletion X Xbar \u2192\n    (\u2200 (V : ValuationSubring K), (\u2200 (c : k), (algebraMap k K) c \u2208 V) \u2192 Singularity.T8Statements.HasCenterOn V X) \u2192\n      Singularity.ModelDominates Xbar X"
   },
   "Singularity.T8Reductions.patchFourAlgClosed_of_fundamentalTheoremInDim": {
@@ -268210,7 +268282,7 @@
    ],
    "file": "Singularity/Valuation/T8Reductions.lean",
    "kind": "theorem",
-   "line": 507,
+   "line": 483,
    "type": "\u2200 {p : \u2115},\n  Singularity.FundamentalTheoremInDim p 4 \u2192\n    (\u2200 (k K : Type u) [inst : Field k] [inst_1 : Field K] [inst_2 : Algebra k K],\n        Singularity.IsFunctionField k K \u2192 Singularity.T8Reductions.CompleteNormalCompletion k K) \u2192\n      (\u2200 (k K : Type u) [inst : Field k] [inst_1 : Field K] [inst_2 : Algebra k K],\n          Singularity.IsFunctionField k K \u2192 Singularity.T8Reductions.ModelRestriction k K) \u2192\n        Singularity.T8Reductions.PatchFourAlgClosed p"
   },
   "Singularity.T8Reductions.patchFourAlgClosed_of_patchFour": {
@@ -268232,7 +268304,7 @@
    ],
    "file": "Singularity/Valuation/T8Reductions.lean",
    "kind": "theorem",
-   "line": 382,
+   "line": 377,
    "type": "\u2200 {k : Type u_1} {K : Type u_2} [inst : Field k] [inst_1 : Field K] [inst_2 : Algebra k K],\n  Singularity.T8Reductions.FundamentalPair k K \u2192\n    Singularity.T8Reductions.CompleteNormalCompletion k K \u2192\n      Singularity.T8Reductions.ModelRestriction k K \u2192\n        \u2200 {M : Set (Subalgebra k K)},\n          Singularity.T8Statements.IsModel k M \u2192\n            (\u2200 (V : ValuationSubring K),\n                Singularity.T8Statements.HasCenterOn V M \u2192 Singularity.HasRegularCenter k V \u2205) \u2192\n              \u2203 W,\n                Singularity.T8Statements.IsModel k W \u2227\n                  Singularity.T8Statements.IsProperBirational W M \u2227 Singularity.T8Statements.IsRegularModel W"
   },
   "Singularity.T8Reductions.toZariskiRiemann": {
@@ -268243,7 +268315,7 @@
    ],
    "file": "Singularity/Valuation/T8Reductions.lean",
    "kind": "def",
-   "line": 271,
+   "line": 266,
    "type": "{k : Type u_1} \u2192\n  {K : Type u_2} \u2192\n    [inst : Field k] \u2192\n      [inst_1 : Field K] \u2192\n        [inst_2 : Algebra k K] \u2192\n          (A : Subalgebra k K) \u2192 Singularity.ZariskiRiemann (\u21a5A) K \u2192 Singularity.ZariskiRiemann k K"
   },
   "Singularity.T8Reductions.twoModelsFourAlgClosed_of_fundamentalTheoremInDim": {
@@ -268254,7 +268326,7 @@
    ],
    "file": "Singularity/Valuation/T8Reductions.lean",
    "kind": "theorem",
-   "line": 519,
+   "line": 495,
    "type": "\u2200 {p : \u2115},\n  Singularity.FundamentalTheoremInDim p 4 \u2192\n    (\u2200 (k K : Type u) [inst : Field k] [inst_1 : Field K] [inst_2 : Algebra k K],\n        Singularity.IsFunctionField k K \u2192 Singularity.T8Reductions.CompleteNormalCompletion k K) \u2192\n      (\u2200 (k K : Type u) [inst : Field k] [inst_1 : Field K] [inst_2 : Algebra k K],\n          Singularity.IsFunctionField k K \u2192 Singularity.T8Reductions.ModelRestriction k K) \u2192\n        Singularity.T8Reductions.TwoModelsFourAlgClosed p"
   },
   "Singularity.T8Reductions.twoModelsFourAlgClosed_of_twoModelsFour": {
@@ -268276,7 +268348,7 @@
    ],
    "file": "Singularity/Valuation/T8Reductions.lean",
    "kind": "theorem",
-   "line": 400,
+   "line": 395,
    "type": "\u2200 {k : Type u_1} {K : Type u_2} [inst : Field k] [inst_1 : Field K] [inst_2 : Algebra k K],\n  Singularity.T8Reductions.FundamentalPair k K \u2192\n    Singularity.T8Reductions.CompleteNormalCompletion k K \u2192\n      Singularity.T8Reductions.ModelRestriction k K \u2192\n        \u2200 {S X\u2081 X\u2082 : Set (Subalgebra k K)},\n          Singularity.T8Statements.IsModel k S \u2192\n            Singularity.T8Statements.IsModel k X\u2081 \u2192\n              Singularity.T8Statements.IsModel k X\u2082 \u2192\n                Singularity.T8Statements.IsProperBirational X\u2081 S \u2192\n                  Singularity.T8Statements.IsProperBirational X\u2082 S \u2192\n                    \u2203 Y,\n                      Singularity.T8Statements.IsModel k Y \u2227\n                        Singularity.T8Statements.IsProperBirational Y S \u2227\n                          Singularity.ModelDominates Y X\u2081 \u2227\n                            Singularity.ModelDominates Y X\u2082 \u2227\n                              \u2200 (V : ValuationSubring K),\n                                Singularity.HasRegularCenterOn V X\u2081 \u2228 Singularity.HasRegularCenterOn V X\u2082 \u2192\n                                  Singularity.HasRegularCenterOn V Y"
   },
   "Singularity.T8RegularLocalUFD.lemmaSix_model_of_isRegularModel": {
@@ -268462,7 +268534,7 @@
    ],
    "file": "Singularity/Valuation/T8RemovalModel.lean",
    "kind": "inductive",
-   "line": 199,
+   "line": 195,
    "type": "{k K : Type u} \u2192\n  [inst : Field k] \u2192\n    [inst_1 : Field K] \u2192\n      [inst_2 : Algebra k K] \u2192\n        Set (Subalgebra k K) \u2192 Set (Subalgebra k K) \u2192 Set (Subalgebra k K) \u2192 Set (Subalgebra k K) \u2192 Prop"
   },
   "Singularity.T8RemovalModel.IsCutkoskyDataProj.projective_three": {
@@ -268473,7 +268545,7 @@
    ],
    "file": "Singularity/Valuation/T8RemovalModel.lean",
    "kind": "theorem",
-   "line": 202,
+   "line": 198,
    "type": "\u2200 {k K : Type u} [inst : Field k] [inst_1 : Field K] [inst_2 : Algebra k K] {V\u2080 V\u2081 V\u2082 V\u2083 : Set (Subalgebra k K)},\n  Singularity.T8RemovalModel.IsCutkoskyDataProj V\u2080 V\u2081 V\u2082 V\u2083 \u2192 \u2203 T, Singularity.T8RemovalModel.IsProjectiveNormal k V\u2083 T"
   },
   "Singularity.T8RemovalModel.IsCutkoskyDataProj.toIsCutkoskyData": {
@@ -268484,7 +268556,7 @@
    ],
    "file": "Singularity/Valuation/T8RemovalModel.lean",
    "kind": "theorem",
-   "line": 200,
+   "line": 196,
    "type": "\u2200 {k K : Type u} [inst : Field k] [inst_1 : Field K] [inst_2 : Algebra k K] {V\u2080 V\u2081 V\u2082 V\u2083 : Set (Subalgebra k K)},\n  Singularity.T8RemovalModel.IsCutkoskyDataProj V\u2080 V\u2081 V\u2082 V\u2083 \u2192 Singularity.T8FundamentalRoute.IsCutkoskyData V\u2080 V\u2081 V\u2082 V\u2083"
   },
   "Singularity.T8RemovalModel.IsInNonPrincipalClosure": {
@@ -268517,7 +268589,7 @@
    ],
    "file": "Singularity/Valuation/T8RemovalModel.lean",
    "kind": "def",
-   "line": 278,
+   "line": 268,
    "type": "\u2115 \u2192 Prop"
   },
   "Singularity.T8RemovalModel.KernelTwoProj": {
@@ -268528,7 +268600,7 @@
    ],
    "file": "Singularity/Valuation/T8RemovalModel.lean",
    "kind": "def",
-   "line": 242,
+   "line": 238,
    "type": "(k K : Type u) \u2192 [inst : Field k] \u2192 [inst_1 : Field K] \u2192 [Algebra k K] \u2192 Prop"
   },
   "Singularity.T8RemovalModel.PrincipalizationGivesRemovalProj": {
@@ -268539,7 +268611,7 @@
    ],
    "file": "Singularity/Valuation/T8RemovalModel.lean",
    "kind": "def",
-   "line": 267,
+   "line": 257,
    "type": "\u2115 \u2192 Prop"
   },
   "Singularity.T8RemovalModel.RemovalStepProj": {
@@ -268572,7 +268644,7 @@
    ],
    "file": "Singularity/Valuation/T8RemovalModel.lean",
    "kind": "def",
-   "line": 111,
+   "line": 107,
    "type": "\u2115 \u2192 Prop"
   },
   "Singularity.T8RemovalModel.exists_le_of_isPrincipalAtCenter": {
@@ -268583,7 +268655,7 @@
    ],
    "file": "Singularity/Valuation/T8RemovalModel.lean",
    "kind": "theorem",
-   "line": 138,
+   "line": 134,
    "type": "\u2200 {k K : Type u} [inst : Field k] [inst_1 : Field K] [inst_2 : Algebra k K] {Y : Set (Subalgebra k K)} {T : Finset K},\n  Singularity.T8RemovalModel.IsProjectiveNormal k Y T \u2192\n    \u2200 {V : ValuationSubring K} {C : Subalgebra k K},\n      IsFractionRing (\u21a5C) K \u2192\n        \u2200 [IsIntegrallyClosed \u21a5C],\n          (\u2200 (c : \u21a5C), \u2191c \u2208 V) \u2192\n            Singularity.T8CompactnessIdeal.IsPrincipalAtCenter V C T \u2192 \u2203 D \u2208 Y, \u2191D \u2286 Singularity.centerLocalRing V C"
   },
   "Singularity.T8RemovalModel.fundamentalOn_of_weakPatchingConditionProj": {
@@ -268594,7 +268666,7 @@
    ],
    "file": "Singularity/Valuation/T8RemovalModel.lean",
    "kind": "theorem",
-   "line": 204,
+   "line": 200,
    "type": "\u2200 {k K : Type u} [inst : Field k] [inst_1 : Field K] [inst_2 : Algebra k K],\n  Singularity.T8RemovalModel.RemovalStepProj k K \u2192\n    \u2200 {V\u2080 V\u2081 V\u2082 V\u2083 : Set (Subalgebra k K)} {N\u2080 : Set (ValuationSubring K)},\n      Singularity.T8RemovalModel.IsCutkoskyDataProj V\u2080 V\u2081 V\u2082 V\u2083 \u2192\n        Singularity.T8FundamentalRoute.WeakPatchingCondition V\u2080 V\u2081 V\u2082 V\u2083 N\u2080 \u2192\n          Singularity.T8FundamentalRoute.FundamentalOn V\u2080 V\u2081 N\u2080"
   },
   "Singularity.T8RemovalModel.fundamentalPair_of_kernelTwoProj": {
@@ -268605,7 +268677,7 @@
    ],
    "file": "Singularity/Valuation/T8RemovalModel.lean",
    "kind": "theorem",
-   "line": 256,
+   "line": 246,
    "type": "\u2200 {k K : Type u} [inst : Field k] [inst_1 : Field K] [inst_2 : Algebra k K],\n  Singularity.T8RemovalModel.RemovalStepProj k K \u2192\n    Singularity.T8RemovalModel.KernelTwoProj k K \u2192 Singularity.T8Reductions.FundamentalPair k K"
   },
   "Singularity.T8RemovalModel.fundamentalTheoremInDim_of_kernelTwoProj": {
@@ -268616,7 +268688,7 @@
    ],
    "file": "Singularity/Valuation/T8RemovalModel.lean",
    "kind": "theorem",
-   "line": 289,
+   "line": 273,
    "type": "\u2200 {p : \u2115},\n  (\u2200 (k : Type u) [inst : Field k] [IsAlgClosed k] [CharP k p], Singularity.WeakPrincipalizationFour k) \u2192\n    Singularity.T8RemovalModel.PrincipalizationGivesRemovalProj p \u2192\n      Singularity.T8RemovalModel.KernelTwoFourProj p \u2192 Singularity.FundamentalTheoremInDim p 4"
   },
   "Singularity.T8RemovalModel.isInFundamentalClosure_of_isInNonPrincipalClosure": {
@@ -268627,7 +268699,7 @@
    ],
    "file": "Singularity/Valuation/T8RemovalModel.lean",
    "kind": "theorem",
-   "line": 165,
+   "line": 161,
    "type": "\u2200 {k K : Type u} [inst : Field k] [inst_1 : Field K] [inst_2 : Algebra k K] {V : ValuationSubring K}\n  {U V\u2082 V\u2083 : Set (Subalgebra k K)} {T : Finset K},\n  Singularity.T8RemovalModel.IsProjectiveNormal k V\u2083 T \u2192\n    Singularity.T8Reductions.HasLocalRingsIn U V\u2082 \u2192\n      Singularity.T8RemovalModel.IsInNonPrincipalClosure V U V\u2082 T \u2192\n        Singularity.T8FundamentalRoute.IsInFundamentalClosure V U V\u2082 V\u2083"
   },
   "Singularity.T8RemovalModel.isPrincipalAtCenter_iff": {
@@ -268638,7 +268710,7 @@
    ],
    "file": "Singularity/Valuation/T8RemovalModel.lean",
    "kind": "theorem",
-   "line": 123,
+   "line": 119,
    "type": "\u2200 {k K : Type u} [inst : Field k] [inst_1 : Field K] [inst_2 : Algebra k K] {V : ValuationSubring K}\n  {C : Subalgebra k K} {T : Finset K},\n  Singularity.T8CompactnessIdeal.IsPrincipalAtCenter V C T \u2194\n    \u2203 t \u2208 T, t \u2260 0 \u2227 \u2191(Singularity.T8Compactness.projectiveChart k T t) \u2286 Singularity.centerLocalRing V C"
   },
   "Singularity.T8RemovalModel.isPrincipalAtCenter_of_le": {
@@ -268649,7 +268721,7 @@
    ],
    "file": "Singularity/Valuation/T8RemovalModel.lean",
    "kind": "theorem",
-   "line": 154,
+   "line": 150,
    "type": "\u2200 {k K : Type u} [inst : Field k] [inst_1 : Field K] [inst_2 : Algebra k K] {Y : Set (Subalgebra k K)} {T : Finset K},\n  Singularity.T8RemovalModel.IsProjectiveNormal k Y T \u2192\n    \u2200 {\u03bc : ValuationSubring K} {A D : Subalgebra k K},\n      (\u2200 (a : \u21a5A), \u2191a \u2208 \u03bc) \u2192\n        D \u2208 Y \u2192 \u2191D \u2286 Singularity.centerLocalRing \u03bc A \u2192 Singularity.T8CompactnessIdeal.IsPrincipalAtCenter \u03bc A T"
   },
   "Singularity.T8RemovalModel.kernelTwoFour_of_kernelTwoFourProj": {
@@ -268682,7 +268754,7 @@
    ],
    "file": "Singularity/Valuation/T8RemovalModel.lean",
    "kind": "theorem",
-   "line": 297,
+   "line": 281,
    "type": "\u2200 {p : \u2115},\n  (\u2200 (k : Type u) [inst : Field k] [IsAlgClosed k] [CharP k p], Singularity.WeakPrincipalizationFour k) \u2192\n    Singularity.T8RemovalModel.WeakPrincipalizationModelBridge p \u2192\n      Singularity.T8RemovalModel.KernelTwoFourProj p \u2192 Singularity.T8Reductions.PatchFourAlgClosed p"
   },
   "Singularity.T8RemovalModel.principalizationGivesRemovalProj_of_bridge": {
@@ -268693,7 +268765,7 @@
    ],
    "file": "Singularity/Valuation/T8RemovalModel.lean",
    "kind": "theorem",
-   "line": 272,
+   "line": 262,
    "type": "\u2200 {p : \u2115},\n  Singularity.T8RemovalModel.WeakPrincipalizationModelBridge p \u2192\n    Singularity.T8RemovalModel.PrincipalizationGivesRemovalProj p"
   },
   "Singularity.T8RemovalModel.removalStepProj_of_model": {
@@ -268704,7 +268776,7 @@
    ],
    "file": "Singularity/Valuation/T8RemovalModel.lean",
    "kind": "theorem",
-   "line": 178,
+   "line": 174,
    "type": "\u2200 {k K : Type u} [inst : Field k] [inst_1 : Field K] [inst_2 : Algebra k K],\n  Singularity.T8RemovalModel.WeakPrincipalizationFourModel k K \u2192 Singularity.T8RemovalModel.RemovalStepProj k K"
   },
   "Singularity.T8RemovalModel.removalStepProj_of_removalStep": {
@@ -268726,7 +268798,7 @@
    ],
    "file": "Singularity/Valuation/T8RemovalModel.lean",
    "kind": "theorem",
-   "line": 306,
+   "line": 290,
    "type": "\u2200 {p : \u2115},\n  (\u2200 (k : Type u) [inst : Field k] [IsAlgClosed k] [CharP k p], Singularity.WeakPrincipalizationFour k) \u2192\n    Singularity.T8RemovalModel.WeakPrincipalizationModelBridge p \u2192\n      Singularity.T8RemovalModel.KernelTwoFourProj p \u2192 Singularity.T8Reductions.TwoModelsFourAlgClosed p"
   },
   "Singularity.T8SchemeCharts.IsCompatible": {
@@ -269485,7 +269557,7 @@
    ],
    "file": "Singularity/Valuation/T8TraceIdeal.lean",
    "kind": "theorem",
-   "line": 253,
+   "line": 247,
    "type": "\u2200 {k : Type u_1} {K : Type u_2} [inst : Field k] [inst_1 : Field K] [inst_2 : Algebra k K] (V : ValuationSubring K)\n  (A : Subalgebra k K) (h : \u2200 (a : \u21a5A), \u2191a \u2208 V),\n  Singularity.centerLocalRing V A =\n    \u2191(Singularity.T8ModelGlue.localSubalgebra A (Singularity.T8TraceIdeal.centerPoint V A h))"
   },
   "Singularity.T8TraceIdeal.centerPoint": {
@@ -269496,7 +269568,7 @@
    ],
    "file": "Singularity/Valuation/T8TraceIdeal.lean",
    "kind": "def",
-   "line": 248,
+   "line": 242,
    "type": "{k : Type u_1} \u2192\n  {K : Type u_2} \u2192\n    [inst : Field k] \u2192\n      [inst_1 : Field K] \u2192\n        [inst_2 : Algebra k K] \u2192\n          (V : ValuationSubring K) \u2192 (A : Subalgebra k K) \u2192 (\u2200 (a : \u21a5A), \u2191a \u2208 V) \u2192 PrimeSpectrum \u21a5A"
   },
   "Singularity.T8TraceIdeal.colon": {
@@ -269551,7 +269623,7 @@
    ],
    "file": "Singularity/Valuation/T8TraceIdeal.lean",
    "kind": "theorem",
-   "line": 284,
+   "line": 278,
    "type": "\u2200 {X : AlgebraicGeometry.Scheme} [inst : AlgebraicGeometry.IsIntegral X] {U : X.Opens} {x : \u21a5X},\n  x \u2208 U \u2192 genericPoint \u21a5X \u2208 U"
   },
   "Singularity.T8TraceIdeal.genericPoint_notMem_support": {
@@ -269562,7 +269634,7 @@
    ],
    "file": "Singularity/Valuation/T8TraceIdeal.lean",
    "kind": "theorem",
-   "line": 408,
+   "line": 402,
    "type": "\u2200 {K : Type u_1} [inst : Field K] {X : AlgebraicGeometry.Scheme} [inst_1 : AlgebraicGeometry.IsIntegral X]\n  (e : \u2191X.functionField \u2243+* K) {F : Finset K} {f\u2080 : K},\n  f\u2080 \u2208 F \u2192 f\u2080 \u2260 0 \u2192 genericPoint \u21a5X \u2209 (Singularity.T8TraceIdeal.traceIdealSheaf e F).support"
   },
   "Singularity.T8TraceIdeal.interior_support_modelTraceIdealSheaf": {
@@ -269573,7 +269645,7 @@
    ],
    "file": "Singularity/Valuation/T8TraceIdeal.lean",
    "kind": "theorem",
-   "line": 474,
+   "line": 468,
    "type": "\u2200 {k K : Type u} [inst : Field k] [inst_1 : Field K] [inst_2 : Algebra k K] {M : Set (Subalgebra k K)}\n  (hM : Singularity.T8Statements.IsModel k M) (A : \u2191M) {F : Finset K} {f\u2080 : K},\n  f\u2080 \u2208 F \u2192 f\u2080 \u2260 0 \u2192 interior \u2191(Singularity.T8TraceIdeal.modelTraceIdealSheaf hM A F).support = \u2205"
   },
   "Singularity.T8TraceIdeal.interior_support_traceIdealSheaf": {
@@ -269584,7 +269656,7 @@
    ],
    "file": "Singularity/Valuation/T8TraceIdeal.lean",
    "kind": "theorem",
-   "line": 427,
+   "line": 421,
    "type": "\u2200 {K : Type u_1} [inst : Field K] {X : AlgebraicGeometry.Scheme} [inst_1 : AlgebraicGeometry.IsIntegral X]\n  (e : \u2191X.functionField \u2243+* K) {F : Finset K} {f\u2080 : K},\n  f\u2080 \u2208 F \u2192 f\u2080 \u2260 0 \u2192 interior \u2191(Singularity.T8TraceIdeal.traceIdealSheaf e F).support = \u2205"
   },
   "Singularity.T8TraceIdeal.invertibleLocus_traceIdealSheaf": {
@@ -269595,7 +269667,7 @@
    ],
    "file": "Singularity/Valuation/T8TraceIdeal.lean",
    "kind": "theorem",
-   "line": 390,
+   "line": 384,
    "type": "\u2200 {K : Type u_1} [inst : Field K] {X : AlgebraicGeometry.Scheme} [inst_1 : AlgebraicGeometry.IsIntegral X]\n  (e : \u2191X.functionField \u2243+* K) (F : Finset K),\n  Singularity.invertibleLocus (Singularity.T8TraceIdeal.traceIdealSheaf e F) =\n    {x | Singularity.T8TraceIdeal.IsPrincipalIn (Singularity.T8TraceIdeal.stalkValue e x) F}"
   },
   "Singularity.T8TraceIdeal.isInvertibleAt_map_traceIdeal_iff": {
@@ -269617,7 +269689,7 @@
    ],
    "file": "Singularity/Valuation/T8TraceIdeal.lean",
    "kind": "theorem",
-   "line": 265,
+   "line": 259,
    "type": "\u2200 {k : Type u_1} {K : Type u_2} [inst : Field k] [inst_1 : Field K] [inst_2 : Algebra k K] (V : ValuationSubring K)\n  (A : Subalgebra k K) (h : \u2200 (a : \u21a5A), \u2191a \u2208 V) (F : Finset K),\n  Singularity.T8CompactnessIdeal.IsPrincipalAtCenter V A F \u2194\n    Singularity.IsInvertibleAt\n      (Ideal.map\n        (algebraMap \u21a5A \u21a5(Singularity.T8ModelGlue.localSubalgebra A (Singularity.T8TraceIdeal.centerPoint V A h)))\n        (Singularity.T8TraceIdeal.traceIdeal A.val.toRingHom F))"
   },
   "Singularity.T8TraceIdeal.isPrincipalIn_of_isInvertibleAt": {
@@ -269639,7 +269711,7 @@
    ],
    "file": "Singularity/Valuation/T8TraceIdeal.lean",
    "kind": "theorem",
-   "line": 450,
+   "line": 444,
    "type": "\u2200 {K : Type u} [inst : Field K] {X : AlgebraicGeometry.Scheme} [inst_1 : AlgebraicGeometry.IsIntegral X]\n  (e : \u2191X.functionField \u2243+* K) {F : Finset K} {W : AlgebraicGeometry.Scheme} [inst_2 : AlgebraicGeometry.IsIntegral W]\n  (eW : \u2191W.functionField \u2243+* K) (\u03c3 : W \u27f6 X),\n  Singularity.T8ModelSchemeData.IsKMap (Singularity.T8TraceIdeal.stalkValue eW) (Singularity.T8TraceIdeal.stalkValue e)\n      \u03c3 \u2192\n    \u2200 (w : \u21a5W),\n      Singularity.IsInvertibleAt (Singularity.pullbackStalkIdeal (Singularity.T8TraceIdeal.traceIdealSheaf e F) \u03c3 w) \u2192\n        Singularity.T8TraceIdeal.IsPrincipalIn (Singularity.T8TraceIdeal.stalkValue eW w) F"
   },
   "Singularity.T8TraceIdeal.isPrincipalIn_of_isInvertibleAt_pullbackStalkIdeal": {
@@ -269650,7 +269722,7 @@
    ],
    "file": "Singularity/Valuation/T8TraceIdeal.lean",
    "kind": "theorem",
-   "line": 436,
+   "line": 430,
    "type": "\u2200 {K : Type u_1} [inst : Field K] {X : AlgebraicGeometry.Scheme} [inst_1 : AlgebraicGeometry.IsIntegral X]\n  (e : \u2191X.functionField \u2243+* K) {F : Finset K} {W : AlgebraicGeometry.Scheme} (\u03c3 : W \u27f6 X) (w : \u21a5W)\n  (\u03c8 : \u2191(W.presheaf.stalk w) \u2192+* K),\n  Function.Injective \u21d1\u03c8 \u2192\n    \u03c8.comp (CommRingCat.Hom.hom (AlgebraicGeometry.Scheme.Hom.stalkMap \u03c3 w)) =\n        Singularity.T8TraceIdeal.stalkValue e (\u03c3 w) \u2192\n      Singularity.IsInvertibleAt (Singularity.pullbackStalkIdeal (Singularity.T8TraceIdeal.traceIdealSheaf e F) \u03c3 w) \u2192\n        Singularity.T8TraceIdeal.IsPrincipalIn \u03c8 F"
   },
   "Singularity.T8TraceIdeal.isPrincipalIn_val_iff": {
@@ -269661,7 +269733,7 @@
    ],
    "file": "Singularity/Valuation/T8TraceIdeal.lean",
    "kind": "theorem",
-   "line": 241,
+   "line": 235,
    "type": "\u2200 {k : Type u_1} {K : Type u_2} [inst : Field k] [inst_1 : Field K] [inst_2 : Algebra k K] (L : Subalgebra k K)\n  (F : Finset K), Singularity.T8TraceIdeal.IsPrincipalIn L.val.toRingHom F \u2194 \u2203 f\u2080 \u2208 F, f\u2080 \u2260 0 \u2227 \u2200 g \u2208 F, g / f\u2080 \u2208 L"
   },
   "Singularity.T8TraceIdeal.map_germ_traceIdealOn": {
@@ -269672,7 +269744,7 @@
    ],
    "file": "Singularity/Valuation/T8TraceIdeal.lean",
    "kind": "theorem",
-   "line": 371,
+   "line": 365,
    "type": "\u2200 {K : Type u_1} [inst : Field K] {X : AlgebraicGeometry.Scheme} [inst_1 : AlgebraicGeometry.IsIntegral X]\n  (e : \u2191X.functionField \u2243+* K) (F : Finset K) {U : X.Opens},\n  AlgebraicGeometry.IsAffineOpen U \u2192\n    \u2200 {x : \u21a5X} (hx : x \u2208 U),\n      Ideal.map (CommRingCat.Hom.hom (X.presheaf.germ U x hx)) (Singularity.T8TraceIdeal.traceIdealOn e F U) =\n        Singularity.T8TraceIdeal.traceIdeal (Singularity.T8TraceIdeal.stalkValue e x) F"
   },
   "Singularity.T8TraceIdeal.map_traceIdealOn_basicOpen": {
@@ -269683,7 +269755,7 @@
    ],
    "file": "Singularity/Valuation/T8TraceIdeal.lean",
    "kind": "theorem",
-   "line": 344,
+   "line": 338,
    "type": "\u2200 {K : Type u_1} [inst : Field K] {X : AlgebraicGeometry.Scheme} [inst_1 : AlgebraicGeometry.IsIntegral X]\n  (e : \u2191X.functionField \u2243+* K) (F : Finset K) (U : \u2191X.affineOpens) (f : \u2191(X.presheaf.obj (Opposite.op \u2191U))),\n  Ideal.map (CommRingCat.Hom.hom (X.presheaf.map (CategoryTheory.homOfLE \u22ef).op))\n      (Singularity.T8TraceIdeal.traceIdealOn e F \u2191U) =\n    Singularity.T8TraceIdeal.traceIdealOn e F \u2191(X.affineBasicOpen f)"
   },
   "Singularity.T8TraceIdeal.map_traceIdeal_le": {
@@ -269716,7 +269788,7 @@
    ],
    "file": "Singularity/Valuation/T8TraceIdeal.lean",
    "kind": "theorem",
-   "line": 402,
+   "line": 396,
    "type": "\u2200 {K : Type u_1} [inst : Field K] {X : AlgebraicGeometry.Scheme} [inst_1 : AlgebraicGeometry.IsIntegral X]\n  (e : \u2191X.functionField \u2243+* K) {F : Finset K} {x : \u21a5X},\n  Singularity.T8TraceIdeal.IsPrincipalIn (Singularity.T8TraceIdeal.stalkValue e x) F \u2192\n    x \u2208 Singularity.invertibleLocus (Singularity.T8TraceIdeal.traceIdealSheaf e F)"
   },
   "Singularity.T8TraceIdeal.modelTraceIdealSheaf": {
@@ -269727,7 +269799,7 @@
    ],
    "file": "Singularity/Valuation/T8TraceIdeal.lean",
    "kind": "def",
-   "line": 470,
+   "line": 464,
    "type": "{k K : Type u} \u2192\n  [inst : Field k] \u2192\n    [inst_1 : Field K] \u2192\n      [inst_2 : Algebra k K] \u2192\n        {M : Set (Subalgebra k K)} \u2192\n          (hM : Singularity.T8Statements.IsModel k M) \u2192\n            \u2191M \u2192 Finset K \u2192 (Singularity.T8ModelSchemeData.modelScheme hM).IdealSheafData"
   },
   "Singularity.T8TraceIdeal.ne_bot_of_isInvertibleAt": {
@@ -269748,7 +269820,7 @@
    ],
    "file": "Singularity/Valuation/T8TraceIdeal.lean",
    "kind": "def",
-   "line": 298,
+   "line": 292,
    "type": "{K : Type u_1} \u2192\n  [inst : Field K] \u2192\n    {X : AlgebraicGeometry.Scheme} \u2192\n      [inst_1 : AlgebraicGeometry.IsIntegral X] \u2192\n        \u2191X.functionField \u2243+* K \u2192 (U : X.Opens) \u2192 genericPoint \u21a5X \u2208 U \u2192 \u2191(X.presheaf.obj (Opposite.op U)) \u2192+* K"
   },
   "Singularity.T8TraceIdeal.sectionValue.congr_simp": {
@@ -269770,7 +269842,7 @@
    ],
    "file": "Singularity/Valuation/T8TraceIdeal.lean",
    "kind": "theorem",
-   "line": 323,
+   "line": 317,
    "type": "\u2200 {K : Type u_1} [inst : Field K] {X : AlgebraicGeometry.Scheme} [inst_1 : AlgebraicGeometry.IsIntegral X]\n  (e : \u2191X.functionField \u2243+* K) {U : X.Opens},\n  AlgebraicGeometry.IsAffineOpen U \u2192\n    \u2200 (h\u03be : genericPoint \u21a5X \u2208 U) (z : K),\n      \u2203 a b,\n        (Singularity.T8TraceIdeal.sectionValue e U h\u03be) b \u2260 0 \u2227\n          (Singularity.T8TraceIdeal.sectionValue e U h\u03be) b * z = (Singularity.T8TraceIdeal.sectionValue e U h\u03be) a"
   },
   "Singularity.T8TraceIdeal.sectionValue_injective": {
@@ -269781,7 +269853,7 @@
    ],
    "file": "Singularity/Valuation/T8TraceIdeal.lean",
    "kind": "theorem",
-   "line": 302,
+   "line": 296,
    "type": "\u2200 {K : Type u_1} [inst : Field K] {X : AlgebraicGeometry.Scheme} [inst_1 : AlgebraicGeometry.IsIntegral X]\n  (e : \u2191X.functionField \u2243+* K) (U : X.Opens) (hU : genericPoint \u21a5X \u2208 U),\n  Function.Injective \u21d1(Singularity.T8TraceIdeal.sectionValue e U hU)"
   },
   "Singularity.T8TraceIdeal.stalkIdeal_traceIdealSheaf": {
@@ -269792,7 +269864,7 @@
    ],
    "file": "Singularity/Valuation/T8TraceIdeal.lean",
    "kind": "theorem",
-   "line": 381,
+   "line": 375,
    "type": "\u2200 {K : Type u_1} [inst : Field K] {X : AlgebraicGeometry.Scheme} [inst_1 : AlgebraicGeometry.IsIntegral X]\n  (e : \u2191X.functionField \u2243+* K) (F : Finset K) (x : \u21a5X),\n  Singularity.stalkIdeal (Singularity.T8TraceIdeal.traceIdealSheaf e F) x =\n    Singularity.T8TraceIdeal.traceIdeal (Singularity.T8TraceIdeal.stalkValue e x) F"
   },
   "Singularity.T8TraceIdeal.stalkValue": {
@@ -269803,7 +269875,7 @@
    ],
    "file": "Singularity/Valuation/T8TraceIdeal.lean",
    "kind": "def",
-   "line": 307,
+   "line": 301,
    "type": "{K : Type u_1} \u2192\n  [inst : Field K] \u2192\n    {X : AlgebraicGeometry.Scheme} \u2192\n      [inst_1 : AlgebraicGeometry.IsIntegral X] \u2192 \u2191X.functionField \u2243+* K \u2192 (x : \u21a5X) \u2192 \u2191(X.presheaf.stalk x) \u2192+* K"
   },
   "Singularity.T8TraceIdeal.stalkValue_germ": {
@@ -269814,7 +269886,7 @@
    ],
    "file": "Singularity/Valuation/T8TraceIdeal.lean",
    "kind": "theorem",
-   "line": 315,
+   "line": 309,
    "type": "\u2200 {K : Type u_1} [inst : Field K] {X : AlgebraicGeometry.Scheme} [inst_1 : AlgebraicGeometry.IsIntegral X]\n  (e : \u2191X.functionField \u2243+* K) (U : X.Opens) {x : \u21a5X} (hx : x \u2208 U),\n  (Singularity.T8TraceIdeal.stalkValue e x).comp (CommRingCat.Hom.hom (X.presheaf.germ U x hx)) =\n    Singularity.T8TraceIdeal.sectionValue e U \u22ef"
   },
   "Singularity.T8TraceIdeal.stalkValue_injective": {
@@ -269825,7 +269897,7 @@
    ],
    "file": "Singularity/Valuation/T8TraceIdeal.lean",
    "kind": "theorem",
-   "line": 311,
+   "line": 305,
    "type": "\u2200 {K : Type u_1} [inst : Field K] {X : AlgebraicGeometry.Scheme} [inst_1 : AlgebraicGeometry.IsIntegral X]\n  (e : \u2191X.functionField \u2243+* K) (x : \u21a5X), Function.Injective \u21d1(Singularity.T8TraceIdeal.stalkValue e x)"
   },
   "Singularity.T8TraceIdeal.subsingleton_of_genericPoint_notMem": {
@@ -269836,7 +269908,7 @@
    ],
    "file": "Singularity/Valuation/T8TraceIdeal.lean",
    "kind": "theorem",
-   "line": 288,
+   "line": 282,
    "type": "\u2200 {X : AlgebraicGeometry.Scheme} [inst : AlgebraicGeometry.IsIntegral X] {U : X.Opens},\n  genericPoint \u21a5X \u2209 U \u2192 Subsingleton \u2191(X.presheaf.obj (Opposite.op U))"
   },
   "Singularity.T8TraceIdeal.traceGenerators": {
@@ -269869,7 +269941,7 @@
    ],
    "file": "Singularity/Valuation/T8TraceIdeal.lean",
    "kind": "def",
-   "line": 335,
+   "line": 329,
    "type": "{K : Type u_1} \u2192\n  [inst : Field K] \u2192\n    {X : AlgebraicGeometry.Scheme} \u2192\n      [inst_1 : AlgebraicGeometry.IsIntegral X] \u2192\n        \u2191X.functionField \u2243+* K \u2192 Finset K \u2192 (U : X.Opens) \u2192 Ideal \u2191(X.presheaf.obj (Opposite.op U))"
   },
   "Singularity.T8TraceIdeal.traceIdealOn_of_mem": {
@@ -269880,7 +269952,7 @@
    ],
    "file": "Singularity/Valuation/T8TraceIdeal.lean",
    "kind": "theorem",
-   "line": 339,
+   "line": 333,
    "type": "\u2200 {K : Type u_1} [inst : Field K] {X : AlgebraicGeometry.Scheme} [inst_1 : AlgebraicGeometry.IsIntegral X]\n  (e : \u2191X.functionField \u2243+* K) (F : Finset K) {U : X.Opens} (hU : genericPoint \u21a5X \u2208 U),\n  Singularity.T8TraceIdeal.traceIdealOn e F U =\n    Singularity.T8TraceIdeal.traceIdeal (Singularity.T8TraceIdeal.sectionValue e U hU) F"
   },
   "Singularity.T8TraceIdeal.traceIdealSheaf": {
@@ -269891,7 +269963,7 @@
    ],
    "file": "Singularity/Valuation/T8TraceIdeal.lean",
    "kind": "def",
-   "line": 361,
+   "line": 355,
    "type": "{K : Type u_1} \u2192\n  [inst : Field K] \u2192\n    {X : AlgebraicGeometry.Scheme} \u2192\n      [inst_1 : AlgebraicGeometry.IsIntegral X] \u2192 \u2191X.functionField \u2243+* K \u2192 Finset K \u2192 X.IdealSheafData"
   },
   "Singularity.T8TraceIdeal.traceIdealSheaf_ideal": {
@@ -269902,7 +269974,7 @@
    ],
    "file": "Singularity/Valuation/T8TraceIdeal.lean",
    "kind": "theorem",
-   "line": 366,
+   "line": 360,
    "type": "\u2200 {K : Type u_1} [inst : Field K] {X : AlgebraicGeometry.Scheme} [inst_1 : AlgebraicGeometry.IsIntegral X]\n  (e : \u2191X.functionField \u2243+* K) (F : Finset K) (U : \u2191X.affineOpens),\n  (Singularity.T8TraceIdeal.traceIdealSheaf e F).ideal U = Singularity.T8TraceIdeal.traceIdealOn e F \u2191U"
   },
   "Singularity.T8TraceIdeal.traceIdeal_eq_top_of_isPrincipalIn": {
