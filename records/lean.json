@@ -4,7 +4,7 @@
   "record": "records/base-charzero.json"
  },
  "built": "2026-12-12",
- "commit": "ff525d58655f190be77ecd805cbe1d421bb7e418",
+ "commit": "5e3e0dbc9ed9a857e70f1ce870c56a91a50a41f7",
  "decls": {
   "AlgebraicGeometry.Scheme.IdealSheafData.ofIdealTop_mono": {
    "axioms": [
@@ -520,6 +520,17 @@
    "kind": "theorem",
    "line": 318,
    "type": "\u2200 (k : Type u) [inst : Field k] (a : \u211d),\n  Singularity.Toric.toricNorm ![a, 1 - a] (AddMonoidAlgebra.single Singularity.ATwoLink.charZ 1) = Real.exp (-1)"
+  },
+  "Singularity.AddSubgroup.exists_eq_zmultiples_natCast": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Frames/WallSliceControl.lean",
+   "kind": "theorem",
+   "line": 68,
+   "type": "\u2200 (H : AddSubgroup \u2124), \u2203 e, H = AddSubgroup.zmultiples \u2191e"
   },
   "Singularity.AddSubgroup.inf_map_nsmul_of_coprime_relIndex": {
    "axioms": [
@@ -37247,7 +37258,7 @@
    ],
    "file": "Singularity/Flows/Proof/Action/Fibre.lean",
    "kind": "def",
-   "line": 344,
+   "line": 345,
    "type": "{k : Type u} \u2192\n  [inst : Field k] \u2192\n    {p : \u2115} \u2192\n      [inst_1 : Fact (Nat.Prime p)] \u2192\n        {K : Type u} \u2192\n          [inst_2 : Field K] \u2192\n            [inst_3 : Algebra k K] \u2192\n              {v : Valuation K NNReal} \u2192 (self : Singularity.Arc.CurveSetting k p v) \u2192 Subring self.P"
   },
   "Singularity.Arc.CurveSetting.A_le": {
@@ -37258,7 +37269,7 @@
    ],
    "file": "Singularity/Flows/Proof/Action/Fibre.lean",
    "kind": "theorem",
-   "line": 348,
+   "line": 349,
    "type": "\u2200 {k : Type u} [inst : Field k] {p : \u2115} [inst_1 : Fact (Nat.Prime p)] {K : Type u} [inst_2 : Field K]\n  [inst_3 : Algebra k K] {v : Valuation K NNReal} (self : Singularity.Arc.CurveSetting k p v), self.A \u2264 self.N.toSubring"
   },
   "Singularity.Arc.CurveSetting.D": {
@@ -37269,8 +37280,19 @@
    ],
    "file": "Singularity/Flows/Proof/Action/Fibre.lean",
    "kind": "def",
-   "line": 371,
+   "line": 372,
    "type": "{k : Type u} \u2192\n  [inst : Field k] \u2192\n    {p : \u2115} \u2192\n      [inst_1 : Fact (Nat.Prime p)] \u2192\n        {K : Type u} \u2192\n          [inst_2 : Field K] \u2192\n            [inst_3 : Algebra k K] \u2192\n              {v : Valuation K NNReal} \u2192 (self : Singularity.Arc.CurveSetting k p v) \u2192 \u2115 \u2192 \u21a5self.A \u2192 \u21a5self.A"
+  },
+  "Singularity.Arc.CurveSetting.HasLiftedAct": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Flows/Proof/Action/Fibre.lean",
+   "kind": "def",
+   "line": 383,
+   "type": "(k : Type u) \u2192\n  [inst : Field k] \u2192\n    (p : \u2115) \u2192\n      [inst_1 : Fact (Nat.Prime p)] \u2192\n        {K : Type u} \u2192\n          [inst_2 : Field K] \u2192\n            [inst_3 : Algebra k K] \u2192 (v : Valuation K NNReal) \u2192 Singularity.Arc.CurveSetting k p v \u2192 Prop"
   },
   "Singularity.Arc.CurveSetting.K'": {
    "axioms": [
@@ -37280,8 +37302,19 @@
    ],
    "file": "Singularity/Flows/Proof/Action/Fibre.lean",
    "kind": "def",
-   "line": 340,
+   "line": 341,
    "type": "{k : Type u} \u2192\n  [inst : Field k] \u2192\n    {p : \u2115} \u2192\n      [inst_1 : Fact (Nat.Prime p)] \u2192\n        {K : Type u} \u2192\n          [inst_2 : Field K] \u2192\n            [inst_3 : Algebra k K] \u2192\n              {v : Valuation K NNReal} \u2192 (self : Singularity.Arc.CurveSetting k p v) \u2192 Subfield self.P"
+  },
+  "Singularity.Arc.CurveSetting.LiftArcMovedLe": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Flows/Proof/Action/LiftPoint.lean",
+   "kind": "def",
+   "line": 497,
+   "type": "{k : Type u} \u2192\n  [inst : Field k] \u2192\n    {p : \u2115} \u2192\n      [inst_1 : Fact (Nat.Prime p)] \u2192\n        {K : Type u} \u2192\n          [inst_2 : Field K] \u2192\n            [inst_3 : Algebra k K] \u2192\n              {v : Valuation K NNReal} \u2192\n                {S : Singularity.Arc.CurveSetting k p v} \u2192\n                  {\u03c6\u2080 : \u21a5S.A \u2192+* PowerSeries S.P} \u2192\n                    Singularity.Arc.IsRestrictedSeriesLift S.w S.K' S.N S.A S.D \u03c6\u2080 \u2192 Prop"
   },
   "Singularity.Arc.CurveSetting.LiftNotUniformlySmall": {
    "axioms": [
@@ -37302,7 +37335,7 @@
    ],
    "file": "Singularity/Flows/Proof/Action/Fibre.lean",
    "kind": "def",
-   "line": 342,
+   "line": 343,
    "type": "{k : Type u} \u2192\n  [inst : Field k] \u2192\n    {p : \u2115} \u2192\n      [inst_1 : Fact (Nat.Prime p)] \u2192\n        {K : Type u} \u2192\n          [inst_2 : Field K] \u2192\n            [inst_3 : Algebra k K] \u2192\n              {v : Valuation K NNReal} \u2192 (self : Singularity.Arc.CurveSetting k p v) \u2192 Subfield self.P"
   },
   "Singularity.Arc.CurveSetting.P": {
@@ -37313,7 +37346,7 @@
    ],
    "file": "Singularity/Flows/Proof/Action/Fibre.lean",
    "kind": "def",
-   "line": 327,
+   "line": 328,
    "type": "{k : Type u} \u2192\n  [inst : Field k] \u2192\n    {p : \u2115} \u2192\n      [inst_1 : Fact (Nat.Prime p)] \u2192\n        {K : Type u} \u2192\n          [inst_2 : Field K] \u2192\n            [inst_3 : Algebra k K] \u2192 {v : Valuation K NNReal} \u2192 Singularity.Arc.CurveSetting k p v \u2192 Type u"
   },
   "Singularity.Arc.CurveSetting.P\u2080": {
@@ -37324,7 +37357,7 @@
    ],
    "file": "Singularity/Flows/Proof/Action/Fibre.lean",
    "kind": "def",
-   "line": 338,
+   "line": 339,
    "type": "{k : Type u} \u2192\n  [inst : Field k] \u2192\n    {p : \u2115} \u2192\n      [inst_1 : Fact (Nat.Prime p)] \u2192\n        {K : Type u} \u2192\n          [inst_2 : Field K] \u2192\n            [inst_3 : Algebra k K] \u2192\n              {v : Valuation K NNReal} \u2192 (self : Singularity.Arc.CurveSetting k p v) \u2192 Subfield self.P"
   },
   "Singularity.Arc.CurveSetting.P\u2080_le": {
@@ -37335,7 +37368,7 @@
    ],
    "file": "Singularity/Flows/Proof/Action/Fibre.lean",
    "kind": "theorem",
-   "line": 347,
+   "line": 348,
    "type": "\u2200 {k : Type u} [inst : Field k] {p : \u2115} [inst_1 : Fact (Nat.Prime p)] {K : Type u} [inst_2 : Field K]\n  [inst_3 : Algebra k K] {v : Valuation K NNReal} (self : Singularity.Arc.CurveSetting k p v), self.P\u2080 \u2264 self.K'"
   },
   "Singularity.Arc.CurveSetting.act": {
@@ -37357,7 +37390,7 @@
    ],
    "file": "Singularity/Flows/Proof/Action/Fibre.lean",
    "kind": "theorem",
-   "line": 368,
+   "line": 369,
    "type": "\u2200 {k : Type u} [inst : Field k] {p : \u2115} [inst_1 : Fact (Nat.Prime p)] {K : Type u} [inst_2 : Field K]\n  [inst_3 : Algebra k K] {v : Valuation K NNReal} (self : Singularity.Arc.CurveSetting k p v),\n  Singularity.Arc.IsAffinoidPresentation self.w self.K' self.A self.gen"
   },
   "Singularity.Arc.CurveSetting.algebraMap_mem": {
@@ -37368,7 +37401,7 @@
    ],
    "file": "Singularity/Flows/Proof/Action/Fibre.lean",
    "kind": "theorem",
-   "line": 346,
+   "line": 347,
    "type": "\u2200 {k : Type u} [inst : Field k] {p : \u2115} [inst_1 : Fact (Nat.Prime p)] {K : Type u} [inst_2 : Field K]\n  [inst_3 : Algebra k K] {v : Valuation K NNReal} (self : Singularity.Arc.CurveSetting k p v) (c : k),\n  (algebraMap k self.P) c \u2208 self.P\u2080"
   },
   "Singularity.Arc.CurveSetting.arc": {
@@ -37379,7 +37412,7 @@
    ],
    "file": "Singularity/Flows/Proof/Action/Fibre.lean",
    "kind": "def",
-   "line": 493,
+   "line": 508,
    "type": "{k : Type u} \u2192\n  [inst : Field k] \u2192\n    {p : \u2115} \u2192\n      [inst_1 : Fact (Nat.Prime p)] \u2192\n        {K : Type u} \u2192\n          [inst_2 : Field K] \u2192\n            [inst_3 : Algebra k K] \u2192\n              {v : Valuation K NNReal} \u2192\n                (S : Singularity.Arc.CurveSetting k p v) \u2192\n                  {\u03c6\u2080 : \u21a5S.A \u2192+* PowerSeries S.P} \u2192\n                    Singularity.Arc.IsRestrictedSeriesLift S.w S.K' S.N S.A S.D \u03c6\u2080 \u2192 K \u2192\u2090[k] PowerSeries S.P"
   },
   "Singularity.Arc.CurveSetting.arc.congr_simp": {
@@ -37393,17 +37426,6 @@
    "line": 0,
    "type": "\u2200 {k : Type u} [inst : Field k] {p : \u2115} [inst_1 : Fact (Nat.Prime p)] {K : Type u} [inst_2 : Field K]\n  [inst_3 : Algebra k K] {v : Valuation K NNReal} (S : Singularity.Arc.CurveSetting k p v)\n  {\u03c6\u2080 \u03c6\u2080_1 : \u21a5S.A \u2192+* PowerSeries S.P} (e_\u03c6\u2080 : \u03c6\u2080 = \u03c6\u2080_1)\n  (h\u03c6\u2080 : Singularity.Arc.IsRestrictedSeriesLift S.w S.K' S.N S.A S.D \u03c6\u2080), S.arc h\u03c6\u2080 = S.arc \u22ef"
   },
-  "Singularity.Arc.CurveSetting.arcCoeffsMovedLe_arc": {
-   "axioms": [
-    "Classical.choice",
-    "Quot.sound",
-    "propext"
-   ],
-   "file": "Singularity/Flows/Proof/Action/PreArc.lean",
-   "kind": "theorem",
-   "line": 93,
-   "type": "\u2200 {k : Type u} [inst : Field k] {p : \u2115} [inst_1 : Fact (Nat.Prime p)] {K : Type u} [inst_2 : Field K]\n  [inst_3 : Algebra k K] {v : Valuation K NNReal} {S : Singularity.Arc.CurveSetting k p v}\n  {\u03c6\u2080 : \u21a5S.A \u2192+* PowerSeries S.P} (h\u03c6\u2080 : Singularity.Arc.IsRestrictedSeriesLift S.w S.K' S.N S.A S.D \u03c6\u2080)\n  (h : Gal(S.P/k)),\n  Singularity.Hull.IsIsometryFixing S.w (\u2191S.\u03b7.fieldRange) h \u2192\n    \u2203 c < 1, Singularity.Arc.ArcCoeffsMovedLe S.w S.\u03b7 (S.arc h\u03c6\u2080) (S.w S.lam) h c"
-  },
   "Singularity.Arc.CurveSetting.arcCoeffsNear_arc": {
    "axioms": [
     "Classical.choice",
@@ -37412,7 +37434,7 @@
    ],
    "file": "Singularity/Flows/Proof/Action/Fibre.lean",
    "kind": "theorem",
-   "line": 572,
+   "line": 587,
    "type": "\u2200 {k : Type u} [inst : Field k] {p : \u2115} [inst_1 : Fact (Nat.Prime p)] {K : Type u} [inst_2 : Field K]\n  [inst_3 : Algebra k K] {v : Valuation K NNReal} {S : Singularity.Arc.CurveSetting k p v}\n  {\u03c6\u2080 : \u21a5S.A \u2192+* PowerSeries S.P} (h\u03c6\u2080 : Singularity.Arc.IsRestrictedSeriesLift S.w S.K' S.N S.A S.D \u03c6\u2080),\n  Singularity.Arc.ArcCoeffsNear S.w S.\u03b7 (S.arc h\u03c6\u2080) (S.w S.lam)\n    \u2191(S.\u03b7.fieldRange.toSubfield \u2294 Singularity.Arc.iterateFrobeniusImage p 0 S.N)"
   },
   "Singularity.Arc.CurveSetting.coeff_arc": {
@@ -37423,7 +37445,7 @@
    ],
    "file": "Singularity/Flows/Proof/Action/Fibre.lean",
    "kind": "theorem",
-   "line": 506,
+   "line": 521,
    "type": "\u2200 {k : Type u} [inst : Field k] {p : \u2115} [inst_1 : Fact (Nat.Prime p)] {K : Type u} [inst_2 : Field K]\n  [inst_3 : Algebra k K] {v : Valuation K NNReal} {S : Singularity.Arc.CurveSetting k p v}\n  {\u03c6\u2080 : \u21a5S.A \u2192+* PowerSeries S.P} (h\u03c6\u2080 : Singularity.Arc.IsRestrictedSeriesLift S.w S.K' S.N S.A S.D \u03c6\u2080) (g : K)\n  (m : \u2115), (PowerSeries.coeff m) ((S.arc h\u03c6\u2080) g) = S.lam\u207b\u00b9 ^ m * (PowerSeries.coeff m) (\u03c6\u2080 \u27e8S.\u03b7 g, \u22ef\u27e9)"
   },
   "Singularity.Arc.CurveSetting.coeff_arc_mem": {
@@ -37434,7 +37456,7 @@
    ],
    "file": "Singularity/Flows/Proof/Action/Fibre.lean",
    "kind": "theorem",
-   "line": 561,
+   "line": 576,
    "type": "\u2200 {k : Type u} [inst : Field k] {p : \u2115} [inst_1 : Fact (Nat.Prime p)] {K : Type u} [inst_2 : Field K]\n  [inst_3 : Algebra k K] {v : Valuation K NNReal} {S : Singularity.Arc.CurveSetting k p v}\n  {\u03c6\u2080 : \u21a5S.A \u2192+* PowerSeries S.P} (h\u03c6\u2080 : Singularity.Arc.IsRestrictedSeriesLift S.w S.K' S.N S.A S.D \u03c6\u2080) (g : K)\n  (m : \u2115), (PowerSeries.coeff m) ((S.arc h\u03c6\u2080) g) \u2208 S.N"
   },
   "Singularity.Arc.CurveSetting.const": {
@@ -37445,7 +37467,7 @@
    ],
    "file": "Singularity/Flows/Proof/Action/Fibre.lean",
    "kind": "theorem",
-   "line": 369,
+   "line": 370,
    "type": "\u2200 {k : Type u} [inst : Field k] {p : \u2115} [inst_1 : Fact (Nat.Prime p)] {K : Type u} [inst_2 : Field K]\n  [inst_3 : Algebra k K] {v : Valuation K NNReal} (self : Singularity.Arc.CurveSetting k p v) (g : K),\n  g \u2260 0 \u2192 \u2203 e, \u2203 c \u2208 self.K', self.w (self.\u03b7 g ^ p ^ e - c) < self.w (self.\u03b7 g) ^ p ^ e"
   },
   "Singularity.Arc.CurveSetting.ctorIdx": {
@@ -37489,7 +37511,7 @@
    ],
    "file": "Singularity/Flows/Proof/Action/Fibre.lean",
    "kind": "theorem",
-   "line": 444,
+   "line": 459,
    "type": "\u2200 {k : Type u} [inst : Field k] {p : \u2115} [inst_1 : Fact (Nat.Prime p)] {K : Type u} [inst_2 : Field K]\n  [inst_3 : Algebra k K] {v : Valuation K NNReal} (S : Singularity.Arc.CurveSetting k p v),\n  Singularity.Arc.ExistsRestrictedSeriesLift p \u2192 \u2203 \u03c6\u2080, Singularity.Arc.IsRestrictedSeriesLift S.w S.K' S.N S.A S.D \u03c6\u2080"
   },
   "Singularity.Arc.CurveSetting.exists_pow_pow_eq": {
@@ -37500,7 +37522,7 @@
    ],
    "file": "Singularity/Flows/Proof/Action/Fibre.lean",
    "kind": "theorem",
-   "line": 459,
+   "line": 474,
    "type": "\u2200 {k : Type u} [inst : Field k] {p : \u2115} [inst_1 : Fact (Nat.Prime p)] {K : Type u} [inst_2 : Field K]\n  [inst_3 : Algebra k K] {v : Valuation K NNReal} (S : Singularity.Arc.CurveSetting k p v) {x : S.P},\n  x \u2208 S.P\u2080 \u2192 \u2200 (e : \u2115), \u2203 y \u2208 S.P\u2080, y ^ p ^ e = x"
   },
   "Singularity.Arc.CurveSetting.extend": {
@@ -37511,7 +37533,7 @@
    ],
    "file": "Singularity/Flows/Proof/Action/Fibre.lean",
    "kind": "theorem",
-   "line": 361,
+   "line": 362,
    "type": "\u2200 {k : Type u} [inst : Field k] {p : \u2115} [inst_1 : Fact (Nat.Prime p)] {K : Type u} [inst_2 : Field K]\n  [inst_3 : Algebra k K] {v : Valuation K NNReal} (self : Singularity.Arc.CurveSetting k p v) (M : Subfield self.P)\n  (x : \u21a5M \u2192+* self.P),\n  M \u2264 self.N \u2192\n    (\u2200 (c : k), (algebraMap k self.P) c \u2208 M) \u2192\n      (\u2200 (g : \u21a5M), self.w (x g) = self.w \u2191g) \u2192\n        (\u2200 (c : k) (h : (algebraMap k self.P) c \u2208 M), x \u27e8(algebraMap k self.P) c, h\u27e9 = (algebraMap k self.P) c) \u2192\n          \u2203 g, (\u2200 (z : self.P), self.w (g z) = self.w z) \u2227 \u2200 (z : \u21a5M), g \u2191z = x z"
   },
   "Singularity.Arc.CurveSetting.fieldRange_le_N": {
@@ -37522,7 +37544,7 @@
    ],
    "file": "Singularity/Flows/Proof/Action/Fibre.lean",
    "kind": "theorem",
-   "line": 567,
+   "line": 582,
    "type": "\u2200 {k : Type u} [inst : Field k] {p : \u2115} [inst_1 : Fact (Nat.Prime p)] {K : Type u} [inst_2 : Field K]\n  [inst_3 : Algebra k K] {v : Valuation K NNReal} {S : Singularity.Arc.CurveSetting k p v},\n  S.\u03b7.fieldRange.toSubfield \u2264 S.N"
   },
   "Singularity.Arc.CurveSetting.ga": {
@@ -37533,7 +37555,7 @@
    ],
    "file": "Singularity/Flows/Proof/Action/Fibre.lean",
    "kind": "theorem",
-   "line": 372,
+   "line": 373,
    "type": "\u2200 {k : Type u} [inst : Field k] {p : \u2115} [inst_1 : Fact (Nat.Prime p)] {K : Type u} [inst_2 : Field K]\n  [inst_3 : Algebra k K] {v : Valuation K NNReal} (self : Singularity.Arc.CurveSetting k p v),\n  Singularity.Arc.IsLiftOfGaAction self.w self.K' self.A self.D"
   },
   "Singularity.Arc.CurveSetting.gen": {
@@ -37544,7 +37566,7 @@
    ],
    "file": "Singularity/Flows/Proof/Action/Fibre.lean",
    "kind": "def",
-   "line": 367,
+   "line": 368,
    "type": "{k : Type u} \u2192\n  [inst : Field k] \u2192\n    {p : \u2115} \u2192\n      [inst_1 : Fact (Nat.Prime p)] \u2192\n        {K : Type u} \u2192\n          [inst_2 : Field K] \u2192\n            [inst_3 : Algebra k K] \u2192\n              {v : Valuation K NNReal} \u2192 (self : Singularity.Arc.CurveSetting k p v) \u2192 Fin self.r \u2192 self.P"
   },
   "Singularity.Arc.CurveSetting.hasGaussPoints": {
@@ -37555,7 +37577,7 @@
    ],
    "file": "Singularity/Flows/Proof/Action/Fibre.lean",
    "kind": "theorem",
-   "line": 359,
+   "line": 360,
    "type": "\u2200 {k : Type u} [inst : Field k] {p : \u2115} [inst_1 : Fact (Nat.Prime p)] {K : Type u} [inst_2 : Field K]\n  [inst_3 : Algebra k K] {v : Valuation K NNReal} (self : Singularity.Arc.CurveSetting k p v),\n  Singularity.Arc.HasGaussPoints self.w \u2191self.N"
   },
   "Singularity.Arc.CurveSetting.hasGroupLawAtGenericPair_arc": {
@@ -37577,7 +37599,7 @@
    ],
    "file": "Singularity/Flows/Proof/Action/LiftPoint.lean",
    "kind": "theorem",
-   "line": 507,
+   "line": 513,
    "type": "\u2200 {k : Type u} [inst : Field k] {p : \u2115} [inst_1 : Fact (Nat.Prime p)] {K : Type u} [inst_2 : Field K]\n  [inst_3 : Algebra k K] {v : Valuation K NNReal} {S : Singularity.Arc.CurveSetting k p v}\n  {\u03c6\u2080 : \u21a5S.A \u2192+* PowerSeries S.P} (h\u03c6\u2080 : Singularity.Arc.IsRestrictedSeriesLift S.w S.K' S.N S.A S.D \u03c6\u2080) {t : S.P}\n  (ht : S.w t \u2264 1) (g : K),\n  Singularity.Arc.HasValueAtPoint S.w ((S.arc h\u03c6\u2080) g) (S.lam * t) ((Singularity.Arc.liftPoint \u22ef h\u03c6\u2080 ht) \u27e8S.\u03b7 g, \u22ef\u27e9)"
   },
   "Singularity.Arc.CurveSetting.instAlgebra": {
@@ -37588,7 +37610,7 @@
    ],
    "file": "Singularity/Flows/Proof/Action/Fibre.lean",
    "kind": "def",
-   "line": 329,
+   "line": 330,
    "type": "{k : Type u} \u2192\n  [inst : Field k] \u2192\n    {p : \u2115} \u2192\n      [inst_1 : Fact (Nat.Prime p)] \u2192\n        {K : Type u} \u2192\n          [inst_2 : Field K] \u2192\n            [inst_3 : Algebra k K] \u2192\n              {v : Valuation K NNReal} \u2192 (self : Singularity.Arc.CurveSetting k p v) \u2192 Algebra k self.P"
   },
   "Singularity.Arc.CurveSetting.instCharP": {
@@ -37599,7 +37621,7 @@
    ],
    "file": "Singularity/Flows/Proof/Action/Fibre.lean",
    "kind": "theorem",
-   "line": 330,
+   "line": 331,
    "type": "\u2200 {k : Type u} [inst : Field k] {p : \u2115} [inst_1 : Fact (Nat.Prime p)] {K : Type u} [inst_2 : Field K]\n  [inst_3 : Algebra k K] {v : Valuation K NNReal} (self : Singularity.Arc.CurveSetting k p v), CharP self.P p"
   },
   "Singularity.Arc.CurveSetting.instField": {
@@ -37610,7 +37632,7 @@
    ],
    "file": "Singularity/Flows/Proof/Action/Fibre.lean",
    "kind": "def",
-   "line": 328,
+   "line": 329,
    "type": "{k : Type u} \u2192\n  [inst : Field k] \u2192\n    {p : \u2115} \u2192\n      [inst_1 : Fact (Nat.Prime p)] \u2192\n        {K : Type u} \u2192\n          [inst_2 : Field K] \u2192\n            [inst_3 : Algebra k K] \u2192\n              {v : Valuation K NNReal} \u2192 (self : Singularity.Arc.CurveSetting k p v) \u2192 Field self.P"
   },
   "Singularity.Arc.CurveSetting.isConvergentArc_arc": {
@@ -37621,7 +37643,7 @@
    ],
    "file": "Singularity/Flows/Proof/Action/Fibre.lean",
    "kind": "theorem",
-   "line": 550,
+   "line": 565,
    "type": "\u2200 {k : Type u} [inst : Field k] {p : \u2115} [inst_1 : Fact (Nat.Prime p)] {K : Type u} [inst_2 : Field K]\n  [inst_3 : Algebra k K] {v : Valuation K NNReal} {S : Singularity.Arc.CurveSetting k p v}\n  {\u03c6\u2080 : \u21a5S.A \u2192+* PowerSeries S.P} (h\u03c6\u2080 : Singularity.Arc.IsRestrictedSeriesLift S.w S.K' S.N S.A S.D \u03c6\u2080),\n  Singularity.Arc.IsConvergentArc S.w S.\u03b7 (S.arc h\u03c6\u2080) (S.w S.lam)"
   },
   "Singularity.Arc.CurveSetting.isGaussPair": {
@@ -37643,7 +37665,7 @@
    ],
    "file": "Singularity/Flows/Proof/Action/Fibre.lean",
    "kind": "theorem",
-   "line": 333,
+   "line": 334,
    "type": "\u2200 {k : Type u} [inst : Field k] {p : \u2115} [inst_1 : Fact (Nat.Prime p)] {K : Type u} [inst_2 : Field K]\n  [inst_3 : Algebra k K] {v : Valuation K NNReal} (self : Singularity.Arc.CurveSetting k p v),\n  Singularity.IsLargeValuedField k self.w"
   },
   "Singularity.Arc.CurveSetting.isNonNullArc_arc_of_not_uniform": {
@@ -37654,7 +37676,7 @@
    ],
    "file": "Singularity/Flows/Proof/Action/LiftPoint.lean",
    "kind": "theorem",
-   "line": 517,
+   "line": 523,
    "type": "\u2200 {k : Type u} [inst : Field k] {p : \u2115} [inst_1 : Fact (Nat.Prime p)] {K : Type u} [inst_2 : Field K]\n  [inst_3 : Algebra k K] {v : Valuation K NNReal} {S : Singularity.Arc.CurveSetting k p v}\n  {\u03c6\u2080 : \u21a5S.A \u2192+* PowerSeries S.P} (h\u03c6\u2080 : Singularity.Arc.IsRestrictedSeriesLift S.w S.K' S.N S.A S.D \u03c6\u2080),\n  S.LiftNotUniformlySmall \u03c6\u2080 \u2192 Singularity.Arc.IsNonNullArc S.w S.\u03b7 (S.arc h\u03c6\u2080) (S.w S.lam)"
   },
   "Singularity.Arc.CurveSetting.isOrthonormalPBasis_u": {
@@ -37665,7 +37687,7 @@
    ],
    "file": "Singularity/Flows/Proof/Action/Fibre.lean",
    "kind": "theorem",
-   "line": 358,
+   "line": 359,
    "type": "\u2200 {k : Type u} [inst : Field k] {p : \u2115} [inst_1 : Fact (Nat.Prime p)] {K : Type u} [inst_2 : Field K]\n  [inst_3 : Algebra k K] {v : Valuation K NNReal} (self : Singularity.Arc.CurveSetting k p v),\n  Singularity.IsOrthonormalPBasis p (Valuation.comap self.K'.subtype self.w) self.u"
   },
   "Singularity.Arc.CurveSetting.isSmallSet": {
@@ -37676,7 +37698,7 @@
    ],
    "file": "Singularity/Flows/Proof/Action/Fibre.lean",
    "kind": "theorem",
-   "line": 360,
+   "line": 361,
    "type": "\u2200 {k : Type u} [inst : Field k] {p : \u2115} [inst_1 : Fact (Nat.Prime p)] {K : Type u} [inst_2 : Field K]\n  [inst_3 : Algebra k K] {v : Valuation K NNReal} (self : Singularity.Arc.CurveSetting k p v),\n  Singularity.Hull.IsSmallSet self.w \u2191self.N"
   },
   "Singularity.Arc.CurveSetting.isSmallSet_arc": {
@@ -37687,7 +37709,7 @@
    ],
    "file": "Singularity/Flows/Proof/Action/Fibre.lean",
    "kind": "theorem",
-   "line": 579,
+   "line": 594,
    "type": "\u2200 {k : Type u} [inst : Field k] {p : \u2115} [inst_1 : Fact (Nat.Prime p)] {K : Type u} [inst_2 : Field K]\n  [inst_3 : Algebra k K] {v : Valuation K NNReal} {S : Singularity.Arc.CurveSetting k p v}\n  {\u03c6\u2080 : \u21a5S.A \u2192+* PowerSeries S.P} (h\u03c6\u2080 : Singularity.Arc.IsRestrictedSeriesLift S.w S.K' S.N S.A S.D \u03c6\u2080),\n  Singularity.Hull.IsSmallSet S.w (\u2191S.\u03b7.fieldRange \u222a Set.range fun x => (PowerSeries.coeff x.2) ((S.arc h\u03c6\u2080) x.1))"
   },
   "Singularity.Arc.CurveSetting.isValuedClosed_K'": {
@@ -37698,7 +37720,7 @@
    ],
    "file": "Singularity/Flows/Proof/Action/Fibre.lean",
    "kind": "theorem",
-   "line": 351,
+   "line": 352,
    "type": "\u2200 {k : Type u} [inst : Field k] {p : \u2115} [inst_1 : Fact (Nat.Prime p)] {K : Type u} [inst_2 : Field K]\n  [inst_3 : Algebra k K] {v : Valuation K NNReal} (self : Singularity.Arc.CurveSetting k p v),\n  Singularity.Polydisc.IsValuedClosed self.w \u2191self.K'"
   },
   "Singularity.Arc.CurveSetting.isValuedClosed_N": {
@@ -37709,7 +37731,7 @@
    ],
    "file": "Singularity/Flows/Proof/Action/Fibre.lean",
    "kind": "theorem",
-   "line": 350,
+   "line": 351,
    "type": "\u2200 {k : Type u} [inst : Field k] {p : \u2115} [inst_1 : Fact (Nat.Prime p)] {K : Type u} [inst_2 : Field K]\n  [inst_3 : Algebra k K] {v : Valuation K NNReal} (self : Singularity.Arc.CurveSetting k p v),\n  Singularity.Polydisc.IsValuedClosed self.w \u2191self.N"
   },
   "Singularity.Arc.CurveSetting.iso": {
@@ -37720,7 +37742,7 @@
    ],
    "file": "Singularity/Flows/Proof/Action/Fibre.lean",
    "kind": "theorem",
-   "line": 336,
+   "line": 337,
    "type": "\u2200 {k : Type u} [inst : Field k] {p : \u2115} [inst_1 : Fact (Nat.Prime p)] {K : Type u} [inst_2 : Field K]\n  [inst_3 : Algebra k K] {v : Valuation K NNReal} (self : Singularity.Arc.CurveSetting k p v) (g : K),\n  self.w (self.\u03b7 g) = v g"
   },
   "Singularity.Arc.CurveSetting.j": {
@@ -37731,7 +37753,7 @@
    ],
    "file": "Singularity/Flows/Proof/Action/Fibre.lean",
    "kind": "def",
-   "line": 355,
+   "line": 356,
    "type": "{k : Type u} \u2192\n  [inst : Field k] \u2192\n    {p : \u2115} \u2192\n      [inst_1 : Fact (Nat.Prime p)] \u2192\n        {K : Type u} \u2192\n          [inst_2 : Field K] \u2192\n            [inst_3 : Algebra k K] \u2192 {v : Valuation K NNReal} \u2192 Singularity.Arc.CurveSetting k p v \u2192 \u2115"
   },
   "Singularity.Arc.CurveSetting.lam": {
@@ -37742,7 +37764,7 @@
    ],
    "file": "Singularity/Flows/Proof/Action/Fibre.lean",
    "kind": "def",
-   "line": 374,
+   "line": 375,
    "type": "{k : Type u} \u2192\n  [inst : Field k] \u2192\n    {p : \u2115} \u2192\n      [inst_1 : Fact (Nat.Prime p)] \u2192\n        {K : Type u} \u2192\n          [inst_2 : Field K] \u2192\n            [inst_3 : Algebra k K] \u2192 {v : Valuation K NNReal} \u2192 (self : Singularity.Arc.CurveSetting k p v) \u2192 self.P"
   },
   "Singularity.Arc.CurveSetting.lam_mem": {
@@ -37753,7 +37775,7 @@
    ],
    "file": "Singularity/Flows/Proof/Action/Fibre.lean",
    "kind": "theorem",
-   "line": 375,
+   "line": 376,
    "type": "\u2200 {k : Type u} [inst : Field k] {p : \u2115} [inst_1 : Fact (Nat.Prime p)] {K : Type u} [inst_2 : Field K]\n  [inst_3 : Algebra k K] {v : Valuation K NNReal} (self : Singularity.Arc.CurveSetting k p v), self.lam \u2208 self.P\u2080"
   },
   "Singularity.Arc.CurveSetting.lam_ne": {
@@ -37764,8 +37786,19 @@
    ],
    "file": "Singularity/Flows/Proof/Action/Fibre.lean",
    "kind": "theorem",
-   "line": 376,
+   "line": 377,
    "type": "\u2200 {k : Type u} [inst : Field k] {p : \u2115} [inst_1 : Fact (Nat.Prime p)] {K : Type u} [inst_2 : Field K]\n  [inst_3 : Algebra k K] {v : Valuation K NNReal} (self : Singularity.Arc.CurveSetting k p v), self.lam \u2260 0"
+  },
+  "Singularity.Arc.CurveSetting.liftArcMovedLe_of_hasLiftedAct": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Flows/Proof/Action/PreArc.lean",
+   "kind": "theorem",
+   "line": 97,
+   "type": "\u2200 {k : Type u} [inst : Field k] {p : \u2115} [inst_1 : Fact (Nat.Prime p)] {K : Type u} [inst_2 : Field K]\n  [inst_3 : Algebra k K] {v : Valuation K NNReal} {S : Singularity.Arc.CurveSetting k p v}\n  {\u03c6\u2080 : \u21a5S.A \u2192+* PowerSeries S.P} (h\u03c6\u2080 : Singularity.Arc.IsRestrictedSeriesLift S.w S.K' S.N S.A S.D \u03c6\u2080),\n  Singularity.Arc.CurveSetting.HasLiftedAct k p v S \u2192 Singularity.Arc.CurveSetting.LiftArcMovedLe h\u03c6\u2080"
   },
   "Singularity.Arc.CurveSetting.liftPoint_eq_of_mem_P\u2080": {
    "axioms": [
@@ -37786,7 +37819,7 @@
    ],
    "file": "Singularity/Flows/Proof/Action/Fibre.lean",
    "kind": "theorem",
-   "line": 471,
+   "line": 486,
    "type": "\u2200 {k : Type u} [inst : Field k] {p : \u2115} [inst_1 : Fact (Nat.Prime p)] {K : Type u} [inst_2 : Field K]\n  [inst_3 : Algebra k K] {v : Valuation K NNReal} {S : Singularity.Arc.CurveSetting k p v}\n  {\u03c6\u2080 : \u21a5S.A \u2192+* PowerSeries S.P},\n  Singularity.Arc.IsRestrictedSeriesLift S.w S.K' S.N S.A S.D \u03c6\u2080 \u2192\n    \u2200 {x : S.P} (hx : x \u2208 S.P\u2080), \u03c6\u2080 \u27e8x, \u22ef\u27e9 = PowerSeries.C x"
   },
   "Singularity.Arc.CurveSetting.mem_A": {
@@ -37797,7 +37830,7 @@
    ],
    "file": "Singularity/Flows/Proof/Action/Fibre.lean",
    "kind": "theorem",
-   "line": 349,
+   "line": 350,
    "type": "\u2200 {k : Type u} [inst : Field k] {p : \u2115} [inst_1 : Fact (Nat.Prime p)] {K : Type u} [inst_2 : Field K]\n  [inst_3 : Algebra k K] {v : Valuation K NNReal} (self : Singularity.Arc.CurveSetting k p v) (g : K), self.\u03b7 g \u2208 self.A"
   },
   "Singularity.Arc.CurveSetting.mem_A_of_mem_K'": {
@@ -37808,7 +37841,7 @@
    ],
    "file": "Singularity/Flows/Proof/Action/Fibre.lean",
    "kind": "theorem",
-   "line": 451,
+   "line": 466,
    "type": "\u2200 {k : Type u} [inst : Field k] {p : \u2115} [inst_1 : Fact (Nat.Prime p)] {K : Type u} [inst_2 : Field K]\n  [inst_3 : Algebra k K] {v : Valuation K NNReal} (S : Singularity.Arc.CurveSetting k p v) {x : S.P}, x \u2208 S.K' \u2192 x \u2208 S.A"
   },
   "Singularity.Arc.CurveSetting.mem_A_of_mem_P\u2080": {
@@ -37819,7 +37852,7 @@
    ],
    "file": "Singularity/Flows/Proof/Action/Fibre.lean",
    "kind": "theorem",
-   "line": 455,
+   "line": 470,
    "type": "\u2200 {k : Type u} [inst : Field k] {p : \u2115} [inst_1 : Fact (Nat.Prime p)] {K : Type u} [inst_2 : Field K]\n  [inst_3 : Algebra k K] {v : Valuation K NNReal} (S : Singularity.Arc.CurveSetting k p v) {x : S.P}, x \u2208 S.P\u2080 \u2192 x \u2208 S.A"
   },
   "Singularity.Arc.CurveSetting.mk.inj": {
@@ -37831,7 +37864,7 @@
    "file": "Singularity/Flows/Proof/Action/Fibre.lean",
    "kind": "theorem",
    "line": 0,
-   "type": "\u2200 {k : Type u} {inst : Field k} {p : \u2115} {inst_1 : Fact (Nat.Prime p)} {K : Type u} {inst_2 : Field K}\n  {inst_3 : Algebra k K} {v : Valuation K NNReal} {P : Type u} {instField : Field P} {instAlgebra : Algebra k P}\n  {instCharP : CharP P p} {w : Valuation P NNReal} {isLarge : Singularity.IsLargeValuedField k w} {\u03b7 : K \u2192\u2090[k] P}\n  {iso : \u2200 (g : K), w (\u03b7 g) = v g} {P\u2080 K' N : Subfield P} {A : Subring P}\n  {scal : Singularity.Arc.IsPerfectFullValueGroup w p P\u2080} {algebraMap_mem : \u2200 (c : k), (algebraMap k P) c \u2208 P\u2080}\n  {P\u2080_le : P\u2080 \u2264 K'} {A_le : A \u2264 N.toSubring} {mem_A : \u2200 (g : K), \u03b7 g \u2208 A}\n  {isValuedClosed_N : Singularity.Polydisc.IsValuedClosed w \u2191N}\n  {isValuedClosed_K' : Singularity.Polydisc.IsValuedClosed w \u2191K'}\n  {tens :\n    \u2200 (n : \u2115),\n      Singularity.Arc.HasTensorNorm w (Singularity.Arc.iterateFrobeniusImage p n \u03b7.fieldRange.toSubfield)\n        \u03b7.fieldRange.toSubfield (Singularity.Arc.iterateFrobeniusImage p n N)}\n  {j : \u2115} {u : Fin j \u2192 \u21a5K'} {isOrthonormalPBasis_u : Singularity.IsOrthonormalPBasis p (Valuation.comap K'.subtype w) u}\n  {hasGaussPoints : Singularity.Arc.HasGaussPoints w \u2191N} {isSmallSet : Singularity.Hull.IsSmallSet w \u2191N}\n  {extend :\n    \u2200 (M : Subfield P) (x : \u21a5M \u2192+* P),\n      M \u2264 N \u2192\n        (\u2200 (c : k), (algebraMap k P) c \u2208 M) \u2192\n          (\u2200 (g : \u21a5M), w (x g) = w \u2191g) \u2192\n            (\u2200 (c : k) (h : (algebraMap k P) c \u2208 M), x \u27e8(algebraMap k P) c, h\u27e9 = (algebraMap k P) c) \u2192\n              \u2203 g, (\u2200 (z : P), w (g z) = w z) \u2227 \u2200 (z : \u21a5M), g \u2191z = x z}\n  {r : \u2115} {gen : Fin r \u2192 P} {aff : Singularity.Arc.IsAffinoidPresentation w K' A gen}\n  {const : \u2200 (g : K), g \u2260 0 \u2192 \u2203 e, \u2203 c \u2208 K', w (\u03b7 g ^ p ^ e - c) < w (\u03b7 g) ^ p ^ e} {D : \u2115 \u2192 \u21a5A \u2192 \u21a5A}\n  {ga : Singularity.Arc.IsLiftOfGaAction w K' A D} {lam : P} {lam_mem : lam \u2208 P\u2080} {lam_ne : lam \u2260 0}\n  {act :\n    \u2200 (h : Gal(P/k)),\n      Singularity.Hull.IsIsometryFixing w (Set.range \u21d1\u03b7) h \u2192\n        \u2200 (t : P),\n          w t \u2264 1 \u2192\n            \u2200 (x : \u21a5A \u2192+* P),\n              Singularity.Arc.IsBoundedCloseToInclusion w K' A x \u2192\n                Singularity.Arc.HasResidueFlowAt w D t x \u2192\n                  \u2203 x', Singularity.Arc.IsBoundedCloseToInclusion w K' A x' \u2227 \u22ef}\n  {P_1 : Type u} {instField_1 : Field P_1} {instAlgebra_1 : Algebra k P_1} {instCharP_1 : CharP P_1 p}\n  {w_1 : Valuation P_1 NNReal} {isLarge_1 : Singularity.IsLargeValuedField k w_1} {\u03b7_1 : K \u2192\u2090[k] P_1}\n  {iso_1 : \u2200 (g : K), \u22ef} {P\u2080_1 K'_1 N_1 : Subfield P_1}, \u22ef"
+   "type": "\u2200 {k : Type u} {inst : Field k} {p : \u2115} {inst_1 : Fact (Nat.Prime p)} {K : Type u} {inst_2 : Field K}\n  {inst_3 : Algebra k K} {v : Valuation K NNReal} {P : Type u} {instField : Field P} {instAlgebra : Algebra k P}\n  {instCharP : CharP P p} {w : Valuation P NNReal} {isLarge : Singularity.IsLargeValuedField k w} {\u03b7 : K \u2192\u2090[k] P}\n  {iso : \u2200 (g : K), w (\u03b7 g) = v g} {P\u2080 K' N : Subfield P} {A : Subring P}\n  {scal : Singularity.Arc.IsPerfectFullValueGroup w p P\u2080} {algebraMap_mem : \u2200 (c : k), (algebraMap k P) c \u2208 P\u2080}\n  {P\u2080_le : P\u2080 \u2264 K'} {A_le : A \u2264 N.toSubring} {mem_A : \u2200 (g : K), \u03b7 g \u2208 A}\n  {isValuedClosed_N : Singularity.Polydisc.IsValuedClosed w \u2191N}\n  {isValuedClosed_K' : Singularity.Polydisc.IsValuedClosed w \u2191K'}\n  {tens :\n    \u2200 (n : \u2115),\n      Singularity.Arc.HasTensorNorm w (Singularity.Arc.iterateFrobeniusImage p n \u03b7.fieldRange.toSubfield)\n        \u03b7.fieldRange.toSubfield (Singularity.Arc.iterateFrobeniusImage p n N)}\n  {j : \u2115} {u : Fin j \u2192 \u21a5K'} {isOrthonormalPBasis_u : Singularity.IsOrthonormalPBasis p (Valuation.comap K'.subtype w) u}\n  {hasGaussPoints : Singularity.Arc.HasGaussPoints w \u2191N} {isSmallSet : Singularity.Hull.IsSmallSet w \u2191N}\n  {extend :\n    \u2200 (M : Subfield P) (x : \u21a5M \u2192+* P),\n      M \u2264 N \u2192\n        (\u2200 (c : k), (algebraMap k P) c \u2208 M) \u2192\n          (\u2200 (g : \u21a5M), w (x g) = w \u2191g) \u2192\n            (\u2200 (c : k) (h : (algebraMap k P) c \u2208 M), x \u27e8(algebraMap k P) c, h\u27e9 = (algebraMap k P) c) \u2192\n              \u2203 g, (\u2200 (z : P), w (g z) = w z) \u2227 \u2200 (z : \u21a5M), g \u2191z = x z}\n  {r : \u2115} {gen : Fin r \u2192 P} {aff : Singularity.Arc.IsAffinoidPresentation w K' A gen}\n  {const : \u2200 (g : K), g \u2260 0 \u2192 \u2203 e, \u2203 c \u2208 K', w (\u03b7 g ^ p ^ e - c) < w (\u03b7 g) ^ p ^ e} {D : \u2115 \u2192 \u21a5A \u2192 \u21a5A}\n  {ga : Singularity.Arc.IsLiftOfGaAction w K' A D} {lam : P} {lam_mem : lam \u2208 P\u2080} {lam_ne : lam \u2260 0} {P_1 : Type u}\n  {instField_1 : Field P_1} {instAlgebra_1 : Algebra k P_1} {instCharP_1 : CharP P_1 p} {w_1 : Valuation P_1 NNReal}\n  {isLarge_1 : Singularity.IsLargeValuedField k w_1} {\u03b7_1 : K \u2192\u2090[k] P_1} {iso_1 : \u2200 (g : K), \u22ef = v g}\n  {P\u2080_1 K'_1 N_1 : Subfield P_1} {A_1 : Subring P_1}, \u22ef"
   },
   "Singularity.Arc.CurveSetting.mk.injEq": {
    "axioms": [
@@ -37842,7 +37875,7 @@
    "file": "Singularity/Flows/Proof/Action/Fibre.lean",
    "kind": "theorem",
    "line": 0,
-   "type": "\u2200 {k : Type u} [inst : Field k] {p : \u2115} [inst_1 : Fact (Nat.Prime p)] {K : Type u} [inst_2 : Field K]\n  [inst_3 : Algebra k K] {v : Valuation K NNReal} (P : Type u) [instField : Field P] [instAlgebra : Algebra k P]\n  [instCharP : CharP P p] (w : Valuation P NNReal) (isLarge : Singularity.IsLargeValuedField k w) (\u03b7 : K \u2192\u2090[k] P)\n  (iso : \u2200 (g : K), w (\u03b7 g) = v g) (P\u2080 K' N : Subfield P) (A : Subring P)\n  (scal : Singularity.Arc.IsPerfectFullValueGroup w p P\u2080) (algebraMap_mem : \u2200 (c : k), (algebraMap k P) c \u2208 P\u2080)\n  (P\u2080_le : P\u2080 \u2264 K') (A_le : A \u2264 N.toSubring) (mem_A : \u2200 (g : K), \u03b7 g \u2208 A)\n  (isValuedClosed_N : Singularity.Polydisc.IsValuedClosed w \u2191N)\n  (isValuedClosed_K' : Singularity.Polydisc.IsValuedClosed w \u2191K')\n  (tens :\n    \u2200 (n : \u2115),\n      Singularity.Arc.HasTensorNorm w (Singularity.Arc.iterateFrobeniusImage p n \u03b7.fieldRange.toSubfield)\n        \u03b7.fieldRange.toSubfield (Singularity.Arc.iterateFrobeniusImage p n N))\n  (j : \u2115) (u : Fin j \u2192 \u21a5K') (isOrthonormalPBasis_u : Singularity.IsOrthonormalPBasis p (Valuation.comap K'.subtype w) u)\n  (hasGaussPoints : Singularity.Arc.HasGaussPoints w \u2191N) (isSmallSet : Singularity.Hull.IsSmallSet w \u2191N)\n  (extend :\n    \u2200 (M : Subfield P) (x : \u21a5M \u2192+* P),\n      M \u2264 N \u2192\n        (\u2200 (c : k), (algebraMap k P) c \u2208 M) \u2192\n          (\u2200 (g : \u21a5M), w (x g) = w \u2191g) \u2192\n            (\u2200 (c : k) (h : (algebraMap k P) c \u2208 M), x \u27e8(algebraMap k P) c, h\u27e9 = (algebraMap k P) c) \u2192\n              \u2203 g, (\u2200 (z : P), w (g z) = w z) \u2227 \u2200 (z : \u21a5M), g \u2191z = x z)\n  (r : \u2115) (gen : Fin r \u2192 P) (aff : Singularity.Arc.IsAffinoidPresentation w K' A gen)\n  (const : \u2200 (g : K), g \u2260 0 \u2192 \u2203 e, \u2203 c \u2208 K', w (\u03b7 g ^ p ^ e - c) < w (\u03b7 g) ^ p ^ e) (D : \u2115 \u2192 \u21a5A \u2192 \u21a5A)\n  (ga : Singularity.Arc.IsLiftOfGaAction w K' A D) (lam : P) (lam_mem : lam \u2208 P\u2080) (lam_ne : lam \u2260 0)\n  (act :\n    \u2200 (h : Gal(P/k)),\n      Singularity.Hull.IsIsometryFixing w (Set.range \u21d1\u03b7) h \u2192\n        \u2200 (t : P),\n          w t \u2264 1 \u2192\n            \u2200 (x : \u21a5A \u2192+* P),\n              Singularity.Arc.IsBoundedCloseToInclusion w K' A x \u2192\n                Singularity.Arc.HasResidueFlowAt w D t x \u2192\n                  \u2203 x', Singularity.Arc.IsBoundedCloseToInclusion w K' A x' \u2227 \u22ef)\n  (P_1 : Type u) (instField_1 : Field P_1) (instAlgebra_1 : Algebra k P_1) (instCharP_1 : CharP P_1 p)\n  (w_1 : Valuation P_1 NNReal) (isLarge_1 : Singularity.IsLargeValuedField k w_1) (\u03b7_1 : K \u2192\u2090[k] P_1)\n  (iso_1 : \u2200 (g : K), \u22ef) (P\u2080_1 K'_1 N_1 : Subfield P_1), \u22ef"
+   "type": "\u2200 {k : Type u} [inst : Field k] {p : \u2115} [inst_1 : Fact (Nat.Prime p)] {K : Type u} [inst_2 : Field K]\n  [inst_3 : Algebra k K] {v : Valuation K NNReal} (P : Type u) [instField : Field P] [instAlgebra : Algebra k P]\n  [instCharP : CharP P p] (w : Valuation P NNReal) (isLarge : Singularity.IsLargeValuedField k w) (\u03b7 : K \u2192\u2090[k] P)\n  (iso : \u2200 (g : K), w (\u03b7 g) = v g) (P\u2080 K' N : Subfield P) (A : Subring P)\n  (scal : Singularity.Arc.IsPerfectFullValueGroup w p P\u2080) (algebraMap_mem : \u2200 (c : k), (algebraMap k P) c \u2208 P\u2080)\n  (P\u2080_le : P\u2080 \u2264 K') (A_le : A \u2264 N.toSubring) (mem_A : \u2200 (g : K), \u03b7 g \u2208 A)\n  (isValuedClosed_N : Singularity.Polydisc.IsValuedClosed w \u2191N)\n  (isValuedClosed_K' : Singularity.Polydisc.IsValuedClosed w \u2191K')\n  (tens :\n    \u2200 (n : \u2115),\n      Singularity.Arc.HasTensorNorm w (Singularity.Arc.iterateFrobeniusImage p n \u03b7.fieldRange.toSubfield)\n        \u03b7.fieldRange.toSubfield (Singularity.Arc.iterateFrobeniusImage p n N))\n  (j : \u2115) (u : Fin j \u2192 \u21a5K') (isOrthonormalPBasis_u : Singularity.IsOrthonormalPBasis p (Valuation.comap K'.subtype w) u)\n  (hasGaussPoints : Singularity.Arc.HasGaussPoints w \u2191N) (isSmallSet : Singularity.Hull.IsSmallSet w \u2191N)\n  (extend :\n    \u2200 (M : Subfield P) (x : \u21a5M \u2192+* P),\n      M \u2264 N \u2192\n        (\u2200 (c : k), (algebraMap k P) c \u2208 M) \u2192\n          (\u2200 (g : \u21a5M), w (x g) = w \u2191g) \u2192\n            (\u2200 (c : k) (h : (algebraMap k P) c \u2208 M), x \u27e8(algebraMap k P) c, h\u27e9 = (algebraMap k P) c) \u2192\n              \u2203 g, (\u2200 (z : P), w (g z) = w z) \u2227 \u2200 (z : \u21a5M), g \u2191z = x z)\n  (r : \u2115) (gen : Fin r \u2192 P) (aff : Singularity.Arc.IsAffinoidPresentation w K' A gen)\n  (const : \u2200 (g : K), g \u2260 0 \u2192 \u2203 e, \u2203 c \u2208 K', w (\u03b7 g ^ p ^ e - c) < w (\u03b7 g) ^ p ^ e) (D : \u2115 \u2192 \u21a5A \u2192 \u21a5A)\n  (ga : Singularity.Arc.IsLiftOfGaAction w K' A D) (lam : P) (lam_mem : lam \u2208 P\u2080) (lam_ne : lam \u2260 0) (P_1 : Type u)\n  (instField_1 : Field P_1) (instAlgebra_1 : Algebra k P_1) (instCharP_1 : CharP P_1 p) (w_1 : Valuation P_1 NNReal)\n  (isLarge_1 : Singularity.IsLargeValuedField k w_1) (\u03b7_1 : K \u2192\u2090[k] P_1) (iso_1 : \u2200 (g : K), \u22ef = v g)\n  (P\u2080_1 K'_1 N_1 : Subfield P_1) (A_1 : Subring P_1), \u22ef"
   },
   "Singularity.Arc.CurveSetting.mk.sizeOf_spec": {
    "axioms": [
@@ -37853,7 +37886,7 @@
    "file": "Singularity/Flows/Proof/Action/Fibre.lean",
    "kind": "theorem",
    "line": 0,
-   "type": "\u2200 {k : Type u} [inst : Field k] {p : \u2115} [inst_1 : Fact (Nat.Prime p)] {K : Type u} [inst_2 : Field K]\n  [inst_3 : Algebra k K] {v : Valuation K NNReal} [inst_4 : SizeOf k] [inst_5 : SizeOf K] (P : Type u)\n  [instField : Field P] [instAlgebra : Algebra k P] [instCharP : CharP P p] (w : Valuation P NNReal)\n  (isLarge : Singularity.IsLargeValuedField k w) (\u03b7 : K \u2192\u2090[k] P) (iso : \u2200 (g : K), w (\u03b7 g) = v g) (P\u2080 K' N : Subfield P)\n  (A : Subring P) (scal : Singularity.Arc.IsPerfectFullValueGroup w p P\u2080)\n  (algebraMap_mem : \u2200 (c : k), (algebraMap k P) c \u2208 P\u2080) (P\u2080_le : P\u2080 \u2264 K') (A_le : A \u2264 N.toSubring)\n  (mem_A : \u2200 (g : K), \u03b7 g \u2208 A) (isValuedClosed_N : Singularity.Polydisc.IsValuedClosed w \u2191N)\n  (isValuedClosed_K' : Singularity.Polydisc.IsValuedClosed w \u2191K')\n  (tens :\n    \u2200 (n : \u2115),\n      Singularity.Arc.HasTensorNorm w (Singularity.Arc.iterateFrobeniusImage p n \u03b7.fieldRange.toSubfield)\n        \u03b7.fieldRange.toSubfield (Singularity.Arc.iterateFrobeniusImage p n N))\n  (j : \u2115) (u : Fin j \u2192 \u21a5K') (isOrthonormalPBasis_u : Singularity.IsOrthonormalPBasis p (Valuation.comap K'.subtype w) u)\n  (hasGaussPoints : Singularity.Arc.HasGaussPoints w \u2191N) (isSmallSet : Singularity.Hull.IsSmallSet w \u2191N)\n  (extend :\n    \u2200 (M : Subfield P) (x : \u21a5M \u2192+* P),\n      M \u2264 N \u2192\n        (\u2200 (c : k), (algebraMap k P) c \u2208 M) \u2192\n          (\u2200 (g : \u21a5M), w (x g) = w \u2191g) \u2192\n            (\u2200 (c : k) (h : (algebraMap k P) c \u2208 M), x \u27e8(algebraMap k P) c, h\u27e9 = (algebraMap k P) c) \u2192\n              \u2203 g, (\u2200 (z : P), w (g z) = w z) \u2227 \u2200 (z : \u21a5M), g \u2191z = x z)\n  (r : \u2115) (gen : Fin r \u2192 P) (aff : Singularity.Arc.IsAffinoidPresentation w K' A gen)\n  (const : \u2200 (g : K), g \u2260 0 \u2192 \u2203 e, \u2203 c \u2208 K', w (\u03b7 g ^ p ^ e - c) < w (\u03b7 g) ^ p ^ e) (D : \u2115 \u2192 \u21a5A \u2192 \u21a5A)\n  (ga : Singularity.Arc.IsLiftOfGaAction w K' A D) (lam : P) (lam_mem : lam \u2208 P\u2080) (lam_ne : lam \u2260 0)\n  (act :\n    \u2200 (h : Gal(P/k)),\n      Singularity.Hull.IsIsometryFixing w (Set.range \u21d1\u03b7) h \u2192\n        \u2200 (t : P),\n          w t \u2264 1 \u2192\n            \u2200 (x : \u21a5A \u2192+* P),\n              Singularity.Arc.IsBoundedCloseToInclusion w K' A x \u2192 Singularity.Arc.HasResidueFlowAt w D t x \u2192 \u22ef),\n  sizeOf\n      { P := P, instField := instField, instAlgebra := instAlgebra, instCharP := instCharP, w := w, isLarge := isLarge,\n        \u03b7 := \u03b7, iso := iso, P\u2080 := P\u2080, K' := K', N := N, A := A, scal := scal, algebraMap_mem := algebraMap_mem,\n        P\u2080_le := P\u2080_le, A_le := A_le, mem_A := mem_A, isValuedClosed_N := isValuedClosed_N,\n        isValuedClosed_K' := isValuedClosed_K', tens := tens, j := j, u := u,\n        isOrthonormalPBasis_u := isOrthonormalPBasis_u, hasGaussPoints := hasGaussPoints, isSmallSet := isSmallSet,\n        extend := extend, r := r, gen := gen, aff := aff, const := const, D := D, ga := ga, lam := lam,\n        lam_mem := lam_mem, lam_ne := lam_ne, act := act } =\n    \u22ef + sizeOf isSmallSet + sizeOf r + sizeOf aff + sizeOf ga + sizeOf lam + sizeOf lam_mem"
+   "type": "\u2200 {k : Type u} [inst : Field k] {p : \u2115} [inst_1 : Fact (Nat.Prime p)] {K : Type u} [inst_2 : Field K]\n  [inst_3 : Algebra k K] {v : Valuation K NNReal} [inst_4 : SizeOf k] [inst_5 : SizeOf K] (P : Type u)\n  [instField : Field P] [instAlgebra : Algebra k P] [instCharP : CharP P p] (w : Valuation P NNReal)\n  (isLarge : Singularity.IsLargeValuedField k w) (\u03b7 : K \u2192\u2090[k] P) (iso : \u2200 (g : K), w (\u03b7 g) = v g) (P\u2080 K' N : Subfield P)\n  (A : Subring P) (scal : Singularity.Arc.IsPerfectFullValueGroup w p P\u2080)\n  (algebraMap_mem : \u2200 (c : k), (algebraMap k P) c \u2208 P\u2080) (P\u2080_le : P\u2080 \u2264 K') (A_le : A \u2264 N.toSubring)\n  (mem_A : \u2200 (g : K), \u03b7 g \u2208 A) (isValuedClosed_N : Singularity.Polydisc.IsValuedClosed w \u2191N)\n  (isValuedClosed_K' : Singularity.Polydisc.IsValuedClosed w \u2191K')\n  (tens :\n    \u2200 (n : \u2115),\n      Singularity.Arc.HasTensorNorm w (Singularity.Arc.iterateFrobeniusImage p n \u03b7.fieldRange.toSubfield)\n        \u03b7.fieldRange.toSubfield (Singularity.Arc.iterateFrobeniusImage p n N))\n  (j : \u2115) (u : Fin j \u2192 \u21a5K') (isOrthonormalPBasis_u : Singularity.IsOrthonormalPBasis p (Valuation.comap K'.subtype w) u)\n  (hasGaussPoints : Singularity.Arc.HasGaussPoints w \u2191N) (isSmallSet : Singularity.Hull.IsSmallSet w \u2191N)\n  (extend :\n    \u2200 (M : Subfield P) (x : \u21a5M \u2192+* P),\n      M \u2264 N \u2192\n        (\u2200 (c : k), (algebraMap k P) c \u2208 M) \u2192\n          (\u2200 (g : \u21a5M), w (x g) = w \u2191g) \u2192\n            (\u2200 (c : k) (h : (algebraMap k P) c \u2208 M), x \u27e8(algebraMap k P) c, h\u27e9 = (algebraMap k P) c) \u2192\n              \u2203 g, (\u2200 (z : P), w (g z) = w z) \u2227 \u2200 (z : \u21a5M), g \u2191z = x z)\n  (r : \u2115) (gen : Fin r \u2192 P) (aff : Singularity.Arc.IsAffinoidPresentation w K' A gen)\n  (const : \u2200 (g : K), g \u2260 0 \u2192 \u2203 e, \u2203 c \u2208 K', w (\u03b7 g ^ p ^ e - c) < w (\u03b7 g) ^ p ^ e) (D : \u2115 \u2192 \u21a5A \u2192 \u21a5A)\n  (ga : Singularity.Arc.IsLiftOfGaAction w K' A D) (lam : P) (lam_mem : lam \u2208 P\u2080) (lam_ne : lam \u2260 0),\n  sizeOf\n      { P := P, instField := instField, instAlgebra := instAlgebra, instCharP := instCharP, w := w, isLarge := isLarge,\n        \u03b7 := \u03b7, iso := iso, P\u2080 := P\u2080, K' := K', N := N, A := A, scal := scal, algebraMap_mem := algebraMap_mem,\n        P\u2080_le := P\u2080_le, A_le := A_le, mem_A := mem_A, isValuedClosed_N := isValuedClosed_N,\n        isValuedClosed_K' := isValuedClosed_K', tens := tens, j := j, u := u,\n        isOrthonormalPBasis_u := isOrthonormalPBasis_u, hasGaussPoints := hasGaussPoints, isSmallSet := isSmallSet,\n        extend := extend, r := r, gen := gen, aff := aff, const := const, D := D, ga := ga, lam := lam,\n        lam_mem := lam_mem, lam_ne := lam_ne } =\n    \u22ef + \u22ef + sizeOf isSmallSet + sizeOf r + sizeOf aff + sizeOf ga + sizeOf lam + sizeOf lam_mem"
   },
   "Singularity.Arc.CurveSetting.nn": {
    "axioms": [
@@ -37885,7 +37918,7 @@
    ],
    "file": "Singularity/Flows/Proof/Action/LiftPoint.lean",
    "kind": "theorem",
-   "line": 497,
+   "line": 503,
    "type": "\u2200 {k : Type u} [inst : Field k] {p : \u2115} [inst_1 : Fact (Nat.Prime p)] {K : Type u} [inst_2 : Field K]\n  [inst_3 : Algebra k K] {v : Valuation K NNReal} {S : Singularity.Arc.CurveSetting k p v}\n  {\u03c6\u2080 : \u21a5S.A \u2192+* PowerSeries S.P} (h\u03c6\u2080 : Singularity.Arc.IsRestrictedSeriesLift S.w S.K' S.N S.A S.D \u03c6\u2080) (g : K)\n  (t : S.P) (M : \u2115),\n  Singularity.Arc.partialSum ((S.arc h\u03c6\u2080) g) (S.lam * t) M = Singularity.Arc.partialSum (\u03c6\u2080 \u27e8S.\u03b7 g, \u22ef\u27e9) t M"
   },
   "Singularity.Arc.CurveSetting.preArcWithLargeResidueField_of_arc": {
@@ -37896,7 +37929,7 @@
    ],
    "file": "Singularity/Flows/Proof/Action/Fibre.lean",
    "kind": "theorem",
-   "line": 590,
+   "line": 605,
    "type": "\u2200 {k : Type u} [inst : Field k] {p : \u2115} [inst_1 : Fact (Nat.Prime p)] {K : Type u} [inst_2 : Field K]\n  [inst_3 : Algebra k K] {v : Valuation K NNReal} {S : Singularity.Arc.CurveSetting k p v}\n  {\u03c6\u2080 : \u21a5S.A \u2192+* PowerSeries S.P} (h\u03c6\u2080 : Singularity.Arc.IsRestrictedSeriesLift S.w S.K' S.N S.A S.D \u03c6\u2080),\n  Singularity.Arc.IsNonNullArc S.w S.\u03b7 (S.arc h\u03c6\u2080) (S.w S.lam) \u2192\n    Singularity.Arc.HasGroupLawAtGenericPair S.w S.\u03b7 (S.arc h\u03c6\u2080) (S.w S.lam) \u2192\n      (\u2200 (h : Gal(S.P/k)),\n          Singularity.Hull.IsIsometryFixing S.w (\u2191S.\u03b7.fieldRange) h \u2192\n            \u2203 c < 1, Singularity.Arc.ArcCoeffsMovedLe S.w S.\u03b7 (S.arc h\u03c6\u2080) (S.w S.lam) h c) \u2192\n        Singularity.Arc.PreArcWithLargeResidueField k p v"
   },
   "Singularity.Arc.CurveSetting.r": {
@@ -37907,7 +37940,7 @@
    ],
    "file": "Singularity/Flows/Proof/Action/Fibre.lean",
    "kind": "def",
-   "line": 365,
+   "line": 366,
    "type": "{k : Type u} \u2192\n  [inst : Field k] \u2192\n    {p : \u2115} \u2192\n      [inst_1 : Fact (Nat.Prime p)] \u2192\n        {K : Type u} \u2192\n          [inst_2 : Field K] \u2192\n            [inst_3 : Algebra k K] \u2192 {v : Valuation K NNReal} \u2192 Singularity.Arc.CurveSetting k p v \u2192 \u2115"
   },
   "Singularity.Arc.CurveSetting.rescale_C": {
@@ -37918,7 +37951,7 @@
    ],
    "file": "Singularity/Flows/Proof/Action/Fibre.lean",
    "kind": "theorem",
-   "line": 484,
+   "line": 499,
    "type": "\u2200 {R : Type u_1} [inst : CommRing R] (a c : R), (PowerSeries.rescale a) (PowerSeries.C c) = PowerSeries.C c"
   },
   "Singularity.Arc.CurveSetting.scal": {
@@ -37929,7 +37962,7 @@
    ],
    "file": "Singularity/Flows/Proof/Action/Fibre.lean",
    "kind": "theorem",
-   "line": 345,
+   "line": 346,
    "type": "\u2200 {k : Type u} [inst : Field k] {p : \u2115} [inst_1 : Fact (Nat.Prime p)] {K : Type u} [inst_2 : Field K]\n  [inst_3 : Algebra k K] {v : Valuation K NNReal} (self : Singularity.Arc.CurveSetting k p v),\n  Singularity.Arc.IsPerfectFullValueGroup self.w p self.P\u2080"
   },
   "Singularity.Arc.CurveSetting.tens": {
@@ -37940,7 +37973,7 @@
    ],
    "file": "Singularity/Flows/Proof/Action/Fibre.lean",
    "kind": "theorem",
-   "line": 352,
+   "line": 353,
    "type": "\u2200 {k : Type u} [inst : Field k] {p : \u2115} [inst_1 : Fact (Nat.Prime p)] {K : Type u} [inst_2 : Field K]\n  [inst_3 : Algebra k K] {v : Valuation K NNReal} (self : Singularity.Arc.CurveSetting k p v) (n : \u2115),\n  Singularity.Arc.HasTensorNorm self.w (Singularity.Arc.iterateFrobeniusImage p n self.\u03b7.fieldRange.toSubfield)\n    self.\u03b7.fieldRange.toSubfield (Singularity.Arc.iterateFrobeniusImage p n self.N)"
   },
   "Singularity.Arc.CurveSetting.u": {
@@ -37951,7 +37984,7 @@
    ],
    "file": "Singularity/Flows/Proof/Action/Fibre.lean",
    "kind": "def",
-   "line": 357,
+   "line": 358,
    "type": "{k : Type u} \u2192\n  [inst : Field k] \u2192\n    {p : \u2115} \u2192\n      [inst_1 : Fact (Nat.Prime p)] \u2192\n        {K : Type u} \u2192\n          [inst_2 : Field K] \u2192\n            [inst_3 : Algebra k K] \u2192\n              {v : Valuation K NNReal} \u2192 (self : Singularity.Arc.CurveSetting k p v) \u2192 Fin self.j \u2192 \u21a5self.K'"
   },
   "Singularity.Arc.CurveSetting.valuation_coeff_arc_mul": {
@@ -37962,7 +37995,7 @@
    ],
    "file": "Singularity/Flows/Proof/Action/Fibre.lean",
    "kind": "theorem",
-   "line": 511,
+   "line": 526,
    "type": "\u2200 {k : Type u} [inst : Field k] {p : \u2115} [inst_1 : Fact (Nat.Prime p)] {K : Type u} [inst_2 : Field K]\n  [inst_3 : Algebra k K] {v : Valuation K NNReal} {S : Singularity.Arc.CurveSetting k p v}\n  {\u03c6\u2080 : \u21a5S.A \u2192+* PowerSeries S.P} (h\u03c6\u2080 : Singularity.Arc.IsRestrictedSeriesLift S.w S.K' S.N S.A S.D \u03c6\u2080) (g : K)\n  (m : \u2115), S.w ((PowerSeries.coeff m) ((S.arc h\u03c6\u2080) g)) * S.w S.lam ^ m = S.w ((PowerSeries.coeff m) (\u03c6\u2080 \u27e8S.\u03b7 g, \u22ef\u27e9))"
   },
   "Singularity.Arc.CurveSetting.valuation_coeff_lift_lt": {
@@ -37973,7 +38006,7 @@
    ],
    "file": "Singularity/Flows/Proof/Action/Fibre.lean",
    "kind": "theorem",
-   "line": 520,
+   "line": 535,
    "type": "\u2200 {k : Type u} [inst : Field k] {p : \u2115} [inst_1 : Fact (Nat.Prime p)] {K : Type u} [inst_2 : Field K]\n  [inst_3 : Algebra k K] {v : Valuation K NNReal} {S : Singularity.Arc.CurveSetting k p v}\n  {\u03c6\u2080 : \u21a5S.A \u2192+* PowerSeries S.P},\n  Singularity.Arc.IsRestrictedSeriesLift S.w S.K' S.N S.A S.D \u03c6\u2080 \u2192\n    \u2200 {g : K}, g \u2260 0 \u2192 \u2200 {m : \u2115}, 0 < m \u2192 S.w ((PowerSeries.coeff m) (\u03c6\u2080 \u27e8S.\u03b7 g, \u22ef\u27e9)) < S.w (S.\u03b7 g)"
   },
   "Singularity.Arc.CurveSetting.valuation_liftPoint_eq": {
@@ -38006,7 +38039,7 @@
    ],
    "file": "Singularity/Flows/Proof/Action/Fibre.lean",
    "kind": "def",
-   "line": 332,
+   "line": 333,
    "type": "{k : Type u} \u2192\n  [inst : Field k] \u2192\n    {p : \u2115} \u2192\n      [inst_1 : Fact (Nat.Prime p)] \u2192\n        {K : Type u} \u2192\n          [inst_2 : Field K] \u2192\n            [inst_3 : Algebra k K] \u2192\n              {v : Valuation K NNReal} \u2192 (self : Singularity.Arc.CurveSetting k p v) \u2192 Valuation self.P NNReal"
   },
   "Singularity.Arc.CurveSetting.\u03b7": {
@@ -38017,7 +38050,7 @@
    ],
    "file": "Singularity/Flows/Proof/Action/Fibre.lean",
    "kind": "def",
-   "line": 335,
+   "line": 336,
    "type": "{k : Type u} \u2192\n  [inst : Field k] \u2192\n    {p : \u2115} \u2192\n      [inst_1 : Fact (Nat.Prime p)] \u2192\n        {K : Type u} \u2192\n          [inst_2 : Field K] \u2192\n            [inst_3 : Algebra k K] \u2192\n              {v : Valuation K NNReal} \u2192 (self : Singularity.Arc.CurveSetting k p v) \u2192 K \u2192\u2090[k] self.P"
   },
   "Singularity.Arc.ExistsApproximateHomLift": {
@@ -39590,7 +39623,7 @@
    ],
    "file": "Singularity/Flows/Proof/Action/PreArc.lean",
    "kind": "theorem",
-   "line": 52,
+   "line": 56,
    "type": "\u2200 {P : Type u_1} [inst : Field P] {w : Valuation P NNReal} {f : PowerSeries P} {t y : P},\n  Singularity.Arc.IsSeriesLimit w f t y \u2192\n    \u2200 (g : P \u2192+* P), (\u2200 (z : P), w (g z) = w z) \u2192 Singularity.Arc.IsSeriesLimit w ((PowerSeries.map g) f) (g t) (g y)"
   },
   "Singularity.Arc.IsSeriesLimit.mul": {
@@ -39623,7 +39656,7 @@
    ],
    "file": "Singularity/Flows/Proof/Action/PreArc.lean",
    "kind": "theorem",
-   "line": 65,
+   "line": 69,
    "type": "\u2200 {P : Type u_1} [inst : Field P] {w : Valuation P NNReal} {f : PowerSeries P} {a t y : P},\n  Singularity.Arc.IsSeriesLimit w f (a * t) y \u2192 Singularity.Arc.IsSeriesLimit w ((PowerSeries.rescale a) f) t y"
   },
   "Singularity.Arc.IsSeriesLimit.sub": {
@@ -40338,7 +40371,7 @@
    ],
    "file": "Singularity/Flows/Proof/Action/Fibre.lean",
    "kind": "inductive",
-   "line": 385,
+   "line": 400,
    "type": "(k : Type u) \u2192\n  [inst : Field k] \u2192\n    (p : \u2115) \u2192\n      [Fact (Nat.Prime p)] \u2192 {K : Type u} \u2192 [inst_2 : Field K] \u2192 [Algebra k K] \u2192 Valuation K NNReal \u2192 Type (u + 1)"
   },
   "Singularity.Arc.PreArc.F": {
@@ -40349,7 +40382,7 @@
    ],
    "file": "Singularity/Flows/Proof/Action/Fibre.lean",
    "kind": "def",
-   "line": 415,
+   "line": 430,
    "type": "{k : Type u} \u2192\n  [inst : Field k] \u2192\n    {p : \u2115} \u2192\n      [inst_1 : Fact (Nat.Prime p)] \u2192\n        {K : Type u} \u2192\n          [inst_2 : Field K] \u2192\n            [inst_3 : Algebra k K] \u2192\n              {v : Valuation K NNReal} \u2192 (self : Singularity.Arc.PreArc k p v) \u2192 IntermediateField k self.P"
   },
   "Singularity.Arc.PreArc.N": {
@@ -40360,7 +40393,7 @@
    ],
    "file": "Singularity/Flows/Proof/Action/Fibre.lean",
    "kind": "def",
-   "line": 417,
+   "line": 432,
    "type": "{k : Type u} \u2192\n  [inst : Field k] \u2192\n    {p : \u2115} \u2192\n      [inst_1 : Fact (Nat.Prime p)] \u2192\n        {K : Type u} \u2192\n          [inst_2 : Field K] \u2192\n            [inst_3 : Algebra k K] \u2192 {v : Valuation K NNReal} \u2192 (self : Singularity.Arc.PreArc k p v) \u2192 Subfield self.P"
   },
   "Singularity.Arc.PreArc.P": {
@@ -40371,7 +40404,7 @@
    ],
    "file": "Singularity/Flows/Proof/Action/Fibre.lean",
    "kind": "def",
-   "line": 397,
+   "line": 412,
    "type": "{k : Type u} \u2192\n  [inst : Field k] \u2192\n    {p : \u2115} \u2192\n      [inst_1 : Fact (Nat.Prime p)] \u2192\n        {K : Type u} \u2192\n          [inst_2 : Field K] \u2192 [inst_3 : Algebra k K] \u2192 {v : Valuation K NNReal} \u2192 Singularity.Arc.PreArc k p v \u2192 Type u"
   },
   "Singularity.Arc.PreArc.a": {
@@ -40382,7 +40415,7 @@
    ],
    "file": "Singularity/Flows/Proof/Action/Fibre.lean",
    "kind": "def",
-   "line": 419,
+   "line": 434,
    "type": "{k : Type u} \u2192\n  [inst : Field k] \u2192\n    {p : \u2115} \u2192\n      [inst_1 : Fact (Nat.Prime p)] \u2192\n        {K : Type u} \u2192\n          [inst_2 : Field K] \u2192 [inst_3 : Algebra k K] \u2192 {v : Valuation K NNReal} \u2192 Singularity.Arc.PreArc k p v \u2192 \u2115"
   },
   "Singularity.Arc.PreArc.arcCoeffsNear_range": {
@@ -40404,7 +40437,7 @@
    ],
    "file": "Singularity/Flows/Proof/Action/Fibre.lean",
    "kind": "theorem",
-   "line": 425,
+   "line": 440,
    "type": "\u2200 {k : Type u} [inst : Field k] {p : \u2115} [inst_1 : Fact (Nat.Prime p)] {K : Type u} [inst_2 : Field K]\n  [inst_3 : Algebra k K] {v : Valuation K NNReal} (self : Singularity.Arc.PreArc k p v),\n  Singularity.Arc.ArcCoeffsNear self.w self.\u03b7 self.\u03c6 self.\u039b\n    \u2191(self.\u03b7.fieldRange.toSubfield \u2294 Singularity.Arc.iterateFrobeniusImage p self.a self.N)"
   },
   "Singularity.Arc.PreArc.ctorIdx": {
@@ -40448,7 +40481,7 @@
    ],
    "file": "Singularity/Flows/Proof/Action/Fibre.lean",
    "kind": "theorem",
-   "line": 420,
+   "line": 435,
    "type": "\u2200 {k : Type u} [inst : Field k] {p : \u2115} [inst_1 : Fact (Nat.Prime p)] {K : Type u} [inst_2 : Field K]\n  [inst_3 : Algebra k K] {v : Valuation K NNReal} (self : Singularity.Arc.PreArc k p v), self.\u03b7.fieldRange \u2264 self.F"
   },
   "Singularity.Arc.PreArc.frobenius_le": {
@@ -40459,7 +40492,7 @@
    ],
    "file": "Singularity/Flows/Proof/Action/Fibre.lean",
    "kind": "theorem",
-   "line": 422,
+   "line": 437,
    "type": "\u2200 {k : Type u} [inst : Field k] {p : \u2115} [inst_1 : Fact (Nat.Prime p)] {K : Type u} [inst_2 : Field K]\n  [inst_3 : Algebra k K] {v : Valuation K NNReal} (self : Singularity.Arc.PreArc k p v),\n  Singularity.Arc.iterateFrobeniusImage p self.a self.F.toSubfield \u2264 self.\u03b7.fieldRange.toSubfield"
   },
   "Singularity.Arc.PreArc.hasGroupLaw": {
@@ -40470,7 +40503,7 @@
    ],
    "file": "Singularity/Flows/Proof/Action/Fibre.lean",
    "kind": "theorem",
-   "line": 413,
+   "line": 428,
    "type": "\u2200 {k : Type u} [inst : Field k] {p : \u2115} [inst_1 : Fact (Nat.Prime p)] {K : Type u} [inst_2 : Field K]\n  [inst_3 : Algebra k K] {v : Valuation K NNReal} (self : Singularity.Arc.PreArc k p v),\n  Singularity.Arc.HasGroupLawAtGenericPair self.w self.\u03b7 self.\u03c6 self.\u039b"
   },
   "Singularity.Arc.PreArc.instAlgebra": {
@@ -40481,7 +40514,7 @@
    ],
    "file": "Singularity/Flows/Proof/Action/Fibre.lean",
    "kind": "def",
-   "line": 399,
+   "line": 414,
    "type": "{k : Type u} \u2192\n  [inst : Field k] \u2192\n    {p : \u2115} \u2192\n      [inst_1 : Fact (Nat.Prime p)] \u2192\n        {K : Type u} \u2192\n          [inst_2 : Field K] \u2192\n            [inst_3 : Algebra k K] \u2192 {v : Valuation K NNReal} \u2192 (self : Singularity.Arc.PreArc k p v) \u2192 Algebra k self.P"
   },
   "Singularity.Arc.PreArc.instCharP": {
@@ -40492,7 +40525,7 @@
    ],
    "file": "Singularity/Flows/Proof/Action/Fibre.lean",
    "kind": "theorem",
-   "line": 400,
+   "line": 415,
    "type": "\u2200 {k : Type u} [inst : Field k] {p : \u2115} [inst_1 : Fact (Nat.Prime p)] {K : Type u} [inst_2 : Field K]\n  [inst_3 : Algebra k K] {v : Valuation K NNReal} (self : Singularity.Arc.PreArc k p v), CharP self.P p"
   },
   "Singularity.Arc.PreArc.instField": {
@@ -40503,7 +40536,7 @@
    ],
    "file": "Singularity/Flows/Proof/Action/Fibre.lean",
    "kind": "def",
-   "line": 398,
+   "line": 413,
    "type": "{k : Type u} \u2192\n  [inst : Field k] \u2192\n    {p : \u2115} \u2192\n      [inst_1 : Fact (Nat.Prime p)] \u2192\n        {K : Type u} \u2192\n          [inst_2 : Field K] \u2192\n            [inst_3 : Algebra k K] \u2192 {v : Valuation K NNReal} \u2192 (self : Singularity.Arc.PreArc k p v) \u2192 Field self.P"
   },
   "Singularity.Arc.PreArc.isConvergentArc": {
@@ -40514,7 +40547,7 @@
    ],
    "file": "Singularity/Flows/Proof/Action/Fibre.lean",
    "kind": "theorem",
-   "line": 411,
+   "line": 426,
    "type": "\u2200 {k : Type u} [inst : Field k] {p : \u2115} [inst_1 : Fact (Nat.Prime p)] {K : Type u} [inst_2 : Field K]\n  [inst_3 : Algebra k K] {v : Valuation K NNReal} (self : Singularity.Arc.PreArc k p v),\n  Singularity.Arc.IsConvergentArc self.w self.\u03b7 self.\u03c6 self.\u039b"
   },
   "Singularity.Arc.PreArc.isLarge": {
@@ -40525,7 +40558,7 @@
    ],
    "file": "Singularity/Flows/Proof/Action/Fibre.lean",
    "kind": "theorem",
-   "line": 403,
+   "line": 418,
    "type": "\u2200 {k : Type u} [inst : Field k] {p : \u2115} [inst_1 : Fact (Nat.Prime p)] {K : Type u} [inst_2 : Field K]\n  [inst_3 : Algebra k K] {v : Valuation K NNReal} (self : Singularity.Arc.PreArc k p v),\n  Singularity.IsLargeValuedField k self.w"
   },
   "Singularity.Arc.PreArc.isNonNullArc": {
@@ -40536,7 +40569,7 @@
    ],
    "file": "Singularity/Flows/Proof/Action/Fibre.lean",
    "kind": "theorem",
-   "line": 412,
+   "line": 427,
    "type": "\u2200 {k : Type u} [inst : Field k] {p : \u2115} [inst_1 : Fact (Nat.Prime p)] {K : Type u} [inst_2 : Field K]\n  [inst_3 : Algebra k K] {v : Valuation K NNReal} (self : Singularity.Arc.PreArc k p v),\n  Singularity.Arc.IsNonNullArc self.w self.\u03b7 self.\u03c6 self.\u039b"
   },
   "Singularity.Arc.PreArc.isSmallSet": {
@@ -40547,7 +40580,7 @@
    ],
    "file": "Singularity/Flows/Proof/Action/Fibre.lean",
    "kind": "theorem",
-   "line": 427,
+   "line": 442,
    "type": "\u2200 {k : Type u} [inst : Field k] {p : \u2115} [inst_1 : Fact (Nat.Prime p)] {K : Type u} [inst_2 : Field K]\n  [inst_3 : Algebra k K] {v : Valuation K NNReal} (self : Singularity.Arc.PreArc k p v),\n  Singularity.Hull.IsSmallSet self.w (\u2191self.F \u222a Set.range fun x => (PowerSeries.coeff x.2) (self.\u03c6 x.1))"
   },
   "Singularity.Arc.PreArc.iso": {
@@ -40558,7 +40591,7 @@
    ],
    "file": "Singularity/Flows/Proof/Action/Fibre.lean",
    "kind": "theorem",
-   "line": 406,
+   "line": 421,
    "type": "\u2200 {k : Type u} [inst : Field k] {p : \u2115} [inst_1 : Fact (Nat.Prime p)] {K : Type u} [inst_2 : Field K]\n  [inst_3 : Algebra k K] {v : Valuation K NNReal} (self : Singularity.Arc.PreArc k p v) (g : K), self.w (self.\u03b7 g) = v g"
   },
   "Singularity.Arc.PreArc.le_N": {
@@ -40569,7 +40602,7 @@
    ],
    "file": "Singularity/Flows/Proof/Action/Fibre.lean",
    "kind": "theorem",
-   "line": 421,
+   "line": 436,
    "type": "\u2200 {k : Type u} [inst : Field k] {p : \u2115} [inst_1 : Fact (Nat.Prime p)] {K : Type u} [inst_2 : Field K]\n  [inst_3 : Algebra k K] {v : Valuation K NNReal} (self : Singularity.Arc.PreArc k p v), self.F.toSubfield \u2264 self.N"
   },
   "Singularity.Arc.PreArc.mk.inj": {
@@ -40613,7 +40646,7 @@
    ],
    "file": "Singularity/Flows/Proof/Action/Fibre.lean",
    "kind": "theorem",
-   "line": 428,
+   "line": 443,
    "type": "\u2200 {k : Type u} [inst : Field k] {p : \u2115} [inst_1 : Fact (Nat.Prime p)] {K : Type u} [inst_2 : Field K]\n  [inst_3 : Algebra k K] {v : Valuation K NNReal} (self : Singularity.Arc.PreArc k p v) (h : Gal(self.P/k)),\n  Singularity.Hull.IsIsometryFixing self.w (\u2191self.F) h \u2192\n    \u2203 c < 1, Singularity.Arc.ArcCoeffsMovedLe self.w self.\u03b7 self.\u03c6 self.\u039b h c"
   },
   "Singularity.Arc.PreArc.noConfusionType": {
@@ -40635,7 +40668,7 @@
    ],
    "file": "Singularity/Flows/Proof/Action/Fibre.lean",
    "kind": "theorem",
-   "line": 423,
+   "line": 438,
    "type": "\u2200 {k : Type u} [inst : Field k] {p : \u2115} [inst_1 : Fact (Nat.Prime p)] {K : Type u} [inst_2 : Field K]\n  [inst_3 : Algebra k K] {v : Valuation K NNReal} (self : Singularity.Arc.PreArc k p v) (n : \u2115),\n  Singularity.Arc.HasTensorNorm self.w (Singularity.Arc.iterateFrobeniusImage p n self.F.toSubfield) self.F.toSubfield\n    (Singularity.Arc.iterateFrobeniusImage p n self.N)"
   },
   "Singularity.Arc.PreArc.trdeg_le": {
@@ -40657,7 +40690,7 @@
    ],
    "file": "Singularity/Flows/Proof/Action/Fibre.lean",
    "kind": "def",
-   "line": 402,
+   "line": 417,
    "type": "{k : Type u} \u2192\n  [inst : Field k] \u2192\n    {p : \u2115} \u2192\n      [inst_1 : Fact (Nat.Prime p)] \u2192\n        {K : Type u} \u2192\n          [inst_2 : Field K] \u2192\n            [inst_3 : Algebra k K] \u2192\n              {v : Valuation K NNReal} \u2192 (self : Singularity.Arc.PreArc k p v) \u2192 Valuation self.P NNReal"
   },
   "Singularity.Arc.PreArc.\u039b": {
@@ -40668,7 +40701,7 @@
    ],
    "file": "Singularity/Flows/Proof/Action/Fibre.lean",
    "kind": "def",
-   "line": 410,
+   "line": 425,
    "type": "{k : Type u} \u2192\n  [inst : Field k] \u2192\n    {p : \u2115} \u2192\n      [inst_1 : Fact (Nat.Prime p)] \u2192\n        {K : Type u} \u2192\n          [inst_2 : Field K] \u2192 [inst_3 : Algebra k K] \u2192 {v : Valuation K NNReal} \u2192 Singularity.Arc.PreArc k p v \u2192 NNReal"
   },
   "Singularity.Arc.PreArc.\u03b7": {
@@ -40679,7 +40712,7 @@
    ],
    "file": "Singularity/Flows/Proof/Action/Fibre.lean",
    "kind": "def",
-   "line": 405,
+   "line": 420,
    "type": "{k : Type u} \u2192\n  [inst : Field k] \u2192\n    {p : \u2115} \u2192\n      [inst_1 : Fact (Nat.Prime p)] \u2192\n        {K : Type u} \u2192\n          [inst_2 : Field K] \u2192\n            [inst_3 : Algebra k K] \u2192 {v : Valuation K NNReal} \u2192 (self : Singularity.Arc.PreArc k p v) \u2192 K \u2192\u2090[k] self.P"
   },
   "Singularity.Arc.PreArc.\u03c6": {
@@ -40690,7 +40723,7 @@
    ],
    "file": "Singularity/Flows/Proof/Action/Fibre.lean",
    "kind": "def",
-   "line": 408,
+   "line": 423,
    "type": "{k : Type u} \u2192\n  [inst : Field k] \u2192\n    {p : \u2115} \u2192\n      [inst_1 : Fact (Nat.Prime p)] \u2192\n        {K : Type u} \u2192\n          [inst_2 : Field K] \u2192\n            [inst_3 : Algebra k K] \u2192\n              {v : Valuation K NNReal} \u2192 (self : Singularity.Arc.PreArc k p v) \u2192 K \u2192\u2090[k] PowerSeries self.P"
   },
   "Singularity.Arc.PreArcWithLargeResidueField": {
@@ -40701,7 +40734,7 @@
    ],
    "file": "Singularity/Flows/Proof/Action/Fibre.lean",
    "kind": "def",
-   "line": 433,
+   "line": 448,
    "type": "(k : Type u) \u2192\n  [inst : Field k] \u2192\n    (p : \u2115) \u2192 [Fact (Nat.Prime p)] \u2192 {K : Type u} \u2192 [inst_2 : Field K] \u2192 [Algebra k K] \u2192 Valuation K NNReal \u2192 Prop"
   },
   "Singularity.Arc.add_add_one_le_add_aleph0": {
@@ -40712,7 +40745,7 @@
    ],
    "file": "Singularity/Flows/Proof/Action/PreArc.lean",
    "kind": "theorem",
-   "line": 80,
+   "line": 84,
    "type": "\u2200 (a : Cardinal.{u_1}), a + a + 1 \u2264 a + Cardinal.aleph0"
   },
   "Singularity.Arc.approxSubring": {
@@ -41680,8 +41713,8 @@
    ],
    "file": "Singularity/Flows/Proof/Action/CurveFlow.lean",
    "kind": "theorem",
-   "line": 42,
-   "type": "\u2200 {k : Type u} [inst : Field k] {p : \u2115} [inst_1 : Fact (Nat.Prime p)] {K : Type u} [inst_2 : Field K]\n  [inst_3 : Algebra k K] {v : Valuation K NNReal} [CharP K p] [PerfectField k] [Algebra.EssFiniteType k K],\n  Singularity.IsThick k v \u2192\n    \u2200 (S : Singularity.Arc.CurveSetting k p v) {\u03c6\u2080 : \u21a5S.A \u2192+* PowerSeries S.P},\n      Singularity.Arc.IsRestrictedSeriesLift S.w S.K' S.N S.A S.D \u03c6\u2080 \u2192\n        S.LiftNotUniformlySmall \u03c6\u2080 \u2192 Singularity.HasSeparatingFlow k v"
+   "line": 43,
+   "type": "\u2200 {k : Type u} [inst : Field k] {p : \u2115} [inst_1 : Fact (Nat.Prime p)] {K : Type u} [inst_2 : Field K]\n  [inst_3 : Algebra k K] {v : Valuation K NNReal} [CharP K p] [PerfectField k] [Algebra.EssFiniteType k K],\n  Singularity.IsThick k v \u2192\n    \u2200 (S : Singularity.Arc.CurveSetting k p v) {\u03c6\u2080 : \u21a5S.A \u2192+* PowerSeries S.P}\n      (h\u03c6\u2080 : Singularity.Arc.IsRestrictedSeriesLift S.w S.K' S.N S.A S.D \u03c6\u2080),\n      S.LiftNotUniformlySmall \u03c6\u2080 \u2192 Singularity.Arc.CurveSetting.LiftArcMovedLe h\u03c6\u2080 \u2192 Singularity.HasSeparatingFlow k v"
   },
   "Singularity.Arc.hasSeparatingFlow_of_preArc": {
    "axioms": [
@@ -42395,8 +42428,8 @@
    ],
    "file": "Singularity/Flows/Proof/Action/PreArc.lean",
    "kind": "theorem",
-   "line": 166,
-   "type": "\u2200 {k : Type u} [inst : Field k] {p : \u2115} [inst_1 : Fact (Nat.Prime p)] {K : Type u} [inst_2 : Field K]\n  [inst_3 : Algebra k K] {v : Valuation K NNReal} (S : Singularity.Arc.CurveSetting k p v)\n  {\u03c6\u2080 : \u21a5S.A \u2192+* PowerSeries S.P},\n  Singularity.Arc.IsRestrictedSeriesLift S.w S.K' S.N S.A S.D \u03c6\u2080 \u2192\n    S.LiftNotUniformlySmall \u03c6\u2080 \u2192 Singularity.Arc.PreArcWithLargeResidueField k p v"
+   "line": 169,
+   "type": "\u2200 {k : Type u} [inst : Field k] {p : \u2115} [inst_1 : Fact (Nat.Prime p)] {K : Type u} [inst_2 : Field K]\n  [inst_3 : Algebra k K] {v : Valuation K NNReal} (S : Singularity.Arc.CurveSetting k p v)\n  {\u03c6\u2080 : \u21a5S.A \u2192+* PowerSeries S.P} (h\u03c6\u2080 : Singularity.Arc.IsRestrictedSeriesLift S.w S.K' S.N S.A S.D \u03c6\u2080),\n  S.LiftNotUniformlySmall \u03c6\u2080 \u2192\n    Singularity.Arc.CurveSetting.LiftArcMovedLe h\u03c6\u2080 \u2192 Singularity.Arc.PreArcWithLargeResidueField k p v"
   },
   "Singularity.Arc.prod_cons_pow": {
    "axioms": [
@@ -56360,6 +56393,17 @@
    "line": 341,
    "type": "{k : Type u} \u2192\n  [inst : Field k] \u2192\n    {\u03ba : Type u} \u2192\n      [inst_1 : Field \u03ba] \u2192\n        [inst_2 : Algebra k \u03ba] \u2192\n          IntermediateField k (HahnSeries \u211d \u03ba) \u2192\n            {N : \u2115} \u2192 (Fin N \u2192 HahnSeries \u211d \u03ba) \u2192 HahnSeries \u211d \u03ba \u2243+* HahnSeries \u211d \u03ba \u2192 Prop"
   },
+  "Singularity.Charts.HasGroupLaw.exists_near_of_image_eq": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Charts/Proof/GroupLawNear.lean",
+   "kind": "theorem",
+   "line": 126,
+   "type": "\u2200 {k : Type u} [inst : Field k] {\u03ba : Type u} [inst_1 : Field \u03ba] [inst_2 : Algebra k \u03ba]\n  {L : IntermediateField k (HahnSeries \u211d \u03ba)} {p : \u2115} [Fact (Nat.Prime p)] [CharP k p] [IsAlgClosed \u03ba],\n  Cardinal.aleph0 < Algebra.trdeg k \u03ba \u2192\n    Cardinal.mk k < Algebra.trdeg k \u03ba \u2192\n      Algebra.trdeg k \u21a5L \u2264 Cardinal.aleph0 \u2192\n        \u2200 {N : \u2115} {a : Fin N \u2192 HahnSeries \u211d \u03ba},\n          (Singularity.Charts.IsGaussTuple L a fun x => 1) \u2192\n            \u2200 {g : HahnSeries \u211d \u03ba \u2243+* HahnSeries \u211d \u03ba},\n              Singularity.Charts.HasGroupLaw L a g \u2192\n                Singularity.Charts.IsIsometric g \u2192\n                  \u21d1g '' \u2191L = \u2191L \u2192\n                    \u2203 \u03d1 < 1, \u2200 f \u2208 L, Singularity.Charts.absVal (g f - f) \u2264 \u03d1 * Singularity.Charts.absVal f"
+  },
   "Singularity.Charts.HasIntegralModel": {
    "axioms": [
     "Classical.choice",
@@ -57471,6 +57515,17 @@
    "line": 74,
    "type": "\u2200 {k : Type u} [inst : Field k] {\u03ba : Type u} [inst_1 : Field \u03ba] [inst_2 : Algebra k \u03ba] {\u03b9 : Type u_1}\n  {M : IntermediateField k (HahnSeries \u211d \u03ba)} {Y : \u03b9 \u2192 HahnSeries \u211d \u03ba} {c : \u03b9 \u2192 NNReal},\n  Singularity.Charts.IsGaussTuple M Y c \u2192\n    \u2200 (P : MvPolynomial \u03b9 (HahnSeries \u211d \u03ba)),\n      (\u2200 (d : \u03b9 \u2192\u2080 \u2115), P.coeff d \u2208 M) \u2192\n        Singularity.Charts.absVal ((MvPolynomial.eval Y) P) = Singularity.Charts.ambientGaussNorm P c"
   },
+  "Singularity.Charts.IsGaussTuple.absVal_one_add_mul": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Charts/Proof/GroupLawNear.lean",
+   "kind": "theorem",
+   "line": 84,
+   "type": "\u2200 {k : Type u} [inst : Field k] {\u03ba : Type u} [inst_1 : Field \u03ba] [inst_2 : Algebra k \u03ba]\n  {L : IntermediateField k (HahnSeries \u211d \u03ba)} {\u03b9 : Type u_1} {a' : \u03b9 \u2192 HahnSeries \u211d \u03ba},\n  (Singularity.Charts.IsGaussTuple L a' fun x => 1) \u2192\n    \u2200 {c : HahnSeries \u211d \u03ba},\n      c \u2208 L \u2192 Singularity.Charts.absVal c \u2264 1 \u2192 \u2200 (i : \u03b9), Singularity.Charts.absVal (1 + c * a' i) = 1"
+  },
   "Singularity.Charts.IsGaussTuple.absVal_self": {
    "axioms": [
     "Classical.choice",
@@ -57547,6 +57602,39 @@
    "kind": "theorem",
    "line": 104,
    "type": "\u2200 {k : Type u} [inst : Field k] {\u03ba : Type u} [inst_1 : Field \u03ba] [inst_2 : Algebra k \u03ba]\n  {L : IntermediateField k (HahnSeries \u211d \u03ba)} {b : HahnSeries \u211d \u03ba} {c : NNReal},\n  (Singularity.Charts.IsGaussTuple L (fun x => b) fun x => c) \u2192\n    0 < c \u2192\n      L.FG \u2192\n        Singularity.Monomialization.corank (Singularity.Monomialization.adjoinOne L b) =\n          Singularity.Monomialization.corank L"
+  },
+  "Singularity.Charts.IsGaussTuple.groupLaw": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Charts/Proof/GroupLawNear.lean",
+   "kind": "theorem",
+   "line": 107,
+   "type": "\u2200 {k : Type u} [inst : Field k] {\u03ba : Type u} [inst_1 : Field \u03ba] [inst_2 : Algebra k \u03ba]\n  {L : IntermediateField k (HahnSeries \u211d \u03ba)} {N : \u2115} {a' a'' c : Fin N \u2192 HahnSeries \u211d \u03ba},\n  (Singularity.Charts.IsGaussTuple L (Sum.elim a' a'') fun x => 1) \u2192\n    (\u2200 (i : Fin N), c i \u2208 L) \u2192\n      (\u2200 (i : Fin N), Singularity.Charts.absVal (c i) \u2264 1) \u2192\n        Singularity.Charts.IsGaussTuple L (fun i => a' i + a'' i + c i * a' i * a'' i) fun x => 1"
+  },
+  "Singularity.Charts.IsGaussTuple.inl_of_sumElim_one": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Charts/Proof/GroupLawNear.lean",
+   "kind": "theorem",
+   "line": 72,
+   "type": "\u2200 {k : Type u} [inst : Field k] {\u03ba : Type u} [inst_1 : Field \u03ba] [inst_2 : Algebra k \u03ba]\n  {L : IntermediateField k (HahnSeries \u211d \u03ba)} {\u03b9 : Type u_1} {a' a'' : \u03b9 \u2192 HahnSeries \u211d \u03ba},\n  (Singularity.Charts.IsGaussTuple L (Sum.elim a' a'') fun x => 1) \u2192 Singularity.Charts.IsGaussTuple L a' fun x => 1"
+  },
+  "Singularity.Charts.IsGaussTuple.inr_of_sumElim_one": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Charts/Proof/GroupLawNear.lean",
+   "kind": "theorem",
+   "line": 78,
+   "type": "\u2200 {k : Type u} [inst : Field k] {\u03ba : Type u} [inst_1 : Field \u03ba] [inst_2 : Algebra k \u03ba]\n  {L : IntermediateField k (HahnSeries \u211d \u03ba)} {\u03b9 : Type u_1} {a' a'' : \u03b9 \u2192 HahnSeries \u211d \u03ba},\n  (Singularity.Charts.IsGaussTuple L (Sum.elim a' a'') fun x => 1) \u2192 Singularity.Charts.IsGaussTuple L a'' fun x => 1"
   },
   "Singularity.Charts.IsGaussTuple.le_absVal_sum": {
    "axioms": [
@@ -57679,6 +57767,28 @@
    "kind": "theorem",
    "line": 63,
    "type": "\u2200 {k : Type u} [inst : Field k] {\u03ba : Type u} [inst_1 : Field \u03ba] [inst_2 : Algebra k \u03ba]\n  {F : IntermediateField k (HahnSeries \u211d \u03ba)} {\u03b9 : Type u_1} {\u03b9' : Type u_2} {a : \u03b9 \u2192 HahnSeries \u211d \u03ba}\n  {b : \u03b9' \u2192 HahnSeries \u211d \u03ba} {c : \u03b9 \u2192 NNReal} {c' : \u03b9' \u2192 NNReal},\n  Singularity.Charts.IsGaussTuple F a c \u2192\n    Singularity.Charts.IsGaussTuple (Singularity.Charts.adjoinTuple F a) b c' \u2192\n      Singularity.Charts.IsGaussTuple F (Sum.elim a b) (Sum.elim c c')"
+  },
+  "Singularity.Charts.IsGaussTuple.sumElim_finSumFinEquiv": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Charts/Proof/GroupLawNear.lean",
+   "kind": "theorem",
+   "line": 41,
+   "type": "\u2200 {k : Type u} [inst : Field k] {\u03ba : Type u} [inst_1 : Field \u03ba] [inst_2 : Algebra k \u03ba]\n  {L : IntermediateField k (HahnSeries \u211d \u03ba)} {N : \u2115} {x : Fin (N + N) \u2192 HahnSeries \u211d \u03ba} {c : NNReal},\n  (Singularity.Charts.IsGaussTuple L x fun x => c) \u2192\n    Singularity.Charts.IsGaussTuple L\n      (Sum.elim (fun i => x (finSumFinEquiv (Sum.inl i))) fun i => x (finSumFinEquiv (Sum.inr i))) fun x => c"
+  },
+  "Singularity.Charts.IsGaussTuple.sumElim_one": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Charts/Proof/GroupLawNear.lean",
+   "kind": "theorem",
+   "line": 62,
+   "type": "\u2200 {k : Type u} [inst : Field k] {\u03ba : Type u} [inst_1 : Field \u03ba] [inst_2 : Algebra k \u03ba]\n  {L : IntermediateField k (HahnSeries \u211d \u03ba)} {\u03b9 : Type u_1} {a' a'' : \u03b9 \u2192 HahnSeries \u211d \u03ba},\n  (Singularity.Charts.IsGaussTuple L (Sum.elim a' a'') fun x => 1) \u2192\n    Singularity.Charts.IsGaussTuple L (Sum.elim a' a'') (Sum.elim (fun x => 1) fun x => 1)"
   },
   "Singularity.Charts.IsGaussTuple.trdeg_adjoinOne": {
    "axioms": [
@@ -65610,6 +65720,17 @@
    "line": 215,
    "type": "\u2200 {\u03ba : Type u} [inst : Field \u03ba] {k : Type u} [inst_1 : Field k] [inst_2 : Algebra k \u03ba],\n  Cardinal.aleph0 < Algebra.trdeg k \u03ba \u2192\n    Cardinal.mk k < Algebra.trdeg k \u03ba \u2192\n      \u2200 {F : IntermediateField k (HahnSeries \u211d \u03ba)},\n        Algebra.trdeg k \u21a5F \u2264 Cardinal.aleph0 \u2192\n          \u2200 {N : \u2115} (c : Fin N \u2192 NNReal),\n            (\u2200 (i : Fin N), 0 < c i) \u2192\n              \u2203 \u03c9, Singularity.Charts.IsGaussTuple F (fun i => (HahnSeries.single (-Real.log \u2191(c i))) (\u03c9 i)) c"
   },
+  "Singularity.Charts.exists_isGaussTuple_sumElim": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Charts/Proof/GroupLawNear.lean",
+   "kind": "theorem",
+   "line": 54,
+   "type": "\u2200 {k : Type u} [inst : Field k] {\u03ba : Type u} [inst_1 : Field \u03ba] [inst_2 : Algebra k \u03ba]\n  {L : IntermediateField k (HahnSeries \u211d \u03ba)},\n  Cardinal.aleph0 < Algebra.trdeg k \u03ba \u2192\n    Cardinal.mk k < Algebra.trdeg k \u03ba \u2192\n      Algebra.trdeg k \u21a5L \u2264 Cardinal.aleph0 \u2192\n        \u2200 (N : \u2115), \u2203 a' a'', Singularity.Charts.IsGaussTuple L (Sum.elim a' a'') fun x => 1"
+  },
   "Singularity.Charts.exists_isIsometricEmbedding_adjoinOne_of_isConjRoot": {
    "axioms": [
     "Classical.choice",
@@ -66610,6 +66731,17 @@
    "kind": "theorem",
    "line": 97,
    "type": "\u2200 {k : Type u} [inst : Field k] {\u03ba : Type u} [inst_1 : Field \u03ba] [inst_2 : Algebra k \u03ba]\n  {L : IntermediateField k (HahnSeries \u211d \u03ba)} {N : \u2115} {a : Fin N \u2192 HahnSeries \u211d \u03ba}\n  {g : HahnSeries \u211d \u03ba \u2243+* HahnSeries \u211d \u03ba},\n  Singularity.Charts.IsIsometric g \u2192\n    (Singularity.Charts.HasGroupLaw L a g \u2194\n      \u2203 c,\n        (\u2200 (i : Fin N), c i \u2208 L) \u2227\n          (\u2200 (i : Fin N), Singularity.Charts.absVal (c i) \u2264 1) \u2227\n            \u2200 (a' a'' : Fin N \u2192 HahnSeries \u211d \u03ba),\n              (Singularity.Charts.IsGaussTuple L (Sum.elim a' a'') fun x => 1) \u2192\n                \u2200 (Q\u2081 Q\u2082 Q\u2083 : HahnSeries \u211d \u03ba \u2192 HahnSeries \u211d \u03ba),\n                  Singularity.Charts.Moves L a g id a' Q\u2081 \u2192\n                    Singularity.Charts.Moves L a g Q\u2081 a'' Q\u2082 \u2192\n                      Singularity.Charts.Moves L a g id (fun i => a' i + a'' i + c i * a' i * a'' i) Q\u2083 \u2192\n                        Singularity.Charts.AreNear L Q\u2082 Q\u2083)"
+  },
+  "Singularity.Charts.hasGroupLaw_iff_exists_near": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Charts/Proof/GroupLawNear.lean",
+   "kind": "theorem",
+   "line": 181,
+   "type": "\u2200 {k : Type u} [inst : Field k] {\u03ba : Type u} [inst_1 : Field \u03ba] [inst_2 : Algebra k \u03ba]\n  {L : IntermediateField k (HahnSeries \u211d \u03ba)} {p : \u2115} [Fact (Nat.Prime p)] [CharP k p] [IsAlgClosed \u03ba],\n  Cardinal.aleph0 < Algebra.trdeg k \u03ba \u2192\n    Cardinal.mk k < Algebra.trdeg k \u03ba \u2192\n      Algebra.trdeg k \u21a5L \u2264 Cardinal.aleph0 \u2192\n        \u2200 {N : \u2115} {a : Fin N \u2192 HahnSeries \u211d \u03ba},\n          (Singularity.Charts.IsGaussTuple L a fun x => 1) \u2192\n            \u2200 {g : HahnSeries \u211d \u03ba \u2243+* HahnSeries \u211d \u03ba},\n              Singularity.Charts.IsIsometric g \u2192\n                \u21d1g '' \u2191L = \u2191L \u2192\n                  (Singularity.Charts.HasGroupLaw L a g \u2194\n                    \u2203 \u03d1 < 1, \u2200 f \u2208 L, Singularity.Charts.absVal (g f - f) \u2264 \u03d1 * Singularity.Charts.absVal f)"
   },
   "Singularity.Charts.hasGroupLaw_of_near": {
    "axioms": [
@@ -70555,7 +70687,7 @@
    ],
    "file": "Singularity/Frames/FlowSaturation.lean",
    "kind": "theorem",
-   "line": 52,
+   "line": 54,
    "type": "\u2200 {R : Type u_1} {K : Type u_2} [inst : CommRing R] [inst_1 : CommRing K] [inst_2 : Algebra R K] {I : Ideal R}\n  {S : PowerSeries K},\n  Singularity.CoeffsIn I S \u2192 \u2200 (r : R), Singularity.CoeffsIn I ((PowerSeries.rescale ((algebraMap R K) r)) S)"
   },
   "Singularity.CoherentMonomials.IsMonomialSection": {
@@ -117033,7 +117165,7 @@
    ],
    "file": "Singularity/Frames/WallControl.lean",
    "kind": "theorem",
-   "line": 65,
+   "line": 67,
    "type": "\u2200 {R : Type u} [inst : CommRing R] [inst_1 : IsLocalRing R] {P P' : Ideal R} {C : Singularity.LogChart R P}\n  (h : P.radical = P'.radical) {s : \u2115} {b : Fin s \u2192 R} {\u03c4 : R \u2192+* MvPowerSeries (Fin C.rank \u2295 Fin C.dim \u2295 Fin s) R},\n  Singularity.IsLogTaylorMap C b \u03c4 \u2192 Singularity.IsLogTaylorMap (C.ofRadicalEq h) b \u03c4"
   },
   "Singularity.IsMaximalContact": {
@@ -135402,6 +135534,28 @@
    "line": 69,
    "type": "\u2200 {k : Type u} [inst : Field k] {A : Singularity.LinkFrame k} {S T : Finset Singularity.Patching.Var}\n  {C : A.CubeFrame T} {C\u2080 : A.CubeFrame S} {q : C.frame.X \u27f6 C\u2080.frame.X}\n  {\u03ba : \u2191C\u2080.frame.X.functionField \u2192+* \u2191C.frame.X.functionField},\n  C.Restricts C\u2080 q \u2192\n    (\u2200 (z : \u21a5C.frame.X),\n        \u03ba.comp (algebraMap \u2191(C\u2080.frame.X.presheaf.stalk (q z)) \u2191C\u2080.frame.X.functionField) =\n          (algebraMap \u2191(C.frame.X.presheaf.stalk z) \u2191C.frame.X.functionField).comp\n            (CommRingCat.Hom.hom (AlgebraicGeometry.Scheme.Hom.stalkMap q z))) \u2192\n      \u2200 {v : \u21a5T},\n        \u2191v \u2209 S \u2192\n          T = insert (\u2191v) S \u2192\n            \u2200 {\u039e : C.frame.X.IdealSheafData} {Z : AlgebraicGeometry.Scheme} {\u03c1 : Z \u27f6 C.frame.X},\n              Singularity.IsNormalizedBlowup \u03c1 \u039e \u2192\n                \u2200 {z : \u21a5Z} {D : Subring (LaurentPolynomial \u2191C\u2080.frame.X.functionField)} {y : Ideal \u21a5D}\n                  [inst_1 : y.IsPrime] {e : Localization.AtPrime y \u2243+* \u2191(Z.presheaf.stalk z)},\n                  Singularity.LinkFrame.CubeFrame.IsWallModel \u03ba v \u03c1 z D y e \u2192\n                    Singularity.IsLogRegular (\u2191(Z.presheaf.stalk z)) (Singularity.pullbackIdealAt \u03c1 C.cubeBoundary z) \u2192\n                      Nonempty\n                        (Singularity.WallQuotient.HomChart D y\n                          (Ideal.comap e (Singularity.pullbackIdealAt \u03c1 C.cubeBoundary z)))"
   },
+  "Singularity.LinkFrame.CubeFrame.IsWallModel.exists_homChart_of_homChart": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Frames/WallModelTransport.lean",
+   "kind": "theorem",
+   "line": 207,
+   "type": "\u2200 {k : Type u} [inst : Field k] {A : Singularity.LinkFrame k} {S T : Finset Singularity.Patching.Var}\n  {C : A.CubeFrame T} {C\u2080 : A.CubeFrame S} {q : C.frame.X \u27f6 C\u2080.frame.X}\n  {\u03ba : \u2191C\u2080.frame.X.functionField \u2192+* \u2191C.frame.X.functionField} {v : \u21a5T} {\u039e : C.frame.X.IdealSheafData}\n  {Z : AlgebraicGeometry.Scheme} {\u03c1 : Z \u27f6 C.frame.X} {z : \u21a5Z}\n  {D : Subring (LaurentPolynomial \u2191C\u2080.frame.X.functionField)} {y : Ideal \u21a5D}\n  {D' : Subring (LaurentPolynomial \u2191C\u2080.frame.X.functionField)} {y' : Ideal \u21a5D'} [inst_1 : y.IsPrime]\n  [inst_2 : y'.IsPrime] {e : Localization.AtPrime y \u2243+* \u2191(Z.presheaf.stalk z)}\n  {e' : Localization.AtPrime y' \u2243+* \u2191(Z.presheaf.stalk z)},\n  C.Restricts C\u2080 q \u2192\n    (\u2200 (z : \u21a5C.frame.X),\n        \u03ba.comp (algebraMap \u2191(C\u2080.frame.X.presheaf.stalk (q z)) \u2191C\u2080.frame.X.functionField) =\n          (algebraMap \u2191(C.frame.X.presheaf.stalk z) \u2191C.frame.X.functionField).comp\n            (CommRingCat.Hom.hom (AlgebraicGeometry.Scheme.Hom.stalkMap q z))) \u2192\n      \u2191v \u2209 S \u2192\n        T = insert (\u2191v) S \u2192\n          IsNowhereDense \u2191\u039e.support \u2192\n            Singularity.IsNormalizedBlowup \u03c1 \u039e \u2192\n              Singularity.LinkFrame.CubeFrame.IsWallModel \u03ba v \u03c1 z D y e \u2192\n                Singularity.LinkFrame.CubeFrame.IsWallModel \u03ba v \u03c1 z D' y' e' \u2192\n                  \u2200 {P : Ideal \u2191(Z.presheaf.stalk z)} (Ch : Singularity.WallQuotient.HomChart D y (Ideal.comap e P)),\n                    (\u2200 (i : Fin Ch.chart.dim), Ch.dz i \u2208 Singularity.WallQuotient.unitDegrees D y) \u2192\n                      \u2203 Ch', \u2200 (i : Fin Ch'.chart.dim), Ch'.dz i \u2208 Singularity.WallQuotient.unitDegrees D' y'"
+  },
+  "Singularity.LinkFrame.CubeFrame.IsWallModel.isFracEquiv": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Frames/WallModelTransport.lean",
+   "kind": "theorem",
+   "line": 135,
+   "type": "\u2200 {k : Type u} [inst : Field k] {A : Singularity.LinkFrame k} {S T : Finset Singularity.Patching.Var}\n  {C : A.CubeFrame T} {C\u2080 : A.CubeFrame S} {q : C.frame.X \u27f6 C\u2080.frame.X}\n  {\u03ba : \u2191C\u2080.frame.X.functionField \u2192+* \u2191C.frame.X.functionField} {v : \u21a5T} {\u039e : C.frame.X.IdealSheafData}\n  {Z : AlgebraicGeometry.Scheme} {\u03c1 : Z \u27f6 C.frame.X} {z : \u21a5Z}\n  {D : Subring (LaurentPolynomial \u2191C\u2080.frame.X.functionField)} {y : Ideal \u21a5D}\n  {D' : Subring (LaurentPolynomial \u2191C\u2080.frame.X.functionField)} {y' : Ideal \u21a5D'} [inst_1 : y.IsPrime]\n  [inst_2 : y'.IsPrime] {e : Localization.AtPrime y \u2243+* \u2191(Z.presheaf.stalk z)}\n  {e' : Localization.AtPrime y' \u2243+* \u2191(Z.presheaf.stalk z)},\n  C.Restricts C\u2080 q \u2192\n    (\u2200 (z : \u21a5C.frame.X),\n        \u03ba.comp (algebraMap \u2191(C\u2080.frame.X.presheaf.stalk (q z)) \u2191C\u2080.frame.X.functionField) =\n          (algebraMap \u2191(C.frame.X.presheaf.stalk z) \u2191C.frame.X.functionField).comp\n            (CommRingCat.Hom.hom (AlgebraicGeometry.Scheme.Hom.stalkMap q z))) \u2192\n      \u2191v \u2209 S \u2192\n        T = insert (\u2191v) S \u2192\n          IsNowhereDense \u2191\u039e.support \u2192\n            Singularity.IsNormalizedBlowup \u03c1 \u039e \u2192\n              Singularity.LinkFrame.CubeFrame.IsWallModel \u03ba v \u03c1 z D y e \u2192\n                Singularity.LinkFrame.CubeFrame.IsWallModel \u03ba v \u03c1 z D' y' e' \u2192\n                  Singularity.WallQuotient.IsFracEquiv D y D' y' (e.trans e'.symm)"
+  },
   "Singularity.LinkFrame.CubeFrame.IsWallModel.isGraded": {
    "axioms": [
     "Classical.choice",
@@ -135479,6 +135633,72 @@
    "line": 39,
    "type": "\u2200 {k : Type u} [inst : Field k] {A : Singularity.LinkFrame k} {S T : Finset Singularity.Patching.Var}\n  {C : A.CubeFrame T} {C\u2080 : A.CubeFrame S} {q : C.frame.X \u27f6 C\u2080.frame.X}\n  {\u03ba : \u2191C\u2080.frame.X.functionField \u2192+* \u2191C.frame.X.functionField},\n  C.Restricts C\u2080 q \u2192\n    (\u2200 (z : \u21a5C.frame.X),\n        \u03ba.comp (algebraMap \u2191(C\u2080.frame.X.presheaf.stalk (q z)) \u2191C\u2080.frame.X.functionField) =\n          (algebraMap \u2191(C.frame.X.presheaf.stalk z) \u2191C.frame.X.functionField).comp\n            (CommRingCat.Hom.hom (AlgebraicGeometry.Scheme.Hom.stalkMap q z))) \u2192\n      \u2200 {v : \u21a5T},\n        \u2191v \u2209 S \u2192\n          T = insert (\u2191v) S \u2192\n            \u2200 {Z : AlgebraicGeometry.Scheme} {\u03c1 : Z \u27f6 C.frame.X} {z : \u21a5Z}\n              {D : Subring (LaurentPolynomial \u2191C\u2080.frame.X.functionField)} {y : Ideal \u21a5D} [inst_1 : y.IsPrime]\n              {e : Localization.AtPrime y \u2243+* \u2191(Z.presheaf.stalk z)},\n              Singularity.LinkFrame.CubeFrame.IsWallModel \u03ba v \u03c1 z D y e \u2192\n                \u2200 {g : \u2191(C.frame.X.presheaf.stalk (\u03c1 z))} {c : \u2191C\u2080.frame.X.functionField} {d : \u2124},\n                  (algebraMap \u2191(C.frame.X.presheaf.stalk (\u03c1 z)) \u2191C.frame.X.functionField) g =\n                      (Singularity.LinkFrame.CubeFrame.laurentMap \u03ba v) (LaurentPolynomial.C c * LaurentPolynomial.T d) \u2192\n                    Singularity.WallQuotient.IsFrac D y c d \u2227\n                      e.symm ((CategoryTheory.ConcreteCategory.hom (AlgebraicGeometry.Scheme.Hom.stalkMap \u03c1 z)) g) =\n                        Singularity.WallQuotient.frac D y c d"
   },
+  "Singularity.LinkFrame.CubeFrame.IsWallUnitAt": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Frames/WallSliceControl.lean",
+   "kind": "inductive",
+   "line": 122,
+   "type": "{k : Type u} \u2192\n  [inst : Field k] \u2192\n    {A : Singularity.LinkFrame k} \u2192\n      {S T : Finset Singularity.Patching.Var} \u2192\n        {C : A.CubeFrame T} \u2192\n          {C\u2080 : A.CubeFrame S} \u2192\n            (C.frame.X \u27f6 C\u2080.frame.X) \u2192\n              \u21a5T \u2192\n                {Z : AlgebraicGeometry.Scheme} \u2192\n                  (Z \u27f6 C.frame.X) \u2192 C\u2080.frame.X.IdealSheafData \u2192 C\u2080.frame.X.IdealSheafData \u2192 \u2115 \u2192 \u2115 \u2192 \u21a5Z \u2192 Prop"
+  },
+  "Singularity.LinkFrame.CubeFrame.IsWallUnitAt.isPrincipal_left": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Frames/WallSliceControl.lean",
+   "kind": "theorem",
+   "line": 126,
+   "type": "\u2200 {k : Type u} [inst : Field k] {A : Singularity.LinkFrame k} {S T : Finset Singularity.Patching.Var}\n  {C : A.CubeFrame T} {C\u2080 : A.CubeFrame S} {q : C.frame.X \u27f6 C\u2080.frame.X} {v : \u21a5T} {Z : AlgebraicGeometry.Scheme}\n  {\u03c1 : Z \u27f6 C.frame.X} {a b : C\u2080.frame.X.IdealSheafData} {M N : \u2115} {z : \u21a5Z},\n  Singularity.LinkFrame.CubeFrame.IsWallUnitAt q v \u03c1 a b M N z \u2192\n    Submodule.IsPrincipal (Singularity.pullbackIdealAt (CategoryTheory.CategoryStruct.comp \u03c1 q) a z)"
+  },
+  "Singularity.LinkFrame.CubeFrame.IsWallUnitAt.isPrincipal_right": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Frames/WallSliceControl.lean",
+   "kind": "theorem",
+   "line": 128,
+   "type": "\u2200 {k : Type u} [inst : Field k] {A : Singularity.LinkFrame k} {S T : Finset Singularity.Patching.Var}\n  {C : A.CubeFrame T} {C\u2080 : A.CubeFrame S} {q : C.frame.X \u27f6 C\u2080.frame.X} {v : \u21a5T} {Z : AlgebraicGeometry.Scheme}\n  {\u03c1 : Z \u27f6 C.frame.X} {a b : C\u2080.frame.X.IdealSheafData} {M N : \u2115} {z : \u21a5Z},\n  Singularity.LinkFrame.CubeFrame.IsWallUnitAt q v \u03c1 a b M N z \u2192\n    Submodule.IsPrincipal (Singularity.pullbackIdealAt (CategoryTheory.CategoryStruct.comp \u03c1 q) b z)"
+  },
+  "Singularity.LinkFrame.CubeFrame.IsWallUnitAt.ne_bot_left": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Frames/WallSliceControl.lean",
+   "kind": "theorem",
+   "line": 127,
+   "type": "\u2200 {k : Type u} [inst : Field k] {A : Singularity.LinkFrame k} {S T : Finset Singularity.Patching.Var}\n  {C : A.CubeFrame T} {C\u2080 : A.CubeFrame S} {q : C.frame.X \u27f6 C\u2080.frame.X} {v : \u21a5T} {Z : AlgebraicGeometry.Scheme}\n  {\u03c1 : Z \u27f6 C.frame.X} {a b : C\u2080.frame.X.IdealSheafData} {M N : \u2115} {z : \u21a5Z},\n  Singularity.LinkFrame.CubeFrame.IsWallUnitAt q v \u03c1 a b M N z \u2192\n    Singularity.pullbackIdealAt (CategoryTheory.CategoryStruct.comp \u03c1 q) a z \u2260 \u22a5"
+  },
+  "Singularity.LinkFrame.CubeFrame.IsWallUnitAt.ne_bot_right": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Frames/WallSliceControl.lean",
+   "kind": "theorem",
+   "line": 129,
+   "type": "\u2200 {k : Type u} [inst : Field k] {A : Singularity.LinkFrame k} {S T : Finset Singularity.Patching.Var}\n  {C : A.CubeFrame T} {C\u2080 : A.CubeFrame S} {q : C.frame.X \u27f6 C\u2080.frame.X} {v : \u21a5T} {Z : AlgebraicGeometry.Scheme}\n  {\u03c1 : Z \u27f6 C.frame.X} {a b : C\u2080.frame.X.IdealSheafData} {M N : \u2115} {z : \u21a5Z},\n  Singularity.LinkFrame.CubeFrame.IsWallUnitAt q v \u03c1 a b M N z \u2192\n    Singularity.pullbackIdealAt (CategoryTheory.CategoryStruct.comp \u03c1 q) b z \u2260 \u22a5"
+  },
+  "Singularity.LinkFrame.CubeFrame.IsWallUnitAt.span_pow_mul_eq": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Frames/WallSliceControl.lean",
+   "kind": "theorem",
+   "line": 130,
+   "type": "\u2200 {k : Type u} [inst : Field k] {A : Singularity.LinkFrame k} {S T : Finset Singularity.Patching.Var}\n  {C : A.CubeFrame T} {C\u2080 : A.CubeFrame S} {q : C.frame.X \u27f6 C\u2080.frame.X} {v : \u21a5T} {Z : AlgebraicGeometry.Scheme}\n  {\u03c1 : Z \u27f6 C.frame.X} {a b : C\u2080.frame.X.IdealSheafData} {M N : \u2115} {z : \u21a5Z},\n  Singularity.LinkFrame.CubeFrame.IsWallUnitAt q v \u03c1 a b M N z \u2192\n    Ideal.span\n            {(CategoryTheory.ConcreteCategory.hom (AlgebraicGeometry.Scheme.Hom.stalkMap \u03c1 z))\n                ((CategoryTheory.ConcreteCategory.hom (C.frame.X.presheaf.germ \u22a4 (\u03c1 z) trivial)) (C.coord v))} ^\n          N *\n        Singularity.pullbackIdealAt (CategoryTheory.CategoryStruct.comp \u03c1 q) b z ^ M =\n      Singularity.pullbackIdealAt (CategoryTheory.CategoryStruct.comp \u03c1 q) a z ^ M"
+  },
   "Singularity.LinkFrame.CubeFrame.Restricts": {
    "axioms": [
     "Classical.choice",
@@ -135544,6 +135764,17 @@
    "kind": "theorem",
    "line": 146,
    "type": "\u2200 {p : \u2115} {k : Type u} [inst : Field k] {A : Singularity.LinkFrame k} {S T : Finset Singularity.Patching.Var}\n  {C' : A.CubeFrame T} {C : A.CubeFrame S} {q : C'.frame.X \u27f6 C.frame.X} [inst_1 : Fact (Nat.Prime p)]\n  [inst_2 : CharP k p],\n  Singularity.IsFFiniteField k p \u2192\n    \u2200 (hq : C'.Restricts C q) {v : \u21a5T},\n      \u2191v \u2209 S \u2192\n        \u2200 {s a b : C.frame.X.IdealSheafData},\n          C.frame.IsStable s \u2192\n            \u2200 {\u039e : C'.frame.X.IdealSheafData} {K : \u2115},\n              \u039e = C'.reesIdeal q v (Singularity.coeffIdeal q (C'.coord v) \u039e) K \u2192\n                \u2200 {M N : \u2115} {u : C'.frame.Link},\n                  u \u2208 C'.cubeLink \u2192\n                    C'.coordNorm v u ^ N * (Singularity.LinkFrame.CubeFrame.restrictLink hq u).idealNorm b ^ M =\n                        (Singularity.LinkFrame.CubeFrame.restrictLink hq u).idealNorm a ^ M \u2192\n                      Singularity.LinkFrame.CubeFrame.ControlsAt p C s a\n                          (Singularity.LinkFrame.CubeFrame.restrictLink hq u) \u2192\n                        Singularity.LinkFrame.CubeFrame.ControlsAt p C s b\n                            (Singularity.LinkFrame.CubeFrame.restrictLink hq u) \u2192\n                          Singularity.LinkFrame.CubeFrame.ControlsAt p C' (s.comap q) \u039e u \u2192\n                            Singularity.LinkFrame.CubeFrame.ControlsAt p C s\n                              (Singularity.sliceIdeal (Singularity.coeffIdeal q (C'.coord v) \u039e) a b M N K)\n                              (Singularity.LinkFrame.CubeFrame.restrictLink hq u)"
+  },
+  "Singularity.LinkFrame.CubeFrame.Restricts.controlsAt_sliceIdeal_of_classZeroAt": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Frames/WallSliceControl.lean",
+   "kind": "theorem",
+   "line": 201,
+   "type": "\u2200 {p : \u2115} {k : Type u} [inst : Field k] {A : Singularity.LinkFrame k} {S T : Finset Singularity.Patching.Var}\n  {C : A.CubeFrame T} {C\u2080 : A.CubeFrame S} {q : C.frame.X \u27f6 C\u2080.frame.X}\n  {\u03ba : \u2191C\u2080.frame.X.functionField \u2192+* \u2191C.frame.X.functionField} [inst_1 : Fact (Nat.Prime p)] [inst_2 : CharP k p],\n  Singularity.IsFFiniteField k p \u2192\n    \u2200 (hq : C.Restricts C\u2080 q),\n      (\u2200 (z : \u21a5C.frame.X),\n          \u03ba.comp (algebraMap \u2191(C\u2080.frame.X.presheaf.stalk (q z)) \u2191C\u2080.frame.X.functionField) =\n            (algebraMap \u2191(C.frame.X.presheaf.stalk z) \u2191C.frame.X.functionField).comp\n              (CommRingCat.Hom.hom (AlgebraicGeometry.Scheme.Hom.stalkMap q z))) \u2192\n        \u2200 {v : \u21a5T},\n          \u2191v \u2209 S \u2192\n            T = insert (\u2191v) S \u2192\n              \u2200 {\u039e : C.frame.X.IdealSheafData},\n                C.frame.IsStable \u039e \u2192\n                  \u2200 {K\u2080 K : \u2115},\n                    K\u2080 < K \u2192\n                      (\u2200 (n : \u2115),\n                          Singularity.coeffIdeal q (C.coord v) \u039e n \u2264 Singularity.coeffIdeal q (C.coord v) \u039e K\u2080) \u2192\n                        \u2200 {a b : C\u2080.frame.X.IdealSheafData},\n                          C\u2080.frame.IsStable a \u2192\n                            \u2200 {M N : \u2115},\n                              0 < M \u2192\n                                0 < N \u2192\n                                  \u2200 {u : C.frame.Link},\n                                    C.IsCoordGraded C\u2080 q v u \u2192\n                                      Singularity.LinkFrame.CubeFrame.ClassZeroAt \u03ba v \u039e u \u2192\n                                        (\u2200 \u2983Z : AlgebraicGeometry.Scheme\u2984 \u2983\u03c1 : Z \u27f6 C.frame.X\u2984,\n                                            Singularity.IsNormalizedBlowup \u03c1 \u039e \u2192\n                                              \u2200 (z : Singularity.BethPoint Z),\n                                                Singularity.BethPoint.LiesOver \u03c1 z (C.rescale u) \u2192\n                                                  Singularity.LinkFrame.CubeFrame.IsWallUnitAt q v \u03c1 a (a \u2294 b) M N\n                                                    z.centre) \u2192\n                                          \u2200 {J : C\u2080.frame.X.IdealSheafData},\n                                            Singularity.LinkFrame.CubeFrame.ControlsAt p C \u039e (J.comap q) u \u2192\n                                              Singularity.LinkFrame.CubeFrame.ControlsAt p C\u2080\n                                                (Singularity.sliceIdeal (Singularity.coeffIdeal q (C.coord v) \u039e) a\n                                                  (a \u2294 b) M N K)\n                                                J (Singularity.LinkFrame.CubeFrame.restrictLink hq u)"
   },
   "Singularity.LinkFrame.CubeFrame.Restricts.coordNorm_gaussLink": {
    "axioms": [
@@ -135787,6 +136018,17 @@
    "line": 399,
    "type": "\u2200 {k : Type u} [inst : Field k] {A : Singularity.LinkFrame k} {S T : Finset Singularity.Patching.Var}\n  {C : A.CubeFrame T} {C\u2080 : A.CubeFrame S} {q : C.frame.X \u27f6 C\u2080.frame.X}\n  {\u03ba : \u2191C\u2080.frame.X.functionField \u2192+* \u2191C.frame.X.functionField},\n  C.Restricts C\u2080 q \u2192\n    (\u2200 (z : \u21a5C.frame.X),\n        \u03ba.comp (algebraMap \u2191(C\u2080.frame.X.presheaf.stalk (q z)) \u2191C\u2080.frame.X.functionField) =\n          (algebraMap \u2191(C.frame.X.presheaf.stalk z) \u2191C.frame.X.functionField).comp\n            (CommRingCat.Hom.hom (AlgebraicGeometry.Scheme.Hom.stalkMap q z))) \u2192\n      \u2200 {v : \u21a5T},\n        \u2191v \u2209 S \u2192\n          T = insert (\u2191v) S \u2192 IsFractionRing (LaurentPolynomial \u2191C\u2080.frame.X.functionField) \u2191C.frame.X.functionField"
   },
+  "Singularity.LinkFrame.CubeFrame.Restricts.isGoodAt_sliceIdeal_of_classZeroAt": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Frames/WallSliceControl.lean",
+   "kind": "theorem",
+   "line": 380,
+   "type": "\u2200 {p : \u2115} {k : Type u} [inst : Field k] {A : Singularity.LinkFrame k} {S T : Finset Singularity.Patching.Var}\n  {C : A.CubeFrame T} {C\u2080 : A.CubeFrame S} {q : C.frame.X \u27f6 C\u2080.frame.X}\n  {\u03ba : \u2191C\u2080.frame.X.functionField \u2192+* \u2191C.frame.X.functionField} [inst_1 : Fact (Nat.Prime p)] [inst_2 : CharP k p],\n  Singularity.IsFFiniteField k p \u2192\n    \u2200 (hq : C.Restricts C\u2080 q),\n      (\u2200 (z : \u21a5C.frame.X),\n          \u03ba.comp (algebraMap \u2191(C\u2080.frame.X.presheaf.stalk (q z)) \u2191C\u2080.frame.X.functionField) =\n            (algebraMap \u2191(C.frame.X.presheaf.stalk z) \u2191C.frame.X.functionField).comp\n              (CommRingCat.Hom.hom (AlgebraicGeometry.Scheme.Hom.stalkMap q z))) \u2192\n        \u2200 {v : \u21a5T},\n          \u2191v \u2209 S \u2192\n            T = insert (\u2191v) S \u2192\n              \u2200 {\u039e : C.frame.X.IdealSheafData},\n                C.frame.IsStable \u039e \u2192\n                  \u2200 {K\u2080 K : \u2115},\n                    K\u2080 < K \u2192\n                      (\u2200 (n : \u2115),\n                          Singularity.coeffIdeal q (C.coord v) \u039e n \u2264 Singularity.coeffIdeal q (C.coord v) \u039e K\u2080) \u2192\n                        \u2200 {a b : C\u2080.frame.X.IdealSheafData},\n                          C\u2080.frame.IsStable a \u2192\n                            \u2200 {M N : \u2115},\n                              0 < M \u2192\n                                0 < N \u2192\n                                  \u2200 {u : C.frame.Link},\n                                    C.IsCoordGraded C\u2080 q v u \u2192\n                                      Singularity.LinkFrame.CubeFrame.ClassZeroAt \u03ba v \u039e u \u2192\n                                        (\u2200 \u2983Z : AlgebraicGeometry.Scheme\u2984 \u2983\u03c1 : Z \u27f6 C.frame.X\u2984,\n                                            Singularity.IsNormalizedBlowup \u03c1 \u039e \u2192\n                                              \u2200 (z : Singularity.BethPoint Z),\n                                                Singularity.BethPoint.LiesOver \u03c1 z (C.rescale u) \u2192\n                                                  Singularity.LinkFrame.CubeFrame.IsWallUnitAt q v \u03c1 a (a \u2294 b) M N\n                                                    z.centre) \u2192\n                                          Singularity.LinkFrame.CubeFrame.IsGoodAt p C \u039e u \u2192\n                                            Singularity.LinkFrame.CubeFrame.IsGoodAt p C\u2080\n                                              (Singularity.sliceIdeal (Singularity.coeffIdeal q (C.coord v) \u039e) a (a \u2294 b)\n                                                M N K)\n                                              (Singularity.LinkFrame.CubeFrame.restrictLink hq u)"
+  },
   "Singularity.LinkFrame.CubeFrame.Restricts.isGraded_preimage": {
    "axioms": [
     "Classical.choice",
@@ -135905,7 +136147,7 @@
    ],
    "file": "Singularity/Frames/WallControl.lean",
    "kind": "theorem",
-   "line": 187,
+   "line": 189,
    "type": "\u2200 {k : Type u} [inst : Field k] {A : Singularity.LinkFrame k} {S T : Finset Singularity.Patching.Var}\n  {C : A.CubeFrame T} {C\u2080 : A.CubeFrame S} {q : C.frame.X \u27f6 C\u2080.frame.X} {Z : AlgebraicGeometry.Scheme}\n  {\u03c1 : Z \u27f6 C.frame.X} {z : \u21a5Z},\n  C.Restricts C\u2080 q \u2192\n    \u2200 {v : \u21a5T},\n      \u2191v \u2209 S \u2192\n        T = insert (\u2191v) S \u2192\n          Singularity.pullbackIdealAt \u03c1 C.cubeBoundary z =\n            Singularity.pullbackIdealAt (CategoryTheory.CategoryStruct.comp \u03c1 q) C\u2080.cubeBoundary z *\n              Ideal.span\n                {(CategoryTheory.ConcreteCategory.hom (AlgebraicGeometry.Scheme.Hom.stalkMap \u03c1 z))\n                    ((CategoryTheory.ConcreteCategory.hom (C.frame.X.presheaf.germ \u22a4 (\u03c1 z) trivial)) (C.coord v))}"
   },
   "Singularity.LinkFrame.CubeFrame.Restricts.radical_comap_pullbackIdealAt_cubeBoundary": {
@@ -135916,7 +136158,7 @@
    ],
    "file": "Singularity/Frames/WallControl.lean",
    "kind": "theorem",
-   "line": 224,
+   "line": 249,
    "type": "\u2200 {k : Type u} [inst : Field k] {A : Singularity.LinkFrame k} {S T : Finset Singularity.Patching.Var}\n  {C : A.CubeFrame T} {C\u2080 : A.CubeFrame S} {q : C.frame.X \u27f6 C\u2080.frame.X} {Z : AlgebraicGeometry.Scheme}\n  {\u03c1 : Z \u27f6 C.frame.X} {z : \u21a5Z},\n  C.Restricts C\u2080 q \u2192\n    \u2200 {v : \u21a5T},\n      \u2191v \u2209 S \u2192\n        T = insert (\u2191v) S \u2192\n          \u2200 {a : C\u2080.frame.X.IdealSheafData},\n            Singularity.IsAdmissible C\u2080.cubeBoundary a \u2192\n              Singularity.pullbackIdealAt (CategoryTheory.CategoryStruct.comp \u03c1 q) a z \u2264\n                  (Ideal.span\n                      {(CategoryTheory.ConcreteCategory.hom (AlgebraicGeometry.Scheme.Hom.stalkMap \u03c1 z))\n                          ((CategoryTheory.ConcreteCategory.hom (C.frame.X.presheaf.germ \u22a4 (\u03c1 z) trivial))\n                            (C.coord v))}).radical \u2192\n                \u2200 {Y : AlgebraicGeometry.Scheme} {\u03c1\u2080 : Y \u27f6 C\u2080.frame.X} {z\u2080 : \u21a5Y} (hz\u2080 : \u03c1\u2080 z\u2080 = q (\u03c1 z))\n                  (\u03c6 : \u2191(Y.presheaf.stalk z\u2080) \u2192+* \u2191(Z.presheaf.stalk z)),\n                  (\u2200 (U : C\u2080.frame.X.Opens) (hU : q (\u03c1 z) \u2208 U) (f : \u2191(C\u2080.frame.X.presheaf.obj (Opposite.op U))),\n                      \u03c6\n                          ((CategoryTheory.ConcreteCategory.hom\n                              (Y.presheaf.germ ((TopologicalSpace.Opens.map \u03c1\u2080.base).obj U) z\u2080 \u22ef))\n                            ((CategoryTheory.ConcreteCategory.hom (AlgebraicGeometry.Scheme.Hom.app \u03c1\u2080 U)) f)) =\n                        (CategoryTheory.ConcreteCategory.hom\n                            (Z.presheaf.germ\n                              ((TopologicalSpace.Opens.map \u03c1.base).obj ((TopologicalSpace.Opens.map q.base).obj U)) z\n                              hU))\n                          ((CategoryTheory.ConcreteCategory.hom\n                              (AlgebraicGeometry.Scheme.Hom.app \u03c1 ((TopologicalSpace.Opens.map q.base).obj U)))\n                            ((CategoryTheory.ConcreteCategory.hom (AlgebraicGeometry.Scheme.Hom.app q U)) f))) \u2192\n                    (\u2200 (I : Ideal \u2191(Y.presheaf.stalk z\u2080)), (Ideal.comap \u03c6 (Ideal.map \u03c6 I)).radical = I.radical) \u2192\n                      (Ideal.comap \u03c6 (Singularity.pullbackIdealAt \u03c1 C.cubeBoundary z)).radical =\n                        (Singularity.pullbackIdealAt \u03c1\u2080 C\u2080.cubeBoundary z\u2080).radical"
   },
   "Singularity.LinkFrame.CubeFrame.Restricts.range_sectionsToFunctionField": {
@@ -135985,6 +136227,17 @@
    "line": 429,
    "type": "\u2200 {k : Type u} [inst : Field k] {A : Singularity.LinkFrame k} {S T : Finset Singularity.Patching.Var}\n  {C' : A.CubeFrame T} {C : A.CubeFrame S} {q : C'.frame.X \u27f6 C.frame.X},\n  C'.Restricts C q \u2192\n    \u2200 (v : \u21a5T) {\u039e : C'.frame.X.IdealSheafData},\n      \u2191\u039e.support \u2286 \u2191C'.frame.boundary.support \u2192\n        \u2200 (n : \u2115), \u2191(Singularity.coeffIdeal q (C'.coord v) \u039e n).support \u2286 \u2191C.frame.boundary.support"
   },
+  "Singularity.LinkFrame.CubeFrame.Restricts.support_sliceIdeal_subset": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Frames/WallSliceControl.lean",
+   "kind": "theorem",
+   "line": 170,
+   "type": "\u2200 {k : Type u} [inst : Field k] {A : Singularity.LinkFrame k} {S T : Finset Singularity.Patching.Var}\n  {C : A.CubeFrame T} {C\u2080 : A.CubeFrame S} {q : C.frame.X \u27f6 C\u2080.frame.X},\n  C.Restricts C\u2080 q \u2192\n    \u2200 (v : \u21a5T) {\u039e : C.frame.X.IdealSheafData},\n      \u2191\u039e.support \u2286 \u2191C.frame.boundary.support \u2192\n        \u2200 {a b : C\u2080.frame.X.IdealSheafData},\n          \u2191a.support \u2286 \u2191C\u2080.frame.boundary.support \u2192\n            \u2191b.support \u2286 \u2191C\u2080.frame.boundary.support \u2192\n              \u2200 (M N K : \u2115),\n                \u2191(Singularity.sliceIdeal (Singularity.coeffIdeal q (C.coord v) \u039e) a b M N K).support \u2286\n                  \u2191C\u2080.frame.boundary.support"
+  },
   "Singularity.LinkFrame.CubeFrame.Restricts.support_subset": {
    "axioms": [
     "Classical.choice",
@@ -135995,6 +136248,28 @@
    "kind": "theorem",
    "line": 170,
    "type": "\u2200 {k : Type u} [inst : Field k] {A : Singularity.LinkFrame k} {S T : Finset Singularity.Patching.Var}\n  {C' : A.CubeFrame T} {C : A.CubeFrame S} {q : C'.frame.X \u27f6 C.frame.X},\n  C'.Restricts C q \u2192\n    \u2200 {J : C.frame.X.IdealSheafData} {J' : C'.frame.X.IdealSheafData},\n      (\u2200 (z : \u21a5C'.frame.X), Singularity.stalkIdeal J' z = Singularity.pullbackIdealAt q J z) \u2192\n        \u2191J.support \u2286 \u2191C.frame.boundary.support \u2192 \u2191J'.support \u2286 \u2191C'.frame.boundary.support"
+  },
+  "Singularity.LinkFrame.CubeFrame.Restricts.translation_laurentMap": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Frames/WallTranslationModel.lean",
+   "kind": "theorem",
+   "line": 158,
+   "type": "\u2200 {k : Type u} [inst : Field k] {A : Singularity.LinkFrame k} {S T : Finset Singularity.Patching.Var}\n  {C : A.CubeFrame T} {C\u2080 : A.CubeFrame S} {q : C.frame.X \u27f6 C\u2080.frame.X}\n  {\u03ba : \u2191C\u2080.frame.X.functionField \u2192+* \u2191C.frame.X.functionField},\n  C.Restricts C\u2080 q \u2192\n    (\u2200 (z : \u21a5C.frame.X),\n        \u03ba.comp (algebraMap \u2191(C\u2080.frame.X.presheaf.stalk (q z)) \u2191C\u2080.frame.X.functionField) =\n          (algebraMap \u2191(C.frame.X.presheaf.stalk z) \u2191C.frame.X.functionField).comp\n            (CommRingCat.Hom.hom (AlgebraicGeometry.Scheme.Hom.stalkMap q z))) \u2192\n      \u2200 {v : \u21a5T},\n        \u2191v \u2209 S \u2192\n          \u2200 (a : \u2191C\u2080.frame.X.functionField) (n : \u2124),\n            (C.frame.flow (Fin.cast \u22ef (Fin.natAdd A.chainLength (C.order v))))\n                ((Singularity.LinkFrame.CubeFrame.laurentMap \u03ba v) (LaurentPolynomial.C a * LaurentPolynomial.T n)) =\n              PowerSeries.C\n                  ((Singularity.LinkFrame.CubeFrame.laurentMap \u03ba v) (LaurentPolynomial.C a * LaurentPolynomial.T n)) *\n                (PowerSeries.rescale\n                    ((CategoryTheory.ConcreteCategory.hom (C.frame.X.presheaf.germ \u22a4 (genericPoint \u21a5C.frame.X) trivial))\n                        (C.coord v))\u207b\u00b9)\n                  (PowerSeries.binomialSeries (\u2191(C.frame.X.presheaf.stalk (genericPoint \u21a5C.frame.X))) n)"
+  },
+  "Singularity.LinkFrame.CubeFrame.Restricts.translation_map": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Frames/WallTranslationModel.lean",
+   "kind": "theorem",
+   "line": 140,
+   "type": "\u2200 {k : Type u} [inst : Field k] {A : Singularity.LinkFrame k} {S T : Finset Singularity.Patching.Var}\n  {C : A.CubeFrame T} {C\u2080 : A.CubeFrame S} {q : C.frame.X \u27f6 C\u2080.frame.X}\n  {\u03ba : \u2191C\u2080.frame.X.functionField \u2192+* \u2191C.frame.X.functionField},\n  C.Restricts C\u2080 q \u2192\n    (\u2200 (z : \u21a5C.frame.X),\n        \u03ba.comp (algebraMap \u2191(C\u2080.frame.X.presheaf.stalk (q z)) \u2191C\u2080.frame.X.functionField) =\n          (algebraMap \u2191(C.frame.X.presheaf.stalk z) \u2191C.frame.X.functionField).comp\n            (CommRingCat.Hom.hom (AlgebraicGeometry.Scheme.Hom.stalkMap q z))) \u2192\n      \u2200 {v : \u21a5T},\n        \u2191v \u2209 S \u2192\n          \u2200 (x : \u2191C\u2080.frame.X.functionField),\n            (C.frame.flow (Fin.cast \u22ef (Fin.natAdd A.chainLength (C.order v)))) (\u03ba x) = PowerSeries.C (\u03ba x)"
   },
   "Singularity.LinkFrame.CubeFrame.StableChartRel": {
    "axioms": [
@@ -136018,6 +136293,17 @@
    "line": 224,
    "type": "\u2200 {k : Type u} [inst : Field k] {A : Singularity.LinkFrame k} {S T : Finset Singularity.Patching.Var} {p : \u2115}\n  {C\u2081 : A.CubeFrame S} {C\u2082 : A.CubeFrame T} {\u039e\u2081 W\u2081 : C\u2081.frame.X.IdealSheafData} {\u039e\u2082 W\u2082 : C\u2082.frame.X.IdealSheafData}\n  {z\u2081 : C\u2081.frame.Link} {z\u2082 : C\u2082.frame.Link}\n  (e : \u2191(C\u2082.frame.X.presheaf.stalk z\u2082.centre) \u2243+* \u2191(C\u2081.frame.X.presheaf.stalk z\u2081.centre)),\n  (\u2200 (r : \u2191(C\u2082.frame.X.presheaf.stalk z\u2082.centre)), z\u2081.seminorm (e r) = z\u2082.seminorm r) \u2192\n    \u2200 (\u03ba : \u2191C\u2082.frame.X.functionField \u2192+* \u2191C\u2081.frame.X.functionField),\n      (\u2200 (r : \u2191(C\u2082.frame.X.presheaf.stalk z\u2082.centre)),\n          \u03ba ((algebraMap \u2191(C\u2082.frame.X.presheaf.stalk z\u2082.centre) \u2191C\u2082.frame.X.functionField) r) =\n            (algebraMap \u2191(C\u2081.frame.X.presheaf.stalk z\u2081.centre) \u2191C\u2081.frame.X.functionField) (e r)) \u2192\n        (\u2200 (j : Fin C\u2082.frame.chainLength),\n            \u2203 j',\n              C\u2081.frame.radius j' = C\u2082.frame.radius j \u2227\n                \u2200 (x : \u2191C\u2082.frame.X.functionField),\n                  (C\u2081.frame.flow j') (\u03ba x) = (PowerSeries.map \u03ba) ((C\u2082.frame.flow j) x)) \u2192\n          (\u2200 (r : \u2191(C\u2082.frame.X.presheaf.stalk z\u2082.centre)),\n              e r \u2208 Singularity.stalkIdeal \u039e\u2081 z\u2081.centre \u2194 r \u2208 Singularity.stalkIdeal \u039e\u2082 z\u2082.centre) \u2192\n            (\u2200 (r : \u2191(C\u2082.frame.X.presheaf.stalk z\u2082.centre)),\n                e r \u2208 Singularity.stalkIdeal W\u2081 z\u2081.centre \u2194 r \u2208 Singularity.stalkIdeal W\u2082 z\u2082.centre) \u2192\n              (Singularity.LinkFrame.CubeFrame.IsGoodAt p C\u2082 \u039e\u2082 z\u2082 \u2192\n                  Singularity.LinkFrame.CubeFrame.IsGoodAt p C\u2081 \u039e\u2081 z\u2081) \u2192\n                Singularity.LinkFrame.CubeFrame.StableChartRel p C\u2082 \u039e\u2082 W\u2082 z\u2082 \u2192\n                  Singularity.LinkFrame.CubeFrame.StableChartRel p C\u2081 \u039e\u2081 W\u2081 z\u2081"
   },
+  "Singularity.LinkFrame.CubeFrame.algebraMap_wallModel": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Frames/WallTranslationModel.lean",
+   "kind": "theorem",
+   "line": 174,
+   "type": "\u2200 {k : Type u} [inst : Field k] {A : Singularity.LinkFrame k} {S T : Finset Singularity.Patching.Var}\n  {C : A.CubeFrame T} {C\u2080 : A.CubeFrame S} {q : C.frame.X \u27f6 C\u2080.frame.X}\n  {\u03ba : \u2191C\u2080.frame.X.functionField \u2192+* \u2191C.frame.X.functionField} {Z : AlgebraicGeometry.Scheme}\n  [inst_1 : AlgebraicGeometry.IsIntegral Z],\n  C.Restricts C\u2080 q \u2192\n    (\u2200 (z : \u21a5C.frame.X),\n        \u03ba.comp (algebraMap \u2191(C\u2080.frame.X.presheaf.stalk (q z)) \u2191C\u2080.frame.X.functionField) =\n          (algebraMap \u2191(C.frame.X.presheaf.stalk z) \u2191C.frame.X.functionField).comp\n            (CommRingCat.Hom.hom (AlgebraicGeometry.Scheme.Hom.stalkMap q z))) \u2192\n      \u2200 {v : \u21a5T},\n        \u2191v \u2209 S \u2192\n          T = insert (\u2191v) S \u2192\n            \u2200 (\u03c1 : Z \u27f6 C.frame.X) (z : \u21a5Z) (\u03b9 : \u2191C.frame.X.functionField \u2192+* \u2191Z.functionField),\n              (\u2200 (f : \u2191(C.frame.X.presheaf.stalk (\u03c1 z))),\n                  \u03b9 ((algebraMap \u2191(C.frame.X.presheaf.stalk (\u03c1 z)) \u2191C.frame.X.functionField) f) =\n                    (algebraMap \u2191(Z.presheaf.stalk z) \u2191Z.functionField)\n                      ((CommRingCat.Hom.hom (AlgebraicGeometry.Scheme.Hom.stalkMap \u03c1 z)) f)) \u2192\n                \u2200 {D : Subring (LaurentPolynomial \u2191C\u2080.frame.X.functionField)} {y : Ideal \u21a5D} [inst_2 : y.IsPrime]\n                  (e : Localization.AtPrime y \u2243+* \u2191(Z.presheaf.stalk z)),\n                  (\u2200 (a : \u21a5D) (s : \u21a5y.primeCompl) (g : \u2191(C.frame.X.presheaf.stalk (\u03c1 z))),\n                      e (IsLocalization.mk' (Localization.AtPrime y) a s) =\n                          (CategoryTheory.ConcreteCategory.hom (AlgebraicGeometry.Scheme.Hom.stalkMap \u03c1 z)) g \u2192\n                        (Singularity.LinkFrame.CubeFrame.laurentMap \u03ba v) \u2191a =\n                          (algebraMap \u2191(C.frame.X.presheaf.stalk (\u03c1 z)) \u2191C.frame.X.functionField) g *\n                            (Singularity.LinkFrame.CubeFrame.laurentMap \u03ba v) \u2191\u2191s) \u2192\n                    \u2200 (d : \u21a5D),\n                      (algebraMap \u2191(Z.presheaf.stalk z) \u2191Z.functionField)\n                          (e ((algebraMap (\u21a5D) (Localization.AtPrime y)) d)) =\n                        \u03b9 ((Singularity.LinkFrame.CubeFrame.laurentMap \u03ba v) \u2191d)"
+  },
   "Singularity.LinkFrame.CubeFrame.chainConditions": {
    "axioms": [
     "Classical.choice",
@@ -136039,6 +136325,17 @@
    "kind": "theorem",
    "line": 107,
    "type": "\u2200 {k : Type u} [inst : Field k] {A : Singularity.LinkFrame k} {S : Finset Singularity.Patching.Var}\n  (self : A.CubeFrame S), self.frame.chainLength = A.chainLength + S.card"
+  },
+  "Singularity.LinkFrame.CubeFrame.classZeroAt_of_exists": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Frames/WallModelTransport.lean",
+   "kind": "theorem",
+   "line": 231,
+   "type": "\u2200 {k : Type u} [inst : Field k] {A : Singularity.LinkFrame k} {S T : Finset Singularity.Patching.Var}\n  {C : A.CubeFrame T} {C\u2080 : A.CubeFrame S} {q : C.frame.X \u27f6 C\u2080.frame.X}\n  {\u03ba : \u2191C\u2080.frame.X.functionField \u2192+* \u2191C.frame.X.functionField} {v : \u21a5T} {\u039e : C.frame.X.IdealSheafData},\n  C.Restricts C\u2080 q \u2192\n    (\u2200 (z : \u21a5C.frame.X),\n        \u03ba.comp (algebraMap \u2191(C\u2080.frame.X.presheaf.stalk (q z)) \u2191C\u2080.frame.X.functionField) =\n          (algebraMap \u2191(C.frame.X.presheaf.stalk z) \u2191C.frame.X.functionField).comp\n            (CommRingCat.Hom.hom (AlgebraicGeometry.Scheme.Hom.stalkMap q z))) \u2192\n      \u2191v \u2209 S \u2192\n        T = insert (\u2191v) S \u2192\n          IsNowhereDense \u2191\u039e.support \u2192\n            \u2200 {u : C.frame.Link},\n              (\u2200 \u2983Z : AlgebraicGeometry.Scheme\u2984 \u2983\u03c1 : Z \u27f6 C.frame.X\u2984,\n                  Singularity.IsNormalizedBlowup \u03c1 \u039e \u2192\n                    \u2200 (w' : Singularity.BethPoint Z),\n                      Singularity.BethPoint.LiesOver \u03c1 w' (C.rescale u) \u2192\n                        \u2203 D y,\n                          \u2203 (x : y.IsPrime),\n                            \u2203 e,\n                              Singularity.LinkFrame.CubeFrame.IsWallModel \u03ba v \u03c1 w'.centre D y e \u2227\n                                \u2203 Ch, \u2200 (i : Fin Ch.chart.dim), Ch.dz i \u2208 Singularity.WallQuotient.unitDegrees D y) \u2192\n                Singularity.LinkFrame.CubeFrame.ClassZeroAt \u03ba v \u039e u"
   },
   "Singularity.LinkFrame.CubeFrame.closure_eq_top": {
    "axioms": [
@@ -136424,6 +136721,17 @@
    "kind": "theorem",
    "line": 212,
    "type": "\u2200 {k : Type u} [inst : Field k] {A : Singularity.LinkFrame k} {S : Finset Singularity.Patching.Var} (C : A.CubeFrame S)\n  {U : A.X.Opens},\n  AlgebraicGeometry.IsAffineOpen U \u2192\n    \u2200 {V : C.frame.X.Opens} (hV : V = (TopologicalSpace.Opens.map C.proj.base).obj U)\n      (s : \u2191(C.frame.X.presheaf.obj (Opposite.op V))),\n      \u2203 Q,\n        s =\n          MvPolynomial.eval\u2082 (CommRingCat.Hom.hom (AlgebraicGeometry.Scheme.Hom.appLE C.proj U V \u22ef))\n            (fun i =>\n              (CategoryTheory.ConcreteCategory.hom (C.frame.X.presheaf.map (CategoryTheory.homOfLE \u22ef).op))\n                (C.coord i.down))\n            Q"
+  },
+  "Singularity.LinkFrame.CubeFrame.exists_isScaledTranslation": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Frames/WallTranslationModel.lean",
+   "kind": "theorem",
+   "line": 271,
+   "type": "\u2200 {k : Type u} [inst : Field k] {A : Singularity.LinkFrame k} {S T : Finset Singularity.Patching.Var}\n  {C : A.CubeFrame T} {C\u2080 : A.CubeFrame S} {q : C.frame.X \u27f6 C\u2080.frame.X}\n  {\u03ba : \u2191C\u2080.frame.X.functionField \u2192+* \u2191C.frame.X.functionField} {Z : AlgebraicGeometry.Scheme}\n  [inst_1 : AlgebraicGeometry.IsIntegral Z],\n  C.Restricts C\u2080 q \u2192\n    (\u2200 (z : \u21a5C.frame.X),\n        \u03ba.comp (algebraMap \u2191(C\u2080.frame.X.presheaf.stalk (q z)) \u2191C\u2080.frame.X.functionField) =\n          (algebraMap \u2191(C.frame.X.presheaf.stalk z) \u2191C.frame.X.functionField).comp\n            (CommRingCat.Hom.hom (AlgebraicGeometry.Scheme.Hom.stalkMap q z))) \u2192\n      \u2200 {v : \u21a5T},\n        \u2191v \u2209 S \u2192\n          T = insert (\u2191v) S \u2192\n            \u2200 (\u03c1 : Z \u27f6 C.frame.X) (z : \u21a5Z) (\u03b9 : \u2191C.frame.X.functionField \u2192+* \u2191Z.functionField),\n              (\u2200 (f : \u2191(C.frame.X.presheaf.stalk (\u03c1 z))),\n                  \u03b9 ((algebraMap \u2191(C.frame.X.presheaf.stalk (\u03c1 z)) \u2191C.frame.X.functionField) f) =\n                    (algebraMap \u2191(Z.presheaf.stalk z) \u2191Z.functionField)\n                      ((CommRingCat.Hom.hom (AlgebraicGeometry.Scheme.Hom.stalkMap \u03c1 z)) f)) \u2192\n                \u2200 {D : Subring (LaurentPolynomial \u2191C\u2080.frame.X.functionField)} {y : Ideal \u21a5D} [inst_2 : y.IsPrime],\n                  Singularity.WallQuotient.IsGraded D \u2192\n                    \u2200 (e : Localization.AtPrime y \u2243+* \u2191(Z.presheaf.stalk z)),\n                      (\u2200 (a : \u21a5D) (s : \u21a5y.primeCompl) (g : \u2191(C.frame.X.presheaf.stalk (\u03c1 z))),\n                          e (IsLocalization.mk' (Localization.AtPrime y) a s) =\n                              (CategoryTheory.ConcreteCategory.hom (AlgebraicGeometry.Scheme.Hom.stalkMap \u03c1 z)) g \u2192\n                            (Singularity.LinkFrame.CubeFrame.laurentMap \u03ba v) \u2191a =\n                              (algebraMap \u2191(C.frame.X.presheaf.stalk (\u03c1 z)) \u2191C.frame.X.functionField) g *\n                                (Singularity.LinkFrame.CubeFrame.laurentMap \u03ba v) \u2191\u2191s) \u2192\n                        \u2200 (\u03b8 : \u2191Z.functionField \u2192+* PowerSeries \u2191Z.functionField),\n                          (\u2200 (x : \u2191C.frame.X.functionField),\n                              \u03b8 (\u03b9 x) =\n                                (PowerSeries.map \u03b9)\n                                  ((C.frame.flow (Fin.cast \u22ef (Fin.natAdd A.chainLength (C.order v)))) x)) \u2192\n                            \u2200 (c : \u2191C\u2080.frame.X.functionField),\n                              (\u2200 (F : \u2191(Z.presheaf.stalk z)),\n                                  Singularity.CoeffsIn \u22a4\n                                    ((PowerSeries.rescale (\u03b9 (\u03ba c)))\n                                      (\u03b8 ((algebraMap \u2191(Z.presheaf.stalk z) \u2191Z.functionField) F)))) \u2192\n                                \u2203 \u0398,\n                                  Singularity.WallQuotient.IsScaledTranslation c \u0398 \u2227\n                                    \u2200 (x : Localization.AtPrime y),\n                                      (PowerSeries.map\n                                            ((algebraMap \u2191(Z.presheaf.stalk z) \u2191Z.functionField).comp e.toRingHom))\n                                          (\u0398 x) =\n                                        (PowerSeries.rescale (\u03b9 (\u03ba c)))\n                                          (\u03b8 ((algebraMap \u2191(Z.presheaf.stalk z) \u2191Z.functionField) (e x)))"
   },
   "Singularity.LinkFrame.CubeFrame.exists_oneUnits_rescale": {
    "axioms": [
@@ -136997,6 +137305,17 @@
    "line": 157,
    "type": "\u2200 {k : Type u} [inst : Field k] {A : Singularity.LinkFrame k} {S T : Finset Singularity.Patching.Var}\n  (C' : A.CubeFrame T) (C : A.CubeFrame S) (h : S \u2286 T),\n  CategoryTheory.IsPullback (C'.sdiffCoords S) (C'.restrictMap C h)\n    (AlgebraicGeometry.AffineSpace (ULift.{u, 0} \u21a5(T \\ S)) A.X \u2198 A.X) C.proj"
   },
+  "Singularity.LinkFrame.CubeFrame.isScaledTranslation_of_map_eq": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Frames/WallTranslationModel.lean",
+   "kind": "theorem",
+   "line": 224,
+   "type": "\u2200 {k : Type u} [inst : Field k] {A : Singularity.LinkFrame k} {S T : Finset Singularity.Patching.Var}\n  {C : A.CubeFrame T} {C\u2080 : A.CubeFrame S} {q : C.frame.X \u27f6 C\u2080.frame.X}\n  {\u03ba : \u2191C\u2080.frame.X.functionField \u2192+* \u2191C.frame.X.functionField} {Z : AlgebraicGeometry.Scheme}\n  [inst_1 : AlgebraicGeometry.IsIntegral Z],\n  C.Restricts C\u2080 q \u2192\n    (\u2200 (z : \u21a5C.frame.X),\n        \u03ba.comp (algebraMap \u2191(C\u2080.frame.X.presheaf.stalk (q z)) \u2191C\u2080.frame.X.functionField) =\n          (algebraMap \u2191(C.frame.X.presheaf.stalk z) \u2191C.frame.X.functionField).comp\n            (CommRingCat.Hom.hom (AlgebraicGeometry.Scheme.Hom.stalkMap q z))) \u2192\n      \u2200 {v : \u21a5T},\n        \u2191v \u2209 S \u2192\n          T = insert (\u2191v) S \u2192\n            \u2200 (\u03c1 : Z \u27f6 C.frame.X) (z : \u21a5Z) (\u03b9 : \u2191C.frame.X.functionField \u2192+* \u2191Z.functionField),\n              (\u2200 (f : \u2191(C.frame.X.presheaf.stalk (\u03c1 z))),\n                  \u03b9 ((algebraMap \u2191(C.frame.X.presheaf.stalk (\u03c1 z)) \u2191C.frame.X.functionField) f) =\n                    (algebraMap \u2191(Z.presheaf.stalk z) \u2191Z.functionField)\n                      ((CommRingCat.Hom.hom (AlgebraicGeometry.Scheme.Hom.stalkMap \u03c1 z)) f)) \u2192\n                \u2200 {D : Subring (LaurentPolynomial \u2191C\u2080.frame.X.functionField)} {y : Ideal \u21a5D} [inst_2 : y.IsPrime],\n                  Singularity.WallQuotient.IsGraded D \u2192\n                    \u2200 (e : Localization.AtPrime y \u2243+* \u2191(Z.presheaf.stalk z)),\n                      (\u2200 (a : \u21a5D) (s : \u21a5y.primeCompl) (g : \u2191(C.frame.X.presheaf.stalk (\u03c1 z))),\n                          e (IsLocalization.mk' (Localization.AtPrime y) a s) =\n                              (CategoryTheory.ConcreteCategory.hom (AlgebraicGeometry.Scheme.Hom.stalkMap \u03c1 z)) g \u2192\n                            (Singularity.LinkFrame.CubeFrame.laurentMap \u03ba v) \u2191a =\n                              (algebraMap \u2191(C.frame.X.presheaf.stalk (\u03c1 z)) \u2191C.frame.X.functionField) g *\n                                (Singularity.LinkFrame.CubeFrame.laurentMap \u03ba v) \u2191\u2191s) \u2192\n                        \u2200 (\u03b8 : \u2191Z.functionField \u2192+* PowerSeries \u2191Z.functionField),\n                          (\u2200 (x : \u2191C.frame.X.functionField),\n                              \u03b8 (\u03b9 x) =\n                                (PowerSeries.map \u03b9)\n                                  ((C.frame.flow (Fin.cast \u22ef (Fin.natAdd A.chainLength (C.order v)))) x)) \u2192\n                            \u2200 (c : \u2191C\u2080.frame.X.functionField)\n                              {\u0398 : Localization.AtPrime y \u2192+* PowerSeries (Localization.AtPrime y)},\n                              (\u2200 (x : Localization.AtPrime y),\n                                  (PowerSeries.map\n                                        ((algebraMap \u2191(Z.presheaf.stalk z) \u2191Z.functionField).comp e.toRingHom))\n                                      (\u0398 x) =\n                                    (PowerSeries.rescale (\u03b9 (\u03ba c)))\n                                      (\u03b8 ((algebraMap \u2191(Z.presheaf.stalk z) \u2191Z.functionField) (e x)))) \u2192\n                                Singularity.WallQuotient.IsScaledTranslation c \u0398"
+  },
   "Singularity.LinkFrame.CubeFrame.isStable_comap_proj": {
    "axioms": [
     "Classical.choice",
@@ -137082,7 +137401,7 @@
    ],
    "file": "Singularity/Frames/WallControl.lean",
    "kind": "theorem",
-   "line": 212,
+   "line": 214,
    "type": "\u2200 {R : Type u_1} [inst : CommRing R] {t : R} {a c : Ideal R} {M N : \u2115},\n  0 < N \u2192 Ideal.span {t} ^ N * c ^ M = a ^ M \u2192 a \u2264 (Ideal.span {t}).radical"
   },
   "Singularity.LinkFrame.CubeFrame.liesOver_wallPoint": {
@@ -137195,6 +137514,17 @@
    "line": 73,
    "type": "\u2200 {k : Type u} [inst : Field k] {A : Singularity.LinkFrame k} {S : Finset Singularity.Patching.Var}\n  (self : A.CubeFrame S) (\u2113 : Fin A.rank \u2192 \u2124),\n  \u2200 g \u2208 A.weight \u2113, self.\u03b9 g \u2208 self.frame.weight (self.weightEquiv.symm (\u2113, 0))"
   },
+  "Singularity.LinkFrame.CubeFrame.map_pullbackIdealAt_of_germ": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Frames/WallControl.lean",
+   "kind": "theorem",
+   "line": 226,
+   "type": "\u2200 {k : Type u} [inst : Field k] {A : Singularity.LinkFrame k} {S T : Finset Singularity.Patching.Var}\n  {C : A.CubeFrame T} {C\u2080 : A.CubeFrame S} {q : C.frame.X \u27f6 C\u2080.frame.X} {Z : AlgebraicGeometry.Scheme}\n  {\u03c1 : Z \u27f6 C.frame.X} {z : \u21a5Z} {Y : AlgebraicGeometry.Scheme} {\u03c1\u2080 : Y \u27f6 C\u2080.frame.X} {z\u2080 : \u21a5Y} (hz\u2080 : \u03c1\u2080 z\u2080 = q (\u03c1 z))\n  (\u03c6 : \u2191(Y.presheaf.stalk z\u2080) \u2192+* \u2191(Z.presheaf.stalk z)),\n  (\u2200 (U : C\u2080.frame.X.Opens) (hU : q (\u03c1 z) \u2208 U) (f : \u2191(C\u2080.frame.X.presheaf.obj (Opposite.op U))),\n      \u03c6\n          ((CategoryTheory.ConcreteCategory.hom (Y.presheaf.germ ((TopologicalSpace.Opens.map \u03c1\u2080.base).obj U) z\u2080 \u22ef))\n            ((CategoryTheory.ConcreteCategory.hom (AlgebraicGeometry.Scheme.Hom.app \u03c1\u2080 U)) f)) =\n        (CategoryTheory.ConcreteCategory.hom\n            (Z.presheaf.germ ((TopologicalSpace.Opens.map \u03c1.base).obj ((TopologicalSpace.Opens.map q.base).obj U)) z\n              hU))\n          ((CategoryTheory.ConcreteCategory.hom\n              (AlgebraicGeometry.Scheme.Hom.app \u03c1 ((TopologicalSpace.Opens.map q.base).obj U)))\n            ((CategoryTheory.ConcreteCategory.hom (AlgebraicGeometry.Scheme.Hom.app q U)) f))) \u2192\n    \u2200 (J : C\u2080.frame.X.IdealSheafData),\n      Ideal.map \u03c6 (Singularity.pullbackIdealAt \u03c1\u2080 J z\u2080) =\n        Singularity.pullbackIdealAt (CategoryTheory.CategoryStruct.comp \u03c1 q) J z"
+  },
   "Singularity.LinkFrame.CubeFrame.mem_stableModel": {
    "axioms": [
     "Classical.choice",
@@ -137260,6 +137590,17 @@
    "kind": "theorem",
    "line": 89,
    "type": "\u2200 {k : Type u} [inst : Field k] {A : Singularity.LinkFrame k} {S : Finset Singularity.Patching.Var} (C : A.CubeFrame S),\n  C.frame.n = A.n"
+  },
+  "Singularity.LinkFrame.CubeFrame.natCast_mem_unitDegrees_of_principal": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Frames/WallSliceControl.lean",
+   "kind": "theorem",
+   "line": 133,
+   "type": "\u2200 {k : Type u} [inst : Field k] {A : Singularity.LinkFrame k} {S T : Finset Singularity.Patching.Var}\n  {C : A.CubeFrame T} {C\u2080 : A.CubeFrame S} {q : C.frame.X \u27f6 C\u2080.frame.X}\n  {\u03ba : \u2191C\u2080.frame.X.functionField \u2192+* \u2191C.frame.X.functionField},\n  (\u2200 (z : \u21a5C.frame.X),\n      \u03ba.comp (algebraMap \u2191(C\u2080.frame.X.presheaf.stalk (q z)) \u2191C\u2080.frame.X.functionField) =\n        (algebraMap \u2191(C.frame.X.presheaf.stalk z) \u2191C.frame.X.functionField).comp\n          (CommRingCat.Hom.hom (AlgebraicGeometry.Scheme.Hom.stalkMap q z))) \u2192\n    \u2200 (v : \u21a5T) {\u039e : C.frame.X.IdealSheafData} {K : \u2115} {Z : AlgebraicGeometry.Scheme} {\u03c1 : Z \u27f6 C.frame.X} (z : \u21a5Z)\n      {D : Subring (LaurentPolynomial \u2191C\u2080.frame.X.functionField)} {y : Ideal \u21a5D} [inst_1 : y.IsPrime],\n      Singularity.WallQuotient.IsGraded D \u2192\n        \u2200 {U\u2080 : \u2191C\u2080.frame.X.affineOpens} (hxU : q (\u03c1 z) \u2208 \u2191U\u2080) {\u03be : \u2191(C\u2080.frame.X.presheaf.obj (Opposite.op \u2191U\u2080))}\n          {i0 : \u2115},\n          (\u2200 (W : Singularity.WallQuotient.WallData \u2191(C\u2080.frame.X.presheaf.obj (Opposite.op \u2191U\u2080))),\n              (W.\u039e = fun i => (Singularity.coeffIdeal q (C.coord v) \u039e i).ideal U\u2080) \u2192\n                W.K = K \u2192\n                  W.i0 = i0 \u2192\n                    W.\u03be = \u03be \u2192\n                      Singularity.WallQuotient.WallData.gens (\u2191C\u2080.frame.X.functionField) W \u2286 \u2191D \u2227\n                        \u2200 d \u2208 D,\n                          IsIntegral\n                            (\u21a5(Subring.closure (Singularity.WallQuotient.WallData.gens (\u2191C\u2080.frame.X.functionField) W)))\n                            d) \u2192\n            \u2200 (e : Localization.AtPrime y \u2243+* \u2191(Z.presheaf.stalk z)),\n              (\u2200 (d : \u21a5D) (U : C.frame.X.Opens) (hU : \u03c1 z \u2208 U) (f : \u2191(C.frame.X.presheaf.obj (Opposite.op U))),\n                  (Singularity.LinkFrame.CubeFrame.laurentMap \u03ba v) \u2191d =\n                      (Singularity.sectionsToFunctionField U (\u03c1 z) hU) f \u2192\n                    e ((algebraMap (\u21a5D) (Localization.AtPrime y)) d) =\n                      (CategoryTheory.ConcreteCategory.hom (AlgebraicGeometry.Scheme.Hom.stalkMap \u03c1 z))\n                        ((CategoryTheory.ConcreteCategory.hom (C.frame.X.presheaf.germ U (\u03c1 z) hU)) f)) \u2192\n                \u2200 {a b : C\u2080.frame.X.IdealSheafData} {M N : \u2115},\n                  Singularity.LinkFrame.CubeFrame.IsWallUnitAt q v \u03c1 a b M N z \u2192\n                    \u2191N \u2208 Singularity.WallQuotient.unitDegrees D y"
   },
   "Singularity.LinkFrame.CubeFrame.noConfusionType": {
    "axioms": [
@@ -138930,7 +139271,7 @@
    ],
    "file": "Singularity/Frames/FlowSaturation.lean",
    "kind": "theorem",
-   "line": 263,
+   "line": 310,
    "type": "\u2200 {k : Type u} [inst : Field k] {A : Singularity.LinkFrame k} {Z : AlgebraicGeometry.Scheme}\n  [inst_1 : AlgebraicGeometry.IsIntegral Z] {i : Fin A.chainLength} {N : \u2115},\n  A.IsIntegralFlow i N \u2192\n    \u2200 {\u03c1 : Z \u27f6 A.X} (z : \u21a5Z) {g : \u2191(A.X.presheaf.stalk (\u03c1 z))},\n      Singularity.stalkIdeal A.boundary (\u03c1 z) = Ideal.span {g} \u2192\n        \u2200 (\u03b9 : \u2191A.X.functionField \u2192+* \u2191Z.functionField),\n          (\u2200 (f : \u2191(A.X.presheaf.stalk (\u03c1 z))),\n              \u03b9 ((algebraMap \u2191(A.X.presheaf.stalk (\u03c1 z)) \u2191A.X.functionField) f) =\n                (algebraMap \u2191(Z.presheaf.stalk z) \u2191Z.functionField)\n                  ((CommRingCat.Hom.hom (AlgebraicGeometry.Scheme.Hom.stalkMap \u03c1 z)) f)) \u2192\n            \u2200 (\u03b8 : \u2191Z.functionField \u2192+* PowerSeries \u2191Z.functionField),\n              (\u2200 (q : \u2191A.X.functionField), \u03b8 (\u03b9 q) = (PowerSeries.map \u03b9) ((A.flow i) q)) \u2192\n                (\u2200 (q : \u2191Z.functionField), PowerSeries.constantCoeff (\u03b8 q) = q) \u2192\n                  Singularity.CoeffsIn\n                    (Ideal.span {(CommRingCat.Hom.hom (AlgebraicGeometry.Scheme.Hom.stalkMap \u03c1 z)) g})\n                    ((PowerSeries.rescale\n                        ((algebraMap \u2191(Z.presheaf.stalk z) \u2191Z.functionField)\n                            ((CommRingCat.Hom.hom (AlgebraicGeometry.Scheme.Hom.stalkMap \u03c1 z)) g) ^\n                          N))\n                      (\u03b8\n                        ((algebraMap \u2191(Z.presheaf.stalk z) \u2191Z.functionField)\n                          ((CommRingCat.Hom.hom (AlgebraicGeometry.Scheme.Hom.stalkMap \u03c1 z)) g))))"
   },
   "Singularity.LinkFrame.IsIntegralFlow.coeffsIn_boundary_mul_lift": {
@@ -138952,7 +139293,7 @@
    ],
    "file": "Singularity/Frames/FlowSaturation.lean",
    "kind": "theorem",
-   "line": 417,
+   "line": 464,
    "type": "\u2200 {k : Type u} [inst : Field k] {A : Singularity.LinkFrame k} {Z : AlgebraicGeometry.Scheme}\n  [inst_1 : AlgebraicGeometry.IsIntegral Z] {i : Fin A.chainLength} {N : \u2115},\n  A.IsIntegralFlow i N \u2192\n    Singularity.LocallyUniversallyFiniteNormalization A.X \u2192\n      \u2200 {s : A.X.IdealSheafData},\n        A.IsStable s \u2192\n          \u2200 {\u03c1 : Z \u27f6 A.X},\n            Singularity.IsNormalizedBlowup \u03c1 s \u2192\n              \u2200 (z : \u21a5Z) {g : \u2191(A.X.presheaf.stalk (\u03c1 z))},\n                Singularity.stalkIdeal A.boundary (\u03c1 z) = Ideal.span {g} \u2192\n                  \u2200 (\u03b9 : \u2191A.X.functionField \u2192+* \u2191Z.functionField),\n                    (\u2200 (f : \u2191(A.X.presheaf.stalk (\u03c1 z))),\n                        \u03b9 ((algebraMap \u2191(A.X.presheaf.stalk (\u03c1 z)) \u2191A.X.functionField) f) =\n                          (algebraMap \u2191(Z.presheaf.stalk z) \u2191Z.functionField)\n                            ((CommRingCat.Hom.hom (AlgebraicGeometry.Scheme.Hom.stalkMap \u03c1 z)) f)) \u2192\n                      \u2200 (\u03b8 : \u2191Z.functionField \u2192+* PowerSeries \u2191Z.functionField),\n                        (\u2200 (q : \u2191A.X.functionField), \u03b8 (\u03b9 q) = (PowerSeries.map \u03b9) ((A.flow i) q)) \u2192\n                          (\u2200 (q : \u2191Z.functionField), PowerSeries.constantCoeff (\u03b8 q) = q) \u2192\n                            \u2200 {M : Set \u2191(Z.presheaf.stalk z)},\n                              (\u2200 \u03bc \u2208 M, Singularity.pullbackIdealAt \u03c1 A.boundary z \u2264 (Ideal.span {\u03bc}).radical) \u2192\n                                \u2200 (W : Set (MulRingSeminorm \u2191(Z.presheaf.stalk z))),\n                                  (\u2200 w \u2208 W, \u2200 (x : \u2191(Z.presheaf.stalk z)), w x \u2264 1) \u2192\n                                    (\u2200 (y : \u2191(Z.presheaf.stalk z)),\n                                        (\u2200 w \u2208 W, w y \u2264 Singularity.seminormIdeal w (Ideal.span M)) \u2192\n                                          y \u2208 Singularity.Algebra.integralClosurePow (Ideal.span M) 1) \u2192\n                                      \u2200 {F : \u2191(Z.presheaf.stalk z)},\n                                        F \u2208 Singularity.Algebra.integralClosurePow (Ideal.span M) 1 \u2192\n                                          Singularity.CoeffsIn (Singularity.Algebra.integralClosurePow (Ideal.span M) 1)\n                                            ((PowerSeries.rescale\n                                                ((algebraMap \u2191(Z.presheaf.stalk z) \u2191Z.functionField)\n                                                    ((CommRingCat.Hom.hom (AlgebraicGeometry.Scheme.Hom.stalkMap \u03c1 z))\n                                                      g) ^\n                                                  N))\n                                              (\u03b8 ((algebraMap \u2191(Z.presheaf.stalk z) \u2191Z.functionField) F)))"
   },
   "Singularity.LinkFrame.IsIntegralFlow.coeffsIn_integralClosurePow_span_lift_of_fixed": {
@@ -138974,7 +139315,7 @@
    ],
    "file": "Singularity/Frames/FlowSaturation.lean",
    "kind": "theorem",
-   "line": 439,
+   "line": 486,
    "type": "\u2200 {k : Type u} [inst : Field k] {A : Singularity.LinkFrame k} {Z : AlgebraicGeometry.Scheme}\n  [inst_1 : AlgebraicGeometry.IsIntegral Z] {i : Fin A.chainLength} {N : \u2115},\n  A.IsIntegralFlow i N \u2192\n    Singularity.LocallyUniversallyFiniteNormalization A.X \u2192\n      \u2200 {s : A.X.IdealSheafData},\n        A.IsStable s \u2192\n          \u2200 {\u03c1 : Z \u27f6 A.X},\n            Singularity.IsNormalizedBlowup \u03c1 s \u2192\n              \u2200 (\u03b9 : \u2191A.X.functionField \u2192+* \u2191Z.functionField),\n                (\u2200 (z : \u21a5Z) (f : \u2191(A.X.presheaf.stalk (\u03c1 z))),\n                    \u03b9 ((algebraMap \u2191(A.X.presheaf.stalk (\u03c1 z)) \u2191A.X.functionField) f) =\n                      (algebraMap \u2191(Z.presheaf.stalk z) \u2191Z.functionField)\n                        ((CommRingCat.Hom.hom (AlgebraicGeometry.Scheme.Hom.stalkMap \u03c1 z)) f)) \u2192\n                  \u2200 (\u03b8 : \u2191Z.functionField \u2192+* PowerSeries \u2191Z.functionField),\n                    (\u2200 (q : \u2191A.X.functionField), \u03b8 (\u03b9 q) = (PowerSeries.map \u03b9) ((A.flow i) q)) \u2192\n                      (\u2200 (q : \u2191Z.functionField), PowerSeries.constantCoeff (\u03b8 q) = q) \u2192\n                        \u2200 {U : AlgebraicGeometry.Scheme} (j : U \u27f6 Z) [AlgebraicGeometry.IsOpenImmersion j]\n                          [AlgebraicGeometry.QuasiCompact j] (T : U.IdealSheafData),\n                          (\u2200 (u : \u21a5U),\n                              \u2203 M,\n                                (\u2200 \u03bc \u2208 M, Singularity.pullbackIdealAt \u03c1 A.boundary (j u) \u2264 (Ideal.span {\u03bc}).radical) \u2227\n                                  Singularity.stalkIdeal (T.map j) (j u) = Ideal.span M \u2227\n                                    \u2203 W,\n                                      (\u2200 w \u2208 W, \u2200 (x : \u2191(Z.presheaf.stalk (j u))), w x \u2264 1) \u2227\n                                        \u2200 (y : \u2191(Z.presheaf.stalk (j u))),\n                                          (\u2200 w \u2208 W, w y \u2264 Singularity.seminormIdeal w (Ideal.span M)) \u2192\n                                            y \u2208 Singularity.Algebra.integralClosurePow (Ideal.span M) 1) \u2192\n                            \u2200 (z : \u21a5Z) {g : \u2191(A.X.presheaf.stalk (\u03c1 z))},\n                              Singularity.stalkIdeal A.boundary (\u03c1 z) = Ideal.span {g} \u2192\n                                \u2200 {F : \u2191(Z.presheaf.stalk z)},\n                                  F \u2208 Singularity.stalkIdeal ((Singularity.integralClosurePowSheaf T 1).map j) z \u2192\n                                    Singularity.CoeffsIn\n                                      (Singularity.stalkIdeal ((Singularity.integralClosurePowSheaf T 1).map j) z)\n                                      ((PowerSeries.rescale\n                                          ((algebraMap \u2191(Z.presheaf.stalk z) \u2191Z.functionField)\n                                              ((CommRingCat.Hom.hom (AlgebraicGeometry.Scheme.Hom.stalkMap \u03c1 z)) g) ^\n                                            N))\n                                        (\u03b8 ((algebraMap \u2191(Z.presheaf.stalk z) \u2191Z.functionField) F)))"
   },
   "Singularity.LinkFrame.IsIntegralFlow.coeffsIn_map_integralClosurePow_lift_of_fixed": {
@@ -138996,7 +139337,7 @@
    ],
    "file": "Singularity/Frames/FlowSaturation.lean",
    "kind": "theorem",
-   "line": 393,
+   "line": 440,
    "type": "\u2200 {k : Type u} [inst : Field k] {A : Singularity.LinkFrame k} {Z : AlgebraicGeometry.Scheme}\n  [inst_1 : AlgebraicGeometry.IsIntegral Z] {i : Fin A.chainLength} {N : \u2115},\n  A.IsIntegralFlow i N \u2192\n    Singularity.LocallyUniversallyFiniteNormalization A.X \u2192\n      \u2200 {s : A.X.IdealSheafData},\n        A.IsStable s \u2192\n          \u2200 {\u03c1 : Z \u27f6 A.X},\n            Singularity.IsNormalizedBlowup \u03c1 s \u2192\n              \u2200 (\u03b9 : \u2191A.X.functionField \u2192+* \u2191Z.functionField),\n                (\u2200 (z : \u21a5Z) (f : \u2191(A.X.presheaf.stalk (\u03c1 z))),\n                    \u03b9 ((algebraMap \u2191(A.X.presheaf.stalk (\u03c1 z)) \u2191A.X.functionField) f) =\n                      (algebraMap \u2191(Z.presheaf.stalk z) \u2191Z.functionField)\n                        ((CommRingCat.Hom.hom (AlgebraicGeometry.Scheme.Hom.stalkMap \u03c1 z)) f)) \u2192\n                  \u2200 (\u03b8 : \u2191Z.functionField \u2192+* PowerSeries \u2191Z.functionField),\n                    (\u2200 (q : \u2191A.X.functionField), \u03b8 (\u03b9 q) = (PowerSeries.map \u03b9) ((A.flow i) q)) \u2192\n                      (\u2200 (q : \u2191Z.functionField), PowerSeries.constantCoeff (\u03b8 q) = q) \u2192\n                        \u2200 {U : AlgebraicGeometry.Scheme} (j : U \u27f6 Z) [AlgebraicGeometry.IsOpenImmersion j]\n                          [AlgebraicGeometry.QuasiCompact j] (I : U.IdealSheafData),\n                          (\u2200 (u : \u21a5U),\n                              \u2203 M,\n                                (\u2200 \u03bc \u2208 M, Singularity.pullbackIdealAt \u03c1 A.boundary (j u) \u2264 (Ideal.span {\u03bc}).radical) \u2227\n                                  Singularity.stalkIdeal (I.map j) (j u) = Ideal.span M) \u2192\n                            \u2200 (z : \u21a5Z) {g : \u2191(A.X.presheaf.stalk (\u03c1 z))},\n                              Singularity.stalkIdeal A.boundary (\u03c1 z) = Ideal.span {g} \u2192\n                                \u2200 {F : \u2191(Z.presheaf.stalk z)},\n                                  F \u2208 Singularity.stalkIdeal (I.map j) z \u2192\n                                    Singularity.CoeffsIn (Singularity.stalkIdeal (I.map j) z)\n                                      ((PowerSeries.rescale\n                                          ((algebraMap \u2191(Z.presheaf.stalk z) \u2191Z.functionField)\n                                              ((CommRingCat.Hom.hom (AlgebraicGeometry.Scheme.Hom.stalkMap \u03c1 z)) g) ^\n                                            N))\n                                        (\u03b8 ((algebraMap \u2191(Z.presheaf.stalk z) \u2191Z.functionField) F)))"
   },
   "Singularity.LinkFrame.IsIntegralFlow.coeffsIn_map_lift_of_fixed": {
@@ -139018,7 +139359,7 @@
    ],
    "file": "Singularity/Frames/FlowSaturation.lean",
    "kind": "theorem",
-   "line": 346,
+   "line": 393,
    "type": "\u2200 {k : Type u} [inst : Field k] {A : Singularity.LinkFrame k} {Z : AlgebraicGeometry.Scheme}\n  [inst_1 : AlgebraicGeometry.IsIntegral Z] {i : Fin A.chainLength} {N : \u2115},\n  A.IsIntegralFlow i N \u2192\n    Singularity.LocallyUniversallyFiniteNormalization A.X \u2192\n      \u2200 {s : A.X.IdealSheafData},\n        A.IsStable s \u2192\n          \u2200 {\u03c1 : Z \u27f6 A.X},\n            Singularity.IsNormalizedBlowup \u03c1 s \u2192\n              \u2200 (\u03b9 : \u2191A.X.functionField \u2192+* \u2191Z.functionField),\n                (\u2200 (z : \u21a5Z) (f : \u2191(A.X.presheaf.stalk (\u03c1 z))),\n                    \u03b9 ((algebraMap \u2191(A.X.presheaf.stalk (\u03c1 z)) \u2191A.X.functionField) f) =\n                      (algebraMap \u2191(Z.presheaf.stalk z) \u2191Z.functionField)\n                        ((CommRingCat.Hom.hom (AlgebraicGeometry.Scheme.Hom.stalkMap \u03c1 z)) f)) \u2192\n                  \u2200 (\u03b8 : \u2191Z.functionField \u2192+* PowerSeries \u2191Z.functionField),\n                    (\u2200 (q : \u2191A.X.functionField), \u03b8 (\u03b9 q) = (PowerSeries.map \u03b9) ((A.flow i) q)) \u2192\n                      (\u2200 (q : \u2191Z.functionField), PowerSeries.constantCoeff (\u03b8 q) = q) \u2192\n                        \u2200 {U : AlgebraicGeometry.Scheme} (j : U \u27f6 Z) [AlgebraicGeometry.IsOpenImmersion j]\n                          [AlgebraicGeometry.QuasiCompact j] (I : U.IdealSheafData),\n                          (\u2200 (u : \u21a5U) (gu : \u2191(A.X.presheaf.stalk (\u03c1 (j u)))),\n                              Singularity.stalkIdeal A.boundary (\u03c1 (j u)) = Ideal.span {gu} \u2192\n                                \u2200 F \u2208 Singularity.stalkIdeal (I.map j) (j u),\n                                  Singularity.CoeffsIn (Singularity.stalkIdeal (I.map j) (j u))\n                                    ((PowerSeries.rescale\n                                        ((algebraMap \u2191(Z.presheaf.stalk (j u)) \u2191Z.functionField)\n                                            ((CommRingCat.Hom.hom (AlgebraicGeometry.Scheme.Hom.stalkMap \u03c1 (j u))) gu) ^\n                                          N))\n                                      (\u03b8 ((algebraMap \u2191(Z.presheaf.stalk (j u)) \u2191Z.functionField) F)))) \u2192\n                            \u2200 (z : \u21a5Z) {g : \u2191(A.X.presheaf.stalk (\u03c1 z))},\n                              Singularity.stalkIdeal A.boundary (\u03c1 z) = Ideal.span {g} \u2192\n                                \u2200 {F : \u2191(Z.presheaf.stalk z)},\n                                  F \u2208 Singularity.stalkIdeal (I.map j) z \u2192\n                                    Singularity.CoeffsIn (Singularity.stalkIdeal (I.map j) z)\n                                      ((PowerSeries.rescale\n                                          ((algebraMap \u2191(Z.presheaf.stalk z) \u2191Z.functionField)\n                                              ((CommRingCat.Hom.hom (AlgebraicGeometry.Scheme.Hom.stalkMap \u03c1 z)) g) ^\n                                            N))\n                                        (\u03b8 ((algebraMap \u2191(Z.presheaf.stalk z) \u2191Z.functionField) F)))"
   },
   "Singularity.LinkFrame.IsIntegralFlow.coeffsIn_pullbackIdealAt_lift": {
@@ -139029,7 +139370,7 @@
    ],
    "file": "Singularity/Frames/FlowSaturation.lean",
    "kind": "theorem",
-   "line": 287,
+   "line": 334,
    "type": "\u2200 {k : Type u} [inst : Field k] {A : Singularity.LinkFrame k} {Z : AlgebraicGeometry.Scheme}\n  [inst_1 : AlgebraicGeometry.IsIntegral Z] {i : Fin A.chainLength} {N : \u2115},\n  A.IsIntegralFlow i N \u2192\n    Singularity.LocallyUniversallyFiniteNormalization A.X \u2192\n      \u2200 {s : A.X.IdealSheafData},\n        A.IsStable s \u2192\n          \u2200 {\u03c1 : Z \u27f6 A.X},\n            Singularity.IsNormalizedBlowup \u03c1 s \u2192\n              \u2200 (z : \u21a5Z) {g : \u2191(A.X.presheaf.stalk (\u03c1 z))},\n                Singularity.stalkIdeal A.boundary (\u03c1 z) = Ideal.span {g} \u2192\n                  \u2200 (\u03b9 : \u2191A.X.functionField \u2192+* \u2191Z.functionField),\n                    (\u2200 (f : \u2191(A.X.presheaf.stalk (\u03c1 z))),\n                        \u03b9 ((algebraMap \u2191(A.X.presheaf.stalk (\u03c1 z)) \u2191A.X.functionField) f) =\n                          (algebraMap \u2191(Z.presheaf.stalk z) \u2191Z.functionField)\n                            ((CommRingCat.Hom.hom (AlgebraicGeometry.Scheme.Hom.stalkMap \u03c1 z)) f)) \u2192\n                      \u2200 (\u03b8 : \u2191Z.functionField \u2192+* PowerSeries \u2191Z.functionField),\n                        (\u2200 (q : \u2191A.X.functionField), \u03b8 (\u03b9 q) = (PowerSeries.map \u03b9) ((A.flow i) q)) \u2192\n                          (\u2200 (q : \u2191Z.functionField), PowerSeries.constantCoeff (\u03b8 q) = q) \u2192\n                            \u2200 {F : \u2191(Z.presheaf.stalk z)},\n                              F \u2208 Singularity.pullbackIdealAt \u03c1 s z \u2192\n                                Singularity.CoeffsIn (Singularity.pullbackIdealAt \u03c1 s z)\n                                  ((PowerSeries.rescale\n                                      ((algebraMap \u2191(Z.presheaf.stalk z) \u2191Z.functionField)\n                                          ((CommRingCat.Hom.hom (AlgebraicGeometry.Scheme.Hom.stalkMap \u03c1 z)) g) ^\n                                        N))\n                                    (\u03b8 ((algebraMap \u2191(Z.presheaf.stalk z) \u2191Z.functionField) F)))"
   },
   "Singularity.LinkFrame.IsIntegralFlow.coeffsIn_span_lift": {
@@ -139040,7 +139381,7 @@
    ],
    "file": "Singularity/Frames/FlowSaturation.lean",
    "kind": "theorem",
-   "line": 321,
+   "line": 368,
    "type": "\u2200 {k : Type u} [inst : Field k] {A : Singularity.LinkFrame k} {Z : AlgebraicGeometry.Scheme}\n  [inst_1 : AlgebraicGeometry.IsIntegral Z] {i : Fin A.chainLength} {N : \u2115},\n  A.IsIntegralFlow i N \u2192\n    Singularity.LocallyUniversallyFiniteNormalization A.X \u2192\n      \u2200 {s : A.X.IdealSheafData},\n        A.IsStable s \u2192\n          \u2200 {\u03c1 : Z \u27f6 A.X},\n            Singularity.IsNormalizedBlowup \u03c1 s \u2192\n              \u2200 (z : \u21a5Z) {g : \u2191(A.X.presheaf.stalk (\u03c1 z))},\n                Singularity.stalkIdeal A.boundary (\u03c1 z) = Ideal.span {g} \u2192\n                  \u2200 (\u03b9 : \u2191A.X.functionField \u2192+* \u2191Z.functionField),\n                    (\u2200 (f : \u2191(A.X.presheaf.stalk (\u03c1 z))),\n                        \u03b9 ((algebraMap \u2191(A.X.presheaf.stalk (\u03c1 z)) \u2191A.X.functionField) f) =\n                          (algebraMap \u2191(Z.presheaf.stalk z) \u2191Z.functionField)\n                            ((CommRingCat.Hom.hom (AlgebraicGeometry.Scheme.Hom.stalkMap \u03c1 z)) f)) \u2192\n                      \u2200 (\u03b8 : \u2191Z.functionField \u2192+* PowerSeries \u2191Z.functionField),\n                        (\u2200 (q : \u2191A.X.functionField), \u03b8 (\u03b9 q) = (PowerSeries.map \u03b9) ((A.flow i) q)) \u2192\n                          (\u2200 (q : \u2191Z.functionField), PowerSeries.constantCoeff (\u03b8 q) = q) \u2192\n                            \u2200 {M : Set \u2191(Z.presheaf.stalk z)},\n                              (\u2200 \u03bc \u2208 M, Singularity.pullbackIdealAt \u03c1 A.boundary z \u2264 (Ideal.span {\u03bc}).radical) \u2192\n                                \u2200 {F : \u2191(Z.presheaf.stalk z)},\n                                  F \u2208 Ideal.span M \u2192\n                                    Singularity.CoeffsIn (Ideal.span M)\n                                      ((PowerSeries.rescale\n                                          ((algebraMap \u2191(Z.presheaf.stalk z) \u2191Z.functionField)\n                                              ((CommRingCat.Hom.hom (AlgebraicGeometry.Scheme.Hom.stalkMap \u03c1 z)) g) ^\n                                            N))\n                                        (\u03b8 ((algebraMap \u2191(Z.presheaf.stalk z) \u2191Z.functionField) F)))"
   },
   "Singularity.LinkFrame.IsIntegralFlow.coeffsIn_span_lift_of_fixed": {
@@ -139062,7 +139403,7 @@
    ],
    "file": "Singularity/Frames/FlowSaturation.lean",
    "kind": "theorem",
-   "line": 248,
+   "line": 295,
    "type": "\u2200 {k : Type u} [inst : Field k] {A : Singularity.LinkFrame k} {Z : AlgebraicGeometry.Scheme}\n  [inst_1 : AlgebraicGeometry.IsIntegral Z] {i : Fin A.chainLength} {N : \u2115},\n  A.IsIntegralFlow i N \u2192\n    Singularity.LocallyUniversallyFiniteNormalization A.X \u2192\n      \u2200 {s : A.X.IdealSheafData},\n        A.IsStable s \u2192\n          \u2200 {\u03c1 : Z \u27f6 A.X},\n            Singularity.IsNormalizedBlowup \u03c1 s \u2192\n              \u2200 (z : \u21a5Z) {g : \u2191(A.X.presheaf.stalk (\u03c1 z))},\n                Singularity.stalkIdeal A.boundary (\u03c1 z) = Ideal.span {g} \u2192\n                  \u2200 (\u03b9 : \u2191A.X.functionField \u2192+* \u2191Z.functionField),\n                    (\u2200 (f : \u2191(A.X.presheaf.stalk (\u03c1 z))),\n                        \u03b9 ((algebraMap \u2191(A.X.presheaf.stalk (\u03c1 z)) \u2191A.X.functionField) f) =\n                          (algebraMap \u2191(Z.presheaf.stalk z) \u2191Z.functionField)\n                            ((CommRingCat.Hom.hom (AlgebraicGeometry.Scheme.Hom.stalkMap \u03c1 z)) f)) \u2192\n                      \u2200 (\u03b8 : \u2191Z.functionField \u2192+* PowerSeries \u2191Z.functionField),\n                        (\u2200 (q : \u2191A.X.functionField), \u03b8 (\u03b9 q) = (PowerSeries.map \u03b9) ((A.flow i) q)) \u2192\n                          (\u2200 (q : \u2191Z.functionField), PowerSeries.constantCoeff (\u03b8 q) = q) \u2192\n                            \u2200 (F : \u2191(Z.presheaf.stalk z)),\n                              Singularity.CoeffsIn \u22a4\n                                ((PowerSeries.rescale\n                                    ((algebraMap \u2191(Z.presheaf.stalk z) \u2191Z.functionField)\n                                        ((CommRingCat.Hom.hom (AlgebraicGeometry.Scheme.Hom.stalkMap \u03c1 z)) g) ^\n                                      N))\n                                  (\u03b8 ((algebraMap \u2191(Z.presheaf.stalk z) \u2191Z.functionField) F)))"
   },
   "Singularity.LinkFrame.IsIntegralFlow.exists_isIntegralOverIdeal_coeff": {
@@ -139075,6 +139416,17 @@
    "kind": "theorem",
    "line": 49,
    "type": "\u2200 {k : Type u} [inst : Field k] {A : Singularity.LinkFrame k} {i : Fin A.chainLength} {N : \u2115},\n  A.IsIntegralFlow i N \u2192\n    \u2200 {s : A.X.IdealSheafData},\n      A.IsStable s \u2192\n        \u2200 {x : \u21a5A.X} {g : \u2191(A.X.presheaf.stalk x)},\n          Singularity.stalkIdeal A.boundary x = Ideal.span {g} \u2192\n            \u2200 {f : \u2191(A.X.presheaf.stalk x)},\n              f \u2208 Singularity.stalkIdeal s x \u2192\n                \u2200 {m : \u2115},\n                  0 < m \u2192\n                    \u2203 y,\n                      (algebraMap \u2191(A.X.presheaf.stalk x) \u2191A.X.functionField) y =\n                          (algebraMap \u2191(A.X.presheaf.stalk x) \u2191A.X.functionField) g ^ (N * m) *\n                            (PowerSeries.coeff m)\n                              ((A.flow i) ((algebraMap \u2191(A.X.presheaf.stalk x) \u2191A.X.functionField) f)) \u2227\n                        Singularity.IsIntegralOverIdeal (Singularity.stalkIdeal s x) y"
+  },
+  "Singularity.LinkFrame.IsIntegralFlow.exists_mem_integralClosurePow_coeff": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Frames/FlowSaturation.lean",
+   "kind": "theorem",
+   "line": 265,
+   "type": "\u2200 {k : Type u} [inst : Field k] {A : Singularity.LinkFrame k} {i : Fin A.chainLength} {N : \u2115},\n  A.IsIntegralFlow i N \u2192\n    \u2200 {s : A.X.IdealSheafData},\n      A.IsStable s \u2192\n        \u2200 {x : \u21a5A.X} {g : \u2191(A.X.presheaf.stalk x)},\n          Singularity.stalkIdeal A.boundary x = Ideal.span {g} \u2192\n            \u2200 {n : \u2115} {f : \u2191(A.X.presheaf.stalk x)},\n              f \u2208 Singularity.stalkIdeal s x ^ n \u2192\n                \u2200 (m : \u2115),\n                  \u2203 y,\n                    (algebraMap \u2191(A.X.presheaf.stalk x) \u2191A.X.functionField) y =\n                        (algebraMap \u2191(A.X.presheaf.stalk x) \u2191A.X.functionField) g ^ (N * m) *\n                          (PowerSeries.coeff m)\n                            ((A.flow i) ((algebraMap \u2191(A.X.presheaf.stalk x) \u2191A.X.functionField) f)) \u2227\n                      y \u2208 Singularity.Algebra.integralClosurePow (Singularity.stalkIdeal s x) n"
   },
   "Singularity.LinkFrame.IsIntegralFlow.flow_lift": {
    "axioms": [
@@ -143108,7 +143460,7 @@
    ],
    "file": "Singularity/Frames/FlowSaturation.lean",
    "kind": "theorem",
-   "line": 226,
+   "line": 243,
    "type": "\u2200 {k : Type u} [inst : Field k] {A : Singularity.LinkFrame k} {x : \u21a5A.X} {g : \u2191(A.X.presheaf.stalk x)},\n  Singularity.stalkIdeal A.boundary x = Ideal.span {g} \u2192 g \u2260 0"
   },
   "Singularity.LinkFrame.neg_one_mem_frameLogFns": {
@@ -143812,7 +144164,7 @@
    ],
    "file": "Singularity/Frames/FlowSaturation.lean",
    "kind": "theorem",
-   "line": 234,
+   "line": 251,
    "type": "\u2200 {k : Type u} [inst : Field k] {A : Singularity.LinkFrame k} {Z : AlgebraicGeometry.Scheme}\n  [inst_1 : AlgebraicGeometry.IsIntegral Z] {\u03c1 : Z \u27f6 A.X} {z : \u21a5Z} (\u03b9 : \u2191A.X.functionField \u2192+* \u2191Z.functionField),\n  (\u2200 (f : \u2191(A.X.presheaf.stalk (\u03c1 z))),\n      \u03b9 ((algebraMap \u2191(A.X.presheaf.stalk (\u03c1 z)) \u2191A.X.functionField) f) =\n        (algebraMap \u2191(Z.presheaf.stalk z) \u2191Z.functionField)\n          ((CommRingCat.Hom.hom (AlgebraicGeometry.Scheme.Hom.stalkMap \u03c1 z)) f)) \u2192\n    \u2200 {g : \u2191(A.X.presheaf.stalk (\u03c1 z))},\n      Singularity.stalkIdeal A.boundary (\u03c1 z) = Ideal.span {g} \u2192\n        (CommRingCat.Hom.hom (AlgebraicGeometry.Scheme.Hom.stalkMap \u03c1 z)) g \u2260 0"
   },
   "Singularity.LinkFrame.stalkMap_toStalk": {
@@ -148549,7 +148901,7 @@
    ],
    "file": "Singularity/Frames/WallControl.lean",
    "kind": "theorem",
-   "line": 76,
+   "line": 78,
    "type": "\u2200 {R R' : Type u} [inst : CommRing R] [inst_1 : IsLocalRing R] [inst_2 : CommRing R'] [inst_3 : IsLocalRing R']\n  {P : Ideal R} {p : \u2115} {C : Singularity.LogChart R P} {s : \u2115} {b : Fin s \u2192 R} (\u03c8 : R \u2243+* R') {Q : Ideal R'}\n  (hP : Ideal.map \u03c8 P = Q),\n  (Singularity.LogChart.HasLogLifting p (C.mapEquiv \u03c8 hP) fun m => \u03c8 (b m)) \u2192 Singularity.LogChart.HasLogLifting p C b"
   },
   "Singularity.LogChart.IsLeadingInjective": {
@@ -150078,7 +150430,7 @@
    ],
    "file": "Singularity/Frames/WallControl.lean",
    "kind": "theorem",
-   "line": 71,
+   "line": 73,
    "type": "\u2200 {R : Type u} [inst : CommRing R] [inst_1 : IsLocalRing R] {P P' : Ideal R} {p : \u2115} {C : Singularity.LogChart R P}\n  (h : P.radical = P'.radical) {s : \u2115} {b : Fin s \u2192 R},\n  Singularity.LogChart.HasLogLifting p (C.ofRadicalEq h) b \u2194 Singularity.LogChart.HasLogLifting p C b"
   },
   "Singularity.LogChart.hasLogLifting_of_isLogPBasis": {
@@ -152080,7 +152432,7 @@
    ],
    "file": "Singularity/Frames/WallControl.lean",
    "kind": "def",
-   "line": 56,
+   "line": 58,
    "type": "{R : Type u} \u2192\n  [inst : CommRing R] \u2192\n    [inst_1 : IsLocalRing R] \u2192\n      {P P' : Ideal R} \u2192 Singularity.LogChart R P \u2192 P.radical = P'.radical \u2192 Singularity.LogChart R P'"
   },
   "Singularity.LogChart.one_le_of_isInteriorElement": {
@@ -167030,7 +167382,7 @@
    ],
    "file": "Singularity/Flows/Proof/Wound/DichotomySplit.lean",
    "kind": "theorem",
-   "line": 340,
+   "line": 342,
    "type": "\u2200 {k : Type u} [inst : Field k] {p : \u2115},\n  Singularity.Model.ExistsStartData k p \u2192\n    Singularity.Model.ExistsFibreSystem k p \u2192\n      (\u2200 (x : Fact (Nat.Prime p)), Singularity.Model.CurveOfInvisible k p) \u2192 Singularity.Model.FlowOfInvisible k p"
   },
   "Singularity.Model.frameCoeff": {
@@ -168054,7 +168406,7 @@
    ],
    "file": "Singularity/Flows/Proof/Wound/DichotomySplit.lean",
    "kind": "theorem",
-   "line": 320,
+   "line": 322,
    "type": "\u2200 {k : Type u} [inst : Field k] {p : \u2115},\n  Singularity.Model.ModelOfVisibleFlow k p \u2192\n    Singularity.Model.ExistsStartData k p \u2192\n      Singularity.Model.ExistsFibreSystem k p \u2192\n        Singularity.Model.FibreCoordinatesOfWound k p \u2192 Singularity.Model.ModelOfVisible k p"
   },
   "Singularity.Model.mul_mem_boundedCombinations": {
@@ -168219,7 +168571,7 @@
    ],
    "file": "Singularity/Flows/Proof/Wound/DichotomySplit.lean",
    "kind": "theorem",
-   "line": 330,
+   "line": 332,
    "type": "\u2200 {p : \u2115} (K : Type u_1) (P : Type u_2) [inst : Field K] [CharP K p] [inst : Field P] [ExpChar P p], Nat.Prime p"
   },
   "Singularity.Model.prod_X_pow_eq_monomial_digitExp": {
@@ -169313,7 +169665,7 @@
    ],
    "file": "Singularity/Flows/Proof/Wound/DichotomySplit.lean",
    "kind": "theorem",
-   "line": 311,
+   "line": 313,
    "type": "\u2200 {k : Type u} [inst : Field k] {p : \u2115},\n  Singularity.Model.ExistsLineFlow k p \u2192\n    Singularity.Model.ModelOfVisible k p \u2192 Singularity.Model.FlowOfInvisible k p \u2192 Singularity.Model.WoundDichotomy k p"
   },
   "Singularity.Model.\u03b6_mem_startKb": {
@@ -354131,7 +354483,7 @@
    ],
    "file": "Singularity/Frames/WallControl.lean",
    "kind": "theorem",
-   "line": 108,
+   "line": 110,
    "type": "\u2200 {F : Type u} [inst : Field F] {D : Subring (LaurentPolynomial F)} {y : Ideal \u21a5D} [inst_1 : y.IsPrime]\n  {\u03c0 : Ideal (Localization.AtPrime y)} [IsNoetherianRing \u21a5D] {p : \u2115} [Fact (Nat.Prime p)]\n  (Ch : Singularity.WallQuotient.HomChart D y \u03c0),\n  Singularity.WallQuotient.IsGraded D \u2192\n    Singularity.WallQuotient.IsHomogeneousPrime D y \u2192\n      \u2200 {e : \u2115} [NeZero e],\n        Singularity.WallQuotient.unitDegrees D y = AddSubgroup.zmultiples \u2191e \u2192\n          (\u2200 (k : Fin Ch.chart.dim), Ch.dz k \u2208 Singularity.WallQuotient.unitDegrees D y) \u2192\n            \u2200 {P\u2080 : Ideal \u21a5(Singularity.WallQuotient.degZero D y)},\n              (Ideal.comap (Singularity.WallQuotient.locMap D y) \u03c0).radical = P\u2080.radical \u2192\n                \u2191p = 0 \u2192\n                  \u2200 [inst_5 : ExpChar (IsLocalRing.ResidueField \u21a5(Singularity.WallQuotient.degZero D y)) p]\n                    [inst_6 : ExpChar (IsLocalRing.ResidueField (Localization.AtPrime y)) p],\n                    (\u2200 (C : Singularity.LogChart (\u21a5(Singularity.WallQuotient.degZero D y)) P\u2080) {s : \u2115}\n                        (b : Fin s \u2192 \u21a5(Singularity.WallQuotient.degZero D y)),\n                        (Singularity.IsAbsolutePBasis p fun m =>\n                            (IsLocalRing.residue \u21a5(Singularity.WallQuotient.degZero D y)) (b m)) \u2192\n                          Singularity.LogChart.HasLogLifting p C b) \u2192\n                      (\u2200 (C : Singularity.LogChart (Localization.AtPrime y) \u03c0) {s : \u2115}\n                          (b : Fin s \u2192 Localization.AtPrime y),\n                          (Singularity.IsAbsolutePBasis p fun m =>\n                              (IsLocalRing.residue (Localization.AtPrime y)) (b m)) \u2192\n                            Singularity.LogChart.HasLogLifting p C b) \u2192\n                        \u2200 {s\u2080 : \u2115} {b\u2080 : Fin s\u2080 \u2192 \u21a5(Singularity.WallQuotient.degZero D y)},\n                          (Singularity.IsAbsolutePBasis p fun m =>\n                              (IsLocalRing.residue \u21a5(Singularity.WallQuotient.degZero D y)) (b\u2080 m)) \u2192\n                            \u2203 C\u2080 \u03c4\u2080,\n                              Singularity.IsLogTaylorMap C\u2080 b\u2080 \u03c4\u2080 \u2227\n                                \u2200 (C' : Singularity.LogChart (Localization.AtPrime y) \u03c0) {s' : \u2115}\n                                  {b' : Fin s' \u2192 Localization.AtPrime y},\n                                  (Singularity.IsAbsolutePBasis p fun m =>\n                                      (IsLocalRing.residue (Localization.AtPrime y)) (b' m)) \u2192\n                                    \u2200\n                                      {\u03c4' :\n                                        Localization.AtPrime y \u2192+*\n                                          MvPowerSeries (C'.TaylorVars s') (Localization.AtPrime y)},\n                                      Singularity.IsLogTaylorMap C' b' \u03c4' \u2192\n                                        \u2200 (J : Ideal \u21a5(Singularity.WallQuotient.degZero D y)),\n                                          Singularity.taylorCoeffIdeal \u03c4'\n                                              (Ideal.map (Singularity.WallQuotient.locMap D y) J) =\n                                            Ideal.map (Singularity.WallQuotient.locMap D y)\n                                              (Singularity.taylorCoeffIdeal \u03c4\u2080 J)"
   },
   "Singularity.WallQuotient.HomChart.exists_toMonoid_eq": {
@@ -355036,6 +355388,28 @@
    "line": 317,
    "type": "\u2200 {F : Type u_1} [inst : Field F] {D : Subring (LaurentPolynomial F)} {y : Ideal \u21a5D} [inst_1 : y.IsPrime]\n  {\u03c0 : Ideal (Localization.AtPrime y)} {Ch : Singularity.WallQuotient.HomChart D y \u03c0} {e : \u2115} [inst_2 : NeZero e],\n  Ch.toMonoid e 0 = 0"
   },
+  "Singularity.WallQuotient.HomChart.transport": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Frames/WallModelTransport.lean",
+   "kind": "def",
+   "line": 100,
+   "type": "{F : Type u_1} \u2192\n  [inst : Field F] \u2192\n    {D : Subring (LaurentPolynomial F)} \u2192\n      {y : Ideal \u21a5D} \u2192\n        {D' : Subring (LaurentPolynomial F)} \u2192\n          {y' : Ideal \u21a5D'} \u2192\n            [inst_1 : y.IsPrime] \u2192\n              [inst_2 : y'.IsPrime] \u2192\n                {\u03c6 : Localization.AtPrime y \u2243+* Localization.AtPrime y'} \u2192\n                  Singularity.WallQuotient.IsFracEquiv D y D' y' \u03c6 \u2192\n                    Singularity.WallQuotient.IsGraded D' \u2192\n                      {\u03c0 : Ideal (Localization.AtPrime y)} \u2192\n                        Singularity.WallQuotient.HomChart D y \u03c0 \u2192\n                          {\u03c0' : Ideal (Localization.AtPrime y')} \u2192\n                            Ideal.map \u03c6 \u03c0 = \u03c0' \u2192 Singularity.WallQuotient.HomChart D' y' \u03c0'"
+  },
+  "Singularity.WallQuotient.HomChart.transport_dz": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Frames/WallModelTransport.lean",
+   "kind": "theorem",
+   "line": 114,
+   "type": "\u2200 {F : Type u_1} [inst : Field F] {D : Subring (LaurentPolynomial F)} {y : Ideal \u21a5D}\n  {D' : Subring (LaurentPolynomial F)} {y' : Ideal \u21a5D'} [inst_1 : y.IsPrime] [inst_2 : y'.IsPrime]\n  {\u03c6 : Localization.AtPrime y \u2243+* Localization.AtPrime y'} (h : Singularity.WallQuotient.IsFracEquiv D y D' y' \u03c6)\n  (hD' : Singularity.WallQuotient.IsGraded D') {\u03c0 : Ideal (Localization.AtPrime y)}\n  (Ch : Singularity.WallQuotient.HomChart D y \u03c0) {\u03c0' : Ideal (Localization.AtPrime y')} (h\u03c0 : Ideal.map \u03c6 \u03c0 = \u03c0')\n  (k : Fin Ch.chart.dim), (Singularity.WallQuotient.HomChart.transport h hD' Ch h\u03c0).dz k = Ch.dz k"
+  },
   "Singularity.WallQuotient.HomChart.zeroChart": {
    "axioms": [
     "Classical.choice",
@@ -355288,6 +355662,61 @@
    "kind": "theorem",
    "line": 157,
    "type": "\u2200 {F : Type u_1} [inst : Field F] {D : Subring (LaurentPolynomial F)} {y : Ideal \u21a5D} [y.IsPrime] {\u03ba : F} {d : \u2124},\n  Singularity.WallQuotient.IsFrac D y \u03ba d \u2192\n    Singularity.WallQuotient.IsFrac D y \u03ba\u207b\u00b9 (-d) \u2192 \u2200 (j : \u2124), Singularity.WallQuotient.IsFrac D y (\u03ba ^ j) (j * d)"
+  },
+  "Singularity.WallQuotient.IsFracEquiv": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Frames/WallModelTransport.lean",
+   "kind": "def",
+   "line": 43,
+   "type": "{F : Type u_1} \u2192\n  [inst : Field F] \u2192\n    (D : Subring (LaurentPolynomial F)) \u2192\n      (y : Ideal \u21a5D) \u2192\n        (D' : Subring (LaurentPolynomial F)) \u2192\n          (y' : Ideal \u21a5D') \u2192\n            [inst_1 : y.IsPrime] \u2192 [inst_2 : y'.IsPrime] \u2192 Localization.AtPrime y \u2243+* Localization.AtPrime y' \u2192 Prop"
+  },
+  "Singularity.WallQuotient.IsFracEquiv.isFrac": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Frames/WallModelTransport.lean",
+   "kind": "theorem",
+   "line": 55,
+   "type": "\u2200 {F : Type u_1} [inst : Field F] {D : Subring (LaurentPolynomial F)} {y : Ideal \u21a5D}\n  {D' : Subring (LaurentPolynomial F)} {y' : Ideal \u21a5D'} [inst_1 : y.IsPrime] [inst_2 : y'.IsPrime]\n  {\u03c6 : Localization.AtPrime y \u2243+* Localization.AtPrime y'},\n  Singularity.WallQuotient.IsFracEquiv D y D' y' \u03c6 \u2192\n    Singularity.WallQuotient.IsGraded D' \u2192\n      \u2200 {\u03ba : F} {d : \u2124},\n        Singularity.WallQuotient.IsFrac D y \u03ba d \u2192\n          Singularity.WallQuotient.IsFrac D' y' \u03ba d \u2227\n            \u03c6 (Singularity.WallQuotient.frac D y \u03ba d) = Singularity.WallQuotient.frac D' y' \u03ba d"
+  },
+  "Singularity.WallQuotient.IsFracEquiv.symm": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Frames/WallModelTransport.lean",
+   "kind": "theorem",
+   "line": 51,
+   "type": "\u2200 {F : Type u_1} [inst : Field F] {D : Subring (LaurentPolynomial F)} {y : Ideal \u21a5D}\n  {D' : Subring (LaurentPolynomial F)} {y' : Ideal \u21a5D'} [inst_1 : y.IsPrime] [inst_2 : y'.IsPrime]\n  {\u03c6 : Localization.AtPrime y \u2243+* Localization.AtPrime y'},\n  Singularity.WallQuotient.IsFracEquiv D y D' y' \u03c6 \u2192 Singularity.WallQuotient.IsFracEquiv D' y' D y \u03c6.symm"
+  },
+  "Singularity.WallQuotient.IsFracEquiv.unitDegrees_eq": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Frames/WallModelTransport.lean",
+   "kind": "theorem",
+   "line": 95,
+   "type": "\u2200 {F : Type u_1} [inst : Field F] {D : Subring (LaurentPolynomial F)} {y : Ideal \u21a5D}\n  {D' : Subring (LaurentPolynomial F)} {y' : Ideal \u21a5D'} [inst_1 : y.IsPrime] [inst_2 : y'.IsPrime]\n  {\u03c6 : Localization.AtPrime y \u2243+* Localization.AtPrime y'},\n  Singularity.WallQuotient.IsFracEquiv D y D' y' \u03c6 \u2192\n    Singularity.WallQuotient.IsGraded D \u2192\n      Singularity.WallQuotient.IsGraded D' \u2192\n        Singularity.WallQuotient.unitDegrees D y = Singularity.WallQuotient.unitDegrees D' y'"
+  },
+  "Singularity.WallQuotient.IsFracEquiv.unitDegrees_le": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Frames/WallModelTransport.lean",
+   "kind": "theorem",
+   "line": 89,
+   "type": "\u2200 {F : Type u_1} [inst : Field F] {D : Subring (LaurentPolynomial F)} {y : Ideal \u21a5D}\n  {D' : Subring (LaurentPolynomial F)} {y' : Ideal \u21a5D'} [inst_1 : y.IsPrime] [inst_2 : y'.IsPrime]\n  {\u03c6 : Localization.AtPrime y \u2243+* Localization.AtPrime y'},\n  Singularity.WallQuotient.IsFracEquiv D y D' y' \u03c6 \u2192\n    Singularity.WallQuotient.IsGraded D' \u2192\n      Singularity.WallQuotient.unitDegrees D y \u2264 Singularity.WallQuotient.unitDegrees D' y'"
   },
   "Singularity.WallQuotient.IsGoodFrac": {
    "axioms": [
@@ -355814,6 +356243,17 @@
    "kind": "def",
    "line": 367,
    "type": "{A : Type u_2} \u2192 [inst : CommRing A] \u2192 Singularity.WallQuotient.WallData A \u2192 Ideal A"
+  },
+  "Singularity.WallQuotient.WallData.closure_gens_eq": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Frames/WallSliceControl.lean",
+   "kind": "theorem",
+   "line": 82,
+   "type": "\u2200 {F : Type u_1} [inst : Field F] {A : Type u_2} [inst_1 : CommRing A] [inst_2 : Algebra A F]\n  (W W' : Singularity.WallQuotient.WallData A),\n  W'.\u039e = W.\u039e \u2192\n    W'.i0 = W.i0 \u2192\n      W'.\u03be = W.\u03be \u2192\n        W.K \u2264 W'.K \u2192\n          (\u2200 (i : \u2115), W.\u039e i \u2264 W.\u039e W.K) \u2192\n            Subring.closure (Singularity.WallQuotient.WallData.gens F W') =\n              Subring.closure (Singularity.WallQuotient.WallData.gens F W)"
   },
   "Singularity.WallQuotient.WallData.ctorIdx": {
    "axioms": [],
@@ -357050,6 +357490,17 @@
    "line": 315,
    "type": "\u2200 {F : Type u_1} [inst : Field F] {D : Subring (LaurentPolynomial F)} {y : Ideal \u21a5D} {A : Type u_2}\n  [inst_1 : CommRing A] [inst_2 : Algebra A F] [y.IsPrime] {g : F} {d : \u2124}, Singularity.WallQuotient.IdealFrac D y \u22a5 g d"
   },
+  "Singularity.WallQuotient.injective_of_map_eq": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Frames/WallTranslationModel.lean",
+   "kind": "theorem",
+   "line": 101,
+   "type": "\u2200 {F : Type u_1} {K : Type u_2} [inst : Field F] [inst_1 : Field K] {D : Subring (LaurentPolynomial F)} {y : Ideal \u21a5D}\n  [inst_2 : y.IsPrime] {\u039b : LaurentPolynomial F \u2192+* K} {\u03a8 : Localization.AtPrime y \u2192+* K},\n  (\u2200 (d : \u21a5D), \u03a8 ((algebraMap (\u21a5D) (Localization.AtPrime y)) d) = \u039b \u2191d) \u2192 Function.Injective \u21d1\u039b \u2192 Function.Injective \u21d1\u03a8"
+  },
   "Singularity.WallQuotient.instIsLocalHomSubtypeMemSubringDegZeroAtPrimeLaurentPolynomialRingHomLocMap": {
    "axioms": [
     "Classical.choice",
@@ -357148,6 +357599,17 @@
    "kind": "theorem",
    "line": 48,
    "type": "\u2200 {F : Type u_1} [inst : Field F] {D : Subring (LaurentPolynomial F)} {y : Ideal \u21a5D},\n  Singularity.WallQuotient.IsGraded D \u2192\n    \u2200 {a s : \u21a5D},\n      s \u2209 y \u2192\n        \u2200 {\u03ba : F} {d : \u2124},\n          \u2191a = LaurentPolynomial.C \u03ba * LaurentPolynomial.T d * \u2191s \u2192 Singularity.WallQuotient.IsFrac D y \u03ba d"
+  },
+  "Singularity.WallQuotient.isFrac_of_map_eq": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Frames/WallTranslationModel.lean",
+   "kind": "theorem",
+   "line": 122,
+   "type": "\u2200 {F : Type u_1} {K : Type u_2} [inst : Field F] [inst_1 : Field K] {D : Subring (LaurentPolynomial F)} {y : Ideal \u21a5D}\n  [inst_2 : y.IsPrime] {\u039b : LaurentPolynomial F \u2192+* K} {\u03a8 : Localization.AtPrime y \u2192+* K},\n  Singularity.WallQuotient.IsGraded D \u2192\n    (\u2200 (d : \u21a5D), \u03a8 ((algebraMap (\u21a5D) (Localization.AtPrime y)) d) = \u039b \u2191d) \u2192\n      Function.Injective \u21d1\u039b \u2192\n        \u2200 {x : Localization.AtPrime y} {\u03ba : F} {n : \u2124},\n          \u03a8 x = \u039b (LaurentPolynomial.C \u03ba * LaurentPolynomial.T n) \u2192\n            Singularity.WallQuotient.IsFrac D y \u03ba n \u2227 x = Singularity.WallQuotient.frac D y \u03ba n"
   },
   "Singularity.WallQuotient.isFrac_of_mem": {
    "axioms": [
@@ -357489,6 +357951,28 @@
    "line": 122,
    "type": "\u2200 {F : Type u} [inst : Field F] {D D' : Subring (LaurentPolynomial F)} {h : D \u2264 D'} {y : Ideal \u21a5D} [inst_1 : y.IsPrime]\n  {y' : Ideal \u21a5D'} [inst_2 : y'.IsPrime] (hy : Ideal.comap (Subring.inclusion h) y' = y) {\u03ba : F} {d : \u2124},\n  Singularity.WallQuotient.IsFrac D y \u03ba d \u2192\n    (Singularity.WallQuotient.localMap h hy) (Singularity.WallQuotient.frac D y \u03ba d) =\n      Singularity.WallQuotient.frac D' y' \u03ba d"
   },
+  "Singularity.WallQuotient.map_coe_primeCompl_ne_zero": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Frames/WallTranslationModel.lean",
+   "kind": "theorem",
+   "line": 94,
+   "type": "\u2200 {F : Type u_1} {K : Type u_2} [inst : Field F] [inst_1 : Field K] {D : Subring (LaurentPolynomial F)} {y : Ideal \u21a5D}\n  [inst_2 : y.IsPrime] {\u039b : LaurentPolynomial F \u2192+* K}, Function.Injective \u21d1\u039b \u2192 \u2200 (s : \u21a5y.primeCompl), \u039b \u2191\u2191s \u2260 0"
+  },
+  "Singularity.WallQuotient.map_frac": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Frames/WallTranslationModel.lean",
+   "kind": "theorem",
+   "line": 113,
+   "type": "\u2200 {F : Type u_1} {K : Type u_2} [inst : Field F] [inst_1 : Field K] {D : Subring (LaurentPolynomial F)} {y : Ideal \u21a5D}\n  [inst_2 : y.IsPrime] {\u039b : LaurentPolynomial F \u2192+* K} {\u03a8 : Localization.AtPrime y \u2192+* K},\n  (\u2200 (d : \u21a5D), \u03a8 ((algebraMap (\u21a5D) (Localization.AtPrime y)) d) = \u039b \u2191d) \u2192\n    Function.Injective \u21d1\u039b \u2192\n      \u2200 {\u03ba : F} {n : \u2124},\n        Singularity.WallQuotient.IsFrac D y \u03ba n \u2192\n          \u03a8 (Singularity.WallQuotient.frac D y \u03ba n) = \u039b (LaurentPolynomial.C \u03ba * LaurentPolynomial.T n)"
+  },
   "Singularity.WallQuotient.map_mem_maximalIdeal_of_surjective": {
    "axioms": [
     "Classical.choice",
@@ -357499,6 +357983,17 @@
    "kind": "theorem",
    "line": 69,
    "type": "\u2200 {A : Type u_1} {B : Type u_2} [inst : CommRing A] [inst_1 : CommRing B] [inst_2 : IsLocalRing A]\n  [inst_3 : IsLocalRing B] {g : A \u2192+* B},\n  Function.Surjective \u21d1g \u2192 \u2200 {x : A}, x \u2208 IsLocalRing.maximalIdeal A \u2192 g x \u2208 IsLocalRing.maximalIdeal B"
+  },
+  "Singularity.WallQuotient.map_mk'_mul": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Frames/WallTranslationModel.lean",
+   "kind": "theorem",
+   "line": 89,
+   "type": "\u2200 {F : Type u_1} {K : Type u_2} [inst : Field F] [inst_1 : Field K] {D : Subring (LaurentPolynomial F)} {y : Ideal \u21a5D}\n  [inst_2 : y.IsPrime] {\u039b : LaurentPolynomial F \u2192+* K} {\u03a8 : Localization.AtPrime y \u2192+* K},\n  (\u2200 (d : \u21a5D), \u03a8 ((algebraMap (\u21a5D) (Localization.AtPrime y)) d) = \u039b \u2191d) \u2192\n    \u2200 (a : \u21a5D) (s : \u21a5y.primeCompl), \u03a8 (IsLocalization.mk' (Localization.AtPrime y) a s) * \u039b \u2191\u2191s = \u039b \u2191a"
   },
   "Singularity.WallQuotient.maximalIdeal_le_sup": {
    "axioms": [
@@ -357791,7 +358286,7 @@
    ],
    "file": "Singularity/Frames/WallControl.lean",
    "kind": "theorem",
-   "line": 168,
+   "line": 170,
    "type": "\u2200 {F : Type u} [inst : Field F] {D : Subring (LaurentPolynomial F)} {y : Ideal \u21a5D} [inst_1 : y.IsPrime],\n  Singularity.WallQuotient.IsGraded D \u2192\n    \u2200 {R\u2080 : Type u_1} {R : Type u_2} [inst_2 : CommRing R\u2080] [inst_3 : CommRing R]\n      (e\u2080 : R\u2080 \u2243+* \u21a5(Singularity.WallQuotient.degZero D y)) (e : Localization.AtPrime y \u2243+* R) (I : Ideal R\u2080),\n      (Ideal.comap (((\u2191e).comp (Singularity.WallQuotient.locMap D y)).comp \u2191e\u2080)\n            (Ideal.map (((\u2191e).comp (Singularity.WallQuotient.locMap D y)).comp \u2191e\u2080) I)).radical =\n        I.radical"
   },
   "Singularity.WallQuotient.radical_eq_of_comap": {
@@ -373330,6 +373825,17 @@
    "line": 125,
    "type": "\u2200 {K : Type u_1} [inst : Field K] {\u03b9 : Type u_2} (F : MvPowerSeries (Unit \u2295 \u03b9) K) (d : Unit \u2295 \u03b9 \u2192\u2080 \u2115),\n  (MvPowerSeries.coeff d) (Singularity.quadPart F) =\n    if 2 \u2264 Finsupp.degree ((Singularity.sumSplit Unit \u03b9) d).2 then (MvPowerSeries.coeff d) F else 0"
   },
+  "Singularity.coeff_rescale_C_mul_rescale_binomialSeries": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Frames/WallTranslationModel.lean",
+   "kind": "theorem",
+   "line": 73,
+   "type": "\u2200 {K : Type u_1} [inst : Field K] (a b t : K) (n : \u2124) (k : \u2115),\n  (PowerSeries.coeff k)\n      ((PowerSeries.rescale b) (PowerSeries.C a * (PowerSeries.rescale t\u207b\u00b9) (PowerSeries.binomialSeries K n))) =\n    \u2191(Ring.choose n k) * b ^ k * a * t\u207b\u00b9 ^ k"
+  },
   "Singularity.coeff_seriesChart_expStep": {
    "axioms": [
     "Classical.choice",
@@ -373950,7 +374456,7 @@
    ],
    "file": "Singularity/Frames/FlowSaturation.lean",
    "kind": "theorem",
-   "line": 112,
+   "line": 129,
    "type": "\u2200 {R : Type u_1} {K : Type u_2} [inst : CommRing R] [inst_1 : CommRing K] [inst_2 : Algebra R K],\n  Function.Injective \u21d1(algebraMap R K) \u2192\n    \u2200 (\u0398 : K \u2192+* PowerSeries K),\n      (\u2200 (r : R), Singularity.CoeffsIn \u22a4 (\u0398 ((algebraMap R K) r))) \u2192\n        \u2200 {I : Ideal R} (W : Set (MulRingSeminorm R)),\n          (\u2200 w \u2208 W, \u2200 (x : R), w x \u2264 1) \u2192\n            (\u2200 (y : R),\n                (\u2200 w \u2208 W, w y \u2264 Singularity.seminormIdeal w I) \u2192 y \u2208 Singularity.Algebra.integralClosurePow I 1) \u2192\n              (\u2200 a \u2208 I, Singularity.CoeffsIn I (\u0398 ((algebraMap R K) a))) \u2192\n                \u2200 {F : R},\n                  F \u2208 Singularity.Algebra.integralClosurePow I 1 \u2192\n                    Singularity.CoeffsIn (Singularity.Algebra.integralClosurePow I 1) (\u0398 ((algebraMap R K) F))"
   },
   "Singularity.coeffsIn_mul_of_forall": {
@@ -373961,7 +374467,7 @@
    ],
    "file": "Singularity/Frames/FlowSaturation.lean",
    "kind": "theorem",
-   "line": 78,
+   "line": 80,
    "type": "\u2200 {R : Type u_1} {K : Type u_2} [inst : CommRing R] [inst_1 : CommRing K] [inst_2 : Algebra R K]\n  (\u0398 : K \u2192+* PowerSeries K) {I J : Ideal R},\n  (\u2200 a \u2208 I, Singularity.CoeffsIn I (\u0398 ((algebraMap R K) a))) \u2192\n    (\u2200 b \u2208 J, Singularity.CoeffsIn J (\u0398 ((algebraMap R K) b))) \u2192\n      \u2200 {F : R}, F \u2208 I * J \u2192 Singularity.CoeffsIn (I * J) (\u0398 ((algebraMap R K) F))"
   },
   "Singularity.coeffsIn_of_forall_mem_span": {
@@ -373972,7 +374478,7 @@
    ],
    "file": "Singularity/Frames/FlowSaturation.lean",
    "kind": "theorem",
-   "line": 65,
+   "line": 67,
    "type": "\u2200 {R : Type u_1} {K : Type u_2} [inst : CommRing R] [inst_1 : CommRing K] [inst_2 : Algebra R K]\n  (\u0398 : K \u2192+* PowerSeries K),\n  (\u2200 (r : R), Singularity.CoeffsIn \u22a4 (\u0398 ((algebraMap R K) r))) \u2192\n    \u2200 {G : Set R},\n      (\u2200 \u03bc \u2208 G, Singularity.CoeffsIn (Ideal.span G) (\u0398 ((algebraMap R K) \u03bc))) \u2192\n        \u2200 {F : R}, F \u2208 Ideal.span G \u2192 Singularity.CoeffsIn (Ideal.span G) (\u0398 ((algebraMap R K) F))"
   },
   "Singularity.coeffsIn_of_mul_unit": {
@@ -374005,8 +374511,19 @@
    ],
    "file": "Singularity/Frames/FlowSaturation.lean",
    "kind": "theorem",
-   "line": 87,
+   "line": 89,
    "type": "\u2200 {R : Type u_1} {K : Type u_2} [inst : CommRing R] [inst_1 : CommRing K] [inst_2 : Algebra R K]\n  (\u0398 : K \u2192+* PowerSeries K),\n  (\u2200 (r : R), Singularity.CoeffsIn \u22a4 (\u0398 ((algebraMap R K) r))) \u2192\n    \u2200 {I : Ideal R},\n      (\u2200 a \u2208 I, Singularity.CoeffsIn I (\u0398 ((algebraMap R K) a))) \u2192\n        \u2200 (n : \u2115) {F : R}, F \u2208 I ^ n \u2192 Singularity.CoeffsIn (I ^ n) (\u0398 ((algebraMap R K) F))"
+  },
+  "Singularity.coeffsIn_pow_of_forall_le": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Frames/FlowSaturation.lean",
+   "kind": "theorem",
+   "line": 102,
+   "type": "\u2200 {R : Type u_1} {K : Type u_2} [inst : CommRing R] [inst_1 : CommRing K] [inst_2 : Algebra R K]\n  (\u0398 : K \u2192+* PowerSeries K),\n  (\u2200 (r : R), Singularity.CoeffsIn \u22a4 (\u0398 ((algebraMap R K) r))) \u2192\n    \u2200 {I J : Ideal R},\n      (\u2200 a \u2208 I, Singularity.CoeffsIn J (\u0398 ((algebraMap R K) a))) \u2192\n        \u2200 (n : \u2115) {F : R}, F \u2208 I ^ n \u2192 Singularity.CoeffsIn (J ^ n) (\u0398 ((algebraMap R K) F))"
   },
   "Singularity.coeffsIn_prod_of_forall": {
    "axioms": [
@@ -375352,7 +375869,7 @@
    ],
    "file": "Singularity/Frames/FlowSaturation.lean",
    "kind": "theorem",
-   "line": 58,
+   "line": 60,
    "type": "\u2200 {K : Type u_2} [inst : CommRing K] (c : K) (\u03b8 : K \u2192+* PowerSeries K),\n  (\u2200 (q : K), PowerSeries.constantCoeff (\u03b8 q) = q) \u2192\n    \u2200 (q : K), PowerSeries.constantCoeff (((PowerSeries.rescale c).comp \u03b8) q) = q"
   },
   "Singularity.constantCoeff_rescale_eq": {
@@ -388831,7 +389348,7 @@
    ],
    "file": "Singularity/Frames/FlowSaturation.lean",
    "kind": "theorem",
-   "line": 135,
+   "line": 152,
    "type": "\u2200 {Z : AlgebraicGeometry.Scheme} (D : Z.IdealSheafData) {O : Z.Opens} {z : \u21a5Z},\n  z \u2208 O \u2192\n    \u2200 {F : \u2191(Z.presheaf.stalk z)},\n      F \u2208 Singularity.stalkIdeal D z \u2192\n        \u2203 V, \u2203 (hzV : z \u2208 \u2191V), \u2191V \u2264 O \u2227 \u2203 f \u2208 D.ideal V, (CommRingCat.Hom.hom (Z.presheaf.germ (\u2191V) z hzV)) f = F"
   },
   "Singularity.exists_mem_inf_inv_mul_mem_inertiaGroup": {
@@ -390829,7 +391346,7 @@
    ],
    "file": "Singularity/Frames/FlowSaturation.lean",
    "kind": "theorem",
-   "line": 100,
+   "line": 117,
    "type": "\u2200 {R : Type u_1} {K : Type u_2} [inst : CommRing R] [inst_1 : CommRing K] [inst_2 : Algebra R K],\n  Function.Injective \u21d1(algebraMap R K) \u2192\n    \u2200 (\u0398 : K \u2192+* PowerSeries K),\n      (\u2200 (r : R), Singularity.CoeffsIn \u22a4 (\u0398 ((algebraMap R K) r))) \u2192\n        \u2203 \u03a8, \u2200 (r : R), (PowerSeries.map (algebraMap R K)) (\u03a8 r) = \u0398 ((algebraMap R K) r)"
   },
   "Singularity.exists_ringKrullDim_eq_and_trdeg_eq": {
@@ -419708,6 +420225,17 @@
    "line": 105,
    "type": "\u2200 {\u03b9 : Type u_1} {A : Type u_2} {B : Type u_3} [inst : CommRing A] [inst_1 : CommRing B] {F : Type u_4}\n  [inst_2 : FunLike F A B] [RingHomClass F A B] (f : F) (z : \u03b9 \u2192 A) (\u03b1 : \u03b9 \u2192 \u211d),\n  Ideal.map f (Singularity.weightPrime z \u03b1) = Singularity.weightPrime (\u21d1f \u2218 z) \u03b1"
   },
+  "Singularity.map_zpow_of_eq_C_add_X": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Frames/WallTranslationModel.lean",
+   "kind": "theorem",
+   "line": 45,
+   "type": "\u2200 {K : Type u_1} [inst : Field K] (\u03c6 : K \u2192+* PowerSeries K) {t : K},\n  t \u2260 0 \u2192\n    \u03c6 t = PowerSeries.C t + PowerSeries.X \u2192\n      \u2200 (n : \u2124), \u03c6 (t ^ n) = PowerSeries.C (t ^ n) * (PowerSeries.rescale t\u207b\u00b9) (PowerSeries.binomialSeries K n)"
+  },
   "Singularity.markedTransform": {
    "axioms": [
     "Classical.choice",
@@ -420987,7 +421515,7 @@
    ],
    "file": "Singularity/Frames/FlowSaturation.lean",
    "kind": "theorem",
-   "line": 157,
+   "line": 174,
    "type": "\u2200 {Z U : AlgebraicGeometry.Scheme} (j : U \u27f6 Z) [AlgebraicGeometry.IsOpenImmersion j] [AlgebraicGeometry.QuasiCompact j]\n  (I : U.IdealSheafData) (V : \u2191Z.affineOpens) (h : \u2191(Z.presheaf.obj (Opposite.op \u2191V))),\n  (\u2200 (u : \u21a5U) (hu : j u \u2208 \u2191V),\n      (CommRingCat.Hom.hom (Z.presheaf.germ (\u2191V) (j u) hu)) h \u2208 Singularity.stalkIdeal (I.map j) (j u)) \u2192\n    h \u2208 (I.map j).ideal V"
   },
   "Singularity.mem_ideal_map_of_forall_stalkMap": {
@@ -422581,7 +423109,7 @@
    ],
    "file": "Singularity/Frames/FlowSaturation.lean",
    "kind": "theorem",
-   "line": 174,
+   "line": 191,
    "type": "\u2200 {Z : AlgebraicGeometry.Scheme} [inst : AlgebraicGeometry.IsIntegral Z] {U : AlgebraicGeometry.Scheme} (j : U \u27f6 Z)\n  [AlgebraicGeometry.IsOpenImmersion j] [AlgebraicGeometry.QuasiCompact j] (I : U.IdealSheafData)\n  (\u03c6 : \u2191Z.functionField \u2192 \u2191Z.functionField) {z : \u21a5Z} {W : Z.Opens},\n  z \u2208 W \u2192\n    (\u2200 (u : \u21a5U),\n        j u \u2208 W \u2192\n          \u2200 F \u2208 Singularity.stalkIdeal (I.map j) (j u),\n            \u2203 y \u2208 Singularity.stalkIdeal (I.map j) (j u),\n              (algebraMap \u2191(Z.presheaf.stalk (j u)) \u2191Z.functionField) y =\n                \u03c6 ((algebraMap \u2191(Z.presheaf.stalk (j u)) \u2191Z.functionField) F)) \u2192\n      \u2200 {F : \u2191(Z.presheaf.stalk z)},\n        F \u2208 Singularity.stalkIdeal (I.map j) z \u2192\n          \u2200 {y : \u2191(Z.presheaf.stalk z)},\n            (algebraMap \u2191(Z.presheaf.stalk z) \u2191Z.functionField) y =\n                \u03c6 ((algebraMap \u2191(Z.presheaf.stalk z) \u2191Z.functionField) F) \u2192\n              y \u2208 Singularity.stalkIdeal (I.map j) z"
   },
   "Singularity.mem_stratumChartPrime_iff": {
@@ -444023,7 +444551,7 @@
    ],
    "file": "Singularity/Frames/FlowSaturation.lean",
    "kind": "theorem",
-   "line": 201,
+   "line": 218,
    "type": "\u2200 {Z U : AlgebraicGeometry.Scheme} (j : U \u27f6 Z) [AlgebraicGeometry.IsOpenImmersion j] [AlgebraicGeometry.QuasiCompact j]\n  (T : U.IdealSheafData) (d : \u2115) (v : \u21a5U),\n  Singularity.stalkIdeal ((Singularity.integralClosurePowSheaf T d).map j) (j v) =\n    Singularity.Algebra.integralClosurePow (Singularity.stalkIdeal (T.map j) (j v)) d"
   },
   "Singularity.stalkIdeal_map_mem_Icc_taylorCoeffIdeal": {
