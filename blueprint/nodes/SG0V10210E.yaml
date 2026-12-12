@@ -1,0 +1,37 @@
+tag: SG0V10210E
+kind: lemma
+title: The exchanged chart
+statement: Let $C' = (R'; z'; y'; w')$ be a monomial chart of a subfield $F$ with model $A'$, let $u$ be transcendental over $F$ with $|u| < 1$, $\operatorname{rr}F(u) = \operatorname{rr}F$ and $s(F(u)) = s(F)$, let $N \ge 1$ be least with $N \operatorname{ord}u$ in the lattice of the orders of $z'$, $\varpi = u^N/z'^\nu$, and $\tilde h$ a monic lift of the minimal polynomial of the residue of $\varpi$. Then there is a positive basis $\zeta$ of the lattice enlarged by $\operatorname{ord}u$, of Laurent monomials in $z'$ and $u$, such that, for residue coordinates $w^\natural$ taken among $w'$ and $\varpi$ with the separability conditions, the chart $(R; \zeta; y', \tilde h(\varpi); w^\natural)$ with model $A'[\zeta, \varpi]$ is a monomial chart of $F(u)$ that contains $R'$, in which $u$ and the adapted monomials of $C'$ are adapted monomials, and to which monomial denominators, stability and the integrality of rescaled translations pass from $C'$. When the residue of $\varpi$ is separable, $w^\natural = w'$; for perfect $k$ the residues of $w^\natural$ exist in general.
+uses:
+- SG0V101303
+- SG0V102004
+- SG0V10200J
+- SG0V10130D
+- SG0V102105
+- SG0V102106
+lean:
+  parts:
+  - part: '(a), the lattice'
+    proof: Singularity.Charts.exists_exchangeBasis
+  - part: '(b), monomial chart'
+    proof: Singularity.Charts.IsExchangeData.isMonomialChart
+  - part: '(b), R'' in R'
+    proof: Singularity.Charts.ring_le_exchangeChart
+  - part: '(b), the unit'
+    proof: Singularity.Charts.IsExchangeData.isUnitIn_exchangeUnit
+  - part: '(c), u adapted'
+    proof: Singularity.Charts.IsExchangeData.isAdapted_u
+  - part: '(c), adapted monomials'
+    proof: Singularity.Charts.IsExchangeData.isAdapted
+  - part: '(d)'
+    proof: Singularity.Charts.IsExchangeData.hasMonomialDenominators
+  - part: '(e)'
+    proof: Singularity.Charts.IsExchangeData.isStableAt
+  - part: '(f)'
+    proof: Singularity.Charts.IsExchangeData.integral
+  - part: '(g), separable residue'
+    proof: Singularity.Charts.IsMonomialChart.exists_isExchangeData
+  - part: '(g), perfect k'
+    proof: Singularity.Charts.exists_residueExchange_adjoin
+tier: T2
+notes: "Handbook Volume 10, Lemma 21.3.4 (proposed name V10.CHART.EXCHANGE). It is the value case of the descent step in the plan of a proof of Statement C (issue #1435 of singularity-lean). Lean proves it in parts (#3474, Singularity/Charts/Proof/ChartExchange.lean; #3486 and #3487, Singularity/Charts/Proof/ChartExchangeChart.lean; #3489, Singularity/Charts/Proof/ResidueExchange.lean), for the chart Singularity.Charts.exchangeChart and the data Singularity.Charts.IsExchangeData, with the residue polynomial Singularity.Charts.IsResidueMinpoly as a hypothesis. The chart factors through Singularity.Charts.Chart.exchangeBase (Singularity.Charts.Chart.exchange_eq_refine), and the general stability criterion is Singularity.Charts.IsExchangeData.isStableAt_of. Not in Lean: the existence of the residue polynomial and of the least N, which are hypotheses, the assembly of the exchange data from part (g) when the residue of the unit is inseparable, and the transfer of the model to the given datum, which is not part of the lemma."
