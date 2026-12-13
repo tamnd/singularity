@@ -3,8 +3,8 @@
   "commit": "d371c44847463ddd4de1cc4b3208d95ef9ae4d0f",
   "record": "records/base-charzero.json"
  },
- "built": "2026-12-12",
- "commit": "3318cd754997eab4c78e7d633c29807574638e77",
+ "built": "2026-12-13",
+ "commit": "969d8a11687fe2a2f0173ba2efea9e6ab0b760a8",
  "decls": {
   "AlgebraicGeometry.Scheme.IdealSheafData.colon": {
    "axioms": [
@@ -49401,6 +49401,17 @@
    "line": 69,
    "type": "\u2200 {\u03ba : Type u_1} [inst : Field \u03ba] {a b : \u2115 \u2192 HahnSeries \u211d \u03ba},\n  Singularity.Charts.AbsValTendsToZero a \u2192\n    (\u2200 (e : \u2115), Singularity.Charts.absVal (b e) \u2264 Singularity.Charts.absVal (a e)) \u2192\n      Singularity.Charts.AbsValTendsToZero b"
   },
+  "Singularity.Charts.AbsorbingWord.injective_of_trdeg_le": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Charts/Proof/TrdegInjective.lean",
+   "kind": "theorem",
+   "line": 24,
+   "type": "\u2200 {K : Type u_1} {S S' : Type u} [inst : Field K] [inst_1 : CommRing S] [IsDomain S] [inst_3 : Algebra K S]\n  [Algebra.FiniteType K S] [inst_5 : CommRing S'] [IsDomain S'] [inst_7 : Algebra K S'] (f : S \u2192\u2090[K] S'),\n  Function.Surjective \u21d1f \u2192 Algebra.trdeg K S \u2264 Algebra.trdeg K S' \u2192 Function.Injective \u21d1f"
+  },
   "Singularity.Charts.AreNear": {
    "axioms": [
     "Classical.choice",
@@ -51187,6 +51198,17 @@
    "line": 47,
    "type": "\u2200 {k : Type u} [inst : Field k] {\u03ba : Type u} [inst_1 : Field \u03ba] [inst_2 : Algebra k \u03ba]\n  {G : HahnSeries \u211d \u03ba \u2243+* HahnSeries \u211d \u03ba \u2192 Prop} {n : \u2115} {X : Singularity.Charts.Configuration k \u03ba},\n  Singularity.Charts.Configuration.IsConfiguration G n X \u2192\n    (\u2200 (g : HahnSeries \u211d \u03ba \u2243+* HahnSeries \u211d \u03ba), G g \u2192 Singularity.Charts.IsIsometric g) \u2192\n      X.corank = Singularity.Monomialization.corank X.K\u2080"
   },
+  "Singularity.Charts.Configuration.IsConfiguration.exists_auxGauss": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Charts/Proof/AuxGauss.lean",
+   "kind": "theorem",
+   "line": 40,
+   "type": "\u2200 {k : Type u} [inst : Field k] {\u03ba : Type u} [inst_1 : Field \u03ba] [inst_2 : Algebra k \u03ba],\n  Cardinal.aleph0 < Algebra.trdeg k \u03ba \u2192\n    Cardinal.mk k < Algebra.trdeg k \u03ba \u2192\n      \u2200 {G : HahnSeries \u211d \u03ba \u2243+* HahnSeries \u211d \u03ba \u2192 Prop} {n : \u2115} {X : Singularity.Charts.Configuration k \u03ba},\n        Singularity.Charts.Configuration.IsConfiguration G n X \u2192\n          \u2200 {r : NNReal},\n            0 < r \u2192\n              \u2203 u,\n                Singularity.Charts.IsGaussTuple (Singularity.Charts.adjoinTuple X.field X.a) u ![r, 1 / 2, 1 / 2] \u2227\n                  Singularity.Monomialization.corank\n                      (Singularity.Charts.adjoinTuple (Singularity.Charts.adjoinTuple X.field u) X.a) =\n                    X.corank"
+  },
   "Singularity.Charts.Configuration.IsConfiguration.fg": {
    "axioms": [
     "Classical.choice",
@@ -51439,6 +51461,17 @@
    "kind": "def",
    "line": 62,
    "type": "{k : Type u} \u2192\n  [inst : Field k] \u2192\n    {\u03ba : Type u} \u2192\n      [inst_1 : Field \u03ba] \u2192\n        [inst_2 : Algebra k \u03ba] \u2192 (self : Singularity.Charts.Configuration k \u03ba) \u2192 Fin self.N \u2192 HahnSeries \u211d \u03ba"
+  },
+  "Singularity.Charts.Configuration.adjoinTuple_adjoinTuple_comm": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Charts/Proof/AuxGauss.lean",
+   "kind": "theorem",
+   "line": 33,
+   "type": "\u2200 {k : Type u} [inst : Field k] {\u03ba : Type u} [inst_1 : Field \u03ba] [inst_2 : Algebra k \u03ba]\n  (L : IntermediateField k (HahnSeries \u211d \u03ba)) {\u03b9 : Type u_1} {\u03b9' : Type u_2} (x : \u03b9 \u2192 HahnSeries \u211d \u03ba)\n  (y : \u03b9' \u2192 HahnSeries \u211d \u03ba),\n  Singularity.Charts.adjoinTuple (Singularity.Charts.adjoinTuple L x) y =\n    Singularity.Charts.adjoinTuple (Singularity.Charts.adjoinTuple L y) x"
   },
   "Singularity.Charts.Configuration.corank": {
    "axioms": [
@@ -64484,6 +64517,127 @@
    "line": 108,
    "type": "\u2200 {k : Type u} [inst : Field k] {L L' : Type w} [inst_1 : Field L] [inst_2 : Field L'] [inst_3 : Algebra k L]\n  [inst_4 : Algebra k L'] {v : Singularity.Charts.ValuedField.AbsValue k L}\n  {v' : Singularity.Charts.ValuedField.AbsValue k L'} {\u03c3 : L \u2243\u2090[k] L'},\n  (\u2200 (a : L), v'.val (\u03c3 a) = v.val a) \u2192 \u2200 (a : L'), v.val (\u03c3.symm a) = v'.val a"
   },
+  "Singularity.Charts.WeightedMatrix.IsWeighted": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Charts/Proof/WeightedMatrix.lean",
+   "kind": "def",
+   "line": 32,
+   "type": "{S : Type u_1} \u2192 (S \u2192 WithBot \u2115) \u2192 {n : Type u_2} \u2192 (n \u2192 \u2115) \u2192 Matrix n n S \u2192 Prop"
+  },
+  "Singularity.Charts.WeightedMatrix.IsWeighted.add": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Charts/Proof/WeightedMatrix.lean",
+   "kind": "theorem",
+   "line": 62,
+   "type": "\u2200 {S : Type u_1} {deg : S \u2192 WithBot \u2115} {n : Type u_2} [inst : AddCommMonoid S],\n  (\u2200 (x y : S), deg (x + y) \u2264 max (deg x) (deg y)) \u2192\n    \u2200 {d : n \u2192 \u2115} {X Y : Matrix n n S},\n      Singularity.Charts.WeightedMatrix.IsWeighted deg d X \u2192\n        Singularity.Charts.WeightedMatrix.IsWeighted deg d Y \u2192\n          Singularity.Charts.WeightedMatrix.IsWeighted deg d (X + Y)"
+  },
+  "Singularity.Charts.WeightedMatrix.IsWeighted.deg_le": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Charts/Proof/WeightedMatrix.lean",
+   "kind": "theorem",
+   "line": 105,
+   "type": "\u2200 {S : Type u_1} {deg : S \u2192 WithBot \u2115} {n : Type u_2} {d : n \u2192 \u2115} {D : \u2115},\n  (\u2200 (i : n), d i \u2264 D) \u2192\n    \u2200 {X : Matrix n n S}, Singularity.Charts.WeightedMatrix.IsWeighted deg d X \u2192 \u2200 (i k : n), deg (X i k) \u2264 \u2191D"
+  },
+  "Singularity.Charts.WeightedMatrix.IsWeighted.list_prod_cocycle": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Charts/Proof/WeightedMatrix.lean",
+   "kind": "theorem",
+   "line": 90,
+   "type": "\u2200 {S : Type u_1} {deg : S \u2192 WithBot \u2115} {n : Type u_2} [inst : Fintype n] [inst_1 : DecidableEq n] [inst_2 : Semiring S]\n  {G : Type u_3} [inst_3 : Monoid G] [inst_4 : SMul G S],\n  deg 0 = \u22a5 \u2192\n    deg 1 \u2264 0 \u2192\n      (\u2200 (x y : S), deg (x + y) \u2264 max (deg x) (deg y)) \u2192\n        (\u2200 (x y : S), deg (x * y) \u2264 deg x + deg y) \u2192\n          (\u2200 (g : G) (x : S), deg (g \u2022 x) = deg x) \u2192\n            \u2200 {M : G \u2192 Matrix n n S},\n              (\u2200 (g h : G), M (g * h) = M g * g \u2022 M h) \u2192\n                M 1 = 1 \u2192\n                  \u2200 {d : n \u2192 \u2115} (l : List G),\n                    (\u2200 g \u2208 l, Singularity.Charts.WeightedMatrix.IsWeighted deg d (M g)) \u2192\n                      Singularity.Charts.WeightedMatrix.IsWeighted deg d (M l.prod)"
+  },
+  "Singularity.Charts.WeightedMatrix.IsWeighted.mul": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Charts/Proof/WeightedMatrix.lean",
+   "kind": "theorem",
+   "line": 70,
+   "type": "\u2200 {S : Type u_1} {deg : S \u2192 WithBot \u2115} {n : Type u_2} [inst : Fintype n] [inst_1 : NonUnitalNonAssocSemiring S],\n  deg 0 = \u22a5 \u2192\n    (\u2200 (x y : S), deg (x + y) \u2264 max (deg x) (deg y)) \u2192\n      (\u2200 (x y : S), deg (x * y) \u2264 deg x + deg y) \u2192\n        \u2200 {d : n \u2192 \u2115} {X Y : Matrix n n S},\n          Singularity.Charts.WeightedMatrix.IsWeighted deg d X \u2192\n            Singularity.Charts.WeightedMatrix.IsWeighted deg d Y \u2192\n              Singularity.Charts.WeightedMatrix.IsWeighted deg d (X * Y)"
+  },
+  "Singularity.Charts.WeightedMatrix.IsWeighted.smul": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Charts/Proof/WeightedMatrix.lean",
+   "kind": "theorem",
+   "line": 83,
+   "type": "\u2200 {S : Type u_1} {deg : S \u2192 WithBot \u2115} {n : Type u_2} {G : Type u_3} [inst : SMul G S],\n  (\u2200 (g : G) (x : S), deg (g \u2022 x) = deg x) \u2192\n    \u2200 {d : n \u2192 \u2115} {X : Matrix n n S},\n      Singularity.Charts.WeightedMatrix.IsWeighted deg d X \u2192\n        \u2200 (g : G), Singularity.Charts.WeightedMatrix.IsWeighted deg d (g \u2022 X)"
+  },
+  "Singularity.Charts.WeightedMatrix.IsWeighted.window_le": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Charts/Proof/WeightedMatrix.lean",
+   "kind": "theorem",
+   "line": 112,
+   "type": "\u2200 {S : Type u_1} {deg : S \u2192 WithBot \u2115} {n : Type u_2} {d : n \u2192 \u2115} {D : \u2115},\n  (\u2200 (i : n), d i \u2264 D) \u2192\n    \u2200 {X : Matrix n n S},\n      Singularity.Charts.WeightedMatrix.IsWeighted deg d X \u2192\n        \u2200 {p : \u2115},\n          1 \u2264 p \u2192\n            \u2200 {s\u2080 : \u211d},\n              1 \u2264 s\u2080 \u2192 \u2200 {i k : n} {m : \u2115}, \u2191m \u2264 deg (X i k) \u2192 (s\u2080 ^ p ^ (D - d k)) ^ p ^ m \u2264 s\u2080 ^ p ^ (D - d i)"
+  },
+  "Singularity.Charts.WeightedMatrix.deg_list_prod_le": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Charts/Proof/WeightedMatrix.lean",
+   "kind": "theorem",
+   "line": 132,
+   "type": "\u2200 {G : Type u_1} {T : Type u_2} [inst : Monoid G] [inst_1 : Monoid T] [inst_2 : SMul G T] (deg : T \u2192 WithBot \u2115),\n  (\u2200 (x y : T), deg (x * y) \u2264 deg x + deg y) \u2192\n    (\u2200 (g : G) (x : T), deg (g \u2022 x) \u2264 deg x) \u2192\n      \u2200 {M : G \u2192 T},\n        (\u2200 (g h : G), M (g * h) = M g * g \u2022 M h) \u2192\n          deg (M 1) \u2264 0 \u2192 \u2200 (l : List G), deg (M l.prod) \u2264 (List.map (fun g => deg (M g)) l).sum"
+  },
+  "Singularity.Charts.WeightedMatrix.deg_prod_le": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Charts/Proof/WeightedMatrix.lean",
+   "kind": "theorem",
+   "line": 143,
+   "type": "\u2200 {G : Type u_1} {T : Type u_2} [inst : Monoid G] [inst_1 : Monoid T] [inst_2 : SMul G T] (deg : T \u2192 WithBot \u2115),\n  (\u2200 (x y : T), deg (x * y) \u2264 deg x + deg y) \u2192\n    (\u2200 (g : G) (x : T), deg (g \u2022 x) \u2264 deg x) \u2192\n      \u2200 {M : G \u2192 T},\n        (\u2200 (g h : G), M (g * h) = M g * g \u2022 M h) \u2192\n          deg (M 1) \u2264 0 \u2192\n            \u2200 {r : \u2115} (fam : Fin r \u2192 Set G) (D : Fin r \u2192 WithBot \u2115),\n              (\u2200 (t : Fin r), \u2200 g \u2208 fam t, deg (M g) \u2264 D t) \u2192\n                \u2200 (x : Fin r \u2192 G), (\u2200 (t : Fin r), x t \u2208 fam t) \u2192 deg (M (List.ofFn x).prod) \u2264 \u2211 t, D t"
+  },
+  "Singularity.Charts.WeightedMatrix.deg_sum_add_le": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Charts/Proof/WeightedMatrix.lean",
+   "kind": "theorem",
+   "line": 39,
+   "type": "\u2200 {S : Type u_1} {deg : S \u2192 WithBot \u2115} [inst : AddCommMonoid S],\n  deg 0 = \u22a5 \u2192\n    (\u2200 (x y : S), deg (x + y) \u2264 max (deg x) (deg y)) \u2192\n      \u2200 {\u03b9 : Type u_3} (s : Finset \u03b9) (f : \u03b9 \u2192 S) {b c : WithBot \u2115},\n        (\u2200 i \u2208 s, deg (f i) + c \u2264 b) \u2192 deg (\u2211 i \u2208 s, f i) + c \u2264 b"
+  },
+  "Singularity.Charts.WeightedMatrix.isWeighted_one": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Charts/Proof/WeightedMatrix.lean",
+   "kind": "theorem",
+   "line": 53,
+   "type": "\u2200 {S : Type u_1} {deg : S \u2192 WithBot \u2115} {n : Type u_2} [inst : Zero S] [inst_1 : One S] [inst_2 : DecidableEq n],\n  deg 0 = \u22a5 \u2192 deg 1 \u2264 0 \u2192 \u2200 (d : n \u2192 \u2115), Singularity.Charts.WeightedMatrix.IsWeighted deg d 1"
+  },
   "Singularity.Charts.absVal": {
    "axioms": [
     "Classical.choice",
@@ -64560,6 +64714,50 @@
    "kind": "theorem",
    "line": 299,
    "type": "\u2200 {k : Type u} [inst : Field k] {\u03ba : Type u} [inst_1 : Field \u03ba] [inst_2 : Algebra k \u03ba] {\u03b9 : Type u_1} {c : \u03b9 \u2192 NNReal}\n  {M : IntermediateField k (HahnSeries \u211d \u03ba)} {x a P : \u03b9 \u2192 HahnSeries \u211d \u03ba},\n  (\u2200 (i : \u03b9), x i \u2208 M) \u2192\n    \u2200 (haM : \u2200 (i : \u03b9), a i \u2208 M),\n      (\u2200 (i : \u03b9), Singularity.Charts.absVal (x i - a i) \u2264 c i) \u2192\n        Singularity.Charts.IsGaussTuple M P c \u2192\n          \u2200 (p : MvPolynomial \u03b9 \u21a5M),\n            Singularity.Charts.absVal ((MvPolynomial.aeval (x + P)) p) =\n              Singularity.Charts.gaussNorm ((MvPolynomial.bind\u2081 fun i => MvPolynomial.X i + MvPolynomial.C \u27e8a i, \u22ef\u27e9) p)\n                c"
+  },
+  "Singularity.Charts.absVal_aeval_add_le_aeval": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Charts/Proof/SeparationRadius.lean",
+   "kind": "theorem",
+   "line": 115,
+   "type": "\u2200 {k : Type u} [inst : Field k] {\u03ba : Type u} [inst_1 : Field \u03ba] [inst_2 : Algebra k \u03ba]\n  {C : IntermediateField k (HahnSeries \u211d \u03ba)} {e : \u2115} {z Y : Fin e \u2192 HahnSeries \u211d \u03ba} {\u03c1 : Fin e \u2192 NNReal}\n  [IsAlgClosed \u03ba],\n  (\u2200 (i : Fin e), \u03c1 i \u2264 Singularity.Charts.sepRadius C z i) \u2192\n    Singularity.Charts.IsGaussTuple (Singularity.Charts.algHull (Singularity.Charts.adjoinTuple C z)) Y \u03c1 \u2192\n      \u2200 (P : MvPolynomial (Fin e) \u21a5(Singularity.Charts.algHull C)),\n        Singularity.Charts.absVal ((MvPolynomial.aeval (z + Y)) P) \u2264\n          Singularity.Charts.absVal ((MvPolynomial.aeval z) P)"
+  },
+  "Singularity.Charts.absVal_aeval_add_sub_le_distance": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Charts/Proof/SeparationRadius.lean",
+   "kind": "theorem",
+   "line": 206,
+   "type": "\u2200 {k : Type u} [inst : Field k] {\u03ba : Type u} [inst_1 : Field \u03ba] [inst_2 : Algebra k \u03ba]\n  {C : IntermediateField k (HahnSeries \u211d \u03ba)} {e : \u2115} {z Y : Fin e \u2192 HahnSeries \u211d \u03ba} {\u03c1 : Fin e \u2192 NNReal}\n  [IsAlgClosed \u03ba],\n  (\u2200 (i : Fin e), \u03c1 i \u2264 Singularity.Charts.sepRadius C z i) \u2192\n    Singularity.Charts.IsGaussTuple (Singularity.Charts.algHull (Singularity.Charts.adjoinTuple C z)) Y \u03c1 \u2192\n      \u2200 (P : MvPolynomial (Fin e) \u21a5C),\n        Singularity.Charts.absVal ((MvPolynomial.aeval (z + Y)) P - (MvPolynomial.aeval z) P) \u2264\n          Singularity.Monomialization.distance (Singularity.Charts.algHull C) ((MvPolynomial.aeval z) P)"
+  },
+  "Singularity.Charts.absVal_aeval_eq_of_lt_distance": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Charts/Proof/ColumnRank.lean",
+   "kind": "theorem",
+   "line": 92,
+   "type": "\u2200 {k : Type u} [inst : Field k] {\u03ba : Type u} [inst_1 : Field \u03ba] [inst_2 : Algebra k \u03ba]\n  {E : IntermediateField k (HahnSeries \u211d \u03ba)} [IsAlgClosed \u03ba] {\u03c9 \u03c6 : HahnSeries \u211d \u03ba},\n  Singularity.Charts.absVal (\u03c9 - \u03c6) < Singularity.Monomialization.distance (Singularity.Charts.algHull E) \u03c9 \u2192\n    \u2200 (p : Polynomial \u21a5(Singularity.Charts.algHull E)),\n      Singularity.Charts.absVal ((Polynomial.aeval \u03c6) p) = Singularity.Charts.absVal ((Polynomial.aeval \u03c9) p)"
+  },
+  "Singularity.Charts.absVal_aeval_le_aeval_add": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Charts/Proof/SeparationRadius.lean",
+   "kind": "theorem",
+   "line": 89,
+   "type": "\u2200 {k : Type u} [inst : Field k] {\u03ba : Type u} [inst_1 : Field \u03ba] [inst_2 : Algebra k \u03ba]\n  {C : IntermediateField k (HahnSeries \u211d \u03ba)} {e : \u2115} {z Y : Fin e \u2192 HahnSeries \u211d \u03ba} {\u03c1 : Fin e \u2192 NNReal},\n  Singularity.Charts.IsGaussTuple (Singularity.Charts.algHull (Singularity.Charts.adjoinTuple C z)) Y \u03c1 \u2192\n    \u2200 (P : MvPolynomial (Fin e) \u21a5(Singularity.Charts.algHull C)),\n      Singularity.Charts.absVal ((MvPolynomial.aeval z) P) \u2264 Singularity.Charts.absVal ((MvPolynomial.aeval (z + Y)) P)"
   },
   "Singularity.Charts.absVal_aeval_le_gaussNorm": {
    "axioms": [
@@ -64715,6 +64913,17 @@
    "line": 320,
    "type": "\u2200 {k : Type u} [inst : Field k] {\u03ba : Type u} [inst_1 : Field \u03ba] [inst_2 : Algebra k \u03ba] {\u03b9 : Type u_1} {c : \u03b9 \u2192 NNReal}\n  {M : IntermediateField k (HahnSeries \u211d \u03ba)} {x a P : \u03b9 \u2192 HahnSeries \u211d \u03ba},\n  (\u2200 (i : \u03b9), x i \u2208 M) \u2192\n    (\u2200 (i : \u03b9), a i \u2208 M) \u2192\n      (\u2200 (i : \u03b9), Singularity.Charts.absVal (x i - a i) \u2264 c i) \u2192\n        Singularity.Charts.IsGaussTuple M P c \u2192\n          \u2200 (p : MvPolynomial \u03b9 (HahnSeries \u211d \u03ba)),\n            (\u2200 (d : \u03b9 \u2192\u2080 \u2115), p.coeff d \u2208 M) \u2192\n              Singularity.Charts.absVal ((MvPolynomial.eval (x + P)) p) =\n                Singularity.Charts.ambientGaussNorm\n                  ((MvPolynomial.bind\u2081 fun i => MvPolynomial.X i + MvPolynomial.C (a i)) p) c"
   },
+  "Singularity.Charts.absVal_eval_add_le_of_roots": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Charts/Proof/SeparationRadius.lean",
+   "kind": "theorem",
+   "line": 62,
+   "type": "\u2200 {\u03ba : Type u} [inst : Field \u03ba] [IsAlgClosed \u03ba] (q : Polynomial (HahnSeries \u211d \u03ba)) {\u03c9 \u03b7 : HahnSeries \u211d \u03ba},\n  (\u2200 r \u2208 q.roots, Singularity.Charts.absVal \u03b7 \u2264 Singularity.Charts.absVal (\u03c9 - r)) \u2192\n    Singularity.Charts.absVal (Polynomial.eval (\u03c9 + \u03b7) q) \u2264 Singularity.Charts.absVal (Polynomial.eval \u03c9 q)"
+  },
   "Singularity.Charts.absVal_eval_le": {
    "axioms": [
     "Classical.choice",
@@ -64813,6 +65022,17 @@
    "kind": "theorem",
    "line": 123,
    "type": "\u2200 {\u03ba : Type u} [inst : Field \u03ba] {R : Type u_1} [inst_1 : Field R] (\u03c3 : R \u2192+* HahnSeries \u211d \u03ba) {K\u2080 : Type u_2}\n  [inst_2 : Field K\u2080] [inst_3 : Algebra K\u2080 \u03ba],\n  (\u2200 (f : R), (\u03c3 f).leadingCoeff \u2208 Set.range \u21d1(algebraMap K\u2080 \u03ba)) \u2192\n    \u2200 {\u03b9 : Type u_3} (\u03c9 : \u03b9 \u2192 \u03ba),\n      AlgebraicIndependent K\u2080 \u03c9 \u2192\n        \u2200 (c : \u03b9 \u2192 NNReal),\n          (\u2200 (i : \u03b9), 0 < c i) \u2192\n            \u2200 (P : MvPolynomial \u03b9 R),\n              Singularity.Charts.absVal\n                  (MvPolynomial.eval\u2082 \u03c3 (fun i => (HahnSeries.single (-Real.log \u2191(c i))) (\u03c9 i)) P) =\n                P.support.sup fun d => Singularity.Charts.absVal (\u03c3 (P.coeff d)) * d.prod fun i e => c i ^ e"
+  },
+  "Singularity.Charts.absVal_finsuppProd_le_one_and_residue": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Charts/Proof/ColumnRankBound.lean",
+   "kind": "theorem",
+   "line": 60,
+   "type": "\u2200 {\u03ba : Type u} [inst : Field \u03ba] {\u03b9 : Type u_1} {c : \u03b9 \u2192 HahnSeries \u211d \u03ba},\n  (\u2200 (i : \u03b9), Singularity.Charts.absVal (c i) \u2264 1) \u2192\n    \u2200 (d : \u03b9 \u2192\u2080 \u2115),\n      Singularity.Charts.absVal (d.prod fun i n => c i ^ n) \u2264 1 \u2227\n        Singularity.Charts.residue (d.prod fun i n => c i ^ n) = d.prod fun i n => Singularity.Charts.residue (c i) ^ n"
   },
   "Singularity.Charts.absVal_hsum_le": {
    "axioms": [
@@ -65023,6 +65243,17 @@
    "line": 229,
    "type": "\u2200 {k : Type u} [inst : Field k] {\u03ba : Type u} [inst_1 : Field \u03ba] [inst_2 : Algebra k \u03ba]\n  {L : IntermediateField k (HahnSeries \u211d \u03ba)} {u : HahnSeries \u211d \u03ba} {c : NNReal},\n  Singularity.Charts.absVal u = c \u2192\n    0 < c \u2192\n      -Real.log \u2191c \u2209 Submodule.span \u211a {x | \u2203 f \u2208 L, f \u2260 0 \u2227 f.order = x} \u2192\n        \u2200 (e : \u2115), 0 < e \u2192 Singularity.Charts.absVal u ^ e \u2209 Singularity.Monomialization.valueSet L"
   },
+  "Singularity.Charts.absVal_prod_add_sub_le": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Charts/Proof/SeparationRadius.lean",
+   "kind": "theorem",
+   "line": 49,
+   "type": "\u2200 {\u03ba : Type u} [inst : Field \u03ba] (s : Multiset (HahnSeries \u211d \u03ba)) {\u03c9 \u03b7 : HahnSeries \u211d \u03ba},\n  (\u2200 r \u2208 s, Singularity.Charts.absVal \u03b7 \u2264 Singularity.Charts.absVal (\u03c9 - r)) \u2192\n    Singularity.Charts.absVal (Multiset.map (fun r => \u03c9 + \u03b7 - r) s).prod \u2264\n      Singularity.Charts.absVal (Multiset.map (fun r => \u03c9 - r) s).prod"
+  },
   "Singularity.Charts.absVal_prod_sub_lt": {
    "axioms": [
     "Classical.choice",
@@ -65088,6 +65319,17 @@
    "kind": "theorem",
    "line": 73,
    "type": "\u2200 {\u03ba : Type u} [inst : Field \u03ba] {f : HahnSeries \u211d \u03ba},\n  Singularity.Charts.absVal f \u2264 1 \u2192 Singularity.Charts.absVal (f - HahnSeries.C (Singularity.Charts.residue f)) < 1"
+  },
+  "Singularity.Charts.absVal_sub_le_distance_algHull": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Charts/Proof/SeparationRadius.lean",
+   "kind": "theorem",
+   "line": 222,
+   "type": "\u2200 {k : Type u} [inst : Field k] {\u03ba : Type u} [inst_1 : Field \u03ba] [inst_2 : Algebra k \u03ba]\n  {E : IntermediateField k (HahnSeries \u211d \u03ba)} {\u03c6 \u03c8 : HahnSeries \u211d \u03ba \u2192+* HahnSeries \u211d \u03ba},\n  (\u2200 (f : HahnSeries \u211d \u03ba), Singularity.Charts.absVal (\u03c6 f) = Singularity.Charts.absVal f) \u2192\n    (\u2200 (f : HahnSeries \u211d \u03ba), Singularity.Charts.absVal (\u03c8 f) = Singularity.Charts.absVal f) \u2192\n      (\u2200 f \u2208 Singularity.Charts.algHull E, \u03c6 f = \u03c8 f) \u2192\n        \u2200 (x : HahnSeries \u211d \u03ba),\n          Singularity.Charts.absVal (\u03c6 x - \u03c8 x) \u2264 Singularity.Monomialization.distance (Singularity.Charts.algHull E) x"
   },
   "Singularity.Charts.absVal_sub_le_distance_perfectClosure": {
    "axioms": [
@@ -65353,6 +65595,17 @@
    "line": 130,
    "type": "\u2200 {R : Type u_1} {S : Type u_2} [inst : CommSemiring R] [inst_1 : CommSemiring S] [inst_2 : Algebra R S] {n : \u2115}\n  (T : Fin (n + 1) \u2192 S) (P : MvPolynomial (Fin (n + 1)) R),\n  (MvPolynomial.aeval T) P =\n    \u2211 m \u2208 Finset.range (((MvPolynomial.finSuccEquiv R n) P).natDegree + 1),\n      (MvPolynomial.aeval (Fin.tail T)) (((MvPolynomial.finSuccEquiv R n) P).coeff m) * T 0 ^ m"
   },
+  "Singularity.Charts.aeval_map_inclusion": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Charts/Proof/SeparationRadius.lean",
+   "kind": "theorem",
+   "line": 79,
+   "type": "\u2200 {k : Type u} [inst : Field k] {\u03ba : Type u} [inst_1 : Field \u03ba] [inst_2 : Algebra k \u03ba]\n  {E F : IntermediateField k (HahnSeries \u211d \u03ba)} (h : E \u2264 F) {\u03c3 : Type u_1} (w : \u03c3 \u2192 HahnSeries \u211d \u03ba)\n  (P : MvPolynomial \u03c3 \u21a5E),\n  (MvPolynomial.aeval w) ((MvPolynomial.map (IntermediateField.inclusion h).toRingHom) P) = (MvPolynomial.aeval w) P"
+  },
   "Singularity.Charts.aeval_mem_henselizationField_integer": {
    "axioms": [
     "Classical.choice",
@@ -65418,6 +65671,61 @@
    "kind": "theorem",
    "line": 96,
    "type": "\u2200 {k : Type u} [inst : Field k] {\u03ba : Type u} [inst_1 : Field \u03ba] [inst_2 : Algebra k \u03ba]\n  {M : IntermediateField k (HahnSeries \u211d \u03ba)} {j : HahnSeries \u211d \u03ba \u2243+* HahnSeries \u211d \u03ba} (hM : \u2200 x \u2208 M, j x = x)\n  (x : HahnSeries \u211d \u03ba), (Singularity.Charts.algEquivOfFixes M j hM) x = j x"
+  },
+  "Singularity.Charts.algHull": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Charts/Proof/ColumnRank.lean",
+   "kind": "def",
+   "line": 48,
+   "type": "{k : Type u} \u2192\n  [inst : Field k] \u2192\n    {\u03ba : Type u} \u2192\n      [inst_1 : Field \u03ba] \u2192\n        [inst_2 : Algebra k \u03ba] \u2192 IntermediateField k (HahnSeries \u211d \u03ba) \u2192 IntermediateField k (HahnSeries \u211d \u03ba)"
+  },
+  "Singularity.Charts.algHull_algHull": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Charts/Proof/ColumnRank.lean",
+   "kind": "theorem",
+   "line": 77,
+   "type": "\u2200 {k : Type u} [inst : Field k] {\u03ba : Type u} [inst_1 : Field \u03ba] [inst_2 : Algebra k \u03ba]\n  (E : IntermediateField k (HahnSeries \u211d \u03ba)),\n  Singularity.Charts.algHull (Singularity.Charts.algHull E) = Singularity.Charts.algHull E"
+  },
+  "Singularity.Charts.algHull_mono": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Charts/Proof/ColumnRank.lean",
+   "kind": "theorem",
+   "line": 82,
+   "type": "\u2200 {k : Type u} [inst : Field k] {\u03ba : Type u} [inst_1 : Field \u03ba] [inst_2 : Algebra k \u03ba]\n  {E F : IntermediateField k (HahnSeries \u211d \u03ba)}, E \u2264 F \u2192 Singularity.Charts.algHull E \u2264 Singularity.Charts.algHull F"
+  },
+  "Singularity.Charts.algebraicIndependent_iff_linearIndependent_monomial": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Charts/Proof/ColumnRankBound.lean",
+   "kind": "theorem",
+   "line": 47,
+   "type": "\u2200 {R : Type u_1} {A : Type u_2} {\u03b9 : Type u_3} [inst : CommRing R] [inst_1 : CommRing A] [inst_2 : Algebra R A]\n  {x : \u03b9 \u2192 A},\n  AlgebraicIndependent R x \u2194 LinearIndependent R fun d => (MvPolynomial.aeval x) ((MvPolynomial.monomial d) 1)"
+  },
+  "Singularity.Charts.algebraicIndependent_of_algebraicIndependent_residue": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Charts/Proof/ColumnRankBound.lean",
+   "kind": "theorem",
+   "line": 78,
+   "type": "\u2200 {k : Type u} [inst : Field k] {\u03ba : Type u} [inst_1 : Field \u03ba] [inst_2 : Algebra k \u03ba]\n  {E : IntermediateField k (HahnSeries \u211d \u03ba)} {\u03b9 : Type u_1} {c : \u03b9 \u2192 HahnSeries \u211d \u03ba},\n  (\u2200 (i : \u03b9), Singularity.Charts.absVal (c i) \u2264 1) \u2192\n    (AlgebraicIndependent \u21a5(IntermediateField.adjoin k (Singularity.Charts.residueSet E)) fun i =>\n        Singularity.Charts.residue (c i)) \u2192\n      AlgebraicIndependent (\u21a5E) c"
   },
   "Singularity.Charts.ambientGaussNorm": {
    "axioms": [
@@ -65550,6 +65858,28 @@
    "kind": "theorem",
    "line": 269,
    "type": "\u2200 (e d : \u2115), (Singularity.Charts.bidegree e d) (Sum.inr ()) = d"
+  },
+  "Singularity.Charts.card_le_of_algebraicIndependent_of_isAlgebraic": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Charts/Proof/ColumnRankBound.lean",
+   "kind": "theorem",
+   "line": 114,
+   "type": "\u2200 {k : Type u} [inst : Field k] {\u03ba : Type u} [inst_1 : Field \u03ba] [inst_2 : Algebra k \u03ba]\n  {B : IntermediateField k (HahnSeries \u211d \u03ba)} {m r : \u2115} (y : Fin m \u2192 HahnSeries \u211d \u03ba) {c : Fin r \u2192 HahnSeries \u211d \u03ba},\n  AlgebraicIndependent (\u21a5B) c \u2192 (\u2200 (i : Fin r), IsAlgebraic (\u21a5(Singularity.Charts.adjoinTuple B y)) (c i)) \u2192 r \u2264 m"
+  },
+  "Singularity.Charts.card_le_of_residue_algebraicIndependent": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Charts/Proof/ColumnRankBound.lean",
+   "kind": "theorem",
+   "line": 141,
+   "type": "\u2200 {k : Type u} [inst : Field k] {\u03ba : Type u} [inst_1 : Field \u03ba] [inst_2 : Algebra k \u03ba]\n  {B M : IntermediateField k (HahnSeries \u211d \u03ba)} {m : \u2115} (y : Fin m \u2192 HahnSeries \u211d \u03ba),\n  (\u2200 f \u2208 M, IsAlgebraic (\u21a5(Singularity.Charts.adjoinTuple B y)) f) \u2192\n    \u2200 {r : \u2115} (s : Fin r \u2192 HahnSeries \u211d \u03ba),\n      (\u2200 (i : Fin r), Singularity.Charts.absVal (s i) \u2264 1) \u2192\n        (\u2200 (i : Fin r), Singularity.Monomialization.distance (Singularity.Charts.algHull M) (s i) = 0) \u2192\n          AlgebraicIndependent (\u21a5(IntermediateField.adjoin k (Singularity.Charts.residueSet B)))\n              (Singularity.Charts.residue \u2218 s) \u2192\n            r \u2264 m"
   },
   "Singularity.Charts.cardinalMk_adjoin_residueSet_le": {
    "axioms": [
@@ -66145,6 +66475,17 @@
    "line": 113,
    "type": "\u2200 {R : Type u_1} [inst : CommRing R] {\u03b9 : Type u_2} [inst_1 : Fintype \u03b9] [inst_2 : DecidableEq \u03b9]\n  (K : Matrix (Option \u03b9) (Option \u03b9) R) (t : \u03b9 \u2192 R),\n  (\u2200 (m : \u03b9), K none (some m) + K none none * t m = 0) \u2192\n    K.det = K none none * (Matrix.of fun m' m => K (some m') (some m) + K (some m') none * t m).det"
   },
+  "Singularity.Charts.distance_algHull_eq_zero_of_forall_isIsometric": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Charts/Proof/ColumnRank.lean",
+   "kind": "theorem",
+   "line": 105,
+   "type": "\u2200 {k : Type u} [inst : Field k] {\u03ba : Type u} [inst_1 : Field \u03ba] [inst_2 : Algebra k \u03ba] [IsAlgClosed \u03ba],\n  Singularity.Charts.IsLarge k \u03ba \u2192\n    \u2200 {M : IntermediateField k (HahnSeries \u211d \u03ba)},\n      Algebra.trdeg k \u21a5M \u2264 Cardinal.aleph0 \u2192\n        \u2200 {s : HahnSeries \u211d \u03ba},\n          (\u2200 (\u03c3 : HahnSeries \u211d \u03ba \u2243+* HahnSeries \u211d \u03ba), Singularity.Charts.IsIsometric \u03c3 \u2192 (\u2200 f \u2208 M, \u03c3 f = f) \u2192 \u03c3 s = s) \u2192\n            Singularity.Monomialization.distance (Singularity.Charts.algHull M) s = 0"
+  },
   "Singularity.Charts.distance_algebraicClosure_le": {
    "axioms": [
     "Classical.choice",
@@ -66155,6 +66496,28 @@
    "kind": "theorem",
    "line": 235,
    "type": "\u2200 {k : Type u} [inst : Field k] {\u03ba : Type u} [inst_1 : Field \u03ba] [inst_2 : Algebra k \u03ba] [IsAlgClosed \u03ba],\n  Cardinal.aleph0 < Algebra.trdeg k \u03ba \u2192\n    Cardinal.mk k < Algebra.trdeg k \u03ba \u2192\n      \u2200 {M : IntermediateField k (HahnSeries \u211d \u03ba)},\n        Algebra.trdeg k \u21a5M \u2264 Cardinal.aleph0 \u2192\n          \u2200 {\u03c4 : HahnSeries \u211d \u03ba} {r : NNReal} (p : \u2115) [Fact (Nat.Prime p)] [CharP \u03ba p],\n            (\u2200 (g : HahnSeries \u211d \u03ba \u2243+* HahnSeries \u211d \u03ba),\n                Singularity.Charts.IsIsometric g \u2192 (\u2200 m \u2208 M, g m = m) \u2192 Singularity.Charts.absVal (g \u03c4 - \u03c4) \u2264 r) \u2192\n              Singularity.Monomialization.distance\n                  (IntermediateField.restrictScalars k (algebraicClosure (\u21a5M) (HahnSeries \u211d \u03ba))) \u03c4 \u2264\n                r"
+  },
+  "Singularity.Charts.distance_eq_zero_iff_mem_limitClosure": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Charts/Proof/SeparationRadius.lean",
+   "kind": "theorem",
+   "line": 233,
+   "type": "\u2200 {k : Type u} [inst : Field k] {\u03ba : Type u} [inst_1 : Field \u03ba] [inst_2 : Algebra k \u03ba]\n  {L : IntermediateField k (HahnSeries \u211d \u03ba)} {x : HahnSeries \u211d \u03ba},\n  Singularity.Monomialization.distance L x = 0 \u2194 x \u2208 Singularity.Charts.limitClosure L"
+  },
+  "Singularity.Charts.distance_eq_zero_of_mem": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Charts/Proof/ColumnRank.lean",
+   "kind": "theorem",
+   "line": 87,
+   "type": "\u2200 {k : Type u} [inst : Field k] {\u03ba : Type u} [inst_1 : Field \u03ba] [inst_2 : Algebra k \u03ba] {x : HahnSeries \u211d \u03ba}\n  {L : IntermediateField k (HahnSeries \u211d \u03ba)}, x \u2208 L \u2192 Singularity.Monomialization.distance L x = 0"
   },
   "Singularity.Charts.distance_le_of_forall_aeval_eq_zero": {
    "axioms": [
@@ -67101,6 +67464,17 @@
    "kind": "theorem",
    "line": 231,
    "type": "\u2200 {k : Type u} [inst : Field k] {\u03ba : Type u} [inst_1 : Field \u03ba] [inst_2 : Algebra k \u03ba]\n  {R : Subalgebra k (HahnSeries \u211d \u03ba)} (Q : \u21a5R \u2192\u2090[k] HahnSeries \u211d \u03ba),\n  (\u2200 f \u2208 R, Singularity.Charts.absVal f \u2264 1) \u2192\n    (\u2200 (f : \u21a5R), Singularity.Charts.absVal (Q f - \u2191f) < 1) \u2192\n      \u2200 {G : Polynomial (HahnSeries \u211d \u03ba)} (hG : \u2200 (i : \u2115), G.coeff i \u2208 R) {\u03b8 : \u21a5R},\n        Polynomial.eval (\u2191\u03b8) G = 0 \u2192\n          Singularity.Charts.absVal (Polynomial.eval (\u2191\u03b8) (Polynomial.derivative G)) = 1 \u2192\n            \u2200 {\u03b4 : NNReal},\n              \u03b4 < 1 \u2192\n                (\u2200 (i : \u2115), Singularity.Charts.absVal (Q \u27e8G.coeff i, \u22ef\u27e9 - G.coeff i) \u2264 \u03b4) \u2192\n                  \u2203 H,\n                    (\u2200 (i : \u2115), H.coeff i = Q \u27e8G.coeff i, \u22ef\u27e9) \u2227\n                      (\u2200 (i : \u2115), Singularity.Charts.absVal (H.coeff i) \u2264 1) \u2227\n                        Polynomial.eval (Q \u03b8) H = 0 \u2227\n                          Singularity.Charts.absVal (Polynomial.eval (\u2191\u03b8) H) \u2264 \u03b4 \u2227\n                            Singularity.Charts.absVal (Polynomial.eval (\u2191\u03b8) (Polynomial.derivative H)) = 1"
+  },
+  "Singularity.Charts.exists_mem_algHull_residue_eq": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Charts/Proof/ColumnRankBound.lean",
+   "kind": "theorem",
+   "line": 95,
+   "type": "\u2200 {k : Type u} [inst : Field k] {\u03ba : Type u} [inst_1 : Field \u03ba] [inst_2 : Algebra k \u03ba]\n  {M : IntermediateField k (HahnSeries \u211d \u03ba)} {s : HahnSeries \u211d \u03ba},\n  Singularity.Charts.absVal s \u2264 1 \u2192\n    Singularity.Monomialization.distance (Singularity.Charts.algHull M) s = 0 \u2192\n      \u2203 c \u2208 Singularity.Charts.algHull M,\n        Singularity.Charts.absVal c \u2264 1 \u2227 Singularity.Charts.residue c = Singularity.Charts.residue s"
   },
   "Singularity.Charts.exists_mem_valueGroup": {
    "axioms": [
@@ -68279,6 +68653,17 @@
    "line": 39,
    "type": "\u2200 {k : Type u} [inst : Field k] {\u03ba : Type u} [inst_1 : Field \u03ba] [inst_2 : Algebra k \u03ba]\n  {E : IntermediateField k (HahnSeries \u211d \u03ba)} [IsAlgClosed \u21a5E], IsAlgClosed \u21a5E.toSubfield"
   },
+  "Singularity.Charts.isAlgebraic_of_isAlgebraic_algHull": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Charts/Proof/ColumnRank.lean",
+   "kind": "theorem",
+   "line": 69,
+   "type": "\u2200 {k : Type u} [inst : Field k] {\u03ba : Type u} [inst_1 : Field \u03ba] [inst_2 : Algebra k \u03ba]\n  {E : IntermediateField k (HahnSeries \u211d \u03ba)} {x : HahnSeries \u211d \u03ba},\n  IsAlgebraic (\u21a5(Singularity.Charts.algHull E)) x \u2192 IsAlgebraic (\u21a5E) x"
+  },
   "Singularity.Charts.isAlgebraic_of_ringHom": {
    "axioms": [
     "Classical.choice",
@@ -68300,6 +68685,17 @@
    "kind": "theorem",
    "line": 175,
    "type": "\u2200 {k : Type u} [inst : Field k] {K : Type u} [inst_1 : Field K] [inst_2 : Algebra k K] {L : Type u} [inst_3 : Field L]\n  [inst_4 : Algebra k L] [inst_5 : Algebra K L] [IsScalarTower k K L] [Algebra.IsAlgebraic K L]\n  (v : Singularity.Charts.ValuedField.AbsValue k K) (w : Valuation L NNReal),\n  Valuation.comap (algebraMap K L) w = v.val \u2192\n    \u2200 (F : IntermediateField k L),\n      (\u2200 x \u2208 F, x \u2260 0 \u2192 w x = 1) \u2192\n        (\u2200 (y : L), w y \u2264 1 \u2192 \u2203 c \u2208 F, w (y - c) < 1) \u2192\n          Algebra.trdeg k K < Cardinal.aleph0 \u2192\n            Algebra.trdeg k K \u2264 Cardinal.lift.{u, 0} v.ratRank + v.residueTrdeg \u2192\n              \u2200 (S : Subring L),\n                (\u2200 c \u2208 F, c \u2208 S) \u2192 (\u2200 (y : L), y \u2260 0 \u2192 \u2203 x \u2208 S, w x = w y) \u2192 \u2200 (x : L), IsAlgebraic (\u21a5S) x"
+  },
+  "Singularity.Charts.isAlgebraic_residue_of_distance_algHull_eq_zero": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Charts/Proof/ColumnRankBound.lean",
+   "kind": "theorem",
+   "line": 105,
+   "type": "\u2200 {k : Type u} [inst : Field k] {\u03ba : Type u} [inst_1 : Field \u03ba] [inst_2 : Algebra k \u03ba]\n  {M : IntermediateField k (HahnSeries \u211d \u03ba)} {s : HahnSeries \u211d \u03ba},\n  Singularity.Charts.absVal s \u2264 1 \u2192\n    Singularity.Monomialization.distance (Singularity.Charts.algHull M) s = 0 \u2192\n      IsAlgebraic (\u21a5(IntermediateField.adjoin k (Singularity.Charts.residueSet M))) (Singularity.Charts.residue s)"
   },
   "Singularity.Charts.isConjRoot_of_isConjRoot_inf": {
    "axioms": [
@@ -69027,6 +69423,28 @@
    "line": 184,
    "type": "\u2200 {k : Type u} [inst : Field k] {\u03ba : Type u} [inst_1 : Field \u03ba] [inst_2 : Algebra k \u03ba]\n  {C : Singularity.Charts.Chart k \u03ba} {a : HahnSeries \u211d \u03ba},\n  a \u2208 C.model \u2192 Singularity.Charts.absVal a = 1 \u2192 Singularity.Charts.IsUnitIn C.ring a"
   },
+  "Singularity.Charts.isometric_translate": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Charts/Proof/SeparationRadius.lean",
+   "kind": "theorem",
+   "line": 197,
+   "type": "\u2200 {k : Type u} [inst : Field k] {\u03ba : Type u} [inst_1 : Field \u03ba] [inst_2 : Algebra k \u03ba]\n  {C : IntermediateField k (HahnSeries \u211d \u03ba)} {e : \u2115} {z Y : Fin e \u2192 HahnSeries \u211d \u03ba} {\u03c1 : Fin e \u2192 NNReal}\n  [IsAlgClosed \u03ba],\n  (\u2200 (i : Fin e), \u03c1 i \u2264 Singularity.Charts.sepRadius C z i) \u2192\n    Singularity.Charts.IsGaussTuple (Singularity.Charts.algHull (Singularity.Charts.adjoinTuple C z)) Y \u03c1 \u2192\n      \u2200 (P : MvPolynomial (Fin e) \u21a5C),\n        Singularity.Charts.absVal ((MvPolynomial.aeval (z + Y)) P) =\n          Singularity.Charts.absVal ((MvPolynomial.aeval z) P)"
+  },
+  "Singularity.Charts.isometric_translate_algHull": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Charts/Proof/SeparationRadius.lean",
+   "kind": "theorem",
+   "line": 191,
+   "type": "\u2200 {k : Type u} [inst : Field k] {\u03ba : Type u} [inst_1 : Field \u03ba] [inst_2 : Algebra k \u03ba]\n  {C : IntermediateField k (HahnSeries \u211d \u03ba)} {e : \u2115} {z Y : Fin e \u2192 HahnSeries \u211d \u03ba} {\u03c1 : Fin e \u2192 NNReal}\n  [IsAlgClosed \u03ba],\n  (\u2200 (i : Fin e), \u03c1 i \u2264 Singularity.Charts.sepRadius C z i) \u2192\n    Singularity.Charts.IsGaussTuple (Singularity.Charts.algHull (Singularity.Charts.adjoinTuple C z)) Y \u03c1 \u2192\n      \u2200 (P : MvPolynomial (Fin e) \u21a5(Singularity.Charts.algHull C)),\n        Singularity.Charts.absVal ((MvPolynomial.aeval (z + Y)) P) =\n          Singularity.Charts.absVal ((MvPolynomial.aeval z) P)"
+  },
   "Singularity.Charts.lawCoeff": {
    "axioms": [
     "Classical.choice",
@@ -69103,6 +69521,17 @@
    "kind": "theorem",
    "line": 80,
    "type": "\u2200 {k : Type u} [inst : Field k] {\u03ba : Type u} [inst_1 : Field \u03ba] [inst_2 : Algebra k \u03ba]\n  (L : IntermediateField k (HahnSeries \u211d \u03ba)) {\u03b9 : Type u_1} (x : \u03b9 \u2192 HahnSeries \u211d \u03ba),\n  L \u2264 Singularity.Charts.adjoinTuple L x"
+  },
+  "Singularity.Charts.le_algHull": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Charts/Proof/ColumnRank.lean",
+   "kind": "theorem",
+   "line": 65,
+   "type": "\u2200 {k : Type u} [inst : Field k] {\u03ba : Type u} [inst_1 : Field \u03ba] [inst_2 : Algebra k \u03ba]\n  (E : IntermediateField k (HahnSeries \u211d \u03ba)), E \u2264 Singularity.Charts.algHull E"
   },
   "Singularity.Charts.le_algebraicClosure_restrictScalars": {
    "axioms": [
@@ -69653,6 +70082,28 @@
    "kind": "theorem",
    "line": 85,
    "type": "\u2200 {k : Type u} [inst : Field k] {\u03ba : Type u} [inst_1 : Field \u03ba] [inst_2 : Algebra k \u03ba]\n  (L : IntermediateField k (HahnSeries \u211d \u03ba)) {\u03b9 : Type u_1} (x : \u03b9 \u2192 HahnSeries \u211d \u03ba) (i : \u03b9),\n  x i \u2208 Singularity.Charts.adjoinTuple L x"
+  },
+  "Singularity.Charts.mem_algHull": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Charts/Proof/ColumnRank.lean",
+   "kind": "theorem",
+   "line": 61,
+   "type": "\u2200 {k : Type u} [inst : Field k] {\u03ba : Type u} [inst_1 : Field \u03ba] [inst_2 : Algebra k \u03ba]\n  {E : IntermediateField k (HahnSeries \u211d \u03ba)} {x : HahnSeries \u211d \u03ba}, x \u2208 Singularity.Charts.algHull E \u2194 IsAlgebraic (\u21a5E) x"
+  },
+  "Singularity.Charts.mem_algHull_of_isAlgebraic": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Charts/Proof/ColumnRank.lean",
+   "kind": "theorem",
+   "line": 73,
+   "type": "\u2200 {k : Type u} [inst : Field k] {\u03ba : Type u} [inst_1 : Field \u03ba] [inst_2 : Algebra k \u03ba]\n  {E : IntermediateField k (HahnSeries \u211d \u03ba)} {x : HahnSeries \u211d \u03ba},\n  IsAlgebraic (\u21a5(Singularity.Charts.algHull E)) x \u2192 x \u2208 Singularity.Charts.algHull E"
   },
   "Singularity.Charts.mem_chartHensel_exchangeBase": {
    "axioms": [
@@ -70346,6 +70797,17 @@
    "line": 193,
    "type": "\u2200 {\u03b1 : Type u_1} {d : \u2115} (u : Fin d \u2192 \u03b1) (v : \u03b1), Set.range (Fin.snoc u v) = Set.range (Sum.elim u fun x => v)"
   },
+  "Singularity.Charts.rank_le_of_orbitInvariant": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Charts/Proof/ColumnRankBound.lean",
+   "kind": "theorem",
+   "line": 163,
+   "type": "\u2200 {k : Type u} [inst : Field k] {\u03ba : Type u} [inst_1 : Field \u03ba] [inst_2 : Algebra k \u03ba] [IsAlgClosed \u03ba],\n  Singularity.Charts.IsLarge k \u03ba \u2192\n    \u2200 {B K : IntermediateField k (HahnSeries \u211d \u03ba)},\n      Algebra.trdeg k \u21a5B \u2264 Cardinal.aleph0 \u2192\n        \u2200 {n : \u2115} (x : Fin n \u2192 HahnSeries \u211d \u03ba),\n          (\u2200 f \u2208 K, IsAlgebraic (\u21a5(Singularity.Charts.adjoinTuple \u22a5 x)) f) \u2192\n            \u2200 (W : HahnSeries \u211d \u03ba \u2243+* HahnSeries \u211d \u03ba),\n              (\u2200 (c : k), W ((algebraMap k (HahnSeries \u211d \u03ba)) c) = (algebraMap k (HahnSeries \u211d \u03ba)) c) \u2192\n                \u2200 {r : \u2115} (s : Fin r \u2192 HahnSeries \u211d \u03ba),\n                  (\u2200 (i : Fin r), Singularity.Charts.absVal (s i) \u2264 1) \u2192\n                    (\u2200 (\u03c3 : HahnSeries \u211d \u03ba \u2243+* HahnSeries \u211d \u03ba),\n                        Singularity.Charts.IsIsometric \u03c3 \u2192\n                          (\u2200 f \u2208 B, \u03c3 f = f) \u2192 (\u2200 f \u2208 K, \u03c3 (W f) = W f) \u2192 \u2200 (i : Fin r), \u03c3 (s i) = s i) \u2192\n                      AlgebraicIndependent (\u21a5(IntermediateField.adjoin k (Singularity.Charts.residueSet B)))\n                          (Singularity.Charts.residue \u2218 s) \u2192\n                        r \u2264 n"
+  },
   "Singularity.Charts.ratRank": {
    "axioms": [
     "Classical.choice",
@@ -70961,6 +71423,28 @@
    "kind": "theorem",
    "line": 79,
    "type": "\u2200 {\u03ba : Type u} [inst : Field \u03ba] {R : Type u} [inst_1 : Field R] [inst_2 : Algebra R (HahnSeries \u211d \u03ba)] {p : \u2115}\n  [Fact (Nat.Prime p)] [IsAlgClosed \u03ba],\n  (\u2200 (x : HahnSeries \u211d \u03ba),\n      x \u2260 0 \u2192 \u2203 a, Singularity.Charts.absVal ((algebraMap R (HahnSeries \u211d \u03ba)) a) = Singularity.Charts.absVal x) \u2192\n    (\u2200 (c : \u03ba),\n        \u2203 e,\n          Singularity.Charts.absVal ((algebraMap R (HahnSeries \u211d \u03ba)) e) \u2264 1 \u2227\n            Singularity.Charts.residue ((algebraMap R (HahnSeries \u211d \u03ba)) e) = c) \u2192\n      Singularity.Monomialization.SatisfiesHypothesisA\n        (Valuation.comap (algebraMap R (HahnSeries \u211d \u03ba)) Singularity.Charts.absVal).valuationSubring p"
+  },
+  "Singularity.Charts.sepRadius": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Charts/Proof/ColumnRank.lean",
+   "kind": "def",
+   "line": 54,
+   "type": "{k : Type u} \u2192\n  [inst : Field k] \u2192\n    {\u03ba : Type u} \u2192\n      [inst_1 : Field \u03ba] \u2192\n        [inst_2 : Algebra k \u03ba] \u2192\n          IntermediateField k (HahnSeries \u211d \u03ba) \u2192 {e : \u2115} \u2192 (Fin e \u2192 HahnSeries \u211d \u03ba) \u2192 Fin e \u2192 NNReal"
+  },
+  "Singularity.Charts.sepRadius_pos_of_minimal": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Charts/Proof/SeparationRadius.lean",
+   "kind": "theorem",
+   "line": 241,
+   "type": "\u2200 {k : Type u} [inst : Field k] {\u03ba : Type u} [inst_1 : Field \u03ba] [inst_2 : Algebra k \u03ba]\n  {E : IntermediateField k (HahnSeries \u211d \u03ba)} {e : \u2115} {z : Fin e \u2192 HahnSeries \u211d \u03ba},\n  (\u2200 (i : Fin e),\n      \u2203 f \u2208 Singularity.Charts.adjoinTuple E z,\n        0 <\n          Singularity.Monomialization.distance\n            (Singularity.Charts.algHull (Singularity.Charts.adjoinTuple E fun j => z \u2191j)) f) \u2192\n    \u2200 (i : Fin e), 0 < Singularity.Charts.sepRadius E z i"
   },
   "Singularity.Charts.seriesCoeff": {
    "axioms": [
@@ -136773,6 +137257,17 @@
    "line": 78,
    "type": "{k : Type u} \u2192 [inst : Field k] \u2192 Singularity.LinkFrame k \u2192 Finset Singularity.Patching.Var \u2192 Type (u + 1)"
   },
+  "Singularity.LinkFrame.CubeFrame.CentreHasHomChart": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Frames/CentreHomChart.lean",
+   "kind": "def",
+   "line": 31,
+   "type": "{k : Type u} \u2192\n  [inst : Field k] \u2192\n    {A : Singularity.LinkFrame k} \u2192\n      {S T : Finset Singularity.Patching.Var} \u2192\n        {C : A.CubeFrame T} \u2192\n          {C\u2080 : A.CubeFrame S} \u2192\n            (\u2191C\u2080.frame.X.functionField \u2192+* \u2191C.frame.X.functionField) \u2192\n              \u21a5T \u2192 C.frame.X.IdealSheafData \u2192 C.frame.Link \u2192 \u2115 \u2192 Prop"
+  },
   "Singularity.LinkFrame.CubeFrame.ClassZeroAt": {
    "axioms": [
     "Classical.choice",
@@ -137124,6 +137619,17 @@
    "kind": "theorem",
    "line": 129,
    "type": "\u2200 {k : Type u} [inst : Field k] {A : Singularity.LinkFrame k} {S T : Finset Singularity.Patching.Var}\n  {C : A.CubeFrame T} {C\u2080 : A.CubeFrame S} {q : C.frame.X \u27f6 C\u2080.frame.X} {v : \u21a5T} {Z : AlgebraicGeometry.Scheme}\n  {\u03c1 : Z \u27f6 C.frame.X} {a b : C\u2080.frame.X.IdealSheafData} {M N : \u2115} {z : \u21a5Z},\n  Singularity.LinkFrame.CubeFrame.IsWallUnitAt q v \u03c1 a b M N z \u2192\n    Singularity.pullbackIdealAt (CategoryTheory.CategoryStruct.comp \u03c1 q) b z \u2260 \u22a5"
+  },
+  "Singularity.LinkFrame.CubeFrame.IsWallUnitAt.of_isInvertibleInverseImage": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Frames/WallUnitInvertible.lean",
+   "kind": "theorem",
+   "line": 54,
+   "type": "\u2200 {k : Type u} [inst : Field k] {A : Singularity.LinkFrame k} {S T : Finset Singularity.Patching.Var}\n  {C : A.CubeFrame T} {C\u2080 : A.CubeFrame S} {q : C.frame.X \u27f6 C\u2080.frame.X} {v : \u21a5T} {Z : AlgebraicGeometry.Scheme}\n  {\u03c1 : Z \u27f6 C.frame.X} {a b : C\u2080.frame.X.IdealSheafData} {M N : \u2115},\n  Singularity.IsInvertibleInverseImage \u03c1 (a.comap q) \u2192\n    Singularity.IsInvertibleInverseImage \u03c1 (b.comap q) \u2192\n      \u2200 {z : \u21a5Z},\n        Ideal.span\n                  {(CategoryTheory.ConcreteCategory.hom (AlgebraicGeometry.Scheme.Hom.stalkMap \u03c1 z))\n                      ((CategoryTheory.ConcreteCategory.hom (C.frame.X.presheaf.germ \u22a4 (\u03c1 z) trivial)) (C.coord v))} ^\n                N *\n              Singularity.pullbackIdealAt (CategoryTheory.CategoryStruct.comp \u03c1 q) b z ^ M =\n            Singularity.pullbackIdealAt (CategoryTheory.CategoryStruct.comp \u03c1 q) a z ^ M \u2192\n          Singularity.LinkFrame.CubeFrame.IsWallUnitAt q v \u03c1 a b M N z"
   },
   "Singularity.LinkFrame.CubeFrame.IsWallUnitAt.span_pow_mul_eq": {
    "axioms": [
@@ -137499,6 +138005,17 @@
    "line": 250,
    "type": "\u2200 {k : Type u} [inst : Field k] {A : Singularity.LinkFrame k} {S T : Finset Singularity.Patching.Var}\n  {C : A.CubeFrame T} {C\u2080 : A.CubeFrame S} {q : C.frame.X \u27f6 C\u2080.frame.X}\n  {\u03ba : \u2191C\u2080.frame.X.functionField \u2192+* \u2191C.frame.X.functionField},\n  C.Restricts C\u2080 q \u2192\n    (\u2200 (z : \u21a5C.frame.X),\n        \u03ba.comp (algebraMap \u2191(C\u2080.frame.X.presheaf.stalk (q z)) \u2191C\u2080.frame.X.functionField) =\n          (algebraMap \u2191(C.frame.X.presheaf.stalk z) \u2191C.frame.X.functionField).comp\n            (CommRingCat.Hom.hom (AlgebraicGeometry.Scheme.Hom.stalkMap q z))) \u2192\n      \u2200 (v : \u21a5T) (\u039e : C.frame.X.IdealSheafData) (K : \u2115) (x : \u21a5C.frame.X)\n        {\u03be : \u2191(C\u2080.frame.X.presheaf.obj (Opposite.op \u2191(C\u2080.frame.stableOpen (q x))))} {i0 : \u2115},\n        (Singularity.sectionsToFunctionField (\u2191(C\u2080.frame.stableOpen (q x))) (q x) \u22ef) \u03be \u2260 0 \u2192\n          \u2200 {w : LaurentPolynomial \u2191C\u2080.frame.X.functionField},\n            w =\n                LaurentPolynomial.C ((Singularity.sectionsToFunctionField (\u2191(C\u2080.frame.stableOpen (q x))) (q x) \u22ef) \u03be) *\n                  LaurentPolynomial.T \u2191i0 \u2192\n              \u2200 {g : LaurentPolynomial \u2191C\u2080.frame.X.functionField},\n                g \u2208\n                    (Set.range fun r =>\n                          LaurentPolynomial.C\n                            ((Singularity.sectionsToFunctionField (\u2191(C\u2080.frame.stableOpen (q x))) (q x) \u22ef) r)) \u222a\n                        {LaurentPolynomial.T 1} \u222a\n                      {g |\n                        \u2203 i \u2264 K,\n                          \u2203 \u03b7 \u2208 (Singularity.coeffIdeal q (C.coord v) \u039e i).ideal (C\u2080.frame.stableOpen (q x)),\n                            g =\n                              LaurentPolynomial.C\n                                  ((Singularity.sectionsToFunctionField (\u2191(C\u2080.frame.stableOpen (q x))) (q x) \u22ef) \u03b7 /\n                                    (Singularity.sectionsToFunctionField (\u2191(C\u2080.frame.stableOpen (q x))) (q x) \u22ef) \u03be) *\n                                LaurentPolynomial.T (\u2191i - \u2191i0)} \u2192\n                  \u2203 E,\n                    \u2203 s \u2208 \u039e.ideal (C.frame.stableOpen x) ^ E,\n                      (Singularity.sectionsToFunctionField (\u2191(C.frame.stableOpen x)) x \u22ef) s =\n                        (Singularity.LinkFrame.CubeFrame.laurentMap \u03ba v) (g * w ^ E)"
   },
+  "Singularity.LinkFrame.CubeFrame.Restricts.exists_pullbackIdealAt_classCorrection_eq": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Frames/ClassCorrection.lean",
+   "kind": "theorem",
+   "line": 98,
+   "type": "\u2200 {k : Type u} [inst : Field k] {A : Singularity.LinkFrame k} {S T : Finset Singularity.Patching.Var}\n  {C : A.CubeFrame T} {C\u2080 : A.CubeFrame S} {q : C.frame.X \u27f6 C\u2080.frame.X}\n  {\u03ba : \u2191C\u2080.frame.X.functionField \u2192+* \u2191C.frame.X.functionField},\n  C.Restricts C\u2080 q \u2192\n    (\u2200 (z : \u21a5C.frame.X),\n        \u03ba.comp (algebraMap \u2191(C\u2080.frame.X.presheaf.stalk (q z)) \u2191C\u2080.frame.X.functionField) =\n          (algebraMap \u2191(C.frame.X.presheaf.stalk z) \u2191C.frame.X.functionField).comp\n            (CommRingCat.Hom.hom (AlgebraicGeometry.Scheme.Hom.stalkMap q z))) \u2192\n      \u2200 {v : \u21a5T},\n        \u2191v \u2209 S \u2192\n          T = insert (\u2191v) S \u2192\n            \u2200 {\ud835\udd1f : C.frame.X.IdealSheafData},\n              C.frame.IsStable \ud835\udd1f \u2192\n                \u2200 (N : \u2115) [inst_1 : NeZero N] {Z : AlgebraicGeometry.Scheme} {\u03c1 : Z \u27f6 C.frame.X},\n                  Singularity.IsNormalizedBlowup \u03c1 (\ud835\udd1f * C.coordIdeal v) \u2192\n                    \u2203 k\u2080,\n                      \u2200 \u2983u : C.frame.Link\u2984,\n                        C.IsCoordGraded C\u2080 q v u \u2192\n                          u \u2208 C.cubeLink \u2192\n                            \u2200 (w' : Singularity.BethPoint Z),\n                              Singularity.BethPoint.LiesOver \u03c1 w' (C.rescale u) \u2192\n                                \u2203 D y,\n                                  \u2203 (x : y.IsPrime),\n                                    \u2203 e w,\n                                      Singularity.LinkFrame.CubeFrame.IsWallModel \u03ba v \u03c1 w'.centre D y e \u2227\n                                        w \u2260 0 \u2227\n                                          (\u2203 a d, \u2191w = LaurentPolynomial.C a * LaurentPolynomial.T d) \u2227\n                                            Singularity.pullbackIdealAt \u03c1 (\ud835\udd1f * C.coordIdeal v) w'.centre =\n                                                Ideal.span {e ((algebraMap (\u21a5D) (Localization.AtPrime y)) w)} \u2227\n                                              Singularity.pullbackIdealAt \u03c1\n                                                  (Singularity.classCorrection q (C.coord v) (C.coordIdeal v)\n                                                    (\ud835\udd1f * C.coordIdeal v) N k\u2080)\n                                                  w'.centre =\n                                                Ideal.map (e.toRingHom.comp (algebraMap (\u21a5D) (Localization.AtPrime y)))\n                                                  (Ideal.span {w ^ ((N - 1) * (k\u2080 * N))} *\n                                                    Singularity.WallQuotient.classProduct D N)"
+  },
   "Singularity.LinkFrame.CubeFrame.Restricts.exists_wallModel": {
    "axioms": [
     "Classical.choice",
@@ -137773,6 +138290,17 @@
    "kind": "theorem",
    "line": 381,
    "type": "\u2200 {k : Type u} [inst : Field k] {A : Singularity.LinkFrame k} {S T : Finset Singularity.Patching.Var}\n  {C' : A.CubeFrame T} {C : A.CubeFrame S} {q : C'.frame.X \u27f6 C.frame.X},\n  C'.Restricts C q \u2192\n    \u2200 {J : C.frame.X.IdealSheafData} {J' : C'.frame.X.IdealSheafData},\n      (\u2200 (z : \u21a5C'.frame.X), Singularity.stalkIdeal J' z = Singularity.pullbackIdealAt q J z) \u2192\n        C.frame.IsStable J \u2192 C'.frame.IsStable J'"
+  },
+  "Singularity.LinkFrame.CubeFrame.Restricts.isStable_classCorrection": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Frames/ClassCorrection.lean",
+   "kind": "theorem",
+   "line": 88,
+   "type": "\u2200 {k : Type u} [inst : Field k] {A : Singularity.LinkFrame k} {S T : Finset Singularity.Patching.Var}\n  {C : A.CubeFrame T} {C\u2080 : A.CubeFrame S} {q : C.frame.X \u27f6 C\u2080.frame.X},\n  A.ChainConditions \u2192\n    C.Restricts C\u2080 q \u2192\n      \u2200 {v : \u21a5T},\n        \u2191v \u2209 S \u2192\n          \u2200 {\ud835\udd1e : C.frame.X.IdealSheafData},\n            C.frame.IsStable \ud835\udd1e \u2192\n              \u2200 (N : \u2115) [inst_1 : NeZero N] (k\u2080 : \u2115),\n                C.frame.IsStable (Singularity.classCorrection q (C.coord v) (C.coordIdeal v) \ud835\udd1e N k\u2080)"
   },
   "Singularity.LinkFrame.CubeFrame.Restricts.isStable_classPartOf": {
    "axioms": [
@@ -138255,8 +138783,19 @@
    ],
    "file": "Singularity/Frames/CoordRefinement.lean",
    "kind": "theorem",
-   "line": 63,
+   "line": 64,
    "type": "\u2200 {k : Type u} [inst : Field k] {A : Singularity.LinkFrame k} {S : Finset Singularity.Patching.Var} {p : \u2115}\n  [inst_1 : Fact (Nat.Prime p)] [inst_2 : CharP k p],\n  Singularity.IsFFiniteField k p \u2192\n    \u2200 (C : A.CubeFrame S) (v : \u21a5S) {\ud835\udd1f J : C.frame.X.IdealSheafData},\n      C.frame.IsStable \ud835\udd1f \u2192\n        \u2200 {u : C.frame.Link},\n          u \u2208 C.cubeLink \u2192\n            Singularity.LinkFrame.CubeFrame.IsGoodAt p C \ud835\udd1f u \u2192\n              (Singularity.LinkFrame.CubeFrame.ControlsAt p C (\ud835\udd1f * C.coordIdeal v) J u \u2194\n                Singularity.LinkFrame.CubeFrame.ControlsAt p C \ud835\udd1f J u)"
+  },
+  "Singularity.LinkFrame.CubeFrame.controlsAt_mul_iff_of_isBoundaryGen": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Frames/CoordRefinement.lean",
+   "kind": "theorem",
+   "line": 86,
+   "type": "\u2200 {k : Type u} [inst : Field k] {A : Singularity.LinkFrame k} {S : Finset Singularity.Patching.Var} {p : \u2115}\n  [inst_1 : Fact (Nat.Prime p)] [inst_2 : CharP k p],\n  Singularity.IsFFiniteField k p \u2192\n    \u2200 (C : A.CubeFrame S) {I K J : C.frame.X.IdealSheafData},\n      C.frame.IsStable I \u2192\n        C.frame.IsStable K \u2192\n          \u2200 {u : C.frame.Link},\n            u \u2208 C.cubeLink \u2192\n              Singularity.LinkFrame.CubeFrame.IsGoodAt p C I u \u2192\n                (\u2200 (Z : AlgebraicGeometry.Scheme) (g : Z \u27f6 C.frame.X),\n                    Singularity.IsNormalizedBlowup g I \u2192\n                      \u2200 (w\u2080 : Singularity.BethPoint Z),\n                        Singularity.BethPoint.LiesOver g w\u2080 (C.rescale u) \u2192\n                          Singularity.IsBoundaryGen (Singularity.pullbackIdealAt g C.cubeBoundary w\u2080.centre)\n                            (Singularity.pullbackIdealAt g K w\u2080.centre)) \u2192\n                  (Singularity.LinkFrame.CubeFrame.ControlsAt p C (I * K) J u \u2194\n                    Singularity.LinkFrame.CubeFrame.ControlsAt p C I J u)"
   },
   "Singularity.LinkFrame.CubeFrame.controlsAt_mul_of_isGoodAt": {
    "axioms": [
@@ -138970,7 +139509,7 @@
    ],
    "file": "Singularity/Frames/CoordRefinement.lean",
    "kind": "theorem",
-   "line": 58,
+   "line": 59,
    "type": "\u2200 {k : Type u} [inst : Field k] {A : Singularity.LinkFrame k} {S : Finset Singularity.Patching.Var} (C : A.CubeFrame S)\n  (v : \u21a5S), Singularity.IsAdmissible C.cubeBoundary (C.coordIdeal v)"
   },
   "Singularity.LinkFrame.CubeFrame.isAdmissible_cubeBoundary": {
@@ -139014,7 +139553,7 @@
    ],
    "file": "Singularity/Frames/CoordRefinement.lean",
    "kind": "theorem",
-   "line": 36,
+   "line": 37,
    "type": "\u2200 {k : Type u} [inst : Field k] {A : Singularity.LinkFrame k} {S : Finset Singularity.Patching.Var} (C : A.CubeFrame S)\n  (v : \u21a5S) (x : \u21a5C.frame.X),\n  Singularity.IsBoundaryGen (Singularity.stalkIdeal C.cubeBoundary x) (Singularity.stalkIdeal (C.coordIdeal v) x)"
   },
   "Singularity.LinkFrame.CubeFrame.isBoundaryGen_of_band": {
@@ -139091,8 +139630,19 @@
    ],
    "file": "Singularity/Frames/CoordRefinement.lean",
    "kind": "theorem",
-   "line": 78,
+   "line": 79,
    "type": "\u2200 {k : Type u} [inst : Field k] {A : Singularity.LinkFrame k} {S : Finset Singularity.Patching.Var} {p : \u2115}\n  [inst_1 : Fact (Nat.Prime p)] [inst_2 : CharP k p],\n  Singularity.IsFFiniteField k p \u2192\n    \u2200 (C : A.CubeFrame S) (v : \u21a5S) {\ud835\udd1f : C.frame.X.IdealSheafData},\n      C.frame.IsStable \ud835\udd1f \u2192\n        \u2200 {u : C.frame.Link},\n          u \u2208 C.cubeLink \u2192\n            Singularity.LinkFrame.CubeFrame.IsGoodAt p C \ud835\udd1f u \u2192\n              Singularity.LinkFrame.CubeFrame.IsGoodAt p C (\ud835\udd1f * C.coordIdeal v) u"
+  },
+  "Singularity.LinkFrame.CubeFrame.isGoodAt_mul_of_isBoundaryGen": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Frames/CoordRefinement.lean",
+   "kind": "theorem",
+   "line": 104,
+   "type": "\u2200 {k : Type u} [inst : Field k] {A : Singularity.LinkFrame k} {S : Finset Singularity.Patching.Var} {p : \u2115}\n  [inst_1 : Fact (Nat.Prime p)] [inst_2 : CharP k p],\n  Singularity.IsFFiniteField k p \u2192\n    \u2200 (C : A.CubeFrame S) {I K : C.frame.X.IdealSheafData},\n      C.frame.IsStable I \u2192\n        C.frame.IsStable K \u2192\n          \u2200 {u : C.frame.Link},\n            u \u2208 C.cubeLink \u2192\n              Singularity.LinkFrame.CubeFrame.IsGoodAt p C I u \u2192\n                (\u2200 (Z : AlgebraicGeometry.Scheme) (g : Z \u27f6 C.frame.X),\n                    Singularity.IsNormalizedBlowup g I \u2192\n                      \u2200 (w\u2080 : Singularity.BethPoint Z),\n                        Singularity.BethPoint.LiesOver g w\u2080 (C.rescale u) \u2192\n                          Singularity.IsBoundaryGen (Singularity.pullbackIdealAt g C.cubeBoundary w\u2080.centre)\n                            (Singularity.pullbackIdealAt g K w\u2080.centre)) \u2192\n                  Singularity.LinkFrame.CubeFrame.IsGoodAt p C (I * K) u"
   },
   "Singularity.LinkFrame.CubeFrame.isGoodAt_restrictLink_iff": {
    "axioms": [
@@ -141590,6 +142140,17 @@
    "kind": "theorem",
    "line": 278,
    "type": "\u2200 {k : Type u} [inst : Field k] {A : Singularity.LinkFrame k} {J : A.X.IdealSheafData},\n  A.IsStable J \u2192 \u2200 (n : \u2115), A.IsStable (J ^ n)"
+  },
+  "Singularity.LinkFrame.IsStable.prod": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Frames/ClassCorrection.lean",
+   "kind": "theorem",
+   "line": 72,
+   "type": "\u2200 {k : Type u} [inst : Field k] {A : Singularity.LinkFrame k} {\u03b9 : Type u_1} (s : Finset \u03b9)\n  {I : \u03b9 \u2192 A.X.IdealSheafData}, (\u2200 i \u2208 s, A.IsStable (I i)) \u2192 A.IsStable (\u220f i \u2208 s, I i)"
   },
   "Singularity.LinkFrame.IsStable.seminorm_coeff_rescale_le": {
    "axioms": [
@@ -159734,6 +160295,17 @@
    "line": 111,
    "type": "\u2200 {k K P : Type u} [inst : Field k] [inst_1 : Field K] [inst_2 : Field P] [inst_3 : Algebra k K] [inst_4 : Algebra k P]\n  {p : \u2115} [inst_5 : ExpChar P p] {w : Valuation P NNReal} {\u03b7 : K \u2192\u2090[k] P} {n : \u2115} {t : Fin n \u2192 K} {j : \u2115} {hj : j \u2264 n}\n  {\u03ba : Singularity.Model.QuotientKind} (Y : Singularity.Model.LevelData p w \u03b7 t j hj \u03ba) {x : P},\n  x \u2208 Y.T.P\u2080 \u2192 \u2203 c, Y.i\u2080 c = x"
   },
+  "Singularity.Model.LevelData.exists_tay'_eq_C_mul": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Flows/Proof/Wound/FlowKernel.lean",
+   "kind": "theorem",
+   "line": 214,
+   "type": "\u2200 {k K P : Type u} [inst : Field k] [inst_1 : Field K] [inst_2 : Field P] [inst_3 : Algebra k K] [inst_4 : Algebra k P]\n  {p : \u2115} [inst_5 : ExpChar P p] {w : Valuation P NNReal} {\u03b7 : K \u2192\u2090[k] P} {n : \u2115} {t : Fin n \u2192 K} {j : \u2115}\n  {hj : j + 1 \u2264 n} (Y : Singularity.Model.LevelData p w \u03b7 t (j + 1) hj Singularity.Model.QuotientKind.flat)\n  (x : \u21a5Y.T.K'),\n  \u2203 e e',\n    MvPowerSeries.constantCoeff e = 1 \u2227\n      (\u2200 (u : Fin (j + 1) \u2192\u2080 \u2115), w ((MvPowerSeries.coeff u) e) \u2264 1) \u2227\n        (\u2200 (u : Fin (j + 1) \u2192\u2080 \u2115), w ((MvPowerSeries.coeff u) e') \u2264 1) \u2227 e * e' = 1 \u2227 Y.tay' x = MvPowerSeries.C \u2191x * e"
+  },
   "Singularity.Model.LevelData.hasCountableHullParametrization": {
    "axioms": [
     "Classical.choice",
@@ -165856,6 +166428,28 @@
    "line": 106,
    "type": "{k K P : Type u} \u2192\n  [inst : Field k] \u2192\n    [inst_1 : Field K] \u2192\n      [inst_2 : Field P] \u2192\n        [inst_3 : Algebra k K] \u2192\n          [inst_4 : Algebra k P] \u2192\n            {p : \u2115} \u2192\n              [inst_5 : ExpChar P p] \u2192\n                {w : Valuation P NNReal} \u2192\n                  {\u03b7 : K \u2192\u2090[k] P} \u2192\n                    {n : \u2115} \u2192\n                      {t : Fin n \u2192 K} \u2192\n                        {j : \u2115} \u2192\n                          {hj : j + 1 \u2264 n} \u2192\n                            Singularity.Model.LevelData p w \u03b7 t (j + 1) hj Singularity.Model.QuotientKind.flat \u2192 Type u"
   },
+  "Singularity.Model.LineFlow.IsKernel": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Flows/Proof/Wound/FlowKernel.lean",
+   "kind": "def",
+   "line": 94,
+   "type": "{k K P : Type u} \u2192\n  [inst : Field k] \u2192\n    [inst_1 : Field K] \u2192\n      [inst_2 : Field P] \u2192\n        [inst_3 : Algebra k K] \u2192\n          [inst_4 : Algebra k P] \u2192\n            {p : \u2115} \u2192\n              [inst_5 : ExpChar P p] \u2192\n                {w : Valuation P NNReal} \u2192\n                  {\u03b7 : K \u2192\u2090[k] P} \u2192\n                    {n : \u2115} \u2192\n                      {t : Fin n \u2192 K} \u2192\n                        {j : \u2115} \u2192\n                          {hj : j + 1 \u2264 n} \u2192\n                            {Y : Singularity.Model.LevelData p w \u03b7 t (j + 1) hj Singularity.Model.QuotientKind.flat} \u2192\n                              Singularity.Model.LineFlow Y \u2192 \u2115 \u2192 MvPowerSeries (Fin (j + 1)) P \u2192 Prop"
+  },
+  "Singularity.Model.LineFlow.IsKernel.coeff_eq_zero": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Flows/Proof/Wound/FlowKernel.lean",
+   "kind": "theorem",
+   "line": 100,
+   "type": "\u2200 {k K P : Type u} [inst : Field k] [inst_1 : Field K] [inst_2 : Field P] [inst_3 : Algebra k K] [inst_4 : Algebra k P]\n  {p : \u2115} [inst_5 : ExpChar P p] {w : Valuation P NNReal} {\u03b7 : K \u2192\u2090[k] P} {n : \u2115} {t : Fin n \u2192 K} {j : \u2115}\n  {hj : j + 1 \u2264 n} {Y : Singularity.Model.LevelData p w \u03b7 t (j + 1) hj Singularity.Model.QuotientKind.flat}\n  {L : Singularity.Model.LineFlow Y} [Fact (Nat.Prime p)] {k_1 : \u2115} {f : MvPowerSeries (Fin (j + 1)) P},\n  L.IsKernel k_1 f \u2192 \u2200 {m : \u2115}, \u00acp ^ k_1 \u2223 m \u2192 (L.flowMap.coeff m) f = 0"
+  },
   "Singularity.Model.LineFlow.IsVisible": {
    "axioms": [
     "Classical.choice",
@@ -165921,6 +166515,17 @@
    "kind": "theorem",
    "line": 170,
    "type": "\u2200 {k K P : Type u} [inst : Field k] [inst_1 : Field K] [inst_2 : Field P] [inst_3 : Algebra k K] [inst_4 : Algebra k P]\n  {p : \u2115} [inst_5 : ExpChar P p] {w : Valuation P NNReal} {\u03b7 : K \u2192\u2090[k] P} {n : \u2115} {t : Fin n \u2192 K} {j : \u2115}\n  {hj : j + 1 \u2264 n} {Y : Singularity.Model.LevelData p w \u03b7 t (j + 1) hj Singularity.Model.QuotientKind.flat}\n  (L : Singularity.Model.LineFlow Y) (x : \u21a5Y.T.K'),\n  \u2191(L.backSeries x) = PowerSeries.mk fun m => (-1) ^ m * \u2191((PowerSeries.coeff m) (L.\u03c8 x))"
+  },
+  "Singularity.Model.LineFlow.coe_layerDerivation": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Flows/Proof/Wound/FlowKernel.lean",
+   "kind": "theorem",
+   "line": 182,
+   "type": "\u2200 {k K P : Type u} [inst : Field k] [inst_1 : Field K] [inst_2 : Field P] [inst_3 : Algebra k K] [inst_4 : Algebra k P]\n  {p : \u2115} [inst_5 : ExpChar P p] {w : Valuation P NNReal} {\u03b7 : K \u2192\u2090[k] P} {n : \u2115} {t : Fin n \u2192 K} {j : \u2115}\n  {hj : j + 1 \u2264 n} {Y : Singularity.Model.LevelData p w \u03b7 t (j + 1) hj Singularity.Model.QuotientKind.flat}\n  (L : Singularity.Model.LineFlow Y) [inst_6 : Fact (Nat.Prime p)] (k_1 : \u2115) (f : \u21a5(L.kernelSubalgebra k_1)),\n  \u2191((L.layerDerivation k_1) f) = (L.flowMap.coeff (p ^ k_1)) \u2191f"
   },
   "Singularity.Model.LineFlow.coeff_flowMap_coeff": {
    "axioms": [
@@ -166054,6 +166659,39 @@
    "line": 121,
    "type": "\u2200 {k K P : Type u} [inst : Field k] [inst_1 : Field K] [inst_2 : Field P] [inst_3 : Algebra k K] [inst_4 : Algebra k P]\n  {p : \u2115} [inst_5 : ExpChar P p] {w : Valuation P NNReal} {\u03b7 : K \u2192\u2090[k] P} {n : \u2115} {t : Fin n \u2192 K} {j : \u2115}\n  {hj : j + 1 \u2264 n} {Y : Singularity.Model.LevelData p w \u03b7 t (j + 1) hj Singularity.Model.QuotientKind.flat}\n  (L : Singularity.Model.LineFlow Y) (m : \u2115) (a : P),\n  (L.flowMap.coeff m) (MvPowerSeries.C a) = if m = 0 then MvPowerSeries.C a else 0"
   },
+  "Singularity.Model.LineFlow.flowMap_coeff_C_mul": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Flows/Proof/Wound/FlowKernel.lean",
+   "kind": "theorem",
+   "line": 71,
+   "type": "\u2200 {k K P : Type u} [inst : Field k] [inst_1 : Field K] [inst_2 : Field P] [inst_3 : Algebra k K] [inst_4 : Algebra k P]\n  {p : \u2115} [inst_5 : ExpChar P p] {w : Valuation P NNReal} {\u03b7 : K \u2192\u2090[k] P} {n : \u2115} {t : Fin n \u2192 K} {j : \u2115}\n  {hj : j + 1 \u2264 n} {Y : Singularity.Model.LevelData p w \u03b7 t (j + 1) hj Singularity.Model.QuotientKind.flat}\n  (L : Singularity.Model.LineFlow Y) (m : \u2115) (a : P) (f : MvPowerSeries (Fin (j + 1)) P),\n  (L.flowMap.coeff m) (MvPowerSeries.C a * f) = MvPowerSeries.C a * (L.flowMap.coeff m) f"
+  },
+  "Singularity.Model.LineFlow.flowMap_coeff_pow_mem": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Flows/Proof/Wound/FlowKernel.lean",
+   "kind": "theorem",
+   "line": 148,
+   "type": "\u2200 {k K P : Type u} [inst : Field k] [inst_1 : Field K] [inst_2 : Field P] [inst_3 : Algebra k K] [inst_4 : Algebra k P]\n  {p : \u2115} [inst_5 : ExpChar P p] {w : Valuation P NNReal} {\u03b7 : K \u2192\u2090[k] P} {n : \u2115} {t : Fin n \u2192 K} {j : \u2115}\n  {hj : j + 1 \u2264 n} {Y : Singularity.Model.LevelData p w \u03b7 t (j + 1) hj Singularity.Model.QuotientKind.flat}\n  (L : Singularity.Model.LineFlow Y) [Fact (Nat.Prime p)] {k_1 : \u2115} {f : MvPowerSeries (Fin (j + 1)) P},\n  f \u2208 L.kernelSubalgebra k_1 \u2192 (L.flowMap.coeff (p ^ k_1)) f \u2208 L.kernelSubalgebra k_1"
+  },
+  "Singularity.Model.LineFlow.flowMap_coeff_pow_mul_eq_zero": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Flows/Proof/Wound/FlowKernel.lean",
+   "kind": "theorem",
+   "line": 77,
+   "type": "\u2200 {k K P : Type u} [inst : Field k] [inst_1 : Field K] [inst_2 : Field P] [inst_3 : Algebra k K] [inst_4 : Algebra k P]\n  {p : \u2115} [inst_5 : ExpChar P p] {w : Valuation P NNReal} {\u03b7 : K \u2192\u2090[k] P} {n : \u2115} {t : Fin n \u2192 K} {j : \u2115}\n  {hj : j + 1 \u2264 n} {Y : Singularity.Model.LevelData p w \u03b7 t (j + 1) hj Singularity.Model.QuotientKind.flat}\n  (L : Singularity.Model.LineFlow Y) [Fact (Nat.Prime p)] {f : MvPowerSeries (Fin (j + 1)) P} {e s : \u2115},\n  \u00acp \u2223 s \u2192 (L.flowMap.coeff (p ^ e)) f = 0 \u2192 (L.flowMap.coeff (p ^ e * s)) f = 0"
+  },
   "Singularity.Model.LineFlow.flowMap_coeff_tay'": {
    "axioms": [
     "Classical.choice",
@@ -166076,6 +166714,17 @@
    "line": 193,
    "type": "\u2200 {k K P : Type u} [inst : Field k] [inst_1 : Field K] [inst_2 : Field P] [inst_3 : Algebra k K] [inst_4 : Algebra k P]\n  {p : \u2115} [inst_5 : ExpChar P p] {w : Valuation P NNReal} {\u03b7 : K \u2192\u2090[k] P} {n : \u2115} {t : Fin n \u2192 K} {j : \u2115}\n  {hj : j + 1 \u2264 n} {Y : Singularity.Model.LevelData p w \u03b7 t (j + 1) hj Singularity.Model.QuotientKind.flat}\n  (L : Singularity.Model.LineFlow Y) [Fact (Nat.Prime p)], L.flowMap.IsIterative"
   },
+  "Singularity.Model.LineFlow.isKernel_succ_iff": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Flows/Proof/Wound/FlowKernel.lean",
+   "kind": "theorem",
+   "line": 112,
+   "type": "\u2200 {k K P : Type u} [inst : Field k] [inst_1 : Field K] [inst_2 : Field P] [inst_3 : Algebra k K] [inst_4 : Algebra k P]\n  {p : \u2115} [inst_5 : ExpChar P p] {w : Valuation P NNReal} {\u03b7 : K \u2192\u2090[k] P} {n : \u2115} {t : Fin n \u2192 K} {j : \u2115}\n  {hj : j + 1 \u2264 n} {Y : Singularity.Model.LevelData p w \u03b7 t (j + 1) hj Singularity.Model.QuotientKind.flat}\n  {L : Singularity.Model.LineFlow Y} [Fact (Nat.Prime p)] {k_1 : \u2115} {f : MvPowerSeries (Fin (j + 1)) P},\n  L.IsKernel (k_1 + 1) f \u2194 L.IsKernel k_1 f \u2227 (L.flowMap.coeff (p ^ k_1)) f = 0"
+  },
   "Singularity.Model.LineFlow.isLineFlow": {
    "axioms": [
     "Classical.choice",
@@ -166097,6 +166746,17 @@
    "kind": "theorem",
    "line": 124,
    "type": "\u2200 {k K P : Type u} [inst : Field k] [inst_1 : Field K] [inst_2 : Field P] [inst_3 : Algebra k K] [inst_4 : Algebra k P]\n  {p : \u2115} [inst_5 : ExpChar P p] {w : Valuation P NNReal} {\u03b7 : K \u2192\u2090[k] P} {n : \u2115} {t : Fin n \u2192 K} {j : \u2115}\n  {hj : j + 1 \u2264 n} {Y : Singularity.Model.LevelData p w \u03b7 t (j + 1) hj Singularity.Model.QuotientKind.flat}\n  (self : Singularity.Model.LineFlow Y) (x : \u21a5Y.T.K') (l m : \u2115),\n  (PowerSeries.coeff l) (self.\u03c8 ((PowerSeries.coeff m) (self.\u03c8 x))) =\n    \u2191((l + m).choose l) * (PowerSeries.coeff (l + m)) (self.\u03c8 x)"
+  },
+  "Singularity.Model.LineFlow.kernelSubalgebra": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Flows/Proof/Wound/FlowKernel.lean",
+   "kind": "def",
+   "line": 129,
+   "type": "{k K P : Type u} \u2192\n  [inst : Field k] \u2192\n    [inst_1 : Field K] \u2192\n      [inst_2 : Field P] \u2192\n        [inst_3 : Algebra k K] \u2192\n          [inst_4 : Algebra k P] \u2192\n            {p : \u2115} \u2192\n              [inst_5 : ExpChar P p] \u2192\n                {w : Valuation P NNReal} \u2192\n                  {\u03b7 : K \u2192\u2090[k] P} \u2192\n                    {n : \u2115} \u2192\n                      {t : Fin n \u2192 K} \u2192\n                        {j : \u2115} \u2192\n                          {hj : j + 1 \u2264 n} \u2192\n                            {Y : Singularity.Model.LevelData p w \u03b7 t (j + 1) hj Singularity.Model.QuotientKind.flat} \u2192\n                              Singularity.Model.LineFlow Y \u2192 \u2115 \u2192 Subalgebra P (MvPowerSeries (Fin (j + 1)) P)"
   },
   "Singularity.Model.LineFlow.lam": {
    "axioms": [
@@ -166141,6 +166801,39 @@
    "kind": "theorem",
    "line": 115,
    "type": "\u2200 {k K P : Type u} [inst : Field k] [inst_1 : Field K] [inst_2 : Field P] [inst_3 : Algebra k K] [inst_4 : Algebra k P]\n  {p : \u2115} [inst_5 : ExpChar P p] {w : Valuation P NNReal} {\u03b7 : K \u2192\u2090[k] P} {n : \u2115} {t : Fin n \u2192 K} {j : \u2115}\n  {hj : j + 1 \u2264 n} {Y : Singularity.Model.LevelData p w \u03b7 t (j + 1) hj Singularity.Model.QuotientKind.flat}\n  (self : Singularity.Model.LineFlow Y), self.lam \u2260 0"
+  },
+  "Singularity.Model.LineFlow.layerDerivation": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Flows/Proof/Wound/FlowKernel.lean",
+   "kind": "def",
+   "line": 154,
+   "type": "{k K P : Type u} \u2192\n  [inst : Field k] \u2192\n    [inst_1 : Field K] \u2192\n      [inst_2 : Field P] \u2192\n        [inst_3 : Algebra k K] \u2192\n          [inst_4 : Algebra k P] \u2192\n            {p : \u2115} \u2192\n              [inst_5 : ExpChar P p] \u2192\n                {w : Valuation P NNReal} \u2192\n                  {\u03b7 : K \u2192\u2090[k] P} \u2192\n                    {n : \u2115} \u2192\n                      {t : Fin n \u2192 K} \u2192\n                        {j : \u2115} \u2192\n                          {hj : j + 1 \u2264 n} \u2192\n                            {Y : Singularity.Model.LevelData p w \u03b7 t (j + 1) hj Singularity.Model.QuotientKind.flat} \u2192\n                              (L : Singularity.Model.LineFlow Y) \u2192\n                                [Fact (Nat.Prime p)] \u2192\n                                  (k_1 : \u2115) \u2192 Derivation P \u21a5(L.kernelSubalgebra k_1) \u21a5(L.kernelSubalgebra k_1)"
+  },
+  "Singularity.Model.LineFlow.layerDerivation_pow_char": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Flows/Proof/Wound/FlowKernel.lean",
+   "kind": "theorem",
+   "line": 187,
+   "type": "\u2200 {k K P : Type u} [inst : Field k] [inst_1 : Field K] [inst_2 : Field P] [inst_3 : Algebra k K] [inst_4 : Algebra k P]\n  {p : \u2115} [inst_5 : ExpChar P p] {w : Valuation P NNReal} {\u03b7 : K \u2192\u2090[k] P} {n : \u2115} {t : Fin n \u2192 K} {j : \u2115}\n  {hj : j + 1 \u2264 n} {Y : Singularity.Model.LevelData p w \u03b7 t (j + 1) hj Singularity.Model.QuotientKind.flat}\n  (L : Singularity.Model.LineFlow Y) [inst_6 : Fact (Nat.Prime p)] (k_1 : \u2115), \u2191(L.layerDerivation k_1) ^ p = 0"
+  },
+  "Singularity.Model.LineFlow.mem_kernelSubalgebra": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Flows/Proof/Wound/FlowKernel.lean",
+   "kind": "theorem",
+   "line": 144,
+   "type": "\u2200 {k K P : Type u} [inst : Field k] [inst_1 : Field K] [inst_2 : Field P] [inst_3 : Algebra k K] [inst_4 : Algebra k P]\n  {p : \u2115} [inst_5 : ExpChar P p] {w : Valuation P NNReal} {\u03b7 : K \u2192\u2090[k] P} {n : \u2115} {t : Fin n \u2192 K} {j : \u2115}\n  {hj : j + 1 \u2264 n} {Y : Singularity.Model.LevelData p w \u03b7 t (j + 1) hj Singularity.Model.QuotientKind.flat}\n  (L : Singularity.Model.LineFlow Y) {k_1 : \u2115} {f : MvPowerSeries (Fin (j + 1)) P},\n  f \u2208 L.kernelSubalgebra k_1 \u2194 L.IsKernel k_1 f"
   },
   "Singularity.Model.LineFlow.mk.inj": {
    "axioms": [
@@ -167198,6 +167891,17 @@
    "line": 231,
    "type": "{k K P : Type u} \u2192\n  [inst : Field k] \u2192\n    [inst_1 : Field K] \u2192\n      [inst_2 : Field P] \u2192\n        [inst_3 : Algebra k K] \u2192\n          [inst_4 : Algebra k P] \u2192\n            {p : \u2115} \u2192\n              {w : Valuation P NNReal} \u2192\n                {\u03b7 : K \u2192\u2090[k] P} \u2192\n                  {n j : \u2115} \u2192\n                    {t : Fin n \u2192 K} \u2192\n                      Singularity.Model.PowerSeriesModel p w \u03b7 t j \u2192 j \u2264 n \u2192 (Fin j \u2192 MvPowerSeries (Fin j) P) \u2192 Prop"
   },
+  "Singularity.Model.PowerSeriesModel.IsDeckTransformation.compFamily": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Flows/Proof/Level/DeckComp.lean",
+   "kind": "theorem",
+   "line": 215,
+   "type": "\u2200 {k K P : Type u} [inst : Field k] [inst_1 : Field K] [inst_2 : Field P] [inst_3 : Algebra k K] [inst_4 : Algebra k P]\n  {p : \u2115} {w : Valuation P NNReal} {\u03b7 : K \u2192\u2090[k] P} {n j : \u2115} {t : Fin n \u2192 K},\n  Singularity.IsSphericallyComplete w \u2192\n    \u2200 {S : Singularity.Model.PowerSeriesModel p w \u03b7 t j} {hj : j \u2264 n} {\u03b4 \u03b4' : Fin j \u2192 MvPowerSeries (Fin j) P},\n      S.IsDeckTransformation hj \u03b4 \u2192\n        S.IsDeckTransformation hj \u03b4' \u2192 S.IsDeckTransformation hj (Singularity.Polydisc.compFamily w \u03b4 \u03b4')"
+  },
   "Singularity.Model.PowerSeriesModel.IsDeckTransformation.inOpenUnitPolydisc": {
    "axioms": [
     "Classical.choice",
@@ -167550,6 +168254,17 @@
    "line": 0,
    "type": "{k : Type u_1} \u2192\n  {K : Type u_2} \u2192\n    {P : Type u_3} \u2192\n      {inst : Field k} \u2192\n        {inst_1 : Field K} \u2192\n          {inst_2 : Field P} \u2192\n            {inst_3 : Algebra k K} \u2192\n              {inst_4 : Algebra k P} \u2192\n                {p : \u2115} \u2192\n                  {w : Valuation P NNReal} \u2192\n                    {\u03b7 : K \u2192\u2090[k] P} \u2192\n                      {n : \u2115} \u2192 {t : Fin n \u2192 K} \u2192 {j : \u2115} \u2192 Singularity.Model.PowerSeriesModel p w \u03b7 t j \u2192 \u2115"
   },
+  "Singularity.Model.PowerSeriesModel.deckProperties_zero": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Flows/Proof/Level/DeckZero.lean",
+   "kind": "theorem",
+   "line": 47,
+   "type": "\u2200 {k K P : Type u} [inst : Field k] [inst_1 : Field K] [inst_2 : Field P] [inst_3 : Algebra k K] [inst_4 : Algebra k P]\n  {p : \u2115} {w : Valuation P NNReal} {\u03b7 : K \u2192\u2090[k] P} {n : \u2115} {t : Fin n \u2192 K}\n  (S : Singularity.Model.PowerSeriesModel p w \u03b7 t 0) (hj : 0 \u2264 n), S.DeckProperties hj"
+  },
   "Singularity.Model.PowerSeriesModel.deckTransformationsFinite_of_isBaseChange": {
    "axioms": [
     "Classical.choice",
@@ -167780,6 +168495,17 @@
    "kind": "theorem",
    "line": 262,
    "type": "\u2200 {k K P : Type u} [inst : Field k] [inst_1 : Field K] [inst_2 : Field P] [inst_3 : Algebra k K] [inst_4 : Algebra k P]\n  {p : \u2115} {w : Valuation P NNReal} {\u03b7 : K \u2192\u2090[k] P} {n j : \u2115} {t : Fin n \u2192 K}\n  (S : Singularity.Model.PowerSeriesModel p w \u03b7 t j) (hj : j \u2264 n), S.IsDeckTransformation hj fun m => MvPowerSeries.X m"
+  },
+  "Singularity.Model.PowerSeriesModel.isDeckTransformation_of_level_zero": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Flows/Proof/Level/DeckZero.lean",
+   "kind": "theorem",
+   "line": 41,
+   "type": "\u2200 {k K P : Type u} [inst : Field k] [inst_1 : Field K] [inst_2 : Field P] [inst_3 : Algebra k K] [inst_4 : Algebra k P]\n  {p : \u2115} {w : Valuation P NNReal} {\u03b7 : K \u2192\u2090[k] P} {n : \u2115} {t : Fin n \u2192 K}\n  (S : Singularity.Model.PowerSeriesModel p w \u03b7 t 0) (hj : 0 \u2264 n) (\u03b4 : Fin 0 \u2192 MvPowerSeries (Fin 0) P),\n  S.IsDeckTransformation hj \u03b4"
   },
   "Singularity.Model.PowerSeriesModel.isQuotientCoordinates_top": {
    "axioms": [
@@ -229809,6 +230535,17 @@
    "line": 68,
    "type": "{P : Type u_1} \u2192 [inst : Field P] \u2192 Valuation P NNReal \u2192 {\u03c3 : Type u_3} \u2192 MvPowerSeries \u03c3 P \u2192 Prop"
   },
+  "Singularity.Polydisc.HasIntegralCoeffs.comp": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Flows/Proof/Level/CompMul.lean",
+   "kind": "theorem",
+   "line": 152,
+   "type": "\u2200 {P : Type u_1} [inst : Field P] {w : Valuation P NNReal} {j : \u2115} {\u03b4 : Fin j \u2192 MvPowerSeries (Fin j) P},\n  (\u2200 (m : Fin j), Singularity.Polydisc.HasIntegralCoeffs w (\u03b4 m)) \u2192\n    \u2200 {f : MvPowerSeries (Fin j) P},\n      Singularity.Polydisc.HasIntegralCoeffs w f \u2192\n        Singularity.Polydisc.HasIntegralCoeffs w (Singularity.Polydisc.comp w \u03b4 f)"
+  },
   "Singularity.Polydisc.HasIntegralCoeffs.finsuppProd": {
    "axioms": [
     "Classical.choice",
@@ -230150,6 +230887,17 @@
    "line": 229,
    "type": "\u2200 {P : Type u_1} {\u03b9 : Type u_2} {\u03ba : Type u_3} [inst : Field P] {w : Valuation P NNReal} [inst_1 : DecidableEq \u03ba]\n  {g : \u03b9 \u2192 P} {y : P},\n  Singularity.Polydisc.HasValuedSum w g y \u2192\n    Singularity.Polydisc.TendsToZero w g \u2192\n      \u2200 (\u03c0 : \u03b9 \u2192 \u03ba) {s : \u03ba \u2192 P},\n        (\u2200 (k : \u03ba), Singularity.Polydisc.HasValuedSum w (fun i => if \u03c0 i = k then g i else 0) (s k)) \u2192\n          Singularity.Polydisc.HasValuedSum w s y"
   },
+  "Singularity.Polydisc.HasValuedSum.finsetSum": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Flows/Proof/Level/CompMul.lean",
+   "kind": "theorem",
+   "line": 67,
+   "type": "\u2200 {P : Type u_1} {\u03b9 : Type u_2} {\u03ba : Type u_3} [inst : Field P] {w : Valuation P NNReal} {s : Finset \u03ba} {g : \u03ba \u2192 \u03b9 \u2192 P}\n  {y : \u03ba \u2192 P},\n  (\u2200 k \u2208 s, Singularity.Polydisc.HasValuedSum w (g k) (y k)) \u2192\n    Singularity.Polydisc.HasValuedSum w (fun i => \u2211 k \u2208 s, g k i) (\u2211 k \u2208 s, y k)"
+  },
   "Singularity.Polydisc.HasValuedSum.map": {
    "axioms": [
     "Classical.choice",
@@ -230160,6 +230908,17 @@
    "kind": "theorem",
    "line": 57,
    "type": "\u2200 {P : Type u_1} {Q : Type u_2} {\u03b9 : Type u_3} [inst : Field P] [inst_1 : Field Q] {w : Valuation P NNReal}\n  {w' : Valuation Q NNReal} (\u03c6 : P \u2192+* Q),\n  (\u2200 (x : P), w' (\u03c6 x) = w x) \u2192\n    \u2200 {g : \u03b9 \u2192 P} {y : P},\n      Singularity.Polydisc.HasValuedSum w g y \u2192 Singularity.Polydisc.HasValuedSum w' (fun i => \u03c6 (g i)) (\u03c6 y)"
+  },
+  "Singularity.Polydisc.HasValuedSum.mul": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Flows/Proof/Level/CompMul.lean",
+   "kind": "theorem",
+   "line": 58,
+   "type": "\u2200 {P : Type u_1} {\u03b9 : Type u_2} {\u03ba : Type u_3} [inst : Field P] {w : Valuation P NNReal},\n  Singularity.IsSphericallyComplete w \u2192\n    \u2200 {g : \u03b9 \u2192 P} {g' : \u03ba \u2192 P} {y y' : P},\n      Singularity.Polydisc.HasValuedSum w g y \u2192\n        Singularity.Polydisc.HasValuedSum w g' y' \u2192\n          (Singularity.Polydisc.TendsToZero w fun x => g x.1 * g' x.2) \u2192\n            Singularity.Polydisc.HasValuedSum w (fun x => g x.1 * g' x.2) (y * y')"
   },
   "Singularity.Polydisc.HasValuedSum.mul_left": {
    "axioms": [
@@ -230303,6 +231062,17 @@
    "kind": "theorem",
    "line": 539,
    "type": "\u2200 {P : Type u_1} {\u03c3 : Type u_2} [inst : Field P] {w : Valuation P NNReal} [Fintype \u03c3] {z : \u03c3 \u2192 P},\n  Singularity.Polydisc.InOpenUnitPolydisc w z \u2192 \u2203 r < 1, \u2200 (i : \u03c3), w (z i) \u2264 r"
+  },
+  "Singularity.Polydisc.InOpenUnitPolydisc.exists_le_sq": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Flows/Proof/Level/CompMul.lean",
+   "kind": "theorem",
+   "line": 86,
+   "type": "\u2200 {P : Type u_1} [inst : Field P] {w : Valuation P NNReal} {\u03c3 : Type u_2} [Fintype \u03c3] {z : \u03c3 \u2192 P},\n  Singularity.Polydisc.InOpenUnitPolydisc w z \u2192 \u2203 s, 0 < s \u2227 s < 1 \u2227 \u2200 (i : \u03c3), w (z i) \u2264 s ^ 2"
   },
   "Singularity.Polydisc.InOpenUnitPolydisc.update_add_mul_natCast": {
    "axioms": [
@@ -231008,6 +231778,17 @@
    "line": 67,
    "type": "\u2200 {P : Type u_1} {\u03c3 : Type u_2} [inst : Field P] {w : Valuation P NNReal} {f : MvPowerSeries \u03c3 P},\n  Singularity.Polydisc.IsUnitBounded w f \u2192\n    \u2200 (t : \u03c3 \u2192\u2080 \u2115), \u2191(w ((MvPowerSeries.coeff t) f)) \u2264 Singularity.Polydisc.unitNorm w f"
   },
+  "Singularity.Polydisc.IsUnitBounded.comp": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Flows/Proof/Level/CompMul.lean",
+   "kind": "theorem",
+   "line": 145,
+   "type": "\u2200 {P : Type u_1} [inst : Field P] {w : Valuation P NNReal} {j : \u2115} {\u03b4 : Fin j \u2192 MvPowerSeries (Fin j) P},\n  (\u2200 (m : Fin j), Singularity.Polydisc.HasIntegralCoeffs w (\u03b4 m)) \u2192\n    \u2200 {f : MvPowerSeries (Fin j) P},\n      Singularity.Polydisc.IsUnitBounded w f \u2192 Singularity.Polydisc.IsUnitBounded w (Singularity.Polydisc.comp w \u03b4 f)"
+  },
   "Singularity.Polydisc.IsUnitBounded.eq_zero_of_unitNorm_eq_zero": {
    "axioms": [
     "Classical.choice",
@@ -231161,6 +231942,17 @@
    "kind": "def",
    "line": 121,
    "type": "{P : Type u_1} \u2192\n  [inst : Field P] \u2192\n    Valuation P NNReal \u2192 {\u03b9 : Type u_3} \u2192 [Fintype \u03b9] \u2192 [DecidableEq \u03b9] \u2192 (\u03b9 \u2192 MvPowerSeries \u03b9 P) \u2192 Prop"
+  },
+  "Singularity.Polydisc.IsUnitPolydiscAutomorphism.compFamily": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Flows/Proof/Level/DeckComp.lean",
+   "kind": "theorem",
+   "line": 134,
+   "type": "\u2200 {P : Type u_1} [inst : Field P] {w : Valuation P NNReal} {j : \u2115},\n  Singularity.IsSphericallyComplete w \u2192\n    \u2200 {\u03b4 \u03b4' : Fin j \u2192 MvPowerSeries (Fin j) P},\n      Singularity.Polydisc.IsUnitPolydiscAutomorphism w \u03b4 \u2192\n        Singularity.Polydisc.IsUnitPolydiscAutomorphism w \u03b4' \u2192\n          Singularity.Polydisc.IsUnitPolydiscAutomorphism w (Singularity.Polydisc.compFamily w \u03b4 \u03b4')"
   },
   "Singularity.Polydisc.IsUnitPolydiscAutomorphism.exists_inverse": {
    "axioms": [
@@ -232064,6 +232856,28 @@
    "line": 156,
    "type": "\u2200 {P : Type u_1} [inst : Field P] {w : Valuation P NNReal} {j : \u2115} (f : MvPowerSeries (Fin j) P),\n  Singularity.Polydisc.comp w (fun m => MvPowerSeries.X m) f = f"
   },
+  "Singularity.Polydisc.comp_compFamily": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Flows/Proof/Level/DeckComp.lean",
+   "kind": "theorem",
+   "line": 86,
+   "type": "\u2200 {P : Type u_1} [inst : Field P] {w : Valuation P NNReal} {j : \u2115},\n  Singularity.IsSphericallyComplete w \u2192\n    \u2200 {\u03b4 \u03b4' : Fin j \u2192 MvPowerSeries (Fin j) P},\n      (\u2200 (m : Fin j), Singularity.Polydisc.HasIntegralCoeffs w (\u03b4 m)) \u2192\n        (\u2200 (m : Fin j), w (MvPowerSeries.constantCoeff (\u03b4 m)) < 1) \u2192\n          (\u2200 (m : Fin j), Singularity.Polydisc.HasIntegralCoeffs w (\u03b4' m)) \u2192\n            (\u2200 (m : Fin j), w (MvPowerSeries.constantCoeff (\u03b4' m)) < 1) \u2192\n              \u2200 {f : MvPowerSeries (Fin j) P},\n                Singularity.Polydisc.IsUnitBounded w f \u2192\n                  Singularity.Polydisc.comp w (Singularity.Polydisc.compFamily w \u03b4 \u03b4') f =\n                    Singularity.Polydisc.comp w \u03b4 (Singularity.Polydisc.comp w \u03b4' f)"
+  },
+  "Singularity.Polydisc.comp_finsuppProd": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Flows/Proof/Level/DeckComp.lean",
+   "kind": "theorem",
+   "line": 75,
+   "type": "\u2200 {P : Type u_1} [inst : Field P] {w : Valuation P NNReal} {j : \u2115},\n  Singularity.IsSphericallyComplete w \u2192\n    \u2200 {\u03b4 \u03b4' : Fin j \u2192 MvPowerSeries (Fin j) P},\n      (\u2200 (m : Fin j), Singularity.Polydisc.HasIntegralCoeffs w (\u03b4 m)) \u2192\n        (\u2200 (m : Fin j), w (MvPowerSeries.constantCoeff (\u03b4 m)) < 1) \u2192\n          (\u2200 (m : Fin j), Singularity.Polydisc.HasIntegralCoeffs w (\u03b4' m)) \u2192\n            \u2200 (x : Fin j \u2192\u2080 \u2115),\n              Singularity.Polydisc.comp w \u03b4 (x.prod fun i e => \u03b4' i ^ e) =\n                x.prod fun i e => Singularity.Polydisc.compFamily w \u03b4 \u03b4' i ^ e"
+  },
   "Singularity.Polydisc.comp_map": {
    "axioms": [
     "Classical.choice",
@@ -232074,6 +232888,39 @@
    "kind": "theorem",
    "line": 104,
    "type": "\u2200 {P : Type u_1} {Q : Type u_2} [inst : Field P] [inst_1 : Field Q] {w : Valuation P NNReal} {w' : Valuation Q NNReal}\n  (\u03c6 : P \u2192+* Q),\n  (\u2200 (x : P), w' (\u03c6 x) = w x) \u2192\n    Singularity.IsSphericallyComplete w \u2192\n      \u2200 {j : \u2115} (\u03b4 : Fin j \u2192 MvPowerSeries (Fin j) P) (f : MvPowerSeries (Fin j) P),\n        (MvPowerSeries.map \u03c6) (Singularity.Polydisc.comp w \u03b4 f) =\n          Singularity.Polydisc.comp w' (fun m => (MvPowerSeries.map \u03c6) (\u03b4 m)) ((MvPowerSeries.map \u03c6) f)"
+  },
+  "Singularity.Polydisc.comp_mul": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Flows/Proof/Level/CompMul.lean",
+   "kind": "theorem",
+   "line": 171,
+   "type": "\u2200 {P : Type u_1} [inst : Field P] {w : Valuation P NNReal} {j : \u2115},\n  Singularity.IsSphericallyComplete w \u2192\n    \u2200 {\u03b4 : Fin j \u2192 MvPowerSeries (Fin j) P},\n      (\u2200 (m : Fin j), Singularity.Polydisc.HasIntegralCoeffs w (\u03b4 m)) \u2192\n        (\u2200 (m : Fin j), w (MvPowerSeries.constantCoeff (\u03b4 m)) < 1) \u2192\n          \u2200 {f g : MvPowerSeries (Fin j) P},\n            Singularity.Polydisc.IsUnitBounded w f \u2192\n              Singularity.Polydisc.IsUnitBounded w g \u2192\n                Singularity.Polydisc.comp w \u03b4 (f * g) =\n                  Singularity.Polydisc.comp w \u03b4 f * Singularity.Polydisc.comp w \u03b4 g"
+  },
+  "Singularity.Polydisc.comp_one": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Flows/Proof/Level/CompMul.lean",
+   "kind": "theorem",
+   "line": 158,
+   "type": "\u2200 {P : Type u_1} [inst : Field P] {w : Valuation P NNReal} {j : \u2115} (\u03b4 : Fin j \u2192 MvPowerSeries (Fin j) P),\n  Singularity.Polydisc.comp w \u03b4 1 = 1"
+  },
+  "Singularity.Polydisc.comp_prod": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Flows/Proof/Level/CompMul.lean",
+   "kind": "theorem",
+   "line": 237,
+   "type": "\u2200 {P : Type u_1} [inst : Field P] {w : Valuation P NNReal} {j : \u2115},\n  Singularity.IsSphericallyComplete w \u2192\n    \u2200 {\u03b4 : Fin j \u2192 MvPowerSeries (Fin j) P},\n      (\u2200 (m : Fin j), Singularity.Polydisc.HasIntegralCoeffs w (\u03b4 m)) \u2192\n        (\u2200 (m : Fin j), w (MvPowerSeries.constantCoeff (\u03b4 m)) < 1) \u2192\n          \u2200 {\u03b9 : Type u_2} (s : Finset \u03b9) {F : \u03b9 \u2192 MvPowerSeries (Fin j) P},\n            (\u2200 i \u2208 s, Singularity.Polydisc.HasIntegralCoeffs w (F i)) \u2192\n              Singularity.Polydisc.comp w \u03b4 (\u220f i \u2208 s, F i) = \u220f i \u2208 s, Singularity.Polydisc.comp w \u03b4 (F i)"
   },
   "Singularity.Polydisc.constantCoeff_X_add": {
    "axioms": [
@@ -233482,6 +234329,17 @@
    "kind": "theorem",
    "line": 142,
    "type": "\u2200 {P : Type u_1} {\u03c3 : Type u_2} [inst : Field P] {w : Valuation P NNReal} (f : MvPowerSeries \u03c3 P),\n  Singularity.Polydisc.HasValueAt w 0 f (MvPowerSeries.constantCoeff f)"
+  },
+  "Singularity.Polydisc.hasValuedSum_coeff_comp": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Flows/Proof/Level/CompMul.lean",
+   "kind": "theorem",
+   "line": 121,
+   "type": "\u2200 {P : Type u_1} [inst : Field P] {w : Valuation P NNReal} {j : \u2115},\n  Singularity.IsSphericallyComplete w \u2192\n    \u2200 {\u03b4 : Fin j \u2192 MvPowerSeries (Fin j) P},\n      (\u2200 (m : Fin j), Singularity.Polydisc.HasIntegralCoeffs w (\u03b4 m)) \u2192\n        (\u2200 (m : Fin j), w (MvPowerSeries.constantCoeff (\u03b4 m)) < 1) \u2192\n          \u2200 {f : MvPowerSeries (Fin j) P},\n            Singularity.Polydisc.IsUnitBounded w f \u2192\n              \u2200 (u : Fin j \u2192\u2080 \u2115),\n                Singularity.Polydisc.HasValuedSum w\n                  (fun v => (MvPowerSeries.coeff v) f * (MvPowerSeries.coeff u) (v.prod fun i e => \u03b4 i ^ e))\n                  ((MvPowerSeries.coeff u) (Singularity.Polydisc.comp w \u03b4 f))"
   },
   "Singularity.Polydisc.hasValuedSum_of_support_subset": {
    "axioms": [
@@ -235287,6 +236145,17 @@
    "line": 225,
    "type": "\u2200 {K : Type u_1} {\u03c3 : Type u_2} [inst : NormedField K] {r : \u03c3 \u2192 \u211d} {f : MvPowerSeries \u03c3 K} {x : \u03c3 \u2192 K}\n  [IsUltrametricDist K] [CompleteSpace K],\n  (\u2200 (i : \u03c3), 0 < r i) \u2192\n    Singularity.IsGaussRestricted (Singularity.Polydisc.normSeminorm K) r f \u2192\n      x \u2208 Singularity.Polydisc.polydisc r \u2192 Summable (Singularity.Polydisc.evalTerm f x)"
   },
+  "Singularity.Polydisc.tendsToZero_coeff_comp": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Flows/Proof/Level/CompMul.lean",
+   "kind": "theorem",
+   "line": 109,
+   "type": "\u2200 {P : Type u_1} [inst : Field P] {w : Valuation P NNReal} {j : \u2115} {\u03b4 : Fin j \u2192 MvPowerSeries (Fin j) P},\n  (\u2200 (m : Fin j), Singularity.Polydisc.HasIntegralCoeffs w (\u03b4 m)) \u2192\n    (\u2200 (m : Fin j), w (MvPowerSeries.constantCoeff (\u03b4 m)) < 1) \u2192\n      \u2200 {f : MvPowerSeries (Fin j) P},\n        Singularity.Polydisc.IsUnitBounded w f \u2192\n          \u2200 (u : Fin j \u2192\u2080 \u2115),\n            Singularity.Polydisc.TendsToZero w fun v =>\n              (MvPowerSeries.coeff v) f * (MvPowerSeries.coeff u) (v.prod fun i e => \u03b4 i ^ e)"
+  },
   "Singularity.Polydisc.tendsToZero_of_le_pow": {
    "axioms": [
     "Classical.choice",
@@ -235297,6 +236166,17 @@
    "kind": "theorem",
    "line": 86,
    "type": "\u2200 {P : Type u_1} {\u03b9 : Type u_2} [inst : Field P] {w : Valuation P NNReal} {g : \u03b9 \u2192 P} (d : \u03b9 \u2192 \u2115),\n  (\u2200 (N : \u2115), {i | d i \u2264 N}.Finite) \u2192\n    \u2200 {C r : NNReal}, r < 1 \u2192 (\u2200 (i : \u03b9), w (g i) \u2264 C * r ^ d i) \u2192 Singularity.Polydisc.TendsToZero w g"
+  },
+  "Singularity.Polydisc.tendsToZero_of_mul_le_pow": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Flows/Proof/Level/CompMul.lean",
+   "kind": "theorem",
+   "line": 49,
+   "type": "\u2200 {P : Type u_1} {\u03b9 : Type u_2} [inst : Field P] {w : Valuation P NNReal} {g : \u03b9 \u2192 P} (d : \u03b9 \u2192 \u2115),\n  (\u2200 (N : \u2115), {i | d i \u2264 N}.Finite) \u2192\n    \u2200 {C r a : NNReal}, 0 < a \u2192 r < 1 \u2192 (\u2200 (i : \u03b9), w (g i) * a \u2264 C * r ^ d i) \u2192 Singularity.Polydisc.TendsToZero w g"
   },
   "Singularity.Polydisc.tendsToZero_terms": {
    "axioms": [
@@ -235826,6 +236706,17 @@
    "line": 78,
    "type": "\u2200 {F : Type u_1} [inst : Field F] (v : Valuation F NNReal) {\u03b9 : Type u_2} [inst_1 : Fintype \u03b9] [inst_2 : DecidableEq \u03b9]\n  (A : Matrix \u03b9 \u03b9 F), (\u2200 (i j : \u03b9), v (A i j) \u2264 1) \u2192 \u2200 (i j : \u03b9), v (A.adjugate i j) \u2264 1"
   },
+  "Singularity.Polydisc.valuation_coeff_comp_le": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Flows/Proof/Level/CompMul.lean",
+   "kind": "theorem",
+   "line": 133,
+   "type": "\u2200 {P : Type u_1} [inst : Field P] {w : Valuation P NNReal} {j : \u2115} {\u03b4 : Fin j \u2192 MvPowerSeries (Fin j) P},\n  (\u2200 (m : Fin j), Singularity.Polydisc.HasIntegralCoeffs w (\u03b4 m)) \u2192\n    \u2200 {f : MvPowerSeries (Fin j) P} {C : NNReal},\n      (\u2200 (v : Fin j \u2192\u2080 \u2115), w ((MvPowerSeries.coeff v) f) \u2264 C) \u2192\n        \u2200 (u : Fin j \u2192\u2080 \u2115), w ((MvPowerSeries.coeff u) (Singularity.Polydisc.comp w \u03b4 f)) \u2264 C"
+  },
   "Singularity.Polydisc.valuation_coeff_finsuppProd_mul_pow_le": {
    "axioms": [
     "Classical.choice",
@@ -235869,6 +236760,17 @@
    "kind": "theorem",
    "line": 947,
    "type": "\u2200 {P : Type u_1} {Q : Type u_2} {\u03c3 : Type u_3} [inst : Field P] [inst_1 : Field Q] {w : Valuation P NNReal}\n  {w' : Valuation Q NNReal} (\u03c6 : P \u2192+* Q),\n  (\u2200 (x : P), w' (\u03c6 x) = w x) \u2192\n    \u2200 (f : MvPowerSeries \u03c3 P) (u : \u03c3 \u2192\u2080 \u2115),\n      w' ((MvPowerSeries.coeff u) ((MvPowerSeries.map \u03c6) f)) = w ((MvPowerSeries.coeff u) f)"
+  },
+  "Singularity.Polydisc.valuation_coeff_mul_coeff_mul_pow_le": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Flows/Proof/Level/CompMul.lean",
+   "kind": "theorem",
+   "line": 98,
+   "type": "\u2200 {P : Type u_1} [inst : Field P] {w : Valuation P NNReal} {j : \u2115} {\u03b4 : Fin j \u2192 MvPowerSeries (Fin j) P} {s : NNReal},\n  s \u2264 1 \u2192\n    (\u2200 (m : Fin j), Singularity.Polydisc.HasIntegralCoeffs w (\u03b4 m)) \u2192\n      (\u2200 (m : Fin j), w (MvPowerSeries.constantCoeff (\u03b4 m)) \u2264 s) \u2192\n        \u2200 {f : MvPowerSeries (Fin j) P} {B : NNReal},\n          (\u2200 (v : Fin j \u2192\u2080 \u2115), w ((MvPowerSeries.coeff v) f) \u2264 B) \u2192\n            \u2200 (u v : Fin j \u2192\u2080 \u2115),\n              w ((MvPowerSeries.coeff v) f * (MvPowerSeries.coeff u) (v.prod fun i e => \u03b4 i ^ e)) *\n                  s ^ Finsupp.degree u \u2264\n                B * s ^ Finsupp.degree v"
   },
   "Singularity.Polydisc.valuation_coeff_mul_le": {
    "axioms": [
@@ -243506,6 +244408,303 @@
    "kind": "theorem",
    "line": 366,
    "type": "\u2200 {\u0393' : Type u_1} [inst : LinearOrder \u0393'] {s t : Set \u0393'},\n  Singularity.SetLocallyFinite s \u2192 Singularity.SetLocallyFinite t \u2192 Singularity.SetLocallyFinite (s \u222a t)"
+  },
+  "Singularity.SkewDegree.coeff_eq_zero_of_deg_lt": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Charts/Proof/SkewDegree.lean",
+   "kind": "theorem",
+   "line": 44,
+   "type": "\u2200 {R : Type u_1} [inst : Semiring R] {f : SkewPolynomial R} {n : \u2115}, Singularity.SkewDegree.deg f < \u2191n \u2192 f.coeff n = 0"
+  },
+  "Singularity.SkewDegree.coeff_mul": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Charts/Proof/SkewDegree.lean",
+   "kind": "theorem",
+   "line": 109,
+   "type": "\u2200 {R : Type u_1} [inst : Semiring R] [inst_1 : MulSemiringAction (Multiplicative \u2115) R] (f g : SkewPolynomial R) (k : \u2115),\n  (f * g).coeff k = \u2211 x \u2208 Finset.HasAntidiagonal.antidiagonal k, f.coeff x.1 * (\u21d1SkewPolynomial.\u03c6)^[x.1] (g.coeff x.2)"
+  },
+  "Singularity.SkewDegree.coeff_mul_of_deg_le": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Charts/Proof/SkewDegree.lean",
+   "kind": "theorem",
+   "line": 141,
+   "type": "\u2200 {R : Type u_1} [inst : Semiring R] [inst_1 : MulSemiringAction (Multiplicative \u2115) R] {f g : SkewPolynomial R}\n  {m n : \u2115},\n  Singularity.SkewDegree.deg f \u2264 \u2191m \u2192\n    Singularity.SkewDegree.deg g \u2264 \u2191n \u2192 (f * g).coeff (m + n) = f.coeff m * (\u21d1SkewPolynomial.\u03c6)^[m] (g.coeff n)"
+  },
+  "Singularity.SkewDegree.coeff_ne_zero_of_deg_eq": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Charts/Proof/SkewDegree.lean",
+   "kind": "theorem",
+   "line": 49,
+   "type": "\u2200 {R : Type u_1} [inst : Semiring R] {f : SkewPolynomial R} {n : \u2115}, Singularity.SkewDegree.deg f = \u2191n \u2192 f.coeff n \u2260 0"
+  },
+  "Singularity.SkewDegree.coeff_smul": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Charts/Proof/SkewDegree.lean",
+   "kind": "theorem",
+   "line": 213,
+   "type": "\u2200 {R : Type u_1} [inst : Semiring R] {G : Type u_2} [inst_1 : Monoid G] [inst_2 : DistribMulAction G R] (g : G)\n  (f : SkewPolynomial R) (n : \u2115), (g \u2022 f).coeff n = g \u2022 f.coeff n"
+  },
+  "Singularity.SkewDegree.deg": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Charts/Proof/SkewDegree.lean",
+   "kind": "def",
+   "line": 31,
+   "type": "{R : Type u_1} \u2192 [inst : Semiring R] \u2192 SkewPolynomial R \u2192 WithBot \u2115"
+  },
+  "Singularity.SkewDegree.deg_C_le": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Charts/Proof/SkewDegree.lean",
+   "kind": "theorem",
+   "line": 78,
+   "type": "\u2200 {R : Type u_1} [inst : Semiring R] (a : R), Singularity.SkewDegree.deg (SkewPolynomial.C a) \u2264 0"
+  },
+  "Singularity.SkewDegree.deg_C_mul": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Charts/Proof/SkewDegree.lean",
+   "kind": "theorem",
+   "line": 182,
+   "type": "\u2200 {K : Type u_2} [inst : DivisionRing K] [inst_1 : MulSemiringAction (Multiplicative \u2115) K] {c : K},\n  c \u2260 0 \u2192 \u2200 (f : SkewPolynomial K), Singularity.SkewDegree.deg (SkewPolynomial.C c * f) = Singularity.SkewDegree.deg f"
+  },
+  "Singularity.SkewDegree.deg_C_mul_X_pow": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Charts/Proof/SkewDegree.lean",
+   "kind": "theorem",
+   "line": 186,
+   "type": "\u2200 {K : Type u_2} [inst : DivisionRing K] [inst_1 : MulSemiringAction (Multiplicative \u2115) K] {c : K},\n  c \u2260 0 \u2192 \u2200 (n : \u2115), Singularity.SkewDegree.deg (SkewPolynomial.C c * SkewPolynomial.X ^ n) = \u2191n"
+  },
+  "Singularity.SkewDegree.deg_add_le": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Charts/Proof/SkewDegree.lean",
+   "kind": "theorem",
+   "line": 61,
+   "type": "\u2200 {R : Type u_1} [inst : Semiring R] (f g : SkewPolynomial R),\n  Singularity.SkewDegree.deg (f + g) \u2264 max (Singularity.SkewDegree.deg f) (Singularity.SkewDegree.deg g)"
+  },
+  "Singularity.SkewDegree.deg_eq_bot_iff": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Charts/Proof/SkewDegree.lean",
+   "kind": "theorem",
+   "line": 37,
+   "type": "\u2200 {R : Type u_1} [inst : Semiring R] {f : SkewPolynomial R}, Singularity.SkewDegree.deg f = \u22a5 \u2194 f = 0"
+  },
+  "Singularity.SkewDegree.deg_le_iff": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Charts/Proof/SkewDegree.lean",
+   "kind": "theorem",
+   "line": 53,
+   "type": "\u2200 {R : Type u_1} [inst : Semiring R] {f : SkewPolynomial R} {d : WithBot \u2115},\n  Singularity.SkewDegree.deg f \u2264 d \u2194 \u2200 (m : \u2115), d < \u2191m \u2192 f.coeff m = 0"
+  },
+  "Singularity.SkewDegree.deg_monomial": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Charts/Proof/SkewDegree.lean",
+   "kind": "theorem",
+   "line": 74,
+   "type": "\u2200 {R : Type u_1} [inst : Semiring R] (n : \u2115) {a : R},\n  a \u2260 0 \u2192 Singularity.SkewDegree.deg ((SkewPolynomial.monomial n) a) = \u2191n"
+  },
+  "Singularity.SkewDegree.deg_monomial_le": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Charts/Proof/SkewDegree.lean",
+   "kind": "theorem",
+   "line": 66,
+   "type": "\u2200 {R : Type u_1} [inst : Semiring R] (n : \u2115) (a : R), Singularity.SkewDegree.deg ((SkewPolynomial.monomial n) a) \u2264 \u2191n"
+  },
+  "Singularity.SkewDegree.deg_mul": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Charts/Proof/SkewDegree.lean",
+   "kind": "theorem",
+   "line": 163,
+   "type": "\u2200 {K : Type u_2} [inst : DivisionRing K] [inst_1 : MulSemiringAction (Multiplicative \u2115) K] (f g : SkewPolynomial K),\n  Singularity.SkewDegree.deg (f * g) = Singularity.SkewDegree.deg f + Singularity.SkewDegree.deg g"
+  },
+  "Singularity.SkewDegree.deg_mul_le": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Charts/Proof/SkewDegree.lean",
+   "kind": "theorem",
+   "line": 125,
+   "type": "\u2200 {R : Type u_1} [inst : Semiring R] [inst_1 : MulSemiringAction (Multiplicative \u2115) R] (f g : SkewPolynomial R),\n  Singularity.SkewDegree.deg (f * g) \u2264 Singularity.SkewDegree.deg f + Singularity.SkewDegree.deg g"
+  },
+  "Singularity.SkewDegree.deg_neg": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Charts/Proof/SkewDegree.lean",
+   "kind": "theorem",
+   "line": 95,
+   "type": "\u2200 {S : Type u_2} [inst : Ring S] (f : SkewPolynomial S), Singularity.SkewDegree.deg (-f) = Singularity.SkewDegree.deg f"
+  },
+  "Singularity.SkewDegree.deg_smul": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Charts/Proof/SkewDegree.lean",
+   "kind": "theorem",
+   "line": 218,
+   "type": "\u2200 {G : Type u_2} [inst : Monoid G] {K : Type u_3} [inst_1 : DivisionRing K] [inst_2 : MulSemiringAction G K] (g : G)\n  (f : SkewPolynomial K), Singularity.SkewDegree.deg (g \u2022 f) = Singularity.SkewDegree.deg f"
+  },
+  "Singularity.SkewDegree.deg_sub_le": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Charts/Proof/SkewDegree.lean",
+   "kind": "theorem",
+   "line": 98,
+   "type": "\u2200 {S : Type u_2} [inst : Ring S] [MulSemiringAction (Multiplicative \u2115) S] (f g : SkewPolynomial S),\n  Singularity.SkewDegree.deg (f - g) \u2264 max (Singularity.SkewDegree.deg f) (Singularity.SkewDegree.deg g)"
+  },
+  "Singularity.SkewDegree.deg_sum_le": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Charts/Proof/SkewDegree.lean",
+   "kind": "theorem",
+   "line": 82,
+   "type": "\u2200 {R : Type u_1} [inst : Semiring R] {\u03b9 : Type u_2} (s : Finset \u03b9) (f : \u03b9 \u2192 SkewPolynomial R),\n  Singularity.SkewDegree.deg (\u2211 i \u2208 s, f i) \u2264 s.sup fun i => Singularity.SkewDegree.deg (f i)"
+  },
+  "Singularity.SkewDegree.deg_zero": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Charts/Proof/SkewDegree.lean",
+   "kind": "theorem",
+   "line": 34,
+   "type": "\u2200 {R : Type u_1} [inst : Semiring R], Singularity.SkewDegree.deg 0 = \u22a5"
+  },
+  "Singularity.SkewDegree.exists_eq_monomial_add": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Charts/Proof/SkewDegree.lean",
+   "kind": "theorem",
+   "line": 194,
+   "type": "\u2200 {K : Type u_2} [inst : DivisionRing K] {f : SkewPolynomial K} {n : \u2115},\n  Singularity.SkewDegree.deg f = \u2191n \u2192\n    \u2203 c, c \u2260 0 \u2227 \u2203 r, f = (SkewPolynomial.monomial n) c + r \u2227 Singularity.SkewDegree.deg r < \u2191n"
+  },
+  "Singularity.SkewDegree.instMulSemiringAction": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Charts/Proof/SkewDegree.lean",
+   "kind": "def",
+   "line": 240,
+   "type": "{R : Type u_1} \u2192\n  [inst : Semiring R] \u2192\n    {G : Type u_2} \u2192\n      [inst_1 : Monoid G] \u2192\n        [inst_2 : MulSemiringAction (Multiplicative \u2115) R] \u2192\n          [inst_3 : MulSemiringAction G R] \u2192\n            [SMulCommClass G (Multiplicative \u2115) R] \u2192 MulSemiringAction G (SkewPolynomial R)"
+  },
+  "Singularity.SkewDegree.isUnit_C": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Charts/Proof/SkewDegree.lean",
+   "kind": "theorem",
+   "line": 189,
+   "type": "\u2200 {K : Type u_2} [inst : DivisionRing K] [inst_1 : MulSemiringAction (Multiplicative \u2115) K] {c : K},\n  c \u2260 0 \u2192 IsUnit (SkewPolynomial.C c)"
+  },
+  "Singularity.SkewDegree.le_deg_of_coeff_ne_zero": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Charts/Proof/SkewDegree.lean",
+   "kind": "theorem",
+   "line": 40,
+   "type": "\u2200 {R : Type u_1} [inst : Semiring R] {f : SkewPolynomial R} {n : \u2115}, f.coeff n \u2260 0 \u2192 \u2191n \u2264 Singularity.SkewDegree.deg f"
+  },
+  "Singularity.SkewDegree.smul_mul_coeffwise": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Charts/Proof/SkewDegree.lean",
+   "kind": "theorem",
+   "line": 230,
+   "type": "\u2200 {R : Type u_1} [inst : Semiring R] {G : Type u_2} [inst_1 : Monoid G]\n  [inst_2 : MulSemiringAction (Multiplicative \u2115) R] [inst_3 : MulSemiringAction G R]\n  [SMulCommClass G (Multiplicative \u2115) R] (g : G) (f h : SkewPolynomial R), g \u2022 (f * h) = g \u2022 f * g \u2022 h"
+  },
+  "Singularity.SkewDegree.smul_one_coeffwise": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Charts/Proof/SkewDegree.lean",
+   "kind": "theorem",
+   "line": 235,
+   "type": "\u2200 {R : Type u_1} [inst : Semiring R] {G : Type u_2} [inst_1 : Monoid G] [MulSemiringAction (Multiplicative \u2115) R]\n  [inst_3 : MulSemiringAction G R] (g : G), g \u2022 1 = 1"
   },
   "Singularity.SlopeData.Data": {
    "axioms": [
@@ -376520,6 +377719,17 @@
    "line": 62,
    "type": "\u2200 {X : AlgebraicGeometry.Scheme} (P : \u2115 \u2192 X.IdealSheafData) (\ud835\udd1e : X.IdealSheafData) (N : \u2115),\n  Singularity.classChain P \ud835\udd1e N 0 = P 0"
   },
+  "Singularity.classCorrection": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Frames/ClassCorrection.lean",
+   "kind": "def",
+   "line": 43,
+   "type": "{X Y : AlgebraicGeometry.Scheme} \u2192\n  (X \u27f6 Y) \u2192\n    \u2191(X.presheaf.obj (Opposite.op \u22a4)) \u2192\n      X.IdealSheafData \u2192 X.IdealSheafData \u2192 (N : \u2115) \u2192 [NeZero N] \u2192 \u2115 \u2192 X.IdealSheafData"
+  },
   "Singularity.classPartOf": {
    "axioms": [
     "Classical.choice",
@@ -395805,6 +397015,17 @@
    "line": 136,
    "type": "\u2200 {X Z : AlgebraicGeometry.Scheme} [AlgebraicGeometry.IsIntegral Z] [AlgebraicGeometry.IsNoetherian Z] (\u03c1 : Z \u27f6 X)\n  {\u03b9 : Type u_1} [Finite \u03b9] (P : \u03b9 \u2192 \u2115 \u2192 X.IdealSheafData) (\ud835\udd1e : X.IdealSheafData) (N : \u2115),\n  \u2203 k\u2080,\n    \u2200 (z : \u21a5Z) (w : \u2191(Z.presheaf.stalk z)) (I : \u03b9 \u2192 Ideal \u2191(Z.presheaf.stalk z)),\n      w \u2260 0 \u2192\n        Singularity.pullbackIdealAt \u03c1 \ud835\udd1e z = Ideal.span {w} \u2192\n          (\u2200 (i : \u03b9) (l : \u2115), Singularity.pullbackIdealAt \u03c1 (P i l) z \u2264 Ideal.span {w ^ (l * N)} * I i) \u2192\n            (\u2200 (i : \u03b9), \u2203 M, Singularity.pullbackIdealAt \u03c1 (P i M) z = Ideal.span {w ^ (M * N)} * I i) \u2192\n              \u2200 (i : \u03b9),\n                Singularity.pullbackIdealAt \u03c1 (Singularity.classChain (P i) \ud835\udd1e N k\u2080) z = Ideal.span {w ^ (k\u2080 * N)} * I i"
   },
+  "Singularity.exists_pullbackIdealAt_comp_eq_span_of_isInvertibleInverseImage": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Frames/WallUnitInvertible.lean",
+   "kind": "theorem",
+   "line": 31,
+   "type": "\u2200 {X Y Z : AlgebraicGeometry.Scheme} {\u03c1 : Z \u27f6 Y} {q : Y \u27f6 X} {J : X.IdealSheafData},\n  Singularity.IsInvertibleInverseImage \u03c1 (J.comap q) \u2192\n    \u2200 (z : \u21a5Z),\n      \u2203 x \u2208 nonZeroDivisors \u2191(Z.presheaf.stalk z),\n        Singularity.pullbackIdealAt (CategoryTheory.CategoryStruct.comp \u03c1 q) J z = Ideal.span {x}"
+  },
   "Singularity.exists_pullbackIdealAt_eq_of_integralClosurePowSheaf": {
    "axioms": [
     "Classical.choice",
@@ -414362,6 +415583,17 @@
    "kind": "theorem",
    "line": 132,
    "type": "\u2200 {X Y : AlgebraicGeometry.Scheme} [AlgebraicGeometry.IsLocallyNoetherian Y] {p : \u2115} {f : Y \u27f6 X}\n  {\u03c0 s J : X.IdealSheafData} {w : Singularity.LinkPoint X \u03c0},\n  Singularity.stalkIdeal \u03c0 w.centre \u2264 (Singularity.stalkIdeal J w.centre).radical \u2192\n    Singularity.IsStepAt p f \u03c0 s J w.toBethPoint \u2192\n      Singularity.ControlsAt p \u03c0 s J w.toBethPoint \u2192\n        \u2200 {w' : Singularity.BethPoint Y},\n          Singularity.BethPoint.LiesOver f w' w.toBethPoint \u2192\n            Submodule.IsPrincipal (Singularity.pullbackIdealAt f J w'.centre)"
+  },
+  "Singularity.isPrincipal_pullbackIdealAt_comp_of_isInvertibleInverseImage": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Frames/WallUnitInvertible.lean",
+   "kind": "theorem",
+   "line": 39,
+   "type": "\u2200 {X Y Z : AlgebraicGeometry.Scheme} {\u03c1 : Z \u27f6 Y} {q : Y \u27f6 X} {J : X.IdealSheafData},\n  Singularity.IsInvertibleInverseImage \u03c1 (J.comap q) \u2192\n    \u2200 (z : \u21a5Z),\n      Submodule.IsPrincipal (Singularity.pullbackIdealAt (CategoryTheory.CategoryStruct.comp \u03c1 q) J z) \u2227\n        Singularity.pullbackIdealAt (CategoryTheory.CategoryStruct.comp \u03c1 q) J z \u2260 \u22a5"
   },
   "Singularity.isProjOver_blowupSchemeToSpec": {
    "axioms": [
@@ -440673,6 +441905,17 @@
    "kind": "theorem",
    "line": 120,
    "type": "\u2200 {X Z : AlgebraicGeometry.Scheme} (\u03c1 : Z \u27f6 X) {P : \u2115 \u2192 X.IdealSheafData} {\ud835\udd1e : X.IdealSheafData} {N : \u2115} {z : \u21a5Z}\n  {w : \u2191(Z.presheaf.stalk z)} {I : Ideal \u2191(Z.presheaf.stalk z)},\n  Singularity.pullbackIdealAt \u03c1 \ud835\udd1e z = Ideal.span {w} \u2192\n    (\u2200 (l : \u2115), Singularity.pullbackIdealAt \u03c1 (P l) z \u2264 Ideal.span {w ^ (l * N)} * I) \u2192\n      \u2200 (k : \u2115), Singularity.pullbackIdealAt \u03c1 (Singularity.classChain P \ud835\udd1e N k) z \u2264 Ideal.span {w ^ (k * N)} * I"
+  },
+  "Singularity.pullbackIdealAt_classCorrection": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "file": "Singularity/Frames/ClassCorrection.lean",
+   "kind": "theorem",
+   "line": 49,
+   "type": "\u2200 {X Y : AlgebraicGeometry.Scheme} (q : X \u27f6 Y) (t : \u2191(X.presheaf.obj (Opposite.op \u22a4))) (c \ud835\udd1e : X.IdealSheafData) (N : \u2115)\n  [inst : NeZero N] (k\u2080 : \u2115) {Z : AlgebraicGeometry.Scheme} (\u03c1 : Z \u27f6 X) (z : \u21a5Z) (w : \u2191(Z.presheaf.stalk z))\n  (I : ZMod N \u2192 Ideal \u2191(Z.presheaf.stalk z)),\n  (\u2200 (j : ZMod N),\n      Singularity.pullbackIdealAt \u03c1\n          (Singularity.classChain\n            (fun l => Singularity.classPartOf q t c (Singularity.integralClosurePowSheaf \ud835\udd1e (l * N)) N j) \ud835\udd1e N k\u2080)\n          z =\n        Ideal.span {w ^ (k\u2080 * N)} * I j) \u2192\n    Singularity.pullbackIdealAt \u03c1 (Singularity.classCorrection q t c \ud835\udd1e N k\u2080) z =\n      Ideal.span {w ^ ((N - 1) * (k\u2080 * N))} * \u220f j \u2208 Finset.univ.erase 0, I j"
   },
   "Singularity.pullbackIdealAt_comp": {
    "axioms": [
